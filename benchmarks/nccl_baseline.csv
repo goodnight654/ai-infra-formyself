@@ -1,0 +1,5 @@
+timestamp,hostname,backend,world_size,local_rank,dtype,numel,bytes,warmup,repeat,avg_ms,bus_bandwidth_gbps,nccl_p2p_disable,status,error
+2026-07-06T15:23:24,pisces4,nccl,2,0,float32,262144,1048576,10,50,0.085005,24.670983,1,ok,
+2026-07-06T15:23:24,pisces4,nccl,2,0,float32,1048576,4194304,10,50,0.281525,29.797058,1,ok,
+2026-07-06T15:23:24,pisces4,nccl,2,0,float32,4194304,16777216,10,50,1.076515,31.169501,1,ok,
+2026-07-06T15:23:24,pisces4,nccl,2,0,float32,16777216,67108864,10,50,4.211701,31.867817,1,ok,

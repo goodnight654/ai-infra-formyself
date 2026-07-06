@@ -1,0 +1,73 @@
+{
+  "collected_at": "2026-07-06T15:17:26",
+  "hostname": "pisces4",
+  "system": {
+    "os": "Rocky Linux 9.7 (Blue Onyx)",
+    "kernel": "5.14.0-570.17.1.el9_6.x86_64",
+    "machine": "x86_64",
+    "python": "3.13.13",
+    "conda_prefix": "/opt/conda",
+    "conda_default_env": "base"
+  },
+  "commands": {
+    "nvidia_smi_query": {
+      "status": "ok",
+      "returncode": 0,
+      "stdout": "0, NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887, 580.105.08\n1, NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887, 580.105.08",
+      "stderr": ""
+    },
+    "nvidia_smi": {
+      "status": "ok",
+      "returncode": 0,
+      "stdout": "Mon Jul  6 15:17:26 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.105.08             Driver Version: 580.105.08     CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA RTX PRO 6000 Blac...    On  |   00000000:81:00.0 Off |                  Off |\n| 30%   29C    P8             12W /  600W |       0MiB /  97887MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   1  NVIDIA RTX PRO 6000 Blac...    On  |   00000000:82:00.0 Off |                  Off |\n| 30%   28C    P8              6W /  600W |       0MiB /  97887MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+",
+      "stderr": ""
+    },
+    "nvcc": {
+      "status": "ok",
+      "returncode": 0,
+      "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+      "stderr": ""
+    }
+  },
+  "gpu_inventory": [
+    {
+      "index": "0",
+      "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "memory_total_mib": "97887",
+      "driver_version": "580.105.08"
+    },
+    {
+      "index": "1",
+      "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "memory_total_mib": "97887",
+      "driver_version": "580.105.08"
+    }
+  ],
+  "driver_cuda_version": "13.0",
+  "nvcc_cuda_version": "13.0",
+  "torch": {
+    "available": true,
+    "version": "2.11.0+cu130",
+    "cuda_available": true,
+    "torch_cuda_version": "13.0",
+    "device_count": 2,
+    "nccl_version": "2.28.9",
+    "devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "total_memory_bytes": 101971722240,
+        "total_memory_gib": 94.97,
+        "compute_capability": "12.0"
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "total_memory_bytes": 101971722240,
+        "total_memory_gib": 94.97,
+        "compute_capability": "12.0"
+      }
+    ]
+  },
+  "vllm_version": "not installed"
+}
