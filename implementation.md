@@ -95,11 +95,30 @@ reports/day03_env_report.md
 | Driver | 580.105.08 |
 | Driver CUDA | 13.0 |
 | nvcc CUDA | 13.0 |
+| nvidia-smi path | /usr/bin/nvidia-smi |
+| nvcc path | /usr/local/cuda/bin/nvcc |
+| nccl command | not found |
 | PyTorch | 2.11.0+cu130 |
 | torch.cuda.is_available | True |
 | torch CUDA | 13.0 |
-| NCCL | 2.28.9 |
+| NCCL | 2.28.9, from `torch.cuda.nccl.version()` |
 | vLLM | not installed |
+
+补充说明：
+
+```text
+NCCL 通常没有 `nccl --version` 这个通用命令。
+本记录里的 NCCL 版本来自 PyTorch 运行时：
+python -c "import torch; print(torch.cuda.nccl.version())"
+```
+
+如果交互终端里 `nvcc --version` 显示 `command not found`，但机器上 CUDA 安装在 `/usr/local/cuda`，可以用：
+
+```bash
+/usr/local/cuda/bin/nvcc --version
+export PATH=/usr/local/cuda/bin:$PATH
+export LD_LIBRARY_PATH=/usr/local/cuda/lib64:${LD_LIBRARY_PATH:-}
+```
 
 ## 3. NCCL baseline 脚本
 

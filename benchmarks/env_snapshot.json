@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-07-06T15:17:26",
+  "collected_at": "2026-07-09T00:09:11",
   "hostname": "pisces4",
   "system": {
     "os": "Rocky Linux 9.7 (Blue Onyx)",
@@ -19,7 +19,7 @@
     "nvidia_smi": {
       "status": "ok",
       "returncode": 0,
-      "stdout": "Mon Jul  6 15:17:26 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.105.08             Driver Version: 580.105.08     CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA RTX PRO 6000 Blac...    On  |   00000000:81:00.0 Off |                  Off |\n| 30%   29C    P8             12W /  600W |       0MiB /  97887MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   1  NVIDIA RTX PRO 6000 Blac...    On  |   00000000:82:00.0 Off |                  Off |\n| 30%   28C    P8              6W /  600W |       0MiB /  97887MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+",
+      "stdout": "Thu Jul  9 00:09:11 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.105.08             Driver Version: 580.105.08     CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA RTX PRO 6000 Blac...    On  |   00000000:81:00.0 Off |                  Off |\n| 30%   27C    P8             12W /  600W |       0MiB /  97887MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   1  NVIDIA RTX PRO 6000 Blac...    On  |   00000000:82:00.0 Off |                  Off |\n| 30%   26C    P8              6W /  600W |       0MiB /  97887MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+",
       "stderr": ""
     },
     "nvcc": {
@@ -28,6 +28,11 @@
       "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
       "stderr": ""
     }
+  },
+  "command_paths": {
+    "nvidia-smi": "/usr/bin/nvidia-smi",
+    "nvcc": "/usr/local/cuda/bin/nvcc",
+    "nccl": "not found"
   },
   "gpu_inventory": [
     {

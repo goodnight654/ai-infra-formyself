@@ -10,6 +10,7 @@ import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
+from shutil import which
 
 
 def run_command(args, timeout=20):
@@ -122,6 +123,10 @@ def get_package_version(name):
         return "not installed"
 
 
+def command_path(name):
+    return which(name) or "not found"
+
+
 def collect_environment():
     nvidia_query = run_command(
         [
@@ -148,6 +153,11 @@ def collect_environment():
             "nvidia_smi_query": nvidia_query,
             "nvidia_smi": nvidia_full,
             "nvcc": nvcc,
+        },
+        "command_paths": {
+            "nvidia-smi": command_path("nvidia-smi"),
+            "nvcc": command_path("nvcc"),
+            "nccl": command_path("nccl"),
         },
         "gpu_inventory": parse_nvidia_smi_gpu_csv(nvidia_query["stdout"]) if nvidia_query["status"] == "ok" else [],
         "driver_cuda_version": parse_cuda_version_from_nvidia_smi(nvidia_full["stdout"]),
@@ -189,6 +199,7 @@ def render_env_report(env):
         ["torch.cuda.is_available", torch_info.get("cuda_available", False)],
         ["torch CUDA", torch_info.get("torch_cuda_version", "unavailable")],
         ["NCCL", torch_info.get("nccl_version", "unavailable")],
+        ["NCCL source", "PyTorch bundled/runtime"],
         ["vLLM", env["vllm_version"]],
     ]
     system_rows = [
@@ -200,6 +211,9 @@ def render_env_report(env):
         ["CONDA_DEFAULT_ENV", env["system"]["conda_default_env"] or "not set"],
         ["Driver CUDA", env["driver_cuda_version"]],
         ["nvcc CUDA", env["nvcc_cuda_version"]],
+        ["nvidia-smi path", env.get("command_paths", {}).get("nvidia-smi", "unknown")],
+        ["nvcc path", env.get("command_paths", {}).get("nvcc", "unknown")],
+        ["nccl command", env.get("command_paths", {}).get("nccl", "unknown")],
     ]
     device_rows = [
         [
@@ -221,6 +235,7 @@ def render_env_report(env):
         + markdown_table(["项目", "实际结果"], system_rows)
         + "\n\n## PyTorch / NCCL / vLLM\n\n"
         + markdown_table(["项目", "实际结果"], torch_rows)
+        + "\n\n说明：NCCL 通常没有 `nccl --version` 这个通用命令；这里的 NCCL 版本来自 `torch.cuda.nccl.version()`。\n"
         + "\n\n## PyTorch CUDA Devices\n\n"
         + device_section
         + "\n## 原始命令状态\n\n"

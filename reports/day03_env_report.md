@@ -4,7 +4,7 @@
 
 | 项目 | 实际结果 |
 | --- | --- |
-| collected_at | 2026-07-06T15:17:26 |
+| collected_at | 2026-07-09T00:09:11 |
 | hostname | pisces4 |
 | OS | Rocky Linux 9.7 (Blue Onyx) |
 | kernel | 5.14.0-570.17.1.el9_6.x86_64 |
@@ -12,6 +12,9 @@
 | CONDA_DEFAULT_ENV | base |
 | Driver CUDA | 13.0 |
 | nvcc CUDA | 13.0 |
+| nvidia-smi path | /usr/bin/nvidia-smi |
+| nvcc path | /usr/local/cuda/bin/nvcc |
+| nccl command | not found |
 
 ## PyTorch / NCCL / vLLM
 
@@ -21,7 +24,11 @@
 | torch.cuda.is_available | True |
 | torch CUDA | 13.0 |
 | NCCL | 2.28.9 |
+| NCCL source | PyTorch bundled/runtime |
 | vLLM | not installed |
+
+说明：NCCL 通常没有 `nccl --version` 这个通用命令；这里的 NCCL 版本来自 `torch.cuda.nccl.version()`。
+
 
 ## PyTorch CUDA Devices
 
