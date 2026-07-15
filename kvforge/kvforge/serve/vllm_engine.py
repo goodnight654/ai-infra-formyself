@@ -63,6 +63,8 @@ def build_engine_spec(
         serve.kv_cache_dtype,
         "--no-enable-log-requests",
     ]
+    if serve.block_size is not None:
+        command.extend(["--block-size", str(serve.block_size)])
     if serve.enable_prompt_tokens_details:
         command.append("--enable-prompt-tokens-details")
     if serve.enable_kv_cache_metrics:

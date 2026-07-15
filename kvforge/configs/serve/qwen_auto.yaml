@@ -1,0 +1,39 @@
+name: qwen-auto
+
+model:
+  path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  tokenizer_path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  served_name: kvforge-qwen
+  dtype: bfloat16
+  max_model_len: 4096
+
+serve:
+  parallel_mode: auto
+  host: 127.0.0.1
+  port: 8280
+  replica_ports: [8281, 8282]
+  cuda_devices: [0, 1]
+  gpu_memory_utilization: 0.25
+  enable_prefix_caching: true
+  enable_chunked_prefill: true
+  enforce_eager: true
+  disable_custom_all_reduce: true
+  nccl_p2p_disable: true
+  max_num_seqs: 128
+  max_num_batched_tokens: 8192
+  kv_cache_dtype: auto
+  vllm_bin: ../../../.venv-vllm/bin/vllm
+  log_dir: ../../benchmarks/raw/server_logs
+  auto_hardware_manifest: ../../artifacts/hardware_manifest.json
+  auto_model_manifest: ../../artifacts/model_manifest.json
+  auto_objective: throughput
+  auto_input_tokens: 128
+  auto_output_tokens: 64
+  auto_concurrency: 32
+
+benchmark:
+  input_len: 128
+  output_len: 64
+  concurrency: 32
+  requests: 64
+  warmup_requests: 4

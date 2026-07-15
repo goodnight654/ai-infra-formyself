@@ -9,6 +9,7 @@ import time
 from collections.abc import Sequence
 
 from kvforge.runtime.config import RuntimeConfig
+from kvforge.runtime.placement import resolve_auto_placement
 from kvforge.runtime.process_manager import ManagedProcess, wait_for_http
 from kvforge.serve.router import HOP_BY_HOP, KVRouterService
 from kvforge.serve.vllm_engine import build_engine_spec
@@ -145,6 +146,7 @@ async def _run_proxy(config: RuntimeConfig, backends: Sequence[str]) -> None:
 
 
 def run_server(config: RuntimeConfig) -> int:
+    config, _ = resolve_auto_placement(config)
     serve = config.serve
     processes: list[ManagedProcess] = []
     try:

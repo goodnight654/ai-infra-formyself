@@ -1,11 +1,17 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
 
 from kvforge.runtime.config import load_runtime_config
-from kvforge.runtime.placement import decide_placement
+from kvforge.runtime.placement import (
+    AutoPlacementProfile,
+    decide_placement,
+    recommend_placement,
+    resolve_auto_placement,
+)
 
 
 def _write_config(tmp_path: Path, mode: str) -> Path:
@@ -65,3 +71,101 @@ def test_dp_public_and_replica_port_must_differ(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="public DP port"):
         load_runtime_config(path)
 
+
+def _auto_manifests(tmp_path: Path, *, weight_bytes: int) -> tuple[Path, Path]:
+    hardware = tmp_path / "hardware.json"
+    hardware.write_text(
+        json.dumps(
+            {
+                "summary": {"gpu_count": 2},
+                "commands": {
+                    "gpu_query": {
+                        "stdout": (
+                            "0, Test GPU, uuid-0, 0000:01:00.0, 98304\n"
+                            "1, Test GPU, uuid-1, 0000:02:00.0, 98304"
+                        )
+                    },
+                    "gpu_topology": {"stdout": "GPU0  X PHB\nGPU1 PHB X"},
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    model = tmp_path / "model-manifest.json"
+    model.write_text(
+        json.dumps(
+            {
+                "weight_bytes_on_disk": weight_bytes,
+                "kv_estimate": {"bytes_per_token": 12_288},
+            }
+        ),
+        encoding="utf-8",
+    )
+    return hardware, model
+
+
+def test_auto_placement_prefers_dp_for_fitting_concurrent_workload(tmp_path: Path) -> None:
+    hardware, model = _auto_manifests(tmp_path, weight_bytes=1_000_000_000)
+    profile = AutoPlacementProfile.from_artifacts(
+        hardware,
+        model,
+        input_tokens=2048,
+        output_tokens=128,
+        concurrency=32,
+    )
+    decision = recommend_placement(profile)
+    assert decision.mode == "dp"
+    assert decision.automatic
+    assert decision.interconnect == "pcie"
+    assert decision.required_kv_tokens == 32 * (2048 + 128)
+
+
+def test_auto_placement_uses_tp_only_when_single_replica_does_not_fit(tmp_path: Path) -> None:
+    hardware, model = _auto_manifests(tmp_path, weight_bytes=110 * 1024**3)
+    profile = AutoPlacementProfile.from_artifacts(
+        hardware,
+        model,
+        input_tokens=128,
+        output_tokens=128,
+        concurrency=1,
+        objective="capacity",
+    )
+    decision = recommend_placement(profile)
+    assert decision.mode == "tp"
+    assert not decision.candidate_memory[0]["fits"]
+    assert decision.candidate_memory[2]["fits"]
+
+
+def test_auto_config_is_resolved_to_an_executable_dp_config(tmp_path: Path) -> None:
+    model_dir = tmp_path / "model"
+    model_dir.mkdir()
+    vllm = tmp_path / "vllm"
+    vllm.write_text("", encoding="utf-8")
+    hardware, model_manifest = _auto_manifests(tmp_path, weight_bytes=1_000_000_000)
+    config_path = tmp_path / "auto.yaml"
+    config_path.write_text(
+        f"""
+name: test-auto
+model:
+  path: model
+  served_name: test
+serve:
+  parallel_mode: auto
+  port: 8100
+  vllm_bin: vllm
+  cuda_devices: [0, 1]
+  replica_ports: [8101, 8102]
+  auto_hardware_manifest: {hardware.name}
+  auto_model_manifest: {model_manifest.name}
+  auto_input_tokens: 2048
+  auto_output_tokens: 128
+  auto_concurrency: 32
+""",
+        encoding="utf-8",
+    )
+    config = load_runtime_config(config_path)
+    resolved, decision = resolve_auto_placement(config)
+    assert decision.mode == "dp"
+    assert resolved.serve.parallel_mode == "dp"
+    assert resolved.serve.data_parallel_size == 2
+    assert resolved.serve.cuda_devices == (0, 1)

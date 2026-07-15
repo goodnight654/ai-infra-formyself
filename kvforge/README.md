@@ -12,6 +12,8 @@ GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
 - 分支：`codex/kvforge-rl-vllm`
 - 已完成里程碑：M0–M5 全部主里程碑
 - 最终证据：E1–E8、W1–W5、GRPO Split/Colocate、Policy-Versioned Cache
+- 全文状态：继续开发中；Stretch、自动调优和完整参数矩阵见
+  [RL_VLLM_COMPLIANCE.md](RL_VLLM_COMPLIANCE.md)
 - 完整进度与证据：[PROJECT_STATUS.md](PROJECT_STATUS.md)
 - 零基础教程入口：[tutorials/README.md](tutorials/README.md)
 

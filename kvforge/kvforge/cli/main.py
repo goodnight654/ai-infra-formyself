@@ -54,6 +54,22 @@ def _build_parser() -> argparse.ArgumentParser:
         help="If supplied, estimate the total KV token capacity",
     )
 
+    placement = top.add_parser("placement", help="Recommend a hardware-aware placement")
+    placement_commands = placement.add_subparsers(dest="placement_command", required=True)
+    recommend = placement_commands.add_parser("recommend", help="Choose Single, TP, or DP")
+    recommend.add_argument("--hardware-manifest", type=Path, required=True)
+    recommend.add_argument("--model-manifest", type=Path, required=True)
+    recommend.add_argument("--input-tokens", type=int, required=True)
+    recommend.add_argument("--output-tokens", type=int, required=True)
+    recommend.add_argument("--concurrency", type=int, required=True)
+    recommend.add_argument(
+        "--objective",
+        choices=("throughput", "latency", "capacity"),
+        default="throughput",
+    )
+    recommend.add_argument("--gpu-memory-utilization", type=float, default=0.90)
+    recommend.add_argument("--output", type=Path, required=True)
+
     serve = top.add_parser("serve", help="Run a config-driven vLLM service")
     serve.add_argument("--config", type=Path, required=True)
 
@@ -110,19 +126,44 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0
 
+    if args.domain == "placement" and args.placement_command == "recommend":
+        from kvforge.runtime.placement import AutoPlacementProfile, recommend_placement
+
+        profile = AutoPlacementProfile.from_artifacts(
+            args.hardware_manifest,
+            args.model_manifest,
+            input_tokens=args.input_tokens,
+            output_tokens=args.output_tokens,
+            concurrency=args.concurrency,
+            objective=args.objective,
+            gpu_memory_utilization=args.gpu_memory_utilization,
+        )
+        result = recommend_placement(profile).to_dict()
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(
+            json.dumps(result, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 0
+
     if args.domain == "serve":
         from kvforge.runtime.config import load_runtime_config
+        from kvforge.runtime.placement import resolve_auto_placement
         from kvforge.serve.api_server import run_server
 
-        return run_server(load_runtime_config(args.config))
+        config, _ = resolve_auto_placement(load_runtime_config(args.config))
+        return run_server(config)
 
     if args.domain == "infer":
         from kvforge.runtime.config import load_runtime_config
+        from kvforge.runtime.placement import resolve_auto_placement
         from kvforge.serve.offline import run_offline_inference
 
+        config, _ = resolve_auto_placement(load_runtime_config(args.config))
         prompts = args.prompt or ["Explain why KV cache improves autoregressive decoding."]
         result = run_offline_inference(
-            load_runtime_config(args.config),
+            config,
             prompts,
             args.output,
             max_tokens=args.max_tokens,
@@ -133,8 +174,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.domain == "bench":
         from kvforge.benchmark.runner import run_benchmark, with_benchmark_overrides
         from kvforge.runtime.config import load_runtime_config
+        from kvforge.runtime.placement import resolve_auto_placement
 
-        config = load_runtime_config(args.config)
+        config, _ = resolve_auto_placement(load_runtime_config(args.config))
         benchmark = with_benchmark_overrides(
             config.benchmark,
             input_len=args.input_len,

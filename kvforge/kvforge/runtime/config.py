@@ -65,6 +65,13 @@ class ServeConfig:
     weight_transfer_backend: str | None = None
     worker_extension_cls: str = ""
     allow_insecure_serialization: bool = False
+    block_size: int | None = None
+    auto_hardware_manifest: Path | None = None
+    auto_model_manifest: Path | None = None
+    auto_objective: str = "throughput"
+    auto_input_tokens: int = 128
+    auto_output_tokens: int = 128
+    auto_concurrency: int = 1
 
 
 @dataclass(frozen=True)
@@ -142,11 +149,19 @@ def load_runtime_config(path: Path) -> RuntimeConfig:
         ),
         base,
     )
+    auto_hardware_raw = serve_data.pop("auto_hardware_manifest", None)
+    auto_model_raw = serve_data.pop("auto_model_manifest", None)
     serve = ServeConfig(
         vllm_bin=vllm_bin,
         log_dir=log_dir,
         policy_state_path=policy_state_path,
         route_log_path=route_log_path,
+        auto_hardware_manifest=(
+            _expand_path(auto_hardware_raw, base) if auto_hardware_raw else None
+        ),
+        auto_model_manifest=(
+            _expand_path(auto_model_raw, base) if auto_model_raw else None
+        ),
         replica_ports=tuple(int(value) for value in serve_data.pop("replica_ports", ())),
         cuda_devices=tuple(int(value) for value in serve_data.pop("cuda_devices", (0,))),
         **serve_data,
@@ -165,15 +180,37 @@ def load_runtime_config(path: Path) -> RuntimeConfig:
 
 def validate_runtime_config(config: RuntimeConfig) -> None:
     mode = config.serve.parallel_mode
-    if mode not in {"single", "tp", "dp"}:
-        raise ValueError(f"parallel_mode must be single, tp, or dp; got {mode}")
+    if mode not in {"auto", "single", "tp", "dp"}:
+        raise ValueError(f"parallel_mode must be auto, single, tp, or dp; got {mode}")
     if not config.model.path.is_dir():
         raise FileNotFoundError(f"model directory does not exist: {config.model.path}")
     if not 0 < config.serve.gpu_memory_utilization < 1:
         raise ValueError("gpu_memory_utilization must be between 0 and 1")
     if config.model.max_model_len <= 0:
         raise ValueError("max_model_len must be positive")
-    if mode == "single":
+    if config.serve.block_size is not None and config.serve.block_size not in {8, 16, 32, 64, 128}:
+        raise ValueError("block_size must be one of 8, 16, 32, 64, or 128")
+    if config.serve.auto_objective not in {"throughput", "latency", "capacity"}:
+        raise ValueError("auto_objective must be throughput, latency, or capacity")
+    if any(
+        value <= 0
+        for value in (
+            config.serve.auto_input_tokens,
+            config.serve.auto_output_tokens,
+            config.serve.auto_concurrency,
+        )
+    ):
+        raise ValueError("auto placement token lengths and concurrency must be positive")
+    if mode == "auto":
+        manifests = (
+            config.serve.auto_hardware_manifest,
+            config.serve.auto_model_manifest,
+        )
+        if any(path is None or not path.is_file() for path in manifests):
+            raise ValueError("auto mode requires existing hardware and model manifests")
+        if not config.serve.cuda_devices:
+            raise ValueError("auto mode requires at least one CUDA device")
+    elif mode == "single":
         if config.serve.tensor_parallel_size != 1 or config.serve.data_parallel_size != 1:
             raise ValueError("single mode requires TP=1 and DP=1")
         if len(config.serve.cuda_devices) != 1:

@@ -5,6 +5,11 @@
 > [`kvforge/PROJECT_STATUS.md`](kvforge/PROJECT_STATUS.md)。本文件继续作为项目范围与
 > M0–M5 设计依据。
 
+> **全文状态：继续开发中。** M0–M5 第一版主线已经验收，但设计章节、Stretch 和完整
+> workload/观测矩阵尚未全部实现。逐条缺口、证据要求与实施顺序见
+> [`kvforge/RL_VLLM_COMPLIANCE.md`](kvforge/RL_VLLM_COMPLIANCE.md)，不得再用“主线完成”
+> 代替“本文所有内容完成”。
+
 **KVForge: 面向双 RTX PRO 6000 的 LLM 训练、推理与在线强化学习统一运行时**
 
 一句话描述：

@@ -1,0 +1,72 @@
+# RL_VLLM 全文实施与证据矩阵
+
+最后更新：2026-07-15
+
+本文件逐条跟踪根目录 `RL_VLLM.md`，用于区分：
+
+- **主线已完成**：M0–M5 第一版验收和 E1–E8 主消融已有真实证据；
+- **全文已完成**：设计章节、可选优化、Stretch、完整 workload 矩阵和观测要求也全部实现并实测。
+
+当前结论：**主线已完成，全文实施仍在进行中。** 只有下表所有待办都有代码、测试、原始
+artifact、报告和教程证据后，才可以把全文状态改为完成。
+
+## 已完成主线
+
+| 范围 | 状态 | 权威证据 |
+| --- | --- | --- |
+| M0 硬件、拓扑、NCCL、环境锁 | 已完成 | `reports/m0_hardware_environment_report.md` |
+| M1 Single/TP2/DP2 Serving | 已完成 | `reports/m1_unified_serving_report.md` |
+| M2 KV Budget、三种 Router、Policy Cache | 已完成 | `reports/m2_kv_control_plane_report.md` |
+| M3 Single/FSDP2 SFT、LoRA、Resume、Profiler | 已完成 | `reports/m3_training_framework_report.md` |
+| M4 GRPO、NCCL/IPC、Sleep、Policy Transaction | 已完成 | `reports/m4_grpo_weight_sync_report.md` |
+| M5 E1–E8 主矩阵、三份报告、Grafana | 已完成 | `reports/ablation_report.md` |
+
+## 全文剩余待办
+
+状态只允许使用 `待实现`、`代码完成待实测`、`实测完成待报告`、`已完成`。
+
+| ID | `RL_VLLM.md` 范围 | 当前状态 | 完成所需证据 |
+| --- | --- | --- | --- |
+| G01 | Hardware-Aware **自动** Placement | 待实现 | 模型/拓扑/显存/并发驱动的 auto 决策器、单测、Single/TP/DP 决策 artifact |
+| G02 | `KVAutoTuner` | 待实现 | 约束搜索器、OOM/error 处理、候选级 JSONL、最优配置与复现实验 |
+| G03 | Model Registry 的 FP8/AWQ/GPTQ 与 vLLM 可加载性检查 | 待实现 | capability probe、版本原因、真实模型 smoke artifact |
+| G04 | SFT DDP | 待实现 | DDP 配置、双卡 loss/hash/resume、吞吐/显存/Profiler |
+| G05 | QLoRA | 待实现 | 4-bit base + LoRA 路径、依赖边界、正确性与显存 artifact |
+| G06 | SFT `torch.compile` | 待实现 | eager/compile warmup、启动时间、step time、数值一致性 |
+| G07 | vLLM CUDA Graph 与 O0/O2/O3 | 待实现 | eager/default/O0/O2/O3 多轮启动、首轮、稳态吞吐与显存 |
+| G08 | Speculative Decoding / E11 | 待实现 | draft/target、不同 speculative tokens、低/高并发、接受率与质量 |
+| G09 | 双卡 FSDP2 Trainer + 双卡 vLLM 的 Colocate | 待实现 | 真正双卡分阶段复用、Sleep、峰值显存、step timeline、hash |
+| G10 | 异步 Rollout / E9 | 待实现 | sync/async 对照、policy lag 上限、staleness、吞吐和质量 |
+| G11 | LMCache CPU Offload / E10 | 待实现 | Prefix-only/LMCache、offload 带宽、TTFT、容量、命中与失败边界 |
+| G12 | Triton Fused GRPO Loss / E12 | 待实现 | PyTorch/Triton 数值误差、速度、显存、形状覆盖 |
+| G13 | LoRA Adapter Sync / E13 | 待实现 | adapter/full payload、接收 hash、merge 正确性与同步时间 |
+| G14 | W1 完整矩阵 | 待实现 | input 128/512、output 128、无共享、并发扫描和多轮数据 |
+| G15 | W3 完整矩阵 | 待实现 | prefix 2K/8K/16K、suffix 128/512、sharing 25/50/75/100% |
+| G16 | W4 完整矩阵 | 待实现 | `num_generations=2/4/8/16`、Prefix Cache 与 rollout 指标 |
+| G17 | FP8 完整质量门槛 | 待实现 | Perplexity、长上下文 Needle/Retrieval、固定 seed 输出/logprob/exact |
+| G18 | 全部系统指标 | 待实现 | SM Activity、Memory Bandwidth、Preemption、Recomputed、KV idle-before-evict |
+| G19 | 全配置实验方法学 | 待实现 | 每配置 warmup+多轮、均值/方差、commit、依赖和 container/image provenance |
+| G20 | 多模型规模策略 | 待实现 | 至少覆盖单卡可放与单卡不可放边界；7B–70B 未跑项必须逐档实测或明确环境阻塞 |
+| G21 | GRPO 的 TRL 数值对照 | 待实现 | 随机小 batch 对照、误差容限、版本锁和测试 artifact |
+| G22 | Policy Cache 并发/崩溃压力验证 | 待实现 | in-flight abort、reader 线性化、hash mismatch、crash recovery fault injection |
+
+## 实施顺序
+
+1. G01–G03：先建立自动决策与搜索基础；
+2. G04–G06、G21：补齐训练后端与数值参考；
+3. G14–G18、G19：建立完整、可重复的 benchmark/observability 证据面；
+4. G07–G08、G10–G13：完成推理与 RL Stretch 消融；
+5. G09、G20：进行双卡 Colocate 与多模型容量边界实验；
+6. G22：最后做破坏性 fault injection 与长期一致性验收。
+
+## 完成门槛
+
+一个条目只有同时满足以下条件才可勾为 `已完成`：
+
+1. 当前分支存在真实实现，不是教程伪代码；
+2. 单元/正确性测试覆盖关键不变量；
+3. 需要 GPU 或外部运行时的条目有真实运行 artifact；
+4. 原始请求、系统采样与聚合结果可以互相追溯；
+5. 报告同时写出收益、代价、失败和不能外推的边界；
+6. `tutorials/` 提供零基础复现章节；
+7. Git 工作区干净，正式结果绑定实际运行 commit。

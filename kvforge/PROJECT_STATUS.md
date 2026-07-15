@@ -4,6 +4,9 @@
 
 ## 总体验收
 
+总项目状态：**继续开发中**。下表是 M0–M5 第一版主里程碑状态，不代表 `RL_VLLM.md`
+全文逐项完成；全文缺口见 [RL_VLLM_COMPLIANCE.md](RL_VLLM_COMPLIANCE.md)。
+
 | 里程碑 | 状态 | 当前证据 |
 | --- | --- | --- |
 | M0 硬件与环境基线 | 已完成 | 硬件清单、PyTorch/NCCL 三轮稳定性、官方 nccl-tests、TP2 vLLM smoke |
@@ -11,7 +14,7 @@
 | M2 KV Control Plane | 已完成 | 144 个真实请求、三种路由、Prometheus 命中、Policy 隔离与 Reset |
 | M3 SFT/FSDP2 训练 | 已完成 | Single/FSDP2 逐步 Loss=0 差异、双模式 resume hash、Profiler、显存/吞吐 |
 | M4 GRPO 与权重同步 | 已完成 | Split/Colocate、5 次 receiver hash、Resume、NCCL/IPC、Sleep、Policy Cache |
-| M5 消融与最终报告 | 已完成 | E1–E8、W1–W5、1,424 条请求、统一 Parquet、三份报告、六张图与 Grafana |
+| M5 消融与最终报告 | 第一版已完成 | E1–E8、W1–W5 场景覆盖、1,424 条请求、统一 Parquet、三份报告、六张图与 Grafana |
 
 ## M0 检查清单
 
@@ -93,7 +96,8 @@ M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_
 - [x] E6 扫描 Chunked Prefill Off、2K/4K/8K/16K budget 与 8K/16K/32K 输入。
 - [x] E7 比较 Split、Colocate + Sleep 和 Colocate No-Sleep 的 rollout/sync/lifecycle。
 - [x] E8 比较 Restart、NCCL/IPC live sync，并验证 Policy-Versioned Cache transaction。
-- [x] W1–W5 覆盖短对话、长 Prefill、共享前缀、GRPO 多样本和 50/30/20 混合流量。
+- [x] W1–W5 已有短对话、长 Prefill、共享前缀、GRPO 多样本和 50/30/20 混合场景覆盖。
+- [ ] W1/W3/W4 仍需按 `RL_VLLM.md` 补齐所有长度、共享比例和 generation 数矩阵。
 - [x] 生成 `benchmarks/results.parquet`（136×52）和 `raw_requests.jsonl`（1,424 行）。
 - [x] 完成三份最终报告、六张 M5 图、Grafana dashboard 与十章零基础教程。
 - [x] 保留 FP8 dynamic 质量失败、非单调 reward、路由热点和 Chunked Prefill 反例。
@@ -103,6 +107,19 @@ M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_
 - [reports/inference_report.md](reports/inference_report.md)
 - [reports/rl_system_report.md](reports/rl_system_report.md)
 - [reports/ablation_report.md](reports/ablation_report.md)
+
+## 全文开发待办
+
+以下类别均未完成，不能从 M0–M5 第一版状态中推导为已实现：
+
+- [ ] 自动 Hardware-Aware Placement、`KVAutoTuner`、完整 Model capability probe；
+- [ ] DDP、QLoRA、`torch.compile` 与 TRL GRPO 数值对照；
+- [ ] CUDA Graph/O0–O3、Speculative、LMCache 与 E9–E13；
+- [ ] W1/W3/W4 全矩阵、FP8 长上下文质量 gate、全部系统指标；
+- [ ] 双卡 FSDP2 Colocate、多模型规模边界与 Policy Cache fault injection。
+
+每一项的 ID、验收 artifact 和顺序统一维护在
+[RL_VLLM_COMPLIANCE.md](RL_VLLM_COMPLIANCE.md)。
 
 ## 当前已知机器约束
 
