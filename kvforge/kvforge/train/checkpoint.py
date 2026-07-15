@@ -18,7 +18,7 @@ from torch.distributed.checkpoint.state_dict import (
 )
 
 from kvforge.train.fsdp_engine import DistributedContext
-from kvforge.train.lora import trainable_parameter_hash
+from kvforge.train.lora import logical_parameter_name, trainable_parameter_hash
 
 
 _OPTIONS = StateDictOptions(ignore_frozen_params=True, strict=False)
@@ -29,7 +29,9 @@ def _only_trainable_model_state(
     model_state: dict[str, Any],
 ) -> dict[str, Any]:
     trainable_names = {
-        name for name, parameter in model.named_parameters() if parameter.requires_grad
+        logical_parameter_name(name)
+        for name, parameter in model.named_parameters()
+        if parameter.requires_grad
     }
     # Some tied frozen weights (notably Qwen lm_head/embed_tokens) are retained
     # by PyTorch's ignore_frozen_params path. Filter against the actual optimizer
@@ -37,7 +39,7 @@ def _only_trainable_model_state(
     return {
         name: value
         for name, value in model_state.items()
-        if name in trainable_names
+        if logical_parameter_name(name) in trainable_names
     }
 
 

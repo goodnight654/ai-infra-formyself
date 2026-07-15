@@ -1,0 +1,85 @@
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 16394.38it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 16005.21it/s]
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank1]:   File "<frozen runpy>", line 88, in _run_code
+[rank1]:   File "/home/wenlong/llmads/infra-formyself/kvforge/kvforge/cli/main.py", line 274, in <module>
+[rank1]:     raise SystemExit(main())
+[rank1]:                      ~~~~^^
+[rank1]:   File "/home/wenlong/llmads/infra-formyself/kvforge/kvforge/cli/main.py", line 244, in main
+[rank1]:     result = run_sft(
+[rank1]:         config,
+[rank1]:         resume_from=args.resume_from,
+[rank1]:         max_steps_override=args.max_steps,
+[rank1]:     )
+[rank1]:   File "/home/wenlong/llmads/infra-formyself/kvforge/kvforge/train/sft.py", line 239, in run_sft
+[rank1]:     raise RuntimeError("checkpoint trainable parameter hash mismatch")
+[rank1]: RuntimeError: checkpoint trainable parameter hash mismatch
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "/home/wenlong/llmads/infra-formyself/kvforge/kvforge/cli/main.py", line 274, in <module>
+[rank0]:     raise SystemExit(main())
+[rank0]:                      ~~~~^^
+[rank0]:   File "/home/wenlong/llmads/infra-formyself/kvforge/kvforge/cli/main.py", line 244, in main
+[rank0]:     result = run_sft(
+[rank0]:         config,
+[rank0]:         resume_from=args.resume_from,
+[rank0]:         max_steps_override=args.max_steps,
+[rank0]:     )
+[rank0]:   File "/home/wenlong/llmads/infra-formyself/kvforge/kvforge/train/sft.py", line 239, in run_sft
+[rank0]:     raise RuntimeError("checkpoint trainable parameter hash mismatch")
+[rank0]: RuntimeError: checkpoint trainable parameter hash mismatch
+E0715 23:23:43.437000 2502777 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 2502837) of binary: /opt/conda/bin/python
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/wenlong/.local/lib/python3.13/site-packages/torch/distributed/run.py", line 994, in <module>
+    main()
+    ~~~~^^
+  File "/home/wenlong/.local/lib/python3.13/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+  File "/home/wenlong/.local/lib/python3.13/site-packages/torch/distributed/run.py", line 990, in main
+    run(args)
+    ~~~^^^^^^
+  File "/home/wenlong/.local/lib/python3.13/site-packages/torch/distributed/run.py", line 981, in run
+    elastic_launch(
+    ~~~~~~~~~~~~~~~
+        config=config,
+        ~~~~~~~~~~~~~~
+        entrypoint=cmd,
+        ~~~~~~~~~~~~~~~
+    )(*cmd_args)
+    ~^^^^^^^^^^^
+  File "/home/wenlong/.local/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/home/wenlong/.local/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+    raise ChildFailedError(
+    ...<2 lines>...
+    )
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+kvforge.cli.main FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-07-15_23:23:43
+  host      : localhost.localdomain
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 2502838)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-07-15_23:23:43
+  host      : localhost.localdomain
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 2502837)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

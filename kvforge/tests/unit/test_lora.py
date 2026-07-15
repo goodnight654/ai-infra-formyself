@@ -3,7 +3,12 @@ from __future__ import annotations
 import torch
 from torch import nn
 
-from kvforge.train.lora import LoRALinear, inject_lora, trainable_parameter_hash
+from kvforge.train.lora import (
+    LoRALinear,
+    inject_lora,
+    logical_parameter_name,
+    trainable_parameter_hash,
+)
 
 
 class TinyModel(nn.Module):
@@ -61,3 +66,4 @@ def test_trainable_hash_ignores_transparent_wrapper_prefixes() -> None:
     assert trainable_parameter_hash(ddp_like) == direct_hash
     compiled_like = Wrapper("_orig_mod", ddp_like)
     assert trainable_parameter_hash(compiled_like) == direct_hash
+    assert logical_parameter_name("_orig_mod.module.weight") == "weight"

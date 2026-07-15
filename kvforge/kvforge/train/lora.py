@@ -98,6 +98,14 @@ def inject_lora(
     )
 
 
+def logical_parameter_name(name: str) -> str:
+    """Remove execution-wrapper prefixes from a logical model parameter name."""
+
+    while name.startswith(("module.", "_orig_mod.")):
+        name = name.split(".", maxsplit=1)[1]
+    return name
+
+
 def trainable_parameter_hash(model: nn.Module) -> str:
     import hashlib
 
@@ -105,12 +113,7 @@ def trainable_parameter_hash(model: nn.Module) -> str:
     for name, parameter in sorted(model.named_parameters()):
         if not parameter.requires_grad:
             continue
-        normalized_name = name
-        # DDP and torch.compile are transparent execution wrappers. Their
-        # prefixes must not change the logical adapter hash.
-        while normalized_name.startswith(("module.", "_orig_mod.")):
-            normalized_name = normalized_name.split(".", maxsplit=1)[1]
-        digest.update(normalized_name.encode("utf-8"))
+        digest.update(logical_parameter_name(name).encode("utf-8"))
         tensor = parameter.detach()
         if hasattr(tensor, "full_tensor"):
             tensor = tensor.full_tensor()

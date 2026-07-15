@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "observed_at_local": "2026-07-15T23:23:43+08:00",
+  "implementation_commit": "db4a20862c6464615661207b9fe0641b9d52c5f3",
+  "status": "failed_on_resume_hash_gate",
+  "initial_training_completed": true,
+  "checkpoint_metadata_scope": "the failed run metadata was inspected before the formal rerun",
+  "failure_log": "benchmarks/raw/g04_failures/ddp-resume-filter.log",
+  "checkpoint_model_state_entries": 0,
+  "checkpoint_optimizer_state_entries": 300,
+  "root_cause": "DDP get_state_dict returned unwrapped names while the adapter-only filter compared module-prefixed named_parameters, removing every model tensor",
+  "formal_result_contaminated": false
+}
