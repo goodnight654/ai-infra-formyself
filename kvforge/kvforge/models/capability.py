@@ -54,6 +54,9 @@ def probe_model_capabilities(
 
     project_root = Path(__file__).resolve().parents[2]
     env = os.environ.copy()
+    # Invoking a venv interpreter by absolute path does not activate the venv;
+    # runtime helpers such as ninja still need its bin directory on PATH.
+    env["PATH"] = f"{runtime_python.parent}{os.pathsep}{env.get('PATH', '')}"
     existing_pythonpath = env.get("PYTHONPATH")
     env["PYTHONPATH"] = (
         f"{project_root}{os.pathsep}{existing_pythonpath}"

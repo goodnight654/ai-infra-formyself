@@ -17,9 +17,12 @@ def test_probe_uses_requested_runtime_and_preserves_process_evidence(
     runtime_python = tmp_path / "python"
     runtime_python.write_text("", encoding="utf-8")
 
-    def fake_run(command: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+    captured_env: dict[str, str] = {}
+
+    def fake_run(command: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
         if command[0] == "git":
             return subprocess.CompletedProcess(command, 0, "test-commit\n", "")
+        captured_env.update(kwargs["env"])  # type: ignore[arg-type]
         output = Path(command[command.index("--output") + 1])
         output.write_text(
             json.dumps(
@@ -46,6 +49,7 @@ def test_probe_uses_requested_runtime_and_preserves_process_evidence(
     assert result["formats"]["fp8"]["runtime_format_supported"]
     assert result["probe_process"]["stdout"] == "runtime stdout"
     assert "implementation_commit" in result["provenance"]
+    assert captured_env["PATH"].split(":", maxsplit=1)[0] == str(tmp_path)
 
 
 def test_probe_rejects_invalid_memory_fraction(tmp_path: Path) -> None:
