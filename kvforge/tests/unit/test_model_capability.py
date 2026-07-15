@@ -18,6 +18,8 @@ def test_probe_uses_requested_runtime_and_preserves_process_evidence(
     runtime_python.write_text("", encoding="utf-8")
 
     def fake_run(command: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+        if command[0] == "git":
+            return subprocess.CompletedProcess(command, 0, "test-commit\n", "")
         output = Path(command[command.index("--output") + 1])
         output.write_text(
             json.dumps(
@@ -71,6 +73,8 @@ def test_probe_preserves_virtualenv_python_symlink(
     captured: dict[str, list[str]] = {}
 
     def fake_run(command: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+        if command[0] == "git":
+            return subprocess.CompletedProcess(command, 0, "test-commit\n", "")
         captured["command"] = command
         output = Path(command[command.index("--output") + 1])
         output.write_text(
