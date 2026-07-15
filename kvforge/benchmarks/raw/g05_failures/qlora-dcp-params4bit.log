@@ -1,0 +1,49 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]/home/wenlong/.local/lib/python3.13/site-packages/bitsandbytes/backends/cuda/ops.py:213: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+  torch._check_is_size(blocksize)
+Loading weights:  38%|███▊      | 111/290 [00:00<00:00, 1108.90it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1687.61it/s]
+/home/wenlong/llmads/infra-formyself/kvforge/kvforge/train/profiler.py:29: UserWarning: Profiler won't be using warmup, this can skew profiler results
+  schedule=torch.profiler.schedule(
+/home/wenlong/.local/lib/python3.13/site-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+/home/wenlong/.local/lib/python3.13/site-packages/torch/autograd/graph.py:869: UserWarning: Flash Attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:124.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+qwen-sft-qlora step=1 loss=1.790118 unique_tok/s=363.73
+qwen-sft-qlora step=2 loss=1.387833 unique_tok/s=559.97
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/wenlong/llmads/infra-formyself/kvforge/kvforge/cli/main.py", line 274, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/wenlong/llmads/infra-formyself/kvforge/kvforge/cli/main.py", line 244, in main
+    result = run_sft(
+        config,
+        resume_from=args.resume_from,
+        max_steps_override=args.max_steps,
+    )
+  File "/home/wenlong/llmads/infra-formyself/kvforge/kvforge/train/sft.py", line 356, in run_sft
+    last_checkpoint = save_checkpoint(
+        path=checkpoint_path,
+    ...<4 lines>...
+        extra={"config_name": config.name},
+    )
+  File "/home/wenlong/llmads/infra-formyself/kvforge/kvforge/train/checkpoint.py", line 60, in save_checkpoint
+    model_state, optimizer_state = get_state_dict(
+                                   ~~~~~~~~~~~~~~^
+        model,
+        ^^^^^^
+        optimizer,
+        ^^^^^^^^^^
+        options=_OPTIONS,
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/wenlong/.local/lib/python3.13/site-packages/torch/distributed/checkpoint/state_dict.py", line 1326, in get_state_dict
+    model_state_dict = _get_model_state_dict(model, info)
+  File "/home/wenlong/.local/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/wenlong/.local/lib/python3.13/site-packages/torch/distributed/checkpoint/state_dict.py", line 486, in _get_model_state_dict
+    fqns = _get_fqns(model, key)
+  File "/home/wenlong/.local/lib/python3.13/site-packages/torch/distributed/checkpoint/state_dict.py", line 227, in _get_fqns
+    curr_obj = getattr(curr_obj, curr_obj_name)
+AttributeError: 'Params4bit' object has no attribute 'absmax'. Did you mean: 'amax'?

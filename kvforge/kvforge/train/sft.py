@@ -234,6 +234,7 @@ def run_sft(
                 model=model,
                 optimizer=optimizer,
                 context=context,
+                adapter_only_native=config.qlora_enabled,
             )
             if not resume_audit["hash_match"]:
                 raise RuntimeError("checkpoint trainable parameter hash mismatch")
@@ -360,6 +361,7 @@ def run_sft(
                     step=step + 1,
                     context=context,
                     extra={"config_name": config.name},
+                    adapter_only_native=config.qlora_enabled,
                 )
                 last_checkpoint["path"] = str(checkpoint_path)
 
