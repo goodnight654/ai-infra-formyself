@@ -151,7 +151,7 @@ def _rollout_measurement(
     wall_s = time.perf_counter() - started
     tokens = sum(item.completion_tokens for item in rollouts)
     exact = sum(
-        extract_answer(item.completion) == references[item.prompt_index]
+        extract_answer(item.completion) == extract_answer(references[item.prompt_index])
         for item in rollouts
     )
     return {
@@ -359,7 +359,8 @@ def _quality_probe(config: RuntimeConfig, root: Path) -> list[dict[str, Any]]:
                 "text": choice["text"],
                 "token_ids": choice.get("token_ids") or [],
                 "token_logprobs": logprobs.get("token_logprobs") or [],
-                "exact_answer": extract_answer(choice["text"]) == example.reference,
+                "exact_answer": extract_answer(choice["text"])
+                == extract_answer(example.reference),
                 "latency_s": latency_s,
             }
         )
