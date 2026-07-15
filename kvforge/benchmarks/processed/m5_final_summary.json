@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "formal_m5_implementation_commit": "308c0d4d32a907bc33c3efdfbbe4f5d60469b39e",
+  "result_rows": 136,
+  "raw_requests": {
+    "rows": 1424,
+    "by_experiment": {
+      "E2": 288,
+      "E3": 512,
+      "E4": 144,
+      "E5": 192,
+      "E6": 180,
+      "E7": 48,
+      "W5": 60
+    },
+    "sources": 116
+  },
+  "e1": {
+    "transformers": {
+      "mean_tokens_per_s": 447.93209721588556,
+      "median_tokens_per_s": 447.9427783326519,
+      "std_tokens_per_s": 1.5030365636729386
+    },
+    "vllm": {
+      "mean_tokens_per_s": 1928.1224177514996,
+      "median_tokens_per_s": 2027.6190860038241,
+      "std_tokens_per_s": 207.5478322839488
+    },
+    "vllm_speedup": 4.30449710957467
+  },
+  "e2_concurrency_32": {
+    "single": {
+      "output_tokens_per_s": 4151.304556624887,
+      "p95_ttft_ms": 42.10147375706583,
+      "p95_itl_ms": 7.367772080506834
+    },
+    "tp": {
+      "output_tokens_per_s": 3460.136442644516,
+      "p95_ttft_ms": 51.49635176640004,
+      "p95_itl_ms": 8.66838616784662
+    },
+    "dp": {
+      "output_tokens_per_s": 4671.085326215819,
+      "p95_ttft_ms": 42.517439275979996,
+      "p95_itl_ms": 6.526796296904129
+    }
+  },
+  "e3_concurrency_8": [
+    {
+      "prefix_len": 128,
+      "off_p95_ttft_ms": 25.209405226632953,
+      "on_p95_ttft_ms": 20.85568878101185,
+      "relative_ttft_improvement": 0.17270206918731812,
+      "cache_hit_rate": 0.4375
+    },
+    {
+      "prefix_len": 512,
+      "off_p95_ttft_ms": 27.270593564026058,
+      "on_p95_ttft_ms": 22.29990385239944,
+      "relative_ttft_improvement": 0.18227288305831724,
+      "cache_hit_rate": 0.7
+    },
+    {
+      "prefix_len": 1024,
+      "off_p95_ttft_ms": 37.75757650146261,
+      "on_p95_ttft_ms": 27.13091956684366,
+      "relative_ttft_improvement": 0.2814443594971544,
+      "cache_hit_rate": 0.7777777777777778
+    },
+    {
+      "prefix_len": 2048,
+      "off_p95_ttft_ms": 70.64334326423705,
+      "on_p95_ttft_ms": 29.02360016014427,
+      "relative_ttft_improvement": 0.5891530777134473,
+      "cache_hit_rate": 0.8235294117647058
+    }
+  ],
+  "e4": {
+    "round_robin": {
+      "cache_hit_rate": 0.765625,
+      "p95_ttft_ms": 70.80424386076629,
+      "output_tokens_per_s": 1176.0275900535091,
+      "by_replica": {
+        "replica-0": 24,
+        "replica-1": 24
+      }
+    },
+    "least_queue": {
+      "cache_hit_rate": 0.765625,
+      "p95_ttft_ms": 66.06951914727688,
+      "output_tokens_per_s": 1210.3438395336746,
+      "by_replica": {
+        "replica-1": 24,
+        "replica-0": 24
+      }
+    },
+    "prefix_affinity": {
+      "cache_hit_rate": 0.8203125,
+      "p95_ttft_ms": 68.1412108708173,
+      "output_tokens_per_s": 1173.699031693559,
+      "by_replica": {
+        "replica-1": 16,
+        "replica-0": 32
+      }
+    }
+  },
+  "e5": {
+    "bf16": {
+      "kv_capacity_tokens": 1953856,
+      "mean_output_tokens_per_s": 2148.7491167934177,
+      "exact_answer_rate": 0.5,
+      "text_match_vs_bf16": 1.0
+    },
+    "fp8_default": {
+      "kv_capacity_tokens": 3907728,
+      "mean_output_tokens_per_s": 2139.4991848803147,
+      "exact_answer_rate": 0.5,
+      "text_match_vs_bf16": 0.6875
+    },
+    "fp8_calibrated": {
+      "kv_capacity_tokens": 3907728,
+      "mean_output_tokens_per_s": 2085.4073450914784,
+      "exact_answer_rate": 0.0625,
+      "text_match_vs_bf16": 0.0
+    }
+  },
+  "e6_32000_tokens_concurrency_2": [
+    {
+      "variant": "budget_off",
+      "p95_ttft_ms": 489.84634584048763,
+      "p95_itl_ms": 13.240520405252614
+    },
+    {
+      "variant": "budget_2048",
+      "p95_ttft_ms": 609.6786559326573,
+      "p95_itl_ms": 13.537841026235611
+    },
+    {
+      "variant": "budget_4096",
+      "p95_ttft_ms": 522.0921590225771,
+      "p95_itl_ms": 13.231715062002259
+    },
+    {
+      "variant": "budget_8192",
+      "p95_ttft_ms": 500.3035191912204,
+      "p95_itl_ms": 12.515527786566846
+    },
+    {
+      "variant": "budget_16384",
+      "p95_ttft_ms": 489.51169354841113,
+      "p95_itl_ms": 12.995801341810052
+    }
+  ],
+  "e7": {
+    "split_mean_rollout_tokens_per_s": 333.32595346585174,
+    "split_mean_sync_s": 0.04476865951437503,
+    "colocate_sleep_rollout_tokens_per_s": 165.89850989305768,
+    "colocate_ipc_sync_s": 0.9600044023245573,
+    "sleep_released_mib": 12056,
+    "sleep_level2_switch_s": 0.08297043852508068
+  },
+  "e8": {
+    "experiment": "E8 process restart/reload vs live weight transfer",
+    "restarts": [
+      {
+        "repetition": 0,
+        "time_to_health_s": 12.515200371854007,
+        "first_rollout_s": 0.1352265039458871,
+        "ready_to_first_result_s": 12.650426875799894,
+        "sample_output": " 5 <answer>NUMBER</answer>"
+      },
+      {
+        "repetition": 1,
+        "time_to_health_s": 12.514221957884729,
+        "first_rollout_s": 0.16339592123404145,
+        "ready_to_first_result_s": 12.67761787911877,
+        "sample_output": " 5\n\nHere is the XML answer:\n\n<answer>5</answer>"
+      },
+      {
+        "repetition": 2,
+        "time_to_health_s": 12.51374100195244,
+        "first_rollout_s": 0.2088815369643271,
+        "ready_to_first_result_s": 12.722622538916767,
+        "sample_output": " 5"
+      }
+    ],
+    "mean_restart_to_health_s": 12.514387777230391,
+    "mean_restart_to_first_result_s": 12.68355576461181,
+    "m4_nccl_transfer_s": 0.04476865951437503,
+    "m4_ipc_transfer_s": 0.9600044023245573,
+    "restart_over_nccl_transfer_ratio": 279.5345653182239,
+    "restart_over_ipc_transfer_ratio": 13.035760822479583,
+    "cache_semantics": "A process restart discards all KV state. Live transfer avoids reload and uses receiver hash + versioned salt + explicit reset."
+  },
+  "correctness": {
+    "m4_all_receiver_hashes_match": true,
+    "m4_receiver_hash_checks": 8,
+    "m4_unique_cache_salts": 4,
+    "m4_prefix_resets": 4,
+    "m4_resume_hash_match": true
+  },
+  "claim_boundaries": [
+    "All model-scale measurements use the local Qwen2.5-0.5B snapshot; large-model TP capacity boundaries are reasoned from measured fit/topology, not presented as a 70B benchmark.",
+    "Dynamic FP8 scale calculation after synthetic traffic degraded this quality probe and is not accepted as a safe calibrated checkpoint.",
+    "Five GRPO updates validate the online system loop, not RL convergence.",
+    "Policy-version isolation passed every tested update; universal absence of bugs cannot be proven by a finite run."
+  ],
+  "figures": [
+    "/home/wenlong/llmads/infra-formyself/kvforge/figures/m5_backend_placement.png",
+    "/home/wenlong/llmads/infra-formyself/kvforge/figures/m5_prefix_routing.png",
+    "/home/wenlong/llmads/infra-formyself/kvforge/figures/m5_kv_precision.png",
+    "/home/wenlong/llmads/infra-formyself/kvforge/figures/m5_chunked_prefill.png",
+    "/home/wenlong/llmads/infra-formyself/kvforge/figures/m5_rl_lifecycle.png",
+    "/home/wenlong/llmads/infra-formyself/kvforge/figures/m5_mixed_traffic.png"
+  ]
+}

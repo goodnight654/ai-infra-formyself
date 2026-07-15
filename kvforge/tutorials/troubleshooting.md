@@ -224,3 +224,75 @@ model state。修复后单卡 LoRA checkpoint 为 6.9 MiB，Single 和 FSDP2 恢
 
 证据：`artifacts/m3_checkpoint_strict_failure.json` 和
 `benchmarks/processed/m3_training_summary.json`。
+
+## T10：M4 训练器与 vLLM 不在同一个运行环境
+
+### 症状
+
+根 Python 启动 GRPO 时在首次权重同步初始化失败：
+
+```text
+ModuleNotFoundError: No module named 'vllm'
+```
+
+后续还曾分别遇到 localhost 请求被代理转成 502、外部 NCCL 没继承 P2P 回退、BF16
+activation 与 FP32 LoRA dtype 不匹配、IPC buffer 小于最大 tensor，以及 IPC 内部
+`requests` 走代理。
+
+### 修复与判断顺序
+
+M4/M5 GPU 路径统一使用：
+
+```bash
+env -u LD_LIBRARY_PATH NCCL_P2P_DISABLE=1 \
+../.venv-vllm/bin/python -m kvforge.cli.main rl ...
+```
+
+本地控制面显式禁用 proxy；外部 NCCL transfer 即使 TP=1 也使用已验证的 P2P 回退；policy
+forward 放在 BF16 autocast 中；IPC buffer 至少等于最大物理 tensor。每次失败都发生在不同
+mutation boundary，不能用最后一个修复解释所有旧失败。完整证据在
+`artifacts/m4_environment_boundary_failure.json`。
+
+## T11：Transformers 5 拒绝 `generator=`
+
+### 症状
+
+E1 首次未计时 warmup 报：
+
+```text
+Transformers 5.13 rejected generator= as an unused model kwarg
+```
+
+### 修复
+
+在 `torch.random.fork_rng()` 中按 prompt 设置 CPU/CUDA seed，再调用不带 `generator=` 的
+`generate()`。这样不会污染外层 RNG，且不同 prompt 仍可复现。失败发生在第一轮 warmup，
+未写入正式样本；证据为 `artifacts/m5_environment_boundary_failure.json`。
+
+## T12：vLLM 比 Transformers 还慢
+
+### 症状
+
+E1 初版客户端串行提交 8 个 prompt group，vLLM 只有 310.78 completion token/s，低于
+Transformers 的约 448 token/s。
+
+### 原因与修复
+
+服务虽支持 continuous batching，但串行 HTTP 客户端不给 scheduler 同时可运行的请求。当前
+`VLLMRolloutBackend` 并发提交不同 prompt group，接收后按 prompt index 稳定排序；正式五轮
+均值为 1,928.12 token/s。诊断样本保存在
+`artifacts/m5_e1_serialized_client_baseline.json`，不能混入正式主表。
+
+## T13：FP8 dynamic scale 容量正确但质量崩坏
+
+### 症状
+
+`calculate_kv_scales` 变体与 FP8 default 都报告 3,907,728-token KV capacity，但 16 题
+deterministic probe 的 exact answer 只有 6.25%，文本与 BF16 完全一致率为 0%。
+
+### 判断
+
+当前 checkpoint 没有 K/V scale tensor，且本地 vLLM 的动态计算开关已经 deprecated；一次
+合成 workload 后得到的 runtime scale 不能当作可靠离线 calibration。保留这个变体是为了
+证明容量指标必须绑定质量 gate。当前安全决策不是“禁用所有 FP8”，而是 default FP8 只作为
+候选，dynamic 变体明确不通过，真正上线前必须换真实校准与长上下文质量集。

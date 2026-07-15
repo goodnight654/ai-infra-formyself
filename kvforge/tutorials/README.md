@@ -16,12 +16,12 @@ LLM Infra、分布式训练、vLLM 或强化学习经验，但需要愿意运行
 | 5 | [05_sft_and_fsdp2.md](05_sft_and_fsdp2.md) | 从数据与 Loss Mask 到 LoRA、FSDP2、Profiler 和断点恢复 |
 | 6 | [06_grpo_from_first_principles.md](06_grpo_from_first_principles.md) | 从公式、Reward、Advantage 到可恢复 GRPO 闭环 |
 | 7 | [07_weight_sync_and_policy_cache.md](07_weight_sync_and_policy_cache.md) | 验证 NCCL/IPC 权重同步、Sleep 与 KV 版本隔离 |
-| 8 | `08_ablation_and_reporting.md` | 待 M5：设计可复现实验、画图并写诚实结论 |
-| 9 | `09_end_to_end_demo.md` | 待 M5：从零复现完整数学推理 GRPO Demo |
+| 8 | [08_ablation_and_reporting.md](08_ablation_and_reporting.md) | 设计 E1–E8、读请求级指标、生成 Parquet/Grafana 和诚实报告 |
+| 9 | [09_end_to_end_demo.md](09_end_to_end_demo.md) | 从空终端复现 GRPO、权重同步、Cache Version 和最终报告 |
 | 附录 | [troubleshooting.md](troubleshooting.md) | 持续维护所有真实故障、定位过程和回退方案 |
 
-教程文件会随着代码里程碑逐个补齐。某教程仍标为“待 Mx”时，代表对应功能尚未完成，
-不会先写一份无法执行的假教程。
+M0–M5 的十章主线和故障附录现已全部完成。每章命令都对应本仓库当前接口；正式 GPU
+结果与失败边界保存在 `artifacts/` 和 `benchmarks/`，教程不会用示意数字替代实测证据。
 
 ## 每章统一结构
 

@@ -10,8 +10,8 @@ GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
 ## 当前状态
 
 - 分支：`codex/kvforge-rl-vllm`
-- 已完成里程碑：M0 硬件基线、M1 统一推理、M2 KV Control Plane、M3 SFT/FSDP2
-- 当前里程碑：M4 GRPO 与权重同步
+- 已完成里程碑：M0–M5 全部主里程碑
+- 最终证据：E1–E8、W1–W5、GRPO Split/Colocate、Policy-Versioned Cache
 - 完整进度与证据：[PROJECT_STATUS.md](PROJECT_STATUS.md)
 - 零基础教程入口：[tutorials/README.md](tutorials/README.md)
 
@@ -85,6 +85,36 @@ python scripts/render_m3_report.py
 
 报告见 [reports/m3_training_framework_report.md](reports/m3_training_framework_report.md)。
 
+M4 GRPO Split/Colocate、权重同步与 Cache Version 验收：
+
+```bash
+env -u LD_LIBRARY_PATH ../.venv-vllm/bin/python -m kvforge.cli.main rl \
+  --algorithm grpo \
+  --config configs/rl/qwen_grpo_split.yaml \
+  --max-steps 1
+python scripts/render_m4_report.py
+```
+
+正式报告见 [reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_report.md)，
+完整启停与 resume 流程见 [tutorials/09_end_to_end_demo.md](tutorials/09_end_to_end_demo.md)。
+
+M5 消融矩阵与最终交付物：
+
+```bash
+env -u LD_LIBRARY_PATH ../.venv-vllm/bin/python scripts/run_m5_ablation_matrix.py
+python scripts/render_m5_reports.py
+../.venv-vllm/bin/python scripts/write_m5_parquet.py
+```
+
+最终入口：
+
+- [reports/inference_report.md](reports/inference_report.md)
+- [reports/rl_system_report.md](reports/rl_system_report.md)
+- [reports/ablation_report.md](reports/ablation_report.md)
+- [dashboards/grafana/README.md](dashboards/grafana/README.md)
+- `benchmarks/results.parquet`：136 行、52 列统一实验表；
+- `benchmarks/raw_requests.jsonl`：1,424 行请求/rollout 证据。
+
 ## 目录约定
 
 ```text
@@ -105,4 +135,4 @@ kvforge/
 1. 代码可运行不等于实验已完成；只有保存了命令、版本、原始数据和结果才算实测。
 2. 模拟器或单元测试只能证明逻辑正确性，不能替代双卡/vLLM/FSDP2 性能证据。
 3. 报告里的数值必须能追溯到 `artifacts/` 或 `benchmarks/`。
-4. 没有完成的 M0-M5 项保持明确待办，不预填“理想结果”。
+4. M0–M5 已完成；Stretch E9–E13 仍明确属于后续扩展，不写成已完成结果。

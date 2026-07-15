@@ -11,7 +11,7 @@
 | M2 KV Control Plane | 已完成 | 144 个真实请求、三种路由、Prometheus 命中、Policy 隔离与 Reset |
 | M3 SFT/FSDP2 训练 | 已完成 | Single/FSDP2 逐步 Loss=0 差异、双模式 resume hash、Profiler、显存/吞吐 |
 | M4 GRPO 与权重同步 | 已完成 | Split/Colocate、5 次 receiver hash、Resume、NCCL/IPC、Sleep、Policy Cache |
-| M5 消融与最终报告 | 进行中 | 正在统一 E1–E8、W1–W5 与最终 Parquet/报告/Dashboard |
+| M5 消融与最终报告 | 已完成 | E1–E8、W1–W5、1,424 条请求、统一 Parquet、三份报告、六张图与 Grafana |
 
 ## M0 检查清单
 
@@ -38,7 +38,7 @@ M0 报告：[reports/m0_hardware_environment_report.md](reports/m0_hardware_envi
 - [x] 支持 Single、TP=2 和双独立 Replica DP=2 的生命周期管理。
 - [x] 保存请求级 JSONL/Parquet 与 NVML 时序采样。
 - [x] 统一计算 TTFT、ITL、TPOT、E2E、吞吐与 Goodput。
-- [x] 完成 9 组、192 个正式请求，failed=0。
+- [x] 完成 9 组、288 个正式请求，failed=0。
 - [x] 自动生成吞吐—延迟曲线并完成 M1 报告。
 
 M1 报告：[reports/m1_unified_serving_report.md](reports/m1_unified_serving_report.md)。
@@ -82,6 +82,27 @@ M3 报告：[reports/m3_training_framework_report.md](reports/m3_training_framew
 - [x] 完成 M4 报告和两章零基础教程，并保留非单调 reward 与失败边界。
 
 M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_report.md)。
+
+## M5 检查清单
+
+- [x] E1 比较 Transformers 与并发 vLLM rollout，并完成完整形状 warmup 与五轮重复。
+- [x] E2 复用同一正式模型/主机的 Single、TP2、DP2 请求级证据。
+- [x] E3 扫描 Prefix Cache Off/On、128–2,048 shared prefix、并发 1/8。
+- [x] E4 量化 Round-Robin、Least-Queue、Prefix-Affinity 的命中、尾延迟与热点。
+- [x] E5 实测 BF16、FP8 default、FP8 dynamic 的容量、吞吐与确定性质量 gate。
+- [x] E6 扫描 Chunked Prefill Off、2K/4K/8K/16K budget 与 8K/16K/32K 输入。
+- [x] E7 比较 Split、Colocate + Sleep 和 Colocate No-Sleep 的 rollout/sync/lifecycle。
+- [x] E8 比较 Restart、NCCL/IPC live sync，并验证 Policy-Versioned Cache transaction。
+- [x] W1–W5 覆盖短对话、长 Prefill、共享前缀、GRPO 多样本和 50/30/20 混合流量。
+- [x] 生成 `benchmarks/results.parquet`（136×52）和 `raw_requests.jsonl`（1,424 行）。
+- [x] 完成三份最终报告、六张 M5 图、Grafana dashboard 与十章零基础教程。
+- [x] 保留 FP8 dynamic 质量失败、非单调 reward、路由热点和 Chunked Prefill 反例。
+
+最终报告：
+
+- [reports/inference_report.md](reports/inference_report.md)
+- [reports/rl_system_report.md](reports/rl_system_report.md)
+- [reports/ablation_report.md](reports/ablation_report.md)
 
 ## 当前已知机器约束
 

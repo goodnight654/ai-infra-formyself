@@ -301,7 +301,7 @@ python scripts/render_m1_report.py
 | TP=2 | 125.75 | 879.97 | 3,460.14 | 51.50 ms |
 | DP=2 | 174.00 | 1,234.62 | 4,671.09 | 42.52 ms |
 
-192 个正式请求全部成功并满足当前 SLO。concurrency=32 时 DP=2 相对 Single output
+288 个正式请求全部成功并满足当前 SLO。concurrency=32 时 DP=2 相对 Single output
 throughput 高约 12.5%，TP=2 相对 Single 低约 16.6%。
 
 解释：0.5B 模型能单卡驻留，DP 把请求分给两个无逐层 collective 的实例；TP 每层通信，
@@ -324,4 +324,3 @@ throughput 高约 12.5%，TP=2 相对 Single 低约 16.6%。
 - [ ] 能读取一份请求级 Parquet；
 - [ ] 能解释为什么本轮 DP=2 优于 TP=2；
 - [ ] 停止后没有 vLLM 进程、监听端口或 GPU 占用残留。
-
