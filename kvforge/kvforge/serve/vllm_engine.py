@@ -108,6 +108,12 @@ def build_engine_spec(
     environment["CUDA_VISIBLE_DEVICES"] = ",".join(str(device) for device in selected_devices)
     environment["VLLM_WORKER_MULTIPROC_METHOD"] = "spawn"
     environment["VLLM_USE_FLASHINFER_SAMPLER"] = "0"
+    if serve.use_v2_model_runner is not None:
+        environment["VLLM_USE_V2_MODEL_RUNNER"] = (
+            "1" if serve.use_v2_model_runner else "0"
+        )
+    else:
+        environment.pop("VLLM_USE_V2_MODEL_RUNNER", None)
     if serve.enable_dev_endpoints:
         # vLLM deliberately gates reset/sleep/weight-update APIs behind this
         # local-development switch because they must not be publicly exposed.

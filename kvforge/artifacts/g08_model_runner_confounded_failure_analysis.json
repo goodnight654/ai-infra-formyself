@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "experiment": "G08 first formal attempt failure classification",
+  "source_artifact": "artifacts/g08_model_runner_confounded_failure.json",
+  "implementation_commit": "8352f79114e54e704f1fb9a58523cf33888c2585",
+  "classification": "invalid_comparison_due_to_model_runner_confound",
+  "matrix_complete": true,
+  "measured_request_count": 480,
+  "request_failures": 0,
+  "observations": {
+    "baseline_model_runner": "V2",
+    "speculative_model_runner": "V1",
+    "baseline_evidence": "benchmarks/raw/g08_failures/model_runner_confounded/baseline/engine.log contains 'Using V2 Model Runner'",
+    "speculative_evidence": "each speculative engine log says draft_model is unsupported by Model Runner V2 and falls back to V1",
+    "baseline_repeat_exact_match_rate": 1.0,
+    "spec1_baseline_exact_matches": "44/120",
+    "spec3_baseline_exact_matches": "48/120",
+    "spec5_baseline_exact_matches": "48/120"
+  },
+  "interpretation": "The first matrix changed both speculative decoding and the vLLM model runner. Its output differences cannot be attributed to speculative decoding alone, so it is retained as a failed/confounded attempt and cannot satisfy G08.",
+  "corrective_action": "Force VLLM_USE_V2_MODEL_RUNNER=0 for baseline and every speculative variant and audit it from engine logs. Keep long autoregressive exact match as a divergence diagnostic, and use a closed-answer suite with known expected answers as the actual quality-regression gate before rerunning the complete matrix from a fresh raw directory."
+}

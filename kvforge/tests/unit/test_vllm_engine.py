@@ -46,6 +46,16 @@ def test_omitted_optimization_level_preserves_vllm_default(tmp_path: Path) -> No
     assert "--optimization-level" not in spec.command
 
 
+def test_model_runner_environment_can_be_pinned_to_v1(tmp_path: Path) -> None:
+    path = _write_config(tmp_path, "single")
+    path.write_text(
+        path.read_text(encoding="utf-8") + "  use_v2_model_runner: false\n",
+        encoding="utf-8",
+    )
+    spec = build_engine_spec(load_runtime_config(path))
+    assert spec.environment["VLLM_USE_V2_MODEL_RUNNER"] == "0"
+
+
 def test_draft_model_and_speculative_tokens_are_forwarded(tmp_path: Path) -> None:
     path = _write_config(tmp_path, "single")
     draft = tmp_path / "draft"

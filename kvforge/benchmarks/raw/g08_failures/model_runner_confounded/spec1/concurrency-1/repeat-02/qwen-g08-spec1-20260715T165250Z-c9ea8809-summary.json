@@ -1,0 +1,173 @@
+{
+  "request_count": 8,
+  "successful_requests": 8,
+  "failed_requests": 0,
+  "wall_time_s": 6.7288184012286365,
+  "requests_per_s": 1.1889160210564242,
+  "input_tokens_per_s": 152.1812506952223,
+  "output_tokens_per_s": 152.1812506952223,
+  "total_tokens_per_s": 304.3625013904446,
+  "cached_prompt_tokens": 0,
+  "prompt_cache_hit_rate": 0.0,
+  "good_requests": 8,
+  "goodput_requests_per_s": 1.1889160210564242,
+  "slo": {
+    "ttft_ms": 200,
+    "itl_ms": 20,
+    "e2e_ms": 10000
+  },
+  "mean_ttft_ms": 14.246349281165749,
+  "p50_ttft_ms": 13.388849794864655,
+  "p95_ttft_ms": 18.255261448211964,
+  "p99_ttft_ms": 20.241892286576327,
+  "mean_itl_ms": 6.50984381314543,
+  "p50_itl_ms": 6.525376481627386,
+  "p95_itl_ms": 7.125485928428514,
+  "p99_itl_ms": 7.132169669897362,
+  "mean_tpot_ms": 6.510106453903049,
+  "p50_tpot_ms": 6.525593862949512,
+  "p95_tpot_ms": 7.125749232386804,
+  "p99_tpot_ms": 7.132481000767508,
+  "mean_e2e_ms": 841.0298689268529,
+  "p50_e2e_ms": 841.9650848954916,
+  "p95_e2e_ms": 922.1730618504807,
+  "p99_e2e_ms": 923.4138387208804,
+  "errors": [],
+  "schema_version": 1,
+  "run_id": "qwen-g08-spec1-20260715T165250Z-c9ea8809",
+  "generated_at_utc": "2026-07-15T16:53:00.572212+00:00",
+  "config": {
+    "name": "qwen-g08-spec1",
+    "model": {
+      "path": "/home/wenlong/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "served_name": "kvforge-qwen-g08",
+      "tokenizer_path": "/home/wenlong/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "trust_remote_code": false,
+      "dtype": "bfloat16",
+      "max_model_len": 512
+    },
+    "serve": {
+      "parallel_mode": "single",
+      "host": "127.0.0.1",
+      "port": 8272,
+      "tensor_parallel_size": 1,
+      "data_parallel_size": 1,
+      "replica_ports": [],
+      "cuda_devices": [
+        0
+      ],
+      "gpu_memory_utilization": 0.15,
+      "enable_prefix_caching": false,
+      "enable_chunked_prefill": true,
+      "enforce_eager": true,
+      "optimization_level": null,
+      "spec_method": "draft_model",
+      "spec_model": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "spec_tokens": 1,
+      "disable_custom_all_reduce": true,
+      "nccl_p2p_disable": true,
+      "max_num_seqs": 64,
+      "max_num_batched_tokens": 4096,
+      "kv_cache_dtype": "auto",
+      "calculate_kv_scales": false,
+      "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+      "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g08_failures/model_runner_confounded/server_logs",
+      "router_policy": "round_robin",
+      "stable_prefix_tokens": 128,
+      "prefix_affinity_weight": 1.0,
+      "queue_weight": 0.2,
+      "kv_watermark_weight": 0.4,
+      "request_cost_weight": 0.1,
+      "policy_state_path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/policy_state.json",
+      "route_log_path": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/routing_decisions.jsonl",
+      "backend_metrics_interval_sec": 0.25,
+      "enable_prompt_tokens_details": true,
+      "enable_kv_cache_metrics": false,
+      "kv_cache_metrics_sample": 1.0,
+      "enable_dev_endpoints": false,
+      "enable_sleep_mode": false,
+      "weight_transfer_backend": null,
+      "worker_extension_cls": "",
+      "allow_insecure_serialization": false,
+      "block_size": null,
+      "auto_hardware_manifest": null,
+      "auto_model_manifest": null,
+      "auto_objective": "throughput",
+      "auto_input_tokens": 128,
+      "auto_output_tokens": 128,
+      "auto_concurrency": 1
+    },
+    "benchmark": {
+      "input_len": 128,
+      "output_len": 128,
+      "concurrency": 1,
+      "requests": 8,
+      "warmup_requests": 4,
+      "prompt_token_id": 100,
+      "unique_prompts": true,
+      "prompt_pattern": "exact",
+      "shared_prefix_len": 0,
+      "prefix_groups": 1,
+      "request_timeout_sec": 300,
+      "monitor_interval_sec": 0.1,
+      "slo_ttft_ms": 200,
+      "slo_itl_ms": 20,
+      "slo_e2e_ms": 10000
+    },
+    "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_g08_spec1.yaml"
+  },
+  "benchmark": {
+    "input_len": 128,
+    "output_len": 128,
+    "concurrency": 1,
+    "requests": 8,
+    "warmup_requests": 4,
+    "prompt_token_id": 100,
+    "unique_prompts": true,
+    "prompt_pattern": "exact",
+    "shared_prefix_len": 0,
+    "prefix_groups": 1,
+    "request_timeout_sec": 300,
+    "monitor_interval_sec": 0.1,
+    "slo_ttft_ms": 200,
+    "slo_itl_ms": 20,
+    "slo_e2e_ms": 10000
+  },
+  "endpoint": "http://127.0.0.1:8272",
+  "nvml_sample_count": 134,
+  "spec_decode_metrics": {
+    "before": {
+      "num_drafts": 1114,
+      "num_draft_tokens": 1114,
+      "num_accepted_tokens": 922,
+      "accepted_per_position": {
+        "0": 922
+      }
+    },
+    "after": {
+      "num_drafts": 1704,
+      "num_draft_tokens": 1704,
+      "num_accepted_tokens": 1348,
+      "accepted_per_position": {
+        "0": 1348
+      }
+    },
+    "num_drafts": 590,
+    "num_draft_tokens": 590,
+    "num_accepted_tokens": 426,
+    "accepted_per_position": {
+      "0": 426
+    },
+    "acceptance_rate": 0.7220338983050848,
+    "acceptance_length": 1.7220338983050847,
+    "per_position_acceptance_rates": {
+      "0": 0.7220338983050848
+    }
+  },
+  "artifacts": {
+    "requests_jsonl": "benchmarks/raw/g08_failures/model_runner_confounded/spec1/concurrency-1/repeat-02/qwen-g08-spec1-20260715T165250Z-c9ea8809-requests.jsonl",
+    "requests_parquet": "benchmarks/raw/g08_failures/model_runner_confounded/spec1/concurrency-1/repeat-02/qwen-g08-spec1-20260715T165250Z-c9ea8809-requests.parquet",
+    "nvml_jsonl": "benchmarks/raw/g08_failures/model_runner_confounded/spec1/concurrency-1/repeat-02/qwen-g08-spec1-20260715T165250Z-c9ea8809-nvml.jsonl",
+    "summary_json": "benchmarks/raw/g08_failures/model_runner_confounded/spec1/concurrency-1/repeat-02/qwen-g08-spec1-20260715T165250Z-c9ea8809-summary.json"
+  }
+}

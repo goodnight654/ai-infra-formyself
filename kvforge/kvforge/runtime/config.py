@@ -44,6 +44,7 @@ class ServeConfig:
     spec_method: str | None = None
     spec_model: Path | None = None
     spec_tokens: int | None = None
+    use_v2_model_runner: bool | None = None
     disable_custom_all_reduce: bool = True
     nccl_p2p_disable: bool = True
     max_num_seqs: int = 128

@@ -16,6 +16,7 @@ serve:
   enable_prefix_caching: false
   enable_chunked_prefill: true
   enforce_eager: true
+  use_v2_model_runner: false
   max_num_seqs: 64
   max_num_batched_tokens: 4096
   enable_kv_cache_metrics: false

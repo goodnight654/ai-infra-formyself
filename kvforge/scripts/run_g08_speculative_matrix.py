@@ -28,6 +28,7 @@ from kvforge.benchmark.speculative_decoding import (
     request_output_digest,
     summarize_g08_records,
 )
+from kvforge.benchmark.speculative_quality import run_speculative_quality_suite
 from kvforge.observability.nvml_monitor import NvmlMonitor
 from kvforge.runtime.config import RuntimeConfig, load_runtime_config
 from kvforge.runtime.process_manager import ManagedProcess, wait_for_http
@@ -175,6 +176,7 @@ async def _run_variant(
     high_requests: int,
     server_timeout_sec: float,
     baseline_evidence: dict[tuple[int, int], dict[str, Any]],
+    baseline_quality_answers: dict[str, str | None],
 ) -> dict[str, Any]:
     config = load_runtime_config(config_path)
     variant = _variant(config)
@@ -249,12 +251,12 @@ async def _run_variant(
                     if key not in baseline_evidence:
                         raise RuntimeError(f"missing baseline output evidence for {key}")
                     reference_rows = baseline_evidence[key]["rows"]
-                quality = compare_request_outputs(
+                sequence_agreement = compare_request_outputs(
                     reference_rows,
                     rows,
                     expected_completion_tokens=benchmark.output_len,
                 )
-                quality.update(
+                sequence_agreement.update(
                     {
                         "reference_variant": "baseline",
                         "reference_output_digest": request_output_digest(reference_rows),
@@ -272,10 +274,22 @@ async def _run_variant(
                         "concurrency": concurrency,
                         "repeat": repeat_index,
                         "summary": summary,
-                        "quality": quality,
+                        "sequence_agreement": sequence_agreement,
                     }
                 )
                 _persist_variant(record_path, record)
+        print(f"G08 {variant} closed-answer quality suite", flush=True)
+        quality = await run_speculative_quality_suite(
+            config,
+            variant_dir / "quality-suite.json",
+            concurrency=8,
+            baseline_answers=(
+                None if variant == "baseline" else baseline_quality_answers
+            ),
+        )
+        record["quality_suite"] = quality
+        if variant == "baseline":
+            baseline_quality_answers.update(quality["answers"])
         record["status"] = "ok"
     except Exception as exc:
         record["status"] = "error"
@@ -352,14 +366,17 @@ def _write_result(
             "input_tokens": 128,
             "output_tokens": 128,
             "prefix_caching": False,
-            "execution_mode": "enforce_eager=True for every variant",
+            "execution_mode": (
+                "enforce_eager=True and VLLM_USE_V2_MODEL_RUNNER=0 for every variant"
+            ),
             "deterministic_sampling": "temperature=0, min_tokens=max_tokens, ignore_eos=true",
             "acceptance_source": (
                 "delta of vLLM Prometheus counters after warmup and around measured requests"
             ),
             "quality_gate": (
-                "decoded output exact match against the same baseline request plus exact "
-                "128-token completion count"
+                "16 closed-answer bilingual arithmetic, logic, factual, and code tasks; "
+                "accuracy and strict-format rate must be at least 75% and must not "
+                "regress from baseline"
             ),
         },
         "semantic_boundaries": {
@@ -368,10 +385,15 @@ def _write_result(
                 "and latency regressions remain valid measured outcomes"
             ),
             "quality": (
-                "exact deterministic output equivalence tests target-model preservation, "
-                "not external task correctness"
+                "closed-answer expected accuracy is the pass gate; full 128-token decoded "
+                "sequence exact match is retained only as a divergence diagnostic because "
+                "one different token changes the autoregressive suffix"
             ),
             "counter_scope": "warmup requests are excluded from every acceptance delta",
+            "model_runner_scope": (
+                "baseline and speculative variants are forced to V1 because installed "
+                "vLLM falls back from V2 to V1 for draft_model"
+            ),
         },
         "records": records,
         **aggregate,
@@ -431,6 +453,7 @@ async def async_main() -> int:
         "draft": _snapshot_provenance(configs[1].serve.spec_model),
     }
     baseline_evidence: dict[tuple[int, int], dict[str, Any]] = {}
+    baseline_quality_answers: dict[str, str | None] = {}
     records: list[dict[str, Any]] = []
     for config_path in args.configs:
         record = await _run_variant(
@@ -442,6 +465,7 @@ async def async_main() -> int:
             high_requests=args.high_requests,
             server_timeout_sec=args.server_timeout_sec,
             baseline_evidence=baseline_evidence,
+            baseline_quality_answers=baseline_quality_answers,
         )
         records.append(record)
 

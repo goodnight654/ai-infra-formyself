@@ -11,6 +11,7 @@ from kvforge.benchmark.speculative_decoding import (
 def test_extract_speculative_engine_resolution() -> None:
     log = """
 Initializing a V1 LLM engine with config: speculative_config=SpeculativeConfig(method='draft_model', model='/models/draft', num_spec_tokens=3), tokenizer='x'
+(EngineCore pid=1) INFO [gpu_model_runner.py:5209] Starting to load model /models/target
 """
     result = extract_speculative_engine_resolution(log)
     assert result["config_line_found"]
@@ -18,6 +19,7 @@ Initializing a V1 LLM engine with config: speculative_config=SpeculativeConfig(m
     assert result["method"] == "draft_model"
     assert result["draft_model"] == "/models/draft"
     assert result["spec_tokens"] == 3
+    assert result["model_runner"] == "V1"
 
 
 def test_compare_request_outputs_requires_exact_text_and_token_count() -> None:
@@ -47,9 +49,10 @@ def _run(variant: str, concurrency: int, repeat: int) -> dict[str, object]:
     return {
         "concurrency": concurrency,
         "repeat": repeat,
-        "quality": {
+        "sequence_agreement": {
             "candidate_request_count": 2,
             "exact_matches": 2,
+            "completion_token_count_failures": [],
             "pass": True,
         },
         "summary": {
@@ -87,6 +90,18 @@ def _record(variant: str) -> dict[str, object]:
             "speculative_enabled": speculative,
             "method": "draft_model" if speculative else None,
             "spec_tokens": int(variant.removeprefix("spec")) if speculative else None,
+            "model_runner": "V1",
+        },
+        "quality_suite": {
+            "task_count": 16,
+            "expected_task_count": 16,
+            "successful_tasks": 16,
+            "accuracy": 1.0,
+            "strict_format_rate": 1.0,
+            "baseline_comparison": {
+                "compared_tasks": 16,
+                "answer_match_rate": 1.0,
+            },
         },
         "runs": [
             _run(variant, concurrency, repeat)
@@ -106,4 +121,4 @@ def test_summarize_g08_records_enforces_complete_exact_matrix() -> None:
     spec3 = result["variants"]["spec3"]["concurrencies"]["1"]
     assert spec3["acceptance"]["num_draft_tokens"] == 60
     assert spec3["acceptance"]["acceptance_rate"] == 0.5
-    assert spec3["quality"]["exact_match_rate"] == 1.0
+    assert spec3["sequence_agreement"]["exact_match_rate"] == 1.0

@@ -25,6 +25,12 @@ def run_offline_inference(
     os.environ.pop("LD_LIBRARY_PATH", None)
     os.environ["CUDA_VISIBLE_DEVICES"] = ",".join(str(value) for value in serve.cuda_devices)
     os.environ["VLLM_USE_FLASHINFER_SAMPLER"] = "0"
+    if serve.use_v2_model_runner is not None:
+        os.environ["VLLM_USE_V2_MODEL_RUNNER"] = (
+            "1" if serve.use_v2_model_runner else "0"
+        )
+    else:
+        os.environ.pop("VLLM_USE_V2_MODEL_RUNNER", None)
     if serve.parallel_mode == "tp" and serve.nccl_p2p_disable:
         os.environ["NCCL_P2P_DISABLE"] = "1"
 

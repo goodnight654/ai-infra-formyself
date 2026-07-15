@@ -16,6 +16,7 @@ serve:
   enable_prefix_caching: false
   enable_chunked_prefill: true
   enforce_eager: true
+  use_v2_model_runner: false
   spec_method: draft_model
   spec_model: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
   spec_tokens: 3

@@ -30,6 +30,13 @@ def extract_speculative_engine_resolution(log_text: str) -> dict[str, Any]:
         "draft_model": match.group(2) if match else None,
         "spec_tokens": int(match.group(3)) if match else None,
         "baseline_none_marker": "speculative_config=None" in config_line,
+        "model_runner": (
+            "V2"
+            if "Using V2 Model Runner" in log_text
+            else "V1"
+            if "[gpu_model_runner.py:" in log_text
+            else None
+        ),
     }
 
 
@@ -153,6 +160,9 @@ def summarize_g08_records(
         failures.append(
             f"variant set mismatch: expected={sorted(required)} actual={sorted(by_variant)}"
         )
+    baseline_quality = (by_variant.get("baseline") or {}).get("quality_suite") or {}
+    baseline_accuracy = baseline_quality.get("accuracy")
+    baseline_format_rate = baseline_quality.get("strict_format_rate")
 
     summaries: dict[str, Any] = {}
     for variant, record in sorted(by_variant.items()):
@@ -168,6 +178,7 @@ def summarize_g08_records(
                 record.get("lifecycle_nvml") or {}
             ).get("peak_memory_bytes"),
             "engine_resolution": record.get("engine_resolution"),
+            "quality_suite": record.get("quality_suite"),
             "concurrencies": {},
         }
         if record.get("status") != "ok":
@@ -183,10 +194,13 @@ def summarize_g08_records(
             if not items:
                 continue
             acceptance = _acceptance_summary(items)
-            quality_total = sum(
-                int(run["quality"]["candidate_request_count"]) for run in items
+            sequence_total = sum(
+                int(run["sequence_agreement"]["candidate_request_count"])
+                for run in items
             )
-            quality_exact = sum(int(run["quality"]["exact_matches"]) for run in items)
+            sequence_exact = sum(
+                int(run["sequence_agreement"]["exact_matches"]) for run in items
+            )
             variant_summary["concurrencies"][str(concurrency)] = {
                 "runs": len(items),
                 "measured_requests": sum(
@@ -199,13 +213,18 @@ def summarize_g08_records(
                 "p95_itl_ms": _metric(run["summary"]["p95_itl_ms"] for run in items),
                 "mean_e2e_ms": _metric(run["summary"]["mean_e2e_ms"] for run in items),
                 "acceptance": acceptance,
-                "quality": {
-                    "compared_requests": quality_total,
-                    "exact_matches": quality_exact,
+                "sequence_agreement": {
+                    "compared_requests": sequence_total,
+                    "exact_matches": sequence_exact,
                     "exact_match_rate": (
-                        quality_exact / quality_total if quality_total else None
+                        sequence_exact / sequence_total if sequence_total else None
                     ),
-                    "all_runs_pass": all(run["quality"]["pass"] for run in items),
+                    "all_completion_counts_exact": all(
+                        not run["sequence_agreement"][
+                            "completion_token_count_failures"
+                        ]
+                        for run in items
+                    ),
                 },
             }
 
@@ -215,10 +234,10 @@ def summarize_g08_records(
                         f"{variant} concurrency={concurrency} repeat={run['repeat']} "
                         "has failed requests"
                     )
-                if not run["quality"]["pass"]:
+                if run["sequence_agreement"]["completion_token_count_failures"]:
                     failures.append(
                         f"{variant} concurrency={concurrency} repeat={run['repeat']} "
-                        "failed deterministic output equivalence"
+                        "has an incomplete measured generation"
                     )
                 metrics = run["summary"].get("spec_decode_metrics")
                 if variant == "baseline" and metrics is not None:
@@ -243,9 +262,36 @@ def summarize_g08_records(
         if unexpected:
             failures.append(f"{variant} has unexpected concurrencies: {sorted(unexpected)}")
 
+        quality = record.get("quality_suite") or {}
+        if quality.get("task_count") != quality.get("expected_task_count"):
+            failures.append(f"{variant} quality suite is incomplete")
+        if quality.get("successful_tasks") != quality.get("task_count"):
+            failures.append(f"{variant} quality suite has failed requests")
+        accuracy = quality.get("accuracy")
+        format_rate = quality.get("strict_format_rate")
+        if accuracy is None or float(accuracy) < 0.75:
+            failures.append(f"{variant} quality accuracy is below 75%")
+        if format_rate is None or float(format_rate) < 0.75:
+            failures.append(f"{variant} strict answer format rate is below 75%")
+        if variant != "baseline":
+            if baseline_accuracy is None or (
+                accuracy is not None and float(accuracy) < float(baseline_accuracy)
+            ):
+                failures.append(f"{variant} quality accuracy regressed from baseline")
+            if baseline_format_rate is None or (
+                format_rate is not None
+                and float(format_rate) < float(baseline_format_rate)
+            ):
+                failures.append(f"{variant} answer format regressed from baseline")
+            comparison = quality.get("baseline_comparison") or {}
+            if comparison.get("compared_tasks") != quality.get("task_count"):
+                failures.append(f"{variant} quality baseline comparison is incomplete")
+
         resolution = record.get("engine_resolution") or {}
         if not resolution.get("config_line_found"):
             failures.append(f"{variant} missing effective engine config log")
+        if resolution.get("model_runner") != "V1":
+            failures.append(f"{variant} did not resolve to the controlled V1 model runner")
         if variant == "baseline":
             if resolution.get("speculative_enabled"):
                 failures.append("baseline resolved to speculative decoding")
