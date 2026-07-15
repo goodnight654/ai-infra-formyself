@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T11:17:52.023388+00:00",
+  "git": {
+    "commit": "1ae01a10fc7e1c83f95cbb92ebdc41677a6d147b",
+    "branch": "codex/kvforge-rl-vllm",
+    "dirty": true,
+    "raw": {
+      "commit": {
+        "command": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "returncode": 0,
+        "stdout": "1ae01a10fc7e1c83f95cbb92ebdc41677a6d147b",
+        "stderr": "",
+        "status": "ok"
+      },
+      "branch": {
+        "command": [
+          "git",
+          "branch",
+          "--show-current"
+        ],
+        "returncode": 0,
+        "stdout": "codex/kvforge-rl-vllm",
+        "stderr": "",
+        "status": "ok"
+      },
+      "status": {
+        "command": [
+          "git",
+          "status",
+          "--short"
+        ],
+        "returncode": 0,
+        "stdout": "?? ./",
+        "stderr": "",
+        "status": "ok"
+      }
+    }
+  },
+  "python_environments": [
+    {
+      "command_result": {
+        "command": [
+          "/opt/conda/bin/python",
+          "-c",
+          "import importlib.metadata\nimport json\nimport platform\nimport sys\n\npackages = {}\nfor name in (\"torch\", \"vllm\", \"transformers\", \"trl\", \"safetensors\", \"flash_attn\"):\n    try:\n        packages[name] = importlib.metadata.version(name)\n    except importlib.metadata.PackageNotFoundError:\n        packages[name] = None\n\ncuda = {}\ntry:\n    import torch\n    cuda = {\n        \"is_available\": torch.cuda.is_available(),\n        \"torch_cuda\": torch.version.cuda,\n        \"device_count\": torch.cuda.device_count(),\n        \"nccl\": \".\".join(str(value) for value in torch.cuda.nccl.version()),\n    }\nexcept Exception as exc:\n    cuda = {\"probe_error\": f\"{type(exc).__name__}: {exc}\"}\n\nprint(json.dumps({\n    \"executable\": sys.executable,\n    \"python\": platform.python_version(),\n    \"packages\": packages,\n    \"cuda\": cuda,\n}))"
+        ],
+        "returncode": 0,
+        "stdout": "{\"executable\": \"/opt/conda/bin/python\", \"python\": \"3.13.13\", \"packages\": {\"torch\": \"2.11.0\", \"vllm\": null, \"transformers\": \"5.8.0\", \"trl\": null, \"safetensors\": \"0.7.0\", \"flash_attn\": null}, \"cuda\": {\"is_available\": true, \"torch_cuda\": \"13.0\", \"device_count\": 2, \"nccl\": \"2.28.9\"}}",
+        "stderr": "",
+        "status": "ok"
+      },
+      "environment": {
+        "executable": "/opt/conda/bin/python",
+        "python": "3.13.13",
+        "packages": {
+          "torch": "2.11.0",
+          "vllm": null,
+          "transformers": "5.8.0",
+          "trl": null,
+          "safetensors": "0.7.0",
+          "flash_attn": null
+        },
+        "cuda": {
+          "is_available": true,
+          "torch_cuda": "13.0",
+          "device_count": 2,
+          "nccl": "2.28.9"
+        }
+      }
+    },
+    {
+      "command_result": {
+        "command": [
+          "/home/wenlong/llmads/infra-formyself/kvforge/../.venv-vllm/bin/python",
+          "-c",
+          "import importlib.metadata\nimport json\nimport platform\nimport sys\n\npackages = {}\nfor name in (\"torch\", \"vllm\", \"transformers\", \"trl\", \"safetensors\", \"flash_attn\"):\n    try:\n        packages[name] = importlib.metadata.version(name)\n    except importlib.metadata.PackageNotFoundError:\n        packages[name] = None\n\ncuda = {}\ntry:\n    import torch\n    cuda = {\n        \"is_available\": torch.cuda.is_available(),\n        \"torch_cuda\": torch.version.cuda,\n        \"device_count\": torch.cuda.device_count(),\n        \"nccl\": \".\".join(str(value) for value in torch.cuda.nccl.version()),\n    }\nexcept Exception as exc:\n    cuda = {\"probe_error\": f\"{type(exc).__name__}: {exc}\"}\n\nprint(json.dumps({\n    \"executable\": sys.executable,\n    \"python\": platform.python_version(),\n    \"packages\": packages,\n    \"cuda\": cuda,\n}))"
+        ],
+        "returncode": 0,
+        "stdout": "{\"executable\": \"/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/python\", \"python\": \"3.13.13\", \"packages\": {\"torch\": \"2.11.0+cu129\", \"vllm\": \"0.25.1+cu129\", \"transformers\": \"5.13.1\", \"trl\": null, \"safetensors\": \"0.8.0\", \"flash_attn\": null}, \"cuda\": {\"is_available\": true, \"torch_cuda\": \"12.9\", \"device_count\": 2, \"nccl\": \"2.28.9\"}}",
+        "stderr": "",
+        "status": "ok"
+      },
+      "environment": {
+        "executable": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/python",
+        "python": "3.13.13",
+        "packages": {
+          "torch": "2.11.0+cu129",
+          "vllm": "0.25.1+cu129",
+          "transformers": "5.13.1",
+          "trl": null,
+          "safetensors": "0.8.0",
+          "flash_attn": null
+        },
+        "cuda": {
+          "is_available": true,
+          "torch_cuda": "12.9",
+          "device_count": 2,
+          "nccl": "2.28.9"
+        }
+      }
+    }
+  ],
+  "probe_commands": {
+    "hostname": "hostname",
+    "uname": "uname -a",
+    "os_release": "cat /etc/os-release",
+    "cpu": "lscpu --json",
+    "memory": "free --bytes",
+    "numa": "numactl --hardware",
+    "gpu_list": "nvidia-smi -L",
+    "gpu_topology": "nvidia-smi topo -m",
+    "gpu_p2p_read": "nvidia-smi topo -p2p r",
+    "gpu_p2p_write": "nvidia-smi topo -p2p w",
+    "gpu_p2p_pci": "nvidia-smi topo -p2p p",
+    "gpu_p2p_nvl": "nvidia-smi topo -p2p n",
+    "gpu_query": "nvidia-smi --query-gpu=index,name,uuid,pci.bus_id,memory.total,driver_version,pstate,power.draw,power.limit,temperature.gpu,clocks.sm,clocks.mem,compute_cap --format=csv,noheader,nounits"
+  }
+}

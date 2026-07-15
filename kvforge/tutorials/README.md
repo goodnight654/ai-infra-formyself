@@ -1,0 +1,47 @@
+# KVForge 零基础完整教程
+
+这个目录不是“命令速查表”，而是整个 KVForge 项目的教学主线。目标读者可以没有
+LLM Infra、分布式训练、vLLM 或强化学习经验，但需要愿意运行命令、观察输出并记录
+实验。
+
+## 学习顺序
+
+| 顺序 | 教程 | 学完后应能做到 |
+| ---: | --- | --- |
+| 0 | [00_project_overview.md](00_project_overview.md) | 理解项目解决的问题、M0-M5 和证据规则 |
+| 1 | [01_environment_and_hardware.md](01_environment_and_hardware.md) | 建环境、识别两张 GPU、读拓扑并完成 NCCL 基线 |
+| 2 | [02_model_registry_and_kv_math.md](02_model_registry_and_kv_math.md) | 读取模型结构并手算/验证 KV Cache |
+| 3 | `03_vllm_serving_and_benchmark.md` | 待 M1：启动 Single/TP/DP 服务并读懂 TTFT/ITL |
+| 4 | `04_prefix_cache_and_router.md` | 待 M2：实现和验证 Prefix-Aware Router |
+| 5 | `05_sft_and_fsdp2.md` | 待 M3：完成 SFT、FSDP2、LoRA 与断点恢复 |
+| 6 | `06_grpo_from_first_principles.md` | 待 M4：从公式到代码实现 GRPO |
+| 7 | `07_weight_sync_and_policy_cache.md` | 待 M4：验证权重同步与 KV 版本隔离 |
+| 8 | `08_ablation_and_reporting.md` | 待 M5：设计可复现实验、画图并写诚实结论 |
+| 9 | `09_end_to_end_demo.md` | 待 M5：从零复现完整数学推理 GRPO Demo |
+| 附录 | [troubleshooting.md](troubleshooting.md) | 持续维护所有真实故障、定位过程和回退方案 |
+
+教程文件会随着代码里程碑逐个补齐。某教程仍标为“待 Mx”时，代表对应功能尚未完成，
+不会先写一份无法执行的假教程。
+
+## 每章统一结构
+
+每一章都必须包含：
+
+1. 本章目标和前置知识；
+2. 必要概念的直观解释；
+3. 可复制的完整命令；
+4. 命令每个关键参数的含义；
+5. 预期输出以及如何判断成功；
+6. 常见失败、定位顺序与安全回退；
+7. 实验记录模板；
+8. 小练习与验收问题；
+9. 对应代码、测试和真实 artifact 的链接。
+
+## 读者约定
+
+- 所有命令默认从 `/home/wenlong/llmads/infra-formyself/kvforge` 执行。
+- `$` 只表示终端提示符，不要把 `$` 一起复制。
+- 看到 `REPLACE_ME` 必须替换成本机真实路径。
+- `artifacts/` 保存一次运行的环境/状态证据；`benchmarks/raw/` 保存请求级原始数据；
+  `benchmarks/processed/` 保存由原始数据计算出的表格。
+- 先跑小 smoke test，再扩大模型、上下文和并发。这样更容易区分配置错误与资源不足。

@@ -1,0 +1,49 @@
+# KVForge 项目状态
+
+最后更新：2026-07-15
+
+## 总体验收
+
+| 里程碑 | 状态 | 当前证据 |
+| --- | --- | --- |
+| M0 硬件与环境基线 | 已完成 | 硬件清单、PyTorch/NCCL 三轮稳定性、官方 nccl-tests、TP2 vLLM smoke |
+| M1 统一推理与压测 | 进行中 | 下一步实现统一配置、Single/TP/DP 启动与请求级指标 |
+| M2 KV Control Plane | 待开始 | — |
+| M3 SFT/FSDP2 训练 | 待开始 | — |
+| M4 GRPO 与权重同步 | 待开始 | — |
+| M5 消融与最终报告 | 待开始 | — |
+
+## M0 检查清单
+
+- [x] 建立独立分支和 `kvforge/` 开发目录。
+- [x] 建立独立 `tutorials/` 教程目录。
+- [x] 实现可测试的硬件/环境采集器。
+- [x] 实现 PyTorch/NCCL all-reduce、all-gather、broadcast 基准程序。
+- [x] 实现本地 Hugging Face 模型结构与 KV 容量检查器。
+- [x] 生成当前主机 `artifacts/hardware_manifest.json`。
+- [x] 生成 `artifacts/environment.lock`。
+- [x] 生成 `artifacts/nccl_bandwidth.json` 并确认三种 collective 三轮稳定。
+- [x] 构建固定 commit 的 NVIDIA `nccl-tests` 并运行三种官方 benchmark。
+- [x] 对本地 Qwen2.5-0.5B 执行双卡 vLLM TP=2 smoke test。
+- [x] 记录默认 P2P 与 vLLM custom all-reduce 的可复现超时。
+- [x] 验证 `NCCL_P2P_DISABLE=1` 与关闭 custom all-reduce 的稳定回退。
+- [x] 完成 M0 报告并通过阶段验收。
+
+M0 报告：[reports/m0_hardware_environment_report.md](reports/m0_hardware_environment_report.md)。
+
+## M1 检查清单
+
+- [ ] 定义统一模型与 Serving 配置 schema。
+- [ ] 实现 `kvforge serve`、`kvforge infer`、`kvforge bench`。
+- [ ] 支持 Single、TP=2 和双 Replica DP=2 的生命周期管理。
+- [ ] 保存请求级 JSONL/Parquet 与 NVML 时序采样。
+- [ ] 统一计算 TTFT、ITL、TPOT、E2E、吞吐与 Goodput。
+- [ ] 自动生成吞吐—延迟曲线并完成 M1 报告。
+
+## 当前已知机器约束
+
+- 当前主机为双 RTX PRO 6000 Blackwell。
+- 历史实测显示默认 NCCL P2P/CUMEM 路径在首次 all-reduce 超时；稳定回退为
+  `NCCL_P2P_DISABLE=1`。M0 会重新测量三种 collective，并同时保留回退标记。
+- 根目录的 `.venv-vllm` 是既有隔离推理环境；KVForge M0 会记录它的真实版本，
+  但不会把整个虚拟环境提交到 Git。

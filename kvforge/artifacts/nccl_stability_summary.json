@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T11:32:39.922109+00:00",
+  "run_count": 3,
+  "all_groups_complete": true,
+  "runs": [
+    {
+      "path": "artifacts/nccl_runs/run_1.json",
+      "generated_at_utc": "2026-07-15T11:32:23.460717+00:00",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": null,
+        "NCCL_P2P_DISABLE": "1",
+        "NCCL_DEBUG": null
+      }
+    },
+    {
+      "path": "artifacts/nccl_runs/run_2.json",
+      "generated_at_utc": "2026-07-15T11:32:29.967980+00:00",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": null,
+        "NCCL_P2P_DISABLE": "1",
+        "NCCL_DEBUG": null
+      }
+    },
+    {
+      "path": "artifacts/nccl_runs/run_3.json",
+      "generated_at_utc": "2026-07-15T11:32:36.578172+00:00",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": null,
+        "NCCL_P2P_DISABLE": "1",
+        "NCCL_DEBUG": null
+      }
+    }
+  ],
+  "results": [
+    {
+      "collective": "all_gather",
+      "numel_per_rank": 262144,
+      "dtype": "float32",
+      "world_size": 2,
+      "successful_runs": 3,
+      "avg_ms_mean": 0.09149696032206217,
+      "avg_ms_stdev": 8.947873977361426e-05,
+      "avg_ms_min": 0.091397123336792,
+      "avg_ms_max": 0.09156991958618164,
+      "bus_bandwidth_gbps_mean": 11.460235019059667,
+      "bus_bandwidth_gbps_stdev": 0.011211944833126654,
+      "bus_bandwidth_gbps_min": 11.451096656398455,
+      "bus_bandwidth_gbps_max": 11.472746205983649
+    },
+    {
+      "collective": "all_gather",
+      "numel_per_rank": 1048576,
+      "dtype": "float32",
+      "world_size": 2,
+      "successful_runs": 3,
+      "avg_ms_mean": 0.3280663553873698,
+      "avg_ms_stdev": 8.866308700622465e-05,
+      "avg_ms_min": 0.3279769515991211,
+      "avg_ms_max": 0.32815425872802734,
+      "bus_bandwidth_gbps_mean": 12.784926388700512,
+      "bus_bandwidth_gbps_stdev": 0.0034552731114567037,
+      "bus_bandwidth_gbps_min": 12.781501042399146,
+      "bus_bandwidth_gbps_max": 12.788410830547031
+    },
+    {
+      "collective": "all_gather",
+      "numel_per_rank": 4194304,
+      "dtype": "float32",
+      "world_size": 2,
+      "successful_runs": 3,
+      "avg_ms_mean": 1.2825075276692708,
+      "avg_ms_stdev": 0.0008408006679826727,
+      "avg_ms_min": 1.28181884765625,
+      "avg_ms_max": 1.2834445190429689,
+      "bus_bandwidth_gbps_mean": 13.081576867191702,
+      "bus_bandwidth_gbps_stdev": 0.008573894946341901,
+      "bus_bandwidth_gbps_min": 13.072022787950608,
+      "bus_bandwidth_gbps_max": 13.08860142810071
+    },
+    {
+      "collective": "all_gather",
+      "numel_per_rank": 16777216,
+      "dtype": "float32",
+      "world_size": 2,
+      "successful_runs": 3,
+      "avg_ms_mean": 5.105683288574219,
+      "avg_ms_stdev": 0.003398019556676225,
+      "avg_ms_min": 5.102995910644531,
+      "avg_ms_max": 5.109502868652344,
+      "bus_bandwidth_gbps_mean": 13.14395743290387,
+      "bus_bandwidth_gbps_stdev": 0.00874520074346636,
+      "bus_bandwidth_gbps_min": 13.134127864322013,
+      "bus_bandwidth_gbps_max": 13.150875520008766
+    },
+    {
+      "collective": "all_reduce",
+      "numel_per_rank": 262144,
+      "dtype": "float32",
+      "world_size": 2,
+      "successful_runs": 3,
+      "avg_ms_mean": 0.08684181531270345,
+      "avg_ms_stdev": 0.0003367589783799277,
+      "avg_ms_min": 0.08652416229248047,
+      "avg_ms_max": 0.08719488143920899,
+      "bus_bandwidth_gbps_mean": 12.07467280730066,
+      "bus_bandwidth_gbps_stdev": 0.04679571164649231,
+      "bus_bandwidth_gbps_min": 12.025660023760134,
+      "bus_bandwidth_gbps_max": 12.118880694336735
+    },
+    {
+      "collective": "all_reduce",
+      "numel_per_rank": 1048576,
+      "dtype": "float32",
+      "world_size": 2,
+      "successful_runs": 3,
+      "avg_ms_mean": 0.2882050132751465,
+      "avg_ms_stdev": 0.0007339204842126911,
+      "avg_ms_min": 0.28749568939208986,
+      "avg_ms_max": 0.2889612770080566,
+      "bus_bandwidth_gbps_mean": 14.553258740327587,
+      "bus_bandwidth_gbps_stdev": 0.0370512995829433,
+      "bus_bandwidth_gbps_min": 14.515107503082694,
+      "bus_bandwidth_gbps_max": 14.589102218780612
+    },
+    {
+      "collective": "all_reduce",
+      "numel_per_rank": 4194304,
+      "dtype": "float32",
+      "world_size": 2,
+      "successful_runs": 3,
+      "avg_ms_mean": 1.103748041788737,
+      "avg_ms_stdev": 0.002195552317343067,
+      "avg_ms_min": 1.101942367553711,
+      "avg_ms_max": 1.1061920166015624,
+      "bus_bandwidth_gbps_mean": 15.200262728679085,
+      "bus_bandwidth_gbps_stdev": 0.03021208063852986,
+      "bus_bandwidth_gbps_min": 15.166639921650203,
+      "bus_bandwidth_gbps_max": 15.225130182847101
+    },
+    {
+      "collective": "all_reduce",
+      "numel_per_rank": 16777216,
+      "dtype": "float32",
+      "world_size": 2,
+      "successful_runs": 3,
+      "avg_ms_mean": 4.320813700358073,
+      "avg_ms_stdev": 0.00565727205300424,
+      "avg_ms_min": 4.314707946777344,
+      "avg_ms_max": 4.325877685546875,
+      "bus_bandwidth_gbps_mean": 15.531551549464709,
+      "bus_bandwidth_gbps_stdev": 0.020342692010320556,
+      "bus_bandwidth_gbps_min": 15.513352174569437,
+      "bus_bandwidth_gbps_max": 15.553512503696483
+    },
+    {
+      "collective": "broadcast",
+      "numel_per_rank": 262144,
+      "dtype": "float32",
+      "world_size": 2,
+      "successful_runs": 3,
+      "avg_ms_mean": 0.05102336088816325,
+      "avg_ms_stdev": 0.00048331948014022013,
+      "avg_ms_min": 0.0505676794052124,
+      "avg_ms_max": 0.05153024196624756,
+      "bus_bandwidth_gbps_mean": 20.552127864295105,
+      "bus_bandwidth_gbps_stdev": 0.19439908418040552,
+      "bus_bandwidth_gbps_min": 20.348749782444646,
+      "bus_bandwidth_gbps_max": 20.73609096429913
+    },
+    {
+      "collective": "broadcast",
+      "numel_per_rank": 1048576,
+      "dtype": "float32",
+      "world_size": 2,
+      "successful_runs": 3,
+      "avg_ms_mean": 0.17057002385457354,
+      "avg_ms_stdev": 0.0001286897131100202,
+      "avg_ms_min": 0.17047359466552733,
+      "avg_ms_max": 0.1707161521911621,
+      "bus_bandwidth_gbps_mean": 24.589933777855332,
+      "bus_bandwidth_gbps_stdev": 0.018545435809735205,
+      "bus_bandwidth_gbps_min": 24.568876150063186,
+      "bus_bandwidth_gbps_max": 24.603833856083753
+    },
+    {
+      "collective": "broadcast",
+      "numel_per_rank": 4194304,
+      "dtype": "float32",
+      "world_size": 2,
+      "successful_runs": 3,
+      "avg_ms_mean": 0.6495522054036459,
+      "avg_ms_stdev": 0.0025885267694152714,
+      "avg_ms_min": 0.6467539215087891,
+      "avg_ms_max": 0.6518611145019532,
+      "bus_bandwidth_gbps_mean": 25.829169206922288,
+      "bus_bandwidth_gbps_stdev": 0.10304459666141189,
+      "bus_bandwidth_gbps_min": 25.737408823378637,
+      "bus_bandwidth_gbps_max": 25.940648277572144
+    },
+    {
+      "collective": "broadcast",
+      "numel_per_rank": 16777216,
+      "dtype": "float32",
+      "world_size": 2,
+      "successful_runs": 3,
+      "avg_ms_mean": 2.5463042195638024,
+      "avg_ms_stdev": 0.016479413599133127,
+      "avg_ms_min": 2.5362733459472655,
+      "avg_ms_max": 2.565323486328125,
+      "bus_bandwidth_gbps_mean": 26.3561323560974,
+      "bus_bandwidth_gbps_stdev": 0.16994201458188318,
+      "bus_bandwidth_gbps_min": 26.160000622789386,
+      "bus_bandwidth_gbps_max": 26.459633819530485
+    }
+  ]
+}

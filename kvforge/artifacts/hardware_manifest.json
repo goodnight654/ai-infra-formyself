@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "generated_at_utc": "2026-07-15T11:17:52.023388+00:00",
+    "hostname": "pisces4",
+    "gpu_count": 2,
+    "gpu_list_status": "ok",
+    "topology_status": "ok",
+    "python_environment_count": 2
+  },
+  "platform": {
+    "system": "Linux",
+    "release": "5.14.0-570.17.1.el9_6.x86_64",
+    "machine": "x86_64"
+  },
+  "git": {
+    "commit": "1ae01a10fc7e1c83f95cbb92ebdc41677a6d147b",
+    "branch": "codex/kvforge-rl-vllm",
+    "dirty": true,
+    "raw": {
+      "commit": {
+        "command": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "returncode": 0,
+        "stdout": "1ae01a10fc7e1c83f95cbb92ebdc41677a6d147b",
+        "stderr": "",
+        "status": "ok"
+      },
+      "branch": {
+        "command": [
+          "git",
+          "branch",
+          "--show-current"
+        ],
+        "returncode": 0,
+        "stdout": "codex/kvforge-rl-vllm",
+        "stderr": "",
+        "status": "ok"
+      },
+      "status": {
+        "command": [
+          "git",
+          "status",
+          "--short"
+        ],
+        "returncode": 0,
+        "stdout": "?? ./",
+        "stderr": "",
+        "status": "ok"
+      }
+    }
+  },
+  "environment_variables": {
+    "CUDA_VISIBLE_DEVICES": null,
+    "NCCL_P2P_DISABLE": null,
+    "NCCL_DEBUG": null,
+    "PYTORCH_CUDA_ALLOC_CONF": null
+  },
+  "commands": {
+    "hostname": {
+      "command": [
+        "hostname"
+      ],
+      "returncode": 0,
+      "stdout": "pisces4",
+      "stderr": "",
+      "status": "ok"
+    },
+    "uname": {
+      "command": [
+        "uname",
+        "-a"
+      ],
+      "returncode": 0,
+      "stdout": "Linux pisces4 5.14.0-570.17.1.el9_6.x86_64 #1 SMP PREEMPT_DYNAMIC Fri May 23 22:47:01 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux",
+      "stderr": "",
+      "status": "ok"
+    },
+    "os_release": {
+      "command": [
+        "cat",
+        "/etc/os-release"
+      ],
+      "returncode": 0,
+      "stdout": "NAME=\"Rocky Linux\"\nVERSION=\"9.7 (Blue Onyx)\"\nID=\"rocky\"\nID_LIKE=\"rhel centos fedora\"\nVERSION_ID=\"9.7\"\nPLATFORM_ID=\"platform:el9\"\nPRETTY_NAME=\"Rocky Linux 9.7 (Blue Onyx)\"\nANSI_COLOR=\"0;32\"\nLOGO=\"fedora-logo-icon\"\nCPE_NAME=\"cpe:/o:rocky:rocky:9::baseos\"\nHOME_URL=\"https://rockylinux.org/\"\nVENDOR_NAME=\"RESF\"\nVENDOR_URL=\"https://resf.org/\"\nBUG_REPORT_URL=\"https://bugs.rockylinux.org/\"\nSUPPORT_END=\"2032-05-31\"\nROCKY_SUPPORT_PRODUCT=\"Rocky-Linux-9\"\nROCKY_SUPPORT_PRODUCT_VERSION=\"9.7\"\nREDHAT_SUPPORT_PRODUCT=\"Rocky Linux\"\nREDHAT_SUPPORT_PRODUCT_VERSION=\"9.7\"",
+      "stderr": "",
+      "status": "ok"
+    },
+    "cpu": {
+      "command": [
+        "lscpu",
+        "--json"
+      ],
+      "returncode": 0,
+      "stdout": "{\n   \"lscpu\": [\n      {\n         \"field\": \"Architecture:\",\n         \"data\": \"x86_64\"\n      },{\n         \"field\": \"CPU op-mode(s):\",\n         \"data\": \"32-bit, 64-bit\"\n      },{\n         \"field\": \"Address sizes:\",\n         \"data\": \"52 bits physical, 57 bits virtual\"\n      },{\n         \"field\": \"Byte Order:\",\n         \"data\": \"Little Endian\"\n      },{\n         \"field\": \"CPU(s):\",\n         \"data\": \"48\"\n      },{\n         \"field\": \"On-line CPU(s) list:\",\n         \"data\": \"0-47\"\n      },{\n         \"field\": \"Vendor ID:\",\n         \"data\": \"AuthenticAMD\"\n      },{\n         \"field\": \"Model name:\",\n         \"data\": \"AMD Ryzen Threadripper 7960X 24-Cores\"\n      },{\n         \"field\": \"CPU family:\",\n         \"data\": \"25\"\n      },{\n         \"field\": \"Model:\",\n         \"data\": \"24\"\n      },{\n         \"field\": \"Thread(s) per core:\",\n         \"data\": \"2\"\n      },{\n         \"field\": \"Core(s) per socket:\",\n         \"data\": \"24\"\n      },{\n         \"field\": \"Socket(s):\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"Stepping:\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"Frequency boost:\",\n         \"data\": \"enabled\"\n      },{\n         \"field\": \"CPU(s) scaling MHz:\",\n         \"data\": \"29%\"\n      },{\n         \"field\": \"CPU max MHz:\",\n         \"data\": \"5665.0000\"\n      },{\n         \"field\": \"CPU min MHz:\",\n         \"data\": \"545.0000\"\n      },{\n         \"field\": \"BogoMIPS:\",\n         \"data\": \"8387.18\"\n      },{\n         \"field\": \"Flags:\",\n         \"data\": \"fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd amd_ppin cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid overflow_recov succor smca fsrm flush_l1d debug_swap\"\n      },{\n         \"field\": \"Virtualization:\",\n         \"data\": \"AMD-V\"\n      },{\n         \"field\": \"L1d cache:\",\n         \"data\": \"768 KiB (24 instances)\"\n      },{\n         \"field\": \"L1i cache:\",\n         \"data\": \"768 KiB (24 instances)\"\n      },{\n         \"field\": \"L2 cache:\",\n         \"data\": \"24 MiB (24 instances)\"\n      },{\n         \"field\": \"L3 cache:\",\n         \"data\": \"128 MiB (4 instances)\"\n      },{\n         \"field\": \"NUMA node(s):\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"NUMA node0 CPU(s):\",\n         \"data\": \"0-47\"\n      },{\n         \"field\": \"Vulnerability Gather data sampling:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Itlb multihit:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability L1tf:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Mds:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Meltdown:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Mmio stale data:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Reg file data sampling:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Retbleed:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Spec rstack overflow:\",\n         \"data\": \"Mitigation; Safe RET\"\n      },{\n         \"field\": \"Vulnerability Spec store bypass:\",\n         \"data\": \"Mitigation; Speculative Store Bypass disabled via prctl\"\n      },{\n         \"field\": \"Vulnerability Spectre v1:\",\n         \"data\": \"Mitigation; usercopy/swapgs barriers and __user pointer sanitization\"\n      },{\n         \"field\": \"Vulnerability Spectre v2:\",\n         \"data\": \"Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\"\n      },{\n         \"field\": \"Vulnerability Srbds:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Tsx async abort:\",\n         \"data\": \"Not affected\"\n      }\n   ]\n}",
+      "stderr": "",
+      "status": "ok"
+    },
+    "memory": {
+      "command": [
+        "free",
+        "--bytes"
+      ],
+      "returncode": 0,
+      "stdout": "total        used        free      shared  buff/cache   available\nMem:     269163900928 24420880384  9642115072   317743104 237629759488 244743020544\nSwap:              0           0           0",
+      "stderr": "",
+      "status": "ok"
+    },
+    "numa": {
+      "command": [
+        "numactl",
+        "--hardware"
+      ],
+      "returncode": null,
+      "stdout": "",
+      "stderr": "[Errno 2] No such file or directory: 'numactl'",
+      "status": "not_found"
+    },
+    "gpu_list": {
+      "command": [
+        "nvidia-smi",
+        "-L"
+      ],
+      "returncode": 0,
+      "stdout": "GPU 0: NVIDIA RTX PRO 6000 Blackwell Workstation Edition (UUID: GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa)\nGPU 1: NVIDIA RTX PRO 6000 Blackwell Workstation Edition (UUID: GPU-caf12728-204a-ca9d-a5cb-95de72679211)",
+      "stderr": "",
+      "status": "ok"
+    },
+    "gpu_topology": {
+      "command": [
+        "nvidia-smi",
+        "topo",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout": "\u001b[4mGPU0\tGPU1\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tPHB\t0-47\t0\t\tN/A\nGPU1\tPHB\t X \t0-47\t0\t\tN/A\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks",
+      "stderr": "",
+      "status": "ok"
+    },
+    "gpu_p2p_read": {
+      "command": [
+        "nvidia-smi",
+        "topo",
+        "-p2p",
+        "r"
+      ],
+      "returncode": 0,
+      "stdout": "\u001b[4mGPU0\tGPU1\t\u001b[0m\n GPU0\tX\tOK\t\n GPU1\tOK\tX\t\n\nLegend:\n\n  X    = Self\n  OK   = Status Ok\n  CNS  = Chipset not supported\n  GNS  = GPU not supported\n  TNS  = Topology not supported\n  NS   = Not supported\n  U    = Unknown",
+      "stderr": "",
+      "status": "ok"
+    },
+    "gpu_p2p_write": {
+      "command": [
+        "nvidia-smi",
+        "topo",
+        "-p2p",
+        "w"
+      ],
+      "returncode": 0,
+      "stdout": "\u001b[4mGPU0\tGPU1\t\u001b[0m\n GPU0\tX\tOK\t\n GPU1\tOK\tX\t\n\nLegend:\n\n  X    = Self\n  OK   = Status Ok\n  CNS  = Chipset not supported\n  GNS  = GPU not supported\n  TNS  = Topology not supported\n  NS   = Not supported\n  U    = Unknown",
+      "stderr": "",
+      "status": "ok"
+    },
+    "gpu_p2p_pci": {
+      "command": [
+        "nvidia-smi",
+        "topo",
+        "-p2p",
+        "p"
+      ],
+      "returncode": 0,
+      "stdout": "\u001b[4mGPU0\tGPU1\t\u001b[0m\n GPU0\tX\tOK\t\n GPU1\tOK\tX\t\n\nLegend:\n\n  X    = Self\n  OK   = Status Ok\n  CNS  = Chipset not supported\n  GNS  = GPU not supported\n  TNS  = Topology not supported\n  NS   = Not supported\n  U    = Unknown",
+      "stderr": "",
+      "status": "ok"
+    },
+    "gpu_p2p_nvl": {
+      "command": [
+        "nvidia-smi",
+        "topo",
+        "-p2p",
+        "n"
+      ],
+      "returncode": 0,
+      "stdout": "\u001b[4mGPU0\tGPU1\t\u001b[0m\n GPU0\tX\tNS\t\n GPU1\tNS\tX\t\n\nLegend:\n\n  X    = Self\n  OK   = Status Ok\n  CNS  = Chipset not supported\n  GNS  = GPU not supported\n  TNS  = Topology not supported\n  NS   = Not supported\n  U    = Unknown",
+      "stderr": "",
+      "status": "ok"
+    },
+    "gpu_query": {
+      "command": [
+        "nvidia-smi",
+        "--query-gpu=index,name,uuid,pci.bus_id,memory.total,driver_version,pstate,power.draw,power.limit,temperature.gpu,clocks.sm,clocks.mem,compute_cap",
+        "--format=csv,noheader,nounits"
+      ],
+      "returncode": 0,
+      "stdout": "0, NVIDIA RTX PRO 6000 Blackwell Workstation Edition, GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa, 00000000:81:00.0, 97887, 580.105.08, P8, 12.11, 600.00, 28, 180, 405, 12.0\n1, NVIDIA RTX PRO 6000 Blackwell Workstation Edition, GPU-caf12728-204a-ca9d-a5cb-95de72679211, 00000000:82:00.0, 97887, 580.105.08, P8, 6.87, 600.00, 27, 180, 405, 12.0",
+      "stderr": "",
+      "status": "ok"
+    }
+  },
+  "python_environments": [
+    {
+      "command_result": {
+        "command": [
+          "/opt/conda/bin/python",
+          "-c",
+          "import importlib.metadata\nimport json\nimport platform\nimport sys\n\npackages = {}\nfor name in (\"torch\", \"vllm\", \"transformers\", \"trl\", \"safetensors\", \"flash_attn\"):\n    try:\n        packages[name] = importlib.metadata.version(name)\n    except importlib.metadata.PackageNotFoundError:\n        packages[name] = None\n\ncuda = {}\ntry:\n    import torch\n    cuda = {\n        \"is_available\": torch.cuda.is_available(),\n        \"torch_cuda\": torch.version.cuda,\n        \"device_count\": torch.cuda.device_count(),\n        \"nccl\": \".\".join(str(value) for value in torch.cuda.nccl.version()),\n    }\nexcept Exception as exc:\n    cuda = {\"probe_error\": f\"{type(exc).__name__}: {exc}\"}\n\nprint(json.dumps({\n    \"executable\": sys.executable,\n    \"python\": platform.python_version(),\n    \"packages\": packages,\n    \"cuda\": cuda,\n}))"
+        ],
+        "returncode": 0,
+        "stdout": "{\"executable\": \"/opt/conda/bin/python\", \"python\": \"3.13.13\", \"packages\": {\"torch\": \"2.11.0\", \"vllm\": null, \"transformers\": \"5.8.0\", \"trl\": null, \"safetensors\": \"0.7.0\", \"flash_attn\": null}, \"cuda\": {\"is_available\": true, \"torch_cuda\": \"13.0\", \"device_count\": 2, \"nccl\": \"2.28.9\"}}",
+        "stderr": "",
+        "status": "ok"
+      },
+      "environment": {
+        "executable": "/opt/conda/bin/python",
+        "python": "3.13.13",
+        "packages": {
+          "torch": "2.11.0",
+          "vllm": null,
+          "transformers": "5.8.0",
+          "trl": null,
+          "safetensors": "0.7.0",
+          "flash_attn": null
+        },
+        "cuda": {
+          "is_available": true,
+          "torch_cuda": "13.0",
+          "device_count": 2,
+          "nccl": "2.28.9"
+        }
+      }
+    },
+    {
+      "command_result": {
+        "command": [
+          "/home/wenlong/llmads/infra-formyself/kvforge/../.venv-vllm/bin/python",
+          "-c",
+          "import importlib.metadata\nimport json\nimport platform\nimport sys\n\npackages = {}\nfor name in (\"torch\", \"vllm\", \"transformers\", \"trl\", \"safetensors\", \"flash_attn\"):\n    try:\n        packages[name] = importlib.metadata.version(name)\n    except importlib.metadata.PackageNotFoundError:\n        packages[name] = None\n\ncuda = {}\ntry:\n    import torch\n    cuda = {\n        \"is_available\": torch.cuda.is_available(),\n        \"torch_cuda\": torch.version.cuda,\n        \"device_count\": torch.cuda.device_count(),\n        \"nccl\": \".\".join(str(value) for value in torch.cuda.nccl.version()),\n    }\nexcept Exception as exc:\n    cuda = {\"probe_error\": f\"{type(exc).__name__}: {exc}\"}\n\nprint(json.dumps({\n    \"executable\": sys.executable,\n    \"python\": platform.python_version(),\n    \"packages\": packages,\n    \"cuda\": cuda,\n}))"
+        ],
+        "returncode": 0,
+        "stdout": "{\"executable\": \"/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/python\", \"python\": \"3.13.13\", \"packages\": {\"torch\": \"2.11.0+cu129\", \"vllm\": \"0.25.1+cu129\", \"transformers\": \"5.13.1\", \"trl\": null, \"safetensors\": \"0.8.0\", \"flash_attn\": null}, \"cuda\": {\"is_available\": true, \"torch_cuda\": \"12.9\", \"device_count\": 2, \"nccl\": \"2.28.9\"}}",
+        "stderr": "",
+        "status": "ok"
+      },
+      "environment": {
+        "executable": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/python",
+        "python": "3.13.13",
+        "packages": {
+          "torch": "2.11.0+cu129",
+          "vllm": "0.25.1+cu129",
+          "transformers": "5.13.1",
+          "trl": null,
+          "safetensors": "0.8.0",
+          "flash_attn": null
+        },
+        "cuda": {
+          "is_available": true,
+          "torch_cuda": "12.9",
+          "device_count": 2,
+          "nccl": "2.28.9"
+        }
+      }
+    }
+  ]
+}

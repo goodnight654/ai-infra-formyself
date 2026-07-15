@@ -1,0 +1,79 @@
+# KVForge
+
+KVForge 是一个面向单机双 RTX PRO 6000 的 LLM Post-Training Infra 项目。它以
+PyTorch FSDP2 和 vLLM 为基础，逐步统一 SFT、GRPO、离线推理、在线 Serving、
+GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
+
+本目录是 `RL_VLLM.md` 的独立开发区。旧项目的训练、推理、Triton 与 Kubernetes
+成果留在仓库根目录，KVForge 的代码、实验、报告和教程全部收敛在本目录内。
+
+## 当前状态
+
+- 分支：`codex/kvforge-rl-vllm`
+- 已完成里程碑：M0 硬件与环境基线
+- 当前里程碑：M1 统一推理与压测框架
+- 完整进度与证据：[PROJECT_STATUS.md](PROJECT_STATUS.md)
+- 零基础教程入口：[tutorials/README.md](tutorials/README.md)
+
+## 五分钟起步
+
+```bash
+cd /home/wenlong/llmads/infra-formyself/kvforge
+python -m pip install -e .
+
+kvforge hardware profile \
+  --output-dir artifacts \
+  --extra-python ../.venv-vllm/bin/python
+
+kvforge model inspect \
+  --model-path ../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/REPLACE_ME \
+  --output artifacts/model_manifest.json
+
+PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
+  python -m pytest -q
+```
+
+双卡 NCCL Collective 基线：
+
+```bash
+NCCL_P2P_DISABLE=1 python -m torch.distributed.run \
+  --standalone --nproc-per-node=2 \
+  -m kvforge.hardware.nccl_bench \
+  --output artifacts/nccl_bandwidth.json \
+  --collectives all_reduce all_gather broadcast
+```
+
+这里显式设置 `NCCL_P2P_DISABLE=1`，因为当前主机此前已经复现默认
+P2P/CUMEM 路径在第一次 collective 超时。失败事实与可用回退都必须保留，不能只
+展示成功结果。
+
+M0 已同时运行固定 commit 的 NVIDIA `nccl-tests`：
+
+```bash
+bash scripts/build_nccl_tests.sh
+python scripts/run_official_nccl_tests.py
+```
+
+阶段报告见 [reports/m0_hardware_environment_report.md](reports/m0_hardware_environment_report.md)。
+
+## 目录约定
+
+```text
+kvforge/
+├── configs/       # 模型、Serving、训练、RL 和 benchmark 配置
+├── kvforge/       # Python 包
+├── tests/         # unit/correctness/distributed/performance 分层测试
+├── artifacts/     # 环境、硬件、模型注册与运行状态
+├── benchmarks/    # 请求级原始数据和聚合后的实验数据
+├── reports/       # M0-M5 的结论、限制和复现入口
+├── figures/       # 由原始结果生成的图
+├── dashboards/    # Grafana 等观测配置
+└── tutorials/     # 面向零基础读者的完整教程
+```
+
+## 证据规则
+
+1. 代码可运行不等于实验已完成；只有保存了命令、版本、原始数据和结果才算实测。
+2. 模拟器或单元测试只能证明逻辑正确性，不能替代双卡/vLLM/FSDP2 性能证据。
+3. 报告里的数值必须能追溯到 `artifacts/` 或 `benchmarks/`。
+4. 没有完成的 M0-M5 项保持明确待办，不预填“理想结果”。

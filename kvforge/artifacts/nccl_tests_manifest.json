@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T11:31:52.748669+00:00",
+  "source_url": "https://github.com/NVIDIA/nccl-tests",
+  "source_commit": "a0b82b2260cf5152b9f8c061bbf7eaf0ba096432",
+  "cuda_home": "/usr/local/cuda",
+  "nccl_package_root": "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/nvidia/nccl",
+  "run_environment": {
+    "CUDA_VISIBLE_DEVICES": "0,1",
+    "NCCL_P2P_DISABLE": "1",
+    "NCCL_DEBUG": "WARN"
+  },
+  "results": [
+    {
+      "binary": "all_reduce_perf",
+      "path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/nccl_tests_all_reduce.json",
+      "average_bus_bandwidth": {
+        "bandwidth": 14.442737,
+        "okay": "unchecked"
+      },
+      "out_of_bounds": {
+        "count": 0,
+        "okay": "true"
+      },
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "binary": "all_gather_perf",
+      "path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/nccl_tests_all_gather.json",
+      "average_bus_bandwidth": {
+        "bandwidth": 12.152996,
+        "okay": "unchecked"
+      },
+      "out_of_bounds": {
+        "count": 0,
+        "okay": "true"
+      },
+      "errors": [
+        ""
+      ]
+    },
+    {
+      "binary": "broadcast_perf",
+      "path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/nccl_tests_broadcast.json",
+      "average_bus_bandwidth": {
+        "bandwidth": 24.336797,
+        "okay": "unchecked"
+      },
+      "out_of_bounds": {
+        "count": 0,
+        "okay": "true"
+      },
+      "errors": [
+        ""
+      ]
+    }
+  ]
+}

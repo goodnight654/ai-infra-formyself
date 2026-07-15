@@ -1,5 +1,10 @@
 # 项目方案：KVForge
 
+> 实施分支：`codex/kvforge-rl-vllm`。代码、实验、报告和零基础教程统一位于
+> [`kvforge/`](kvforge/)，逐项验收状态见
+> [`kvforge/PROJECT_STATUS.md`](kvforge/PROJECT_STATUS.md)。本文件继续作为项目范围与
+> M0–M5 设计依据。
+
 **KVForge: 面向双 RTX PRO 6000 的 LLM 训练、推理与在线强化学习统一运行时**
 
 一句话描述：

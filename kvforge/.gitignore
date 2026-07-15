@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Third-party sources and compiled binaries are reproduced from the recorded
+# upstream commit; only KVForge scripts and result artifacts belong in Git.
+third_party/
+

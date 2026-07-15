@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T11:32:23.460717+00:00",
+  "host": "pisces4",
+  "backend": "nccl",
+  "torch_version": "2.11.0+cu130",
+  "torch_cuda": "13.0",
+  "nccl_version": "2.28.9",
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": null,
+    "NCCL_P2P_DISABLE": "1",
+    "NCCL_DEBUG": null
+  },
+  "devices": [
+    {
+      "rank": 0,
+      "local_rank": 0,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "capability": [
+        12,
+        0
+      ],
+      "total_memory_bytes": 101971722240
+    },
+    {
+      "rank": 1,
+      "local_rank": 1,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "capability": [
+        12,
+        0
+      ],
+      "total_memory_bytes": 101971722240
+    }
+  ],
+  "peak_memory_bytes_by_rank": [
+    201328128,
+    201328128
+  ],
+  "results": [
+    {
+      "collective": "all_reduce",
+      "numel_per_rank": 262144,
+      "payload_bytes_per_rank": 1048576,
+      "algorithmic_payload_bytes": 1048576,
+      "dtype": "float32",
+      "world_size": 2,
+      "avg_ms_slowest_rank": 0.0868064022064209,
+      "algorithmic_bandwidth_gbps": 12.07947770380511,
+      "bus_bandwidth_gbps": 12.07947770380511,
+      "warmup": 10,
+      "repeat": 50,
+      "status": "ok"
+    },
+    {
+      "collective": "all_reduce",
+      "numel_per_rank": 1048576,
+      "payload_bytes_per_rank": 4194304,
+      "algorithmic_payload_bytes": 4194304,
+      "dtype": "float32",
+      "world_size": 2,
+      "avg_ms_slowest_rank": 0.288158073425293,
+      "algorithmic_bandwidth_gbps": 14.555566499119461,
+      "bus_bandwidth_gbps": 14.555566499119461,
+      "warmup": 10,
+      "repeat": 50,
+      "status": "ok"
+    },
+    {
+      "collective": "all_reduce",
+      "numel_per_rank": 4194304,
+      "payload_bytes_per_rank": 16777216,
+      "algorithmic_payload_bytes": 16777216,
+      "dtype": "float32",
+      "world_size": 2,
+      "avg_ms_slowest_rank": 1.101942367553711,
+      "algorithmic_bandwidth_gbps": 15.225130182847101,
+      "bus_bandwidth_gbps": 15.225130182847101,
+      "warmup": 10,
+      "repeat": 50,
+      "status": "ok"
+    },
+    {
+      "collective": "all_reduce",
+      "numel_per_rank": 16777216,
+      "payload_bytes_per_rank": 67108864,
+      "algorithmic_payload_bytes": 67108864,
+      "dtype": "float32",
+      "world_size": 2,
+      "avg_ms_slowest_rank": 4.314707946777344,
+      "algorithmic_bandwidth_gbps": 15.553512503696483,
+      "bus_bandwidth_gbps": 15.553512503696483,
+      "warmup": 10,
+      "repeat": 50,
+      "status": "ok"
+    },
+    {
+      "collective": "all_gather",
+      "numel_per_rank": 262144,
+      "payload_bytes_per_rank": 1048576,
+      "algorithmic_payload_bytes": 2097152,
+      "dtype": "float32",
+      "world_size": 2,
+      "avg_ms_slowest_rank": 0.09156991958618164,
+      "algorithmic_bandwidth_gbps": 22.90219331279691,
+      "bus_bandwidth_gbps": 11.451096656398455,
+      "warmup": 10,
+      "repeat": 50,
+      "status": "ok"
+    },
+    {
+      "collective": "all_gather",
+      "numel_per_rank": 1048576,
+      "payload_bytes_per_rank": 4194304,
+      "algorithmic_payload_bytes": 8388608,
+      "dtype": "float32",
+      "world_size": 2,
+      "avg_ms_slowest_rank": 0.32806785583496095,
+      "algorithmic_bandwidth_gbps": 25.56973458631072,
+      "bus_bandwidth_gbps": 12.78486729315536,
+      "warmup": 10,
+      "repeat": 50,
+      "status": "ok"
+    },
+    {
+      "collective": "all_gather",
+      "numel_per_rank": 4194304,
+      "payload_bytes_per_rank": 16777216,
+      "algorithmic_payload_bytes": 33554432,
+      "dtype": "float32",
+      "world_size": 2,
+      "avg_ms_slowest_rank": 1.28181884765625,
+      "algorithmic_bandwidth_gbps": 26.17720285620142,
+      "bus_bandwidth_gbps": 13.08860142810071,
+      "warmup": 10,
+      "repeat": 50,
+      "status": "ok"
+    },
+    {
+      "collective": "all_gather",
+      "numel_per_rank": 16777216,
+      "payload_bytes_per_rank": 67108864,
+      "algorithmic_payload_bytes": 134217728,
+      "dtype": "float32",
+      "world_size": 2,
+      "avg_ms_slowest_rank": 5.104551086425781,
+      "algorithmic_bandwidth_gbps": 26.29373782876166,
+      "bus_bandwidth_gbps": 13.14686891438083,
+      "warmup": 10,
+      "repeat": 50,
+      "status": "ok"
+    },
+    {
+      "collective": "broadcast",
+      "numel_per_rank": 262144,
+      "payload_bytes_per_rank": 1048576,
+      "algorithmic_payload_bytes": 1048576,
+      "dtype": "float32",
+      "world_size": 2,
+      "avg_ms_slowest_rank": 0.05153024196624756,
+      "algorithmic_bandwidth_gbps": 20.348749782444646,
+      "bus_bandwidth_gbps": 20.348749782444646,
+      "warmup": 10,
+      "repeat": 50,
+      "status": "ok"
+    },
+    {
+      "collective": "broadcast",
+      "numel_per_rank": 1048576,
+      "payload_bytes_per_rank": 4194304,
+      "algorithmic_payload_bytes": 4194304,
+      "dtype": "float32",
+      "world_size": 2,
+      "avg_ms_slowest_rank": 0.17047359466552733,
+      "algorithmic_bandwidth_gbps": 24.603833856083753,
+      "bus_bandwidth_gbps": 24.603833856083753,
+      "warmup": 10,
+      "repeat": 50,
+      "status": "ok"
+    },
+    {
+      "collective": "broadcast",
+      "numel_per_rank": 4194304,
+      "payload_bytes_per_rank": 16777216,
+      "algorithmic_payload_bytes": 16777216,
+      "dtype": "float32",
+      "world_size": 2,
+      "avg_ms_slowest_rank": 0.6500415802001953,
+      "algorithmic_bandwidth_gbps": 25.80945051981608,
+      "bus_bandwidth_gbps": 25.80945051981608,
+      "warmup": 10,
+      "repeat": 50,
+      "status": "ok"
+    },
+    {
+      "collective": "broadcast",
+      "numel_per_rank": 16777216,
+      "payload_bytes_per_rank": 67108864,
+      "algorithmic_payload_bytes": 67108864,
+      "dtype": "float32",
+      "world_size": 2,
+      "avg_ms_slowest_rank": 2.5362733459472655,
+      "algorithmic_bandwidth_gbps": 26.459633819530485,
+      "bus_bandwidth_gbps": 26.459633819530485,
+      "warmup": 10,
+      "repeat": 50,
+      "status": "ok"
+    }
+  ]
+}

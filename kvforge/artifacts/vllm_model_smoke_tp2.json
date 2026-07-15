@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T11:38:11.106089+00:00",
+  "host": "pisces4",
+  "python": "3.13.13",
+  "torch": "2.11.0+cu129",
+  "torch_cuda": "12.9",
+  "vllm": "0.25.1",
+  "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+  "tensor_parallel_size": 2,
+  "max_model_len": 512,
+  "gpu_memory_utilization": 0.25,
+  "disable_custom_all_reduce": true,
+  "nccl_p2p_disable": "1",
+  "load_seconds": 7.0553268431685865,
+  "generation_seconds": 0.20405872771516442,
+  "prompt": "Explain in one sentence why KV cache helps decoding.",
+  "max_tokens": 16,
+  "generated_text": " KV (Key-Value) cache helps decoding by providing fast access to data based",
+  "status": "ok"
+}
