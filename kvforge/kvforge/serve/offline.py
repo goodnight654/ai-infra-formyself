@@ -31,6 +31,11 @@ def run_offline_inference(
     from vllm import LLM, SamplingParams
 
     started = time.perf_counter()
+    optimization_kwargs = (
+        {"optimization_level": serve.optimization_level}
+        if serve.optimization_level is not None
+        else {}
+    )
     engine = LLM(
         model=str(config.model.path),
         tensor_parallel_size=serve.tensor_parallel_size,
@@ -44,6 +49,7 @@ def run_offline_inference(
             serve.parallel_mode == "tp" and serve.disable_custom_all_reduce
         ),
         trust_remote_code=config.model.trust_remote_code,
+        **optimization_kwargs,
     )
     load_seconds = time.perf_counter() - started
     generation_started = time.perf_counter()
@@ -67,4 +73,3 @@ def run_offline_inference(
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return payload
-

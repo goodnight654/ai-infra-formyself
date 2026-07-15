@@ -28,3 +28,19 @@ def test_calibrated_fp8_config_enables_dynamic_scale_flag() -> None:
     spec = build_engine_spec(config)
     assert config.serve.kv_cache_dtype == "fp8"
     assert "--calculate-kv-scales" in spec.command
+
+
+def test_explicit_optimization_level_is_forwarded_to_vllm(tmp_path: Path) -> None:
+    path = _write_config(tmp_path, "single")
+    path.write_text(
+        path.read_text(encoding="utf-8") + "  optimization_level: 3\n",
+        encoding="utf-8",
+    )
+    spec = build_engine_spec(load_runtime_config(path))
+    index = spec.command.index("--optimization-level")
+    assert spec.command[index + 1] == "3"
+
+
+def test_omitted_optimization_level_preserves_vllm_default(tmp_path: Path) -> None:
+    spec = build_engine_spec(load_runtime_config(_write_config(tmp_path, "single")))
+    assert "--optimization-level" not in spec.command

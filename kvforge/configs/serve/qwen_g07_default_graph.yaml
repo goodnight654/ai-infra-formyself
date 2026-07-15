@@ -1,0 +1,40 @@
+name: qwen-g07-default-graph
+
+model:
+  path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  tokenizer_path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  served_name: kvforge-qwen-g07
+  dtype: bfloat16
+  max_model_len: 512
+
+serve:
+  parallel_mode: single
+  host: 127.0.0.1
+  port: 8271
+  cuda_devices: [0]
+  gpu_memory_utilization: 0.12
+  enable_prefix_caching: false
+  enable_chunked_prefill: true
+  enforce_eager: false
+  disable_custom_all_reduce: true
+  nccl_p2p_disable: true
+  max_num_seqs: 32
+  max_num_batched_tokens: 2048
+  kv_cache_dtype: auto
+  enable_kv_cache_metrics: false
+  vllm_bin: ../../../.venv-vllm/bin/vllm
+  log_dir: ../../benchmarks/raw/g07/server_logs
+
+benchmark:
+  input_len: 128
+  output_len: 64
+  concurrency: 8
+  requests: 16
+  warmup_requests: 4
+  prompt_token_id: 100
+  unique_prompts: true
+  request_timeout_sec: 300
+  monitor_interval_sec: 0.1
+  slo_ttft_ms: 100
+  slo_itl_ms: 10
+  slo_e2e_ms: 5000

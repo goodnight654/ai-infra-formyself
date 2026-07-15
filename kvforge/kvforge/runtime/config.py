@@ -40,6 +40,7 @@ class ServeConfig:
     enable_prefix_caching: bool = True
     enable_chunked_prefill: bool = True
     enforce_eager: bool = True
+    optimization_level: int | None = None
     disable_custom_all_reduce: bool = True
     nccl_p2p_disable: bool = True
     max_num_seqs: int = 128
@@ -188,6 +189,11 @@ def validate_runtime_config(config: RuntimeConfig) -> None:
         raise ValueError("gpu_memory_utilization must be between 0 and 1")
     if config.model.max_model_len <= 0:
         raise ValueError("max_model_len must be positive")
+    if (
+        config.serve.optimization_level is not None
+        and config.serve.optimization_level not in {0, 1, 2, 3}
+    ):
+        raise ValueError("optimization_level must be 0, 1, 2, 3, or omitted")
     if config.serve.block_size is not None and config.serve.block_size not in {8, 16, 32, 64, 128}:
         raise ValueError("block_size must be one of 8, 16, 32, 64, or 128")
     if config.serve.auto_objective not in {"throughput", "latency", "capacity"}:
