@@ -203,3 +203,24 @@ curl --noproxy '*' -X POST http://127.0.0.1:8200/kvforge/cache/reset
 ```
 
 预期两个后端均返回 200。正式证据保存在 `artifacts/m2_policy_isolation.json`。
+
+## T9：LoRA checkpoint 恢复时报告大量 frozen key 缺失
+
+### 症状
+
+DCP 成功保存，但 resume 在 `set_state_dict()` 报 Qwen base weights 全部 missing。
+
+### 原因
+
+Adapter-only checkpoint 有意不保存 frozen base；PyTorch `StateDictOptions` 默认
+`strict=True` 仍要求完整 model state。此外，tied `lm_head/embed_tokens` 曾被
+`ignore_frozen_params` 路径保留，使 checkpoint 异常增大到约 279 MiB。
+
+### 修复
+
+KVForge 使用 `ignore_frozen_params=True, strict=False`，再按 `requires_grad` 参数名显式过滤
+model state。修复后单卡 LoRA checkpoint 为 6.9 MiB，Single 和 FSDP2 恢复 hash 均匹配。
+冻结基座始终从同一个 `model_path` 载入。
+
+证据：`artifacts/m3_checkpoint_strict_failure.json` 和
+`benchmarks/processed/m3_training_summary.json`。

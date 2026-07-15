@@ -13,7 +13,7 @@ LLM Infra、分布式训练、vLLM 或强化学习经验，但需要愿意运行
 | 2 | [02_model_registry_and_kv_math.md](02_model_registry_and_kv_math.md) | 读取模型结构并手算/验证 KV Cache |
 | 3 | [03_vllm_serving_and_benchmark.md](03_vllm_serving_and_benchmark.md) | 启动 Single/TP/DP 服务并读懂 TTFT/ITL |
 | 4 | [04_kv_control_plane.md](04_kv_control_plane.md) | 理解、运行并验证 Prefix Router、Policy Version 与 Cache Salt |
-| 5 | `05_sft_and_fsdp2.md` | 待 M3：完成 SFT、FSDP2、LoRA 与断点恢复 |
+| 5 | [05_sft_and_fsdp2.md](05_sft_and_fsdp2.md) | 从数据与 Loss Mask 到 LoRA、FSDP2、Profiler 和断点恢复 |
 | 6 | `06_grpo_from_first_principles.md` | 待 M4：从公式到代码实现 GRPO |
 | 7 | `07_weight_sync_and_policy_cache.md` | 待 M4：验证权重同步与 KV 版本隔离 |
 | 8 | `08_ablation_and_reporting.md` | 待 M5：设计可复现实验、画图并写诚实结论 |

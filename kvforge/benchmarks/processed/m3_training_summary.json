@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T12:45:34.134075+00:00",
+  "git_commit": "5f3ff192570fa33d3d1db60a7839fcb52cbb6579",
+  "experiment": "M3 Single vs FSDP2 replicated-batch numerical correctness and resume",
+  "data_semantics": "Both FSDP ranks intentionally receive the same batch so this is a numerical correctness experiment; unique token throughput does not claim data-parallel scaling.",
+  "first_stop": 2,
+  "final_stop": 4,
+  "commands": [
+    {
+      "mode": "single",
+      "phase": "initial",
+      "command": [
+        "/opt/conda/bin/python",
+        "-m",
+        "kvforge.cli.main",
+        "train",
+        "--config",
+        "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_sft_single.yaml",
+        "--max-steps",
+        "2"
+      ],
+      "log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m3/single-initial.log"
+    },
+    {
+      "mode": "single",
+      "phase": "resume",
+      "command": [
+        "/opt/conda/bin/python",
+        "-m",
+        "kvforge.cli.main",
+        "train",
+        "--config",
+        "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_sft_single.yaml",
+        "--resume-from",
+        "/home/wenlong/llmads/infra-formyself/kvforge/outputs/m3/qwen-sft-single/step-000002",
+        "--max-steps",
+        "4"
+      ],
+      "log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m3/single-resume.log"
+    },
+    {
+      "mode": "fsdp2",
+      "phase": "initial",
+      "command": [
+        "/opt/conda/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node=2",
+        "-m",
+        "kvforge.cli.main",
+        "train",
+        "--config",
+        "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_sft_fsdp2.yaml",
+        "--max-steps",
+        "2"
+      ],
+      "log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m3/fsdp2-initial.log"
+    },
+    {
+      "mode": "fsdp2",
+      "phase": "resume",
+      "command": [
+        "/opt/conda/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node=2",
+        "-m",
+        "kvforge.cli.main",
+        "train",
+        "--config",
+        "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_sft_fsdp2.yaml",
+        "--resume-from",
+        "/home/wenlong/llmads/infra-formyself/kvforge/outputs/m3/qwen-sft-fsdp2/step-000002",
+        "--max-steps",
+        "4"
+      ],
+      "log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m3/fsdp2-resume.log"
+    }
+  ],
+  "modes": {
+    "single": {
+      "mode": "single",
+      "losses": [
+        1.707087516784668,
+        1.351999044418335,
+        1.3353289365768433,
+        1.3565764427185059
+      ],
+      "step_records": [
+        {
+          "step": 1,
+          "loss": 1.707087516784668,
+          "forward_s": 0.03398125525563955,
+          "backward_s": 0.045570266898721457,
+          "optimizer_s": 0.04467354342341423,
+          "step_time_s": 0.12422506557777524,
+          "compute_tokens": 58,
+          "unique_tokens": 58,
+          "compute_tokens_per_s": 466.8945009627479,
+          "unique_tokens_per_s": 466.8945009627479
+        },
+        {
+          "step": 2,
+          "loss": 1.351999044418335,
+          "forward_s": 0.02697100816294551,
+          "backward_s": 0.04047557571902871,
+          "optimizer_s": 0.0014911899343132973,
+          "step_time_s": 0.06893777381628752,
+          "compute_tokens": 64,
+          "unique_tokens": 64,
+          "compute_tokens_per_s": 928.3734657657178,
+          "unique_tokens_per_s": 928.3734657657178
+        },
+        {
+          "step": 3,
+          "loss": 1.3353289365768433,
+          "forward_s": 0.0345879509113729,
+          "backward_s": 0.04541966412216425,
+          "optimizer_s": 0.03546684700995684,
+          "step_time_s": 0.11547446204349399,
+          "compute_tokens": 63,
+          "unique_tokens": 63,
+          "compute_tokens_per_s": 545.5751764080162,
+          "unique_tokens_per_s": 545.5751764080162
+        },
+        {
+          "step": 4,
+          "loss": 1.3565764427185059,
+          "forward_s": 0.025859711691737175,
+          "backward_s": 0.040574849117547274,
+          "optimizer_s": 0.0015330463647842407,
+          "step_time_s": 0.06796760717406869,
+          "compute_tokens": 58,
+          "unique_tokens": 58,
+          "compute_tokens_per_s": 853.3476815133257,
+          "unique_tokens_per_s": 853.3476815133257
+        }
+      ],
+      "initial_loss": 1.707087516784668,
+      "final_hash": "c02549fce3ad318079a9c429aec0dab738fb2ef88f4aa38fa84913cd5cdef5b2",
+      "resume_hash_match": true,
+      "resume_load_time_s": 0.1033861287869513,
+      "checkpoint_save_time_s": 0.08102647727355361,
+      "checkpoint_bytes": 7221018,
+      "mean_unique_tokens_per_s": 698.547706162452,
+      "mean_compute_tokens_per_s": 698.547706162452,
+      "peak_allocated_bytes": 1206623232,
+      "peak_reserved_bytes": 1382023168,
+      "activation_checkpointing": false,
+      "fsdp2": {
+        "enabled": false,
+        "sharded_layers": 0
+      },
+      "lora": {
+        "replaced_modules": [
+          "model.layers.0.self_attn.q_proj",
+          "model.layers.0.self_attn.v_proj",
+          "model.layers.1.self_attn.q_proj",
+          "model.layers.1.self_attn.v_proj",
+          "model.layers.2.self_attn.q_proj",
+          "model.layers.2.self_attn.v_proj",
+          "model.layers.3.self_attn.q_proj",
+          "model.layers.3.self_attn.v_proj",
+          "model.layers.4.self_attn.q_proj",
+          "model.layers.4.self_attn.v_proj",
+          "model.layers.5.self_attn.q_proj",
+          "model.layers.5.self_attn.v_proj",
+          "model.layers.6.self_attn.q_proj",
+          "model.layers.6.self_attn.v_proj",
+          "model.layers.7.self_attn.q_proj",
+          "model.layers.7.self_attn.v_proj",
+          "model.layers.8.self_attn.q_proj",
+          "model.layers.8.self_attn.v_proj",
+          "model.layers.9.self_attn.q_proj",
+          "model.layers.9.self_attn.v_proj",
+          "model.layers.10.self_attn.q_proj",
+          "model.layers.10.self_attn.v_proj",
+          "model.layers.11.self_attn.q_proj",
+          "model.layers.11.self_attn.v_proj",
+          "model.layers.12.self_attn.q_proj",
+          "model.layers.12.self_attn.v_proj",
+          "model.layers.13.self_attn.q_proj",
+          "model.layers.13.self_attn.v_proj",
+          "model.layers.14.self_attn.q_proj",
+          "model.layers.14.self_attn.v_proj",
+          "model.layers.15.self_attn.q_proj",
+          "model.layers.15.self_attn.v_proj",
+          "model.layers.16.self_attn.q_proj",
+          "model.layers.16.self_attn.v_proj",
+          "model.layers.17.self_attn.q_proj",
+          "model.layers.17.self_attn.v_proj",
+          "model.layers.18.self_attn.q_proj",
+          "model.layers.18.self_attn.v_proj",
+          "model.layers.19.self_attn.q_proj",
+          "model.layers.19.self_attn.v_proj",
+          "model.layers.20.self_attn.q_proj",
+          "model.layers.20.self_attn.v_proj",
+          "model.layers.21.self_attn.q_proj",
+          "model.layers.21.self_attn.v_proj",
+          "model.layers.22.self_attn.q_proj",
+          "model.layers.22.self_attn.v_proj",
+          "model.layers.23.self_attn.q_proj",
+          "model.layers.23.self_attn.v_proj"
+        ],
+        "total_parameters": 494573440,
+        "trainable_parameters": 540672,
+        "trainable_fraction": 0.0010932087254827108
+      },
+      "invocation_artifacts": [
+        "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/m3/qwen-sft-single-start000000-end000002.json",
+        "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/m3/qwen-sft-single-start000002-end000004.json"
+      ],
+      "profiler_communication_us_by_rank": [
+        0.0
+      ]
+    },
+    "fsdp2": {
+      "mode": "fsdp2",
+      "losses": [
+        1.707087516784668,
+        1.351999044418335,
+        1.3353289365768433,
+        1.3565764427185059
+      ],
+      "step_records": [
+        {
+          "step": 1,
+          "loss": 1.707087516784668,
+          "forward_s": 0.06125387758947909,
+          "backward_s": 0.11190698225982487,
+          "optimizer_s": 0.11607684730552137,
+          "step_time_s": 0.28923770715482533,
+          "compute_tokens": 116,
+          "unique_tokens": 58,
+          "compute_tokens_per_s": 401.05420949802595,
+          "unique_tokens_per_s": 200.52710474901298
+        },
+        {
+          "step": 2,
+          "loss": 1.351999044418335,
+          "forward_s": 0.0604155994951725,
+          "backward_s": 0.12075912160798907,
+          "optimizer_s": 0.004087626934051514,
+          "step_time_s": 0.1852623480372131,
+          "compute_tokens": 128,
+          "unique_tokens": 64,
+          "compute_tokens_per_s": 690.9121111554142,
+          "unique_tokens_per_s": 345.4560555777071
+        },
+        {
+          "step": 3,
+          "loss": 1.3353289365768433,
+          "forward_s": 0.06116333813406527,
+          "backward_s": 0.11924107396043837,
+          "optimizer_s": 0.07089839433319867,
+          "step_time_s": 0.2513028064277023,
+          "compute_tokens": 126,
+          "unique_tokens": 63,
+          "compute_tokens_per_s": 501.3871583493403,
+          "unique_tokens_per_s": 250.69357917467016
+        },
+        {
+          "step": 4,
+          "loss": 1.3565764427185059,
+          "forward_s": 0.060091228457167745,
+          "backward_s": 0.10469014151021838,
+          "optimizer_s": 0.00338417268358171,
+          "step_time_s": 0.16816554265096784,
+          "compute_tokens": 116,
+          "unique_tokens": 58,
+          "compute_tokens_per_s": 689.7964836991675,
+          "unique_tokens_per_s": 344.89824184958377
+        }
+      ],
+      "initial_loss": 1.707087516784668,
+      "final_hash": "c02549fce3ad318079a9c429aec0dab738fb2ef88f4aa38fa84913cd5cdef5b2",
+      "resume_hash_match": true,
+      "resume_load_time_s": 0.17639317316934466,
+      "checkpoint_save_time_s": 0.11169411893934011,
+      "checkpoint_bytes": 7766131,
+      "mean_unique_tokens_per_s": 285.3937453377435,
+      "mean_compute_tokens_per_s": 570.787490675487,
+      "peak_allocated_bytes": 1122382336,
+      "peak_reserved_bytes": 1778384896,
+      "activation_checkpointing": true,
+      "fsdp2": {
+        "enabled": true,
+        "api": "torch.distributed.fsdp.fully_shard (FSDP2)",
+        "world_size": 2,
+        "sharded_layers": 24,
+        "param_dtype": "bfloat16",
+        "reduce_dtype": "float32"
+      },
+      "lora": {
+        "replaced_modules": [
+          "model.layers.0.self_attn.q_proj",
+          "model.layers.0.self_attn.v_proj",
+          "model.layers.1.self_attn.q_proj",
+          "model.layers.1.self_attn.v_proj",
+          "model.layers.2.self_attn.q_proj",
+          "model.layers.2.self_attn.v_proj",
+          "model.layers.3.self_attn.q_proj",
+          "model.layers.3.self_attn.v_proj",
+          "model.layers.4.self_attn.q_proj",
+          "model.layers.4.self_attn.v_proj",
+          "model.layers.5.self_attn.q_proj",
+          "model.layers.5.self_attn.v_proj",
+          "model.layers.6.self_attn.q_proj",
+          "model.layers.6.self_attn.v_proj",
+          "model.layers.7.self_attn.q_proj",
+          "model.layers.7.self_attn.v_proj",
+          "model.layers.8.self_attn.q_proj",
+          "model.layers.8.self_attn.v_proj",
+          "model.layers.9.self_attn.q_proj",
+          "model.layers.9.self_attn.v_proj",
+          "model.layers.10.self_attn.q_proj",
+          "model.layers.10.self_attn.v_proj",
+          "model.layers.11.self_attn.q_proj",
+          "model.layers.11.self_attn.v_proj",
+          "model.layers.12.self_attn.q_proj",
+          "model.layers.12.self_attn.v_proj",
+          "model.layers.13.self_attn.q_proj",
+          "model.layers.13.self_attn.v_proj",
+          "model.layers.14.self_attn.q_proj",
+          "model.layers.14.self_attn.v_proj",
+          "model.layers.15.self_attn.q_proj",
+          "model.layers.15.self_attn.v_proj",
+          "model.layers.16.self_attn.q_proj",
+          "model.layers.16.self_attn.v_proj",
+          "model.layers.17.self_attn.q_proj",
+          "model.layers.17.self_attn.v_proj",
+          "model.layers.18.self_attn.q_proj",
+          "model.layers.18.self_attn.v_proj",
+          "model.layers.19.self_attn.q_proj",
+          "model.layers.19.self_attn.v_proj",
+          "model.layers.20.self_attn.q_proj",
+          "model.layers.20.self_attn.v_proj",
+          "model.layers.21.self_attn.q_proj",
+          "model.layers.21.self_attn.v_proj",
+          "model.layers.22.self_attn.q_proj",
+          "model.layers.22.self_attn.v_proj",
+          "model.layers.23.self_attn.q_proj",
+          "model.layers.23.self_attn.v_proj"
+        ],
+        "total_parameters": 494573440,
+        "trainable_parameters": 540672,
+        "trainable_fraction": 0.0010932087254827108
+      },
+      "invocation_artifacts": [
+        "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/m3/qwen-sft-fsdp2-start000000-end000002.json",
+        "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/m3/qwen-sft-fsdp2-start000002-end000004.json"
+      ],
+      "profiler_communication_us_by_rank": [
+        187885.50300000003,
+        265899.0769999999
+      ]
+    }
+  },
+  "loss_consistency": {
+    "absolute_delta_by_step": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_absolute_delta": 0.0,
+    "tolerance": 1e-05,
+    "pass": true
+  },
+  "final_parameter_hash_match": true,
+  "resume_pass": true
+}

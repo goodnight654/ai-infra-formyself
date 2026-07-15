@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-07-15T12:36:35Z",
+  "stage": "M3 Single-GPU adapter-only checkpoint resume smoke",
+  "status": "resolved",
+  "error": "RuntimeError: Missing key(s) in state_dict for frozen Qwen base weights",
+  "root_cause": "StateDictOptions ignored frozen parameters during save, but strict=True still required every frozen model key during load",
+  "resolution": "Use StateDictOptions(ignore_frozen_params=True, strict=False) and explicitly filter model state against requires_grad parameters to exclude a retained tied lm_head weight",
+  "verification": {
+    "single_resume_hash_match": true,
+    "fsdp2_resume_hash_match": true,
+    "frozen_base_source": "original local model_path"
+  }
+}

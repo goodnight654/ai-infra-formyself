@@ -10,8 +10,8 @@ GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
 ## 当前状态
 
 - 分支：`codex/kvforge-rl-vllm`
-- 已完成里程碑：M0 硬件基线、M1 统一推理、M2 KV Control Plane
-- 当前里程碑：M3 SFT/FSDP2 训练框架
+- 已完成里程碑：M0 硬件基线、M1 统一推理、M2 KV Control Plane、M3 SFT/FSDP2
+- 当前里程碑：M4 GRPO 与权重同步
 - 完整进度与证据：[PROJECT_STATUS.md](PROJECT_STATUS.md)
 - 零基础教程入口：[tutorials/README.md](tutorials/README.md)
 
@@ -75,6 +75,15 @@ python scripts/render_m2_report.py
 ```
 
 报告见 [reports/m2_kv_control_plane_report.md](reports/m2_kv_control_plane_report.md)。
+
+M3 单卡/FSDP2 SFT 与 resume 一键验收：
+
+```bash
+python scripts/run_m3_training_matrix.py
+python scripts/render_m3_report.py
+```
+
+报告见 [reports/m3_training_framework_report.md](reports/m3_training_framework_report.md)。
 
 ## 目录约定
 
