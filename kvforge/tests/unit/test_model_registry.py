@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from kvforge.models.registry import (
+    attach_capability_probe,
     detect_quantization_method,
     inspect_model,
     kv_bytes_per_token,
@@ -91,3 +92,25 @@ def test_quantization_method_aliases_are_normalized(raw: str, expected: str) -> 
 
 def test_quantization_method_is_none_for_native_checkpoint() -> None:
     assert detect_quantization_method({"torch_dtype": "bfloat16"}) is None
+
+
+def test_capability_probe_is_summarized_into_model_manifest(tmp_path: Path) -> None:
+    manifest = {
+        "model_path": "/model",
+        "vllm_load_status": "not_probed",
+        "quantization_capabilities": {},
+    }
+    artifact = tmp_path / "probe.json"
+    probe = {
+        "status": "ok",
+        "vllm_load_status": "load_and_generate_ok",
+        "formats": {"fp8": {"runtime_format_supported": True}},
+        "runtime": {"vllm": "0.25.1"},
+        "load_smoke": {"status": "ok"},
+        "probe_process": {"stdout": "large log must not be copied"},
+    }
+    result = attach_capability_probe(manifest, probe, probe_artifact=artifact)
+    assert result["vllm_load_status"] == "load_and_generate_ok"
+    assert result["quantization_capabilities"]["fp8"]["runtime_format_supported"]
+    assert result["vllm_capability_probe"]["artifact"] == str(artifact.resolve())
+    assert "probe_process" not in result["vllm_capability_probe"]

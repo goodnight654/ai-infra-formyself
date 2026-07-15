@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -68,6 +69,32 @@ def detect_quantization_method(config: dict[str, Any]) -> str | None:
         return None
     normalized = str(raw).strip().lower().replace("-", "_")
     return QUANTIZATION_ALIASES.get(normalized, normalized)
+
+
+def attach_capability_probe(
+    manifest: dict[str, Any],
+    probe: dict[str, Any],
+    *,
+    probe_artifact: Path | None = None,
+) -> dict[str, Any]:
+    """Attach summarized runtime truth without duplicating verbose engine logs."""
+
+    result = deepcopy(manifest)
+    formats = probe.get("formats")
+    if not isinstance(formats, dict):
+        raise ValueError("capability probe is missing formats")
+    result["quantization_capabilities"] = deepcopy(formats)
+    result["vllm_load_status"] = probe.get("vllm_load_status", "unknown")
+    result["vllm_capability_probe"] = {
+        "artifact": str(Path(probe_artifact).resolve()) if probe_artifact else None,
+        "status": probe.get("status"),
+        "runtime": deepcopy(probe.get("runtime")),
+        "hardware": deepcopy(probe.get("hardware")),
+        "architecture": deepcopy(probe.get("architecture")),
+        "load_smoke": deepcopy(probe.get("load_smoke")),
+        "provenance": deepcopy(probe.get("provenance")),
+    }
+    return result
 
 
 def _weight_files(model_path: Path) -> list[dict[str, Any]]:

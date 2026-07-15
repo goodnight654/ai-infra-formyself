@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Sequence
 
 from kvforge.hardware.topology import collect_hardware_profile
-from kvforge.models.registry import inspect_model
+from kvforge.models.registry import attach_capability_probe, inspect_model
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -52,6 +52,11 @@ def _build_parser() -> argparse.ArgumentParser:
         "--available-kv-memory-gib",
         type=float,
         help="If supplied, estimate the total KV token capacity",
+    )
+    inspect.add_argument(
+        "--capability-probe",
+        type=Path,
+        help="Attach a previously generated model probe artifact to the manifest",
     )
     probe = model_commands.add_parser(
         "probe",
@@ -129,6 +134,13 @@ def main(argv: Sequence[str] | None = None) -> int:
             kv_dtype=args.kv_dtype,
             available_kv_memory_gib=args.available_kv_memory_gib,
         )
+        if args.capability_probe:
+            probe = json.loads(args.capability_probe.read_text(encoding="utf-8"))
+            result = attach_capability_probe(
+                result,
+                probe,
+                probe_artifact=args.capability_probe,
+            )
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(
             json.dumps(result, indent=2, ensure_ascii=False) + "\n",
