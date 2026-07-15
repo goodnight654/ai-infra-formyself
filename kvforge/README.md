@@ -22,6 +22,8 @@ GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
   [reports/g03_model_registry_capability_report.md](reports/g03_model_registry_capability_report.md)
 - G04–G06/G21 训练扩展与 TRL 数值对照报告：
   [reports/g04_g06_training_extensions_report.md](reports/g04_g06_training_extensions_report.md)
+- G07 vLLM CUDA Graph/O0/O2/O3 报告：
+  [reports/g07_vllm_optimization_report.md](reports/g07_vllm_optimization_report.md)
 
 ## 五分钟起步
 
@@ -163,6 +165,19 @@ python scripts/run_trl_grpo_reference.py
 BF16 compile 的数值失败独立保留，不能从 FP32 结果外推。完整概念、逐项命令和故障诊断见
 [tutorials/12_training_extensions.md](tutorials/12_training_extensions.md) 与
 [tutorials/13_grpo_trl_reference.md](tutorials/13_grpo_trl_reference.md)。
+
+G07 eager/default CUDA Graph/O0/O2/O3 隔离编译缓存矩阵：
+
+```bash
+env -u LD_LIBRARY_PATH python scripts/run_g07_optimization_matrix.py --rounds 3
+jq -e '.pass == true and .matrix_complete == true' \
+  artifacts/g07_vllm_optimization_matrix.json
+```
+
+正式矩阵包含 15 次独立进程启动、15 个无预热首请求和 240 个稳态请求。每个 graph variant
+使用独立 `VLLM_CACHE_ROOT`，区分空缓存首次编译与缓存后重启。详细原理、artifact 字段和安全
+续跑见
+[tutorials/14_vllm_cuda_graph_and_optimization_levels.md](tutorials/14_vllm_cuda_graph_and_optimization_levels.md)。
 
 ## 目录约定
 

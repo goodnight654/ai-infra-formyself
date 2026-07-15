@@ -424,3 +424,36 @@ ModuleNotFoundError: No module named 'kvforge'
 `kvforge` 前插入项目根目录。失败发生在 TRL reference 执行前，没有生成或污染数值结果；证据
 保存在 `artifacts/g21_direct_script_import_failure.json`。正式结果同时锁定 TRL 版本、源码路径
 和源码 SHA-256，见 `artifacts/g21_trl_grpo_reference.json`。
+
+## T21：default CUDA Graph 先运行，导致 O2/O3 “首轮”命中共享编译缓存
+
+### 症状
+
+default graph 第一轮约 27.1 秒并写入 AOT cache；随后 O2/O3 第一轮只有约 14.6/15.1 秒，engine
+log 显示 `Directly load the compiled graph(s)`。五种模式虽然都请求成功，但启动时间不是公平的
+空缓存对比。
+
+### 原因与修复
+
+三个 graph variant 共用用户全局 `~/.cache/vllm`，而当前 vLLM 0.25.1 的 default 正是 O2，
+O2/O3 配置又相等，所以 cache key 相同。正式 runner 为每个 variant 注入独立
+`VLLM_CACHE_ROOT`；round 1 必须 `built`，round 2/3 必须 `hit`。runner 不删除或污染用户全局
+cache。被拒绝的第一次矩阵见 `artifacts/g07_shared_compile_cache_contamination.json`，三份关键
+engine log 位于 `benchmarks/raw/g07_failures/`。
+
+## T22：隔离 cache runner 在 provenance 阶段报 `raw_root` 未定义
+
+### 症状
+
+修复 T21 后第一次启动正式 runner，在任何 vLLM/GPU 进程出现前报：
+
+```text
+NameError: name 'raw_root' is not defined
+```
+
+### 原因与修复
+
+cache environment block 被放进 `_runtime_provenance`，但 `raw_root` 和 `variant` 只属于每轮
+`_run_round` 的作用域。当前实现先独立完成 provenance，再在 `_run_round` 创建
+`raw_root/cache/<variant>` 并注入 supervisor 环境。失败没有生成正式 record，保存在
+`artifacts/g07_isolated_cache_runner_nameerror.json`。

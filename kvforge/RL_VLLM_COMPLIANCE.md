@@ -33,7 +33,7 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 | G04 | SFT DDP | 已完成 | `artifacts/g04_ddp_training.json`、`reports/g04_g06_training_extensions_report.md` |
 | G05 | QLoRA | 已完成 | `artifacts/g05_qlora_training.json`、真实 168 个 `Linear4bit`、resume/hash 与显存证据 |
 | G06 | SFT `torch.compile` | 已完成 | `artifacts/g06_torch_compile_training.json`；FP32 数值门槛通过，BF16 失败边界独立保留 |
-| G07 | vLLM CUDA Graph 与 O0/O2/O3 | 待实现 | eager/default/O0/O2/O3 多轮启动、首轮、稳态吞吐与显存 |
+| G07 | vLLM CUDA Graph 与 O0/O2/O3 | 已完成 | `artifacts/g07_vllm_optimization_matrix.json`、15 次隔离启动、255 个计量请求（另有 60 warmup）、`reports/g07_vllm_optimization_report.md` |
 | G08 | Speculative Decoding / E11 | 待实现 | draft/target、不同 speculative tokens、低/高并发、接受率与质量 |
 | G09 | 双卡 FSDP2 Trainer + 双卡 vLLM 的 Colocate | 待实现 | 真正双卡分阶段复用、Sleep、峰值显存、step timeline、hash |
 | G10 | 异步 Rollout / E9 | 待实现 | sync/async 对照、policy lag 上限、staleness、吞吐和质量 |

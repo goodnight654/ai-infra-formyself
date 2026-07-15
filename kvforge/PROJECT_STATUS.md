@@ -115,7 +115,7 @@ M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_
 - [x] 自动 Hardware-Aware Placement 与 `KVAutoTuner`；
 - [x] 完整 Model capability probe：版本/架构/GPU/FP8/AWQ/GPTQ 与真实 BF16 load smoke；
 - [x] DDP、QLoRA、`torch.compile` 与 TRL GRPO 数值对照；
-- [ ] CUDA Graph/O0–O3、Speculative、LMCache 与 E9–E13；
+- [ ] CUDA Graph/O0–O3 已完成；Speculative、LMCache 与 E9–E13 待完成；
 - [ ] W1/W3/W4 全矩阵、FP8 长上下文质量 gate、全部系统指标；
 - [ ] 双卡 FSDP2 Colocate、多模型规模边界与 Policy Cache fault injection。
 
@@ -134,6 +134,12 @@ DDP、QLoRA、编译训练的零基础复现见
 [tutorials/12_training_extensions.md](tutorials/12_training_extensions.md)，GRPO 对 TRL 数值对照见
 [tutorials/13_grpo_trl_reference.md](tutorials/13_grpo_trl_reference.md)。G06 的通过支持域为 FP32；
 两条 BF16 compile 数值失败作为限制保留，不能外推为 BF16 已通过。
+
+G07 报告：[reports/g07_vllm_optimization_report.md](reports/g07_vllm_optimization_report.md)，
+零基础复现见
+[tutorials/14_vllm_cuda_graph_and_optimization_levels.md](tutorials/14_vllm_cuda_graph_and_optimization_levels.md)。
+正式矩阵完成 5 个 variant × 3 次独立启动；default/O2/O3 使用各自隔离的编译 cache，并分别
+验证第一轮 build、后两轮 hit。当前 vLLM 0.25.1 的 default 为 O2，且 O2/O3 配置相等。
 
 ## 当前已知机器约束
 

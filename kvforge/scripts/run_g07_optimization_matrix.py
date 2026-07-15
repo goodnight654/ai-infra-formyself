@@ -128,6 +128,12 @@ def _copy_engine_log(config: RuntimeConfig, destination: Path) -> Path:
     if not source.is_file():
         raise FileNotFoundError(f"vLLM engine log was not created: {source}")
     shutil.copyfile(source, destination)
+    # Rich/tqdm progress updates use carriage returns. Formal text logs are
+    # normalized before hashing so Git diffs and checks remain deterministic.
+    normalized = "\n".join(
+        line.rstrip() for line in destination.read_text(encoding="utf-8").splitlines()
+    )
+    destination.write_text(normalized + "\n", encoding="utf-8")
     return destination
 
 
@@ -285,6 +291,10 @@ def _write_result(
             "deterministic_sampling": "temperature=0 and ignore_eos=true",
             "startup_boundary": "supervisor spawn to HTTP health ready",
             "memory_boundary": "NVML samples from before spawn through shutdown",
+            "engine_log_normalization": (
+                "split carriage-return progress updates into newline-delimited text, "
+                "strip trailing whitespace, then compute SHA-256"
+            ),
         },
         "semantic_boundaries": {
             "default_graph": "optimization level omitted; vLLM runtime default applies",
@@ -341,9 +351,19 @@ async def async_main() -> int:
         parser.error(
             f"configs must cover exactly {sorted(required)}; got {sorted(variants)}"
         )
-    if not args.resume and (args.raw_root / "cache").exists():
+    existing_variant_dirs = [
+        args.raw_root / variant
+        for variant in sorted(required)
+        if (args.raw_root / variant).exists()
+    ]
+    if not args.resume and (
+        args.output.exists()
+        or args.processed_output.exists()
+        or (args.raw_root / "cache").exists()
+        or existing_variant_dirs
+    ):
         parser.error(
-            "raw-root already contains compile caches; use a fresh --raw-root or --resume"
+            "formal G07 output already exists; use a fresh output/raw-root or --resume"
         )
     commit = _git_commit()
     provenance = _runtime_provenance(configs[0])

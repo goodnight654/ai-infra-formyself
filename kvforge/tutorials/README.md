@@ -22,6 +22,7 @@ LLM Infra、分布式训练、vLLM 或强化学习经验，但需要愿意运行
 | 11 | [11_model_capability_probe.md](11_model_capability_probe.md) | 区分量化格式、运行时/硬件支持并真实加载模型 |
 | 12 | [12_training_extensions.md](12_training_extensions.md) | 从零理解并实测 DDP、NF4 QLoRA 与 `torch.compile` 数值门槛 |
 | 13 | [13_grpo_trl_reference.md](13_grpo_trl_reference.md) | 用真实 TRL 源码对照 GRPO loss、mask、KL 与梯度 |
+| 14 | [14_vllm_cuda_graph_and_optimization_levels.md](14_vllm_cuda_graph_and_optimization_levels.md) | 公平比较 eager、CUDA Graph、O0/O2/O3 与编译缓存启动成本 |
 | 附录 | [troubleshooting.md](troubleshooting.md) | 持续维护所有真实故障、定位过程和回退方案 |
 
 M0–M5 的前十章主线已经完成；全文扩展会随着 G01–G22 实现持续增加章节。每章命令都对应
