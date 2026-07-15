@@ -1,0 +1,40 @@
+name: qwen-g08-spec1
+
+model:
+  path: ../../../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  tokenizer_path: ../../../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  served_name: kvforge-qwen-g08
+  dtype: bfloat16
+  max_model_len: 512
+
+serve:
+  parallel_mode: single
+  host: 127.0.0.1
+  port: 8272
+  cuda_devices: [0]
+  gpu_memory_utilization: 0.15
+  enable_prefix_caching: false
+  enable_chunked_prefill: true
+  enforce_eager: true
+  spec_method: draft_model
+  spec_model: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  spec_tokens: 1
+  max_num_seqs: 64
+  max_num_batched_tokens: 4096
+  enable_kv_cache_metrics: false
+  vllm_bin: ../../../.venv-vllm/bin/vllm
+  log_dir: ../../benchmarks/raw/g08/server_logs
+
+benchmark:
+  input_len: 128
+  output_len: 128
+  concurrency: 1
+  requests: 8
+  warmup_requests: 4
+  prompt_token_id: 100
+  unique_prompts: true
+  request_timeout_sec: 300
+  monitor_interval_sec: 0.1
+  slo_ttft_ms: 200
+  slo_itl_ms: 20
+  slo_e2e_ms: 10000

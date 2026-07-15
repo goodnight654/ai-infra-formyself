@@ -77,6 +77,12 @@ def build_engine_spec(
         command.append("--calculate-kv-scales")
     if serve.optimization_level is not None:
         command.extend(["--optimization-level", str(serve.optimization_level)])
+    if serve.spec_method:
+        command.extend(["--spec-method", serve.spec_method])
+    if serve.spec_model:
+        command.extend(["--spec-model", str(serve.spec_model)])
+    if serve.spec_tokens is not None:
+        command.extend(["--spec-tokens", str(serve.spec_tokens)])
     if serve.enforce_eager:
         command.append("--enforce-eager")
     if serve.enable_sleep_mode:

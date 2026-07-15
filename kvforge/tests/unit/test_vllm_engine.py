@@ -44,3 +44,19 @@ def test_explicit_optimization_level_is_forwarded_to_vllm(tmp_path: Path) -> Non
 def test_omitted_optimization_level_preserves_vllm_default(tmp_path: Path) -> None:
     spec = build_engine_spec(load_runtime_config(_write_config(tmp_path, "single")))
     assert "--optimization-level" not in spec.command
+
+
+def test_draft_model_and_speculative_tokens_are_forwarded(tmp_path: Path) -> None:
+    path = _write_config(tmp_path, "single")
+    draft = tmp_path / "draft"
+    draft.mkdir()
+    path.write_text(
+        path.read_text(encoding="utf-8")
+        + "  spec_model: draft\n  spec_tokens: 3\n",
+        encoding="utf-8",
+    )
+    spec = build_engine_spec(load_runtime_config(path))
+    model_index = spec.command.index("--spec-model")
+    tokens_index = spec.command.index("--spec-tokens")
+    assert spec.command[model_index + 1] == str(draft)
+    assert spec.command[tokens_index + 1] == "3"

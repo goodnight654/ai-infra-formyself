@@ -39,6 +39,7 @@ class RequestRecord:
     policy_version: str = ""
     route_key: str = ""
     prefix_owner_hit: bool = False
+    output_text: str = ""
 
     @property
     def itl_values_s(self) -> tuple[float, ...]:

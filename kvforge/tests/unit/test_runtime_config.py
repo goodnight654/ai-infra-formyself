@@ -82,6 +82,16 @@ def test_invalid_optimization_level_is_rejected(tmp_path: Path) -> None:
         load_runtime_config(path)
 
 
+def test_spec_tokens_without_draft_or_method_are_rejected(tmp_path: Path) -> None:
+    path = _write_config(tmp_path, "single")
+    path.write_text(
+        path.read_text(encoding="utf-8") + "  spec_tokens: 3\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="spec_model or spec_method"):
+        load_runtime_config(path)
+
+
 def _auto_manifests(tmp_path: Path, *, weight_bytes: int) -> tuple[Path, Path]:
     hardware = tmp_path / "hardware.json"
     hardware.write_text(

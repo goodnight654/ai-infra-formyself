@@ -19,7 +19,9 @@ def run_offline_inference(
 ) -> dict[str, object]:
     serve = config.serve
     if serve.parallel_mode == "dp":
-        raise ValueError("offline infer currently supports single or tp; use bench for DP replicas")
+        raise ValueError(
+            "offline infer currently supports single or tp; use bench for DP replicas"
+        )
     os.environ.pop("LD_LIBRARY_PATH", None)
     os.environ["CUDA_VISIBLE_DEVICES"] = ",".join(str(value) for value in serve.cuda_devices)
     os.environ["VLLM_USE_FLASHINFER_SAMPLER"] = "0"
@@ -36,6 +38,15 @@ def run_offline_inference(
         if serve.optimization_level is not None
         else {}
     )
+    speculative_kwargs = {
+        key: value
+        for key, value in {
+            "spec_method": serve.spec_method,
+            "spec_model": str(serve.spec_model) if serve.spec_model else None,
+            "spec_tokens": serve.spec_tokens,
+        }.items()
+        if value is not None
+    }
     engine = LLM(
         model=str(config.model.path),
         tensor_parallel_size=serve.tensor_parallel_size,
@@ -50,6 +61,7 @@ def run_offline_inference(
         ),
         trust_remote_code=config.model.trust_remote_code,
         **optimization_kwargs,
+        **speculative_kwargs,
     )
     load_seconds = time.perf_counter() - started
     generation_started = time.perf_counter()

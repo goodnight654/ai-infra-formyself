@@ -41,6 +41,9 @@ class ServeConfig:
     enable_chunked_prefill: bool = True
     enforce_eager: bool = True
     optimization_level: int | None = None
+    spec_method: str | None = None
+    spec_model: Path | None = None
+    spec_tokens: int | None = None
     disable_custom_all_reduce: bool = True
     nccl_p2p_disable: bool = True
     max_num_seqs: int = 128
@@ -152,6 +155,7 @@ def load_runtime_config(path: Path) -> RuntimeConfig:
     )
     auto_hardware_raw = serve_data.pop("auto_hardware_manifest", None)
     auto_model_raw = serve_data.pop("auto_model_manifest", None)
+    spec_model_raw = serve_data.pop("spec_model", None)
     serve = ServeConfig(
         vllm_bin=vllm_bin,
         log_dir=log_dir,
@@ -163,6 +167,7 @@ def load_runtime_config(path: Path) -> RuntimeConfig:
         auto_model_manifest=(
             _expand_path(auto_model_raw, base) if auto_model_raw else None
         ),
+        spec_model=_expand_path(spec_model_raw, base) if spec_model_raw else None,
         replica_ports=tuple(int(value) for value in serve_data.pop("replica_ports", ())),
         cuda_devices=tuple(int(value) for value in serve_data.pop("cuda_devices", (0,))),
         **serve_data,
@@ -194,6 +199,20 @@ def validate_runtime_config(config: RuntimeConfig) -> None:
         and config.serve.optimization_level not in {0, 1, 2, 3}
     ):
         raise ValueError("optimization_level must be 0, 1, 2, 3, or omitted")
+    if config.serve.spec_tokens is not None and config.serve.spec_tokens <= 0:
+        raise ValueError("spec_tokens must be positive")
+    if config.serve.spec_model is not None and not config.serve.spec_model.is_dir():
+        raise FileNotFoundError(
+            f"draft model directory does not exist: {config.serve.spec_model}"
+        )
+    if config.serve.spec_tokens is not None and not (
+        config.serve.spec_model or config.serve.spec_method
+    ):
+        raise ValueError("spec_tokens requires spec_model or spec_method")
+    if (
+        config.serve.spec_model or config.serve.spec_method
+    ) and config.serve.spec_tokens is None:
+        raise ValueError("speculative decoding requires spec_tokens")
     if config.serve.block_size is not None and config.serve.block_size not in {8, 16, 32, 64, 128}:
         raise ValueError("block_size must be one of 8, 16, 32, 64, or 128")
     if config.serve.auto_objective not in {"throughput", "latency", "capacity"}:

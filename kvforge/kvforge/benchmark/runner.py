@@ -12,6 +12,10 @@ from pathlib import Path
 from typing import Any
 
 from kvforge.benchmark.metrics import RequestRecord, summarize_requests
+from kvforge.benchmark.speculative_metrics import (
+    fetch_spec_decode_metrics,
+    spec_decode_delta,
+)
 from kvforge.benchmark.workloads import BenchmarkRequest, build_prompt_tokens
 from kvforge.observability.nvml_monitor import NvmlMonitor
 from kvforge.runtime.config import BenchmarkConfig, RuntimeConfig
@@ -49,6 +53,7 @@ async def _one_request(
         policy_version = ""
         route_key = ""
         prefix_owner_hit = False
+        output_chunks: list[str] = []
         try:
             async with session.post(f"{endpoint.rstrip('/')}/v1/completions", json=payload) as response:
                 if response.status != 200:
@@ -82,6 +87,8 @@ async def _one_request(
                             new_total = int(usage.get("completion_tokens") or completion_tokens)
                             delta = max(0, new_total - completion_tokens)
                             choices = obj.get("choices") or []
+                            if choices and choices[0].get("text"):
+                                output_chunks.append(str(choices[0]["text"]))
                             if delta == 0 and choices and choices[0].get("text"):
                                 delta = 1
                             if delta:
@@ -106,6 +113,7 @@ async def _one_request(
                 policy_version=policy_version,
                 route_key=route_key,
                 prefix_owner_hit=prefix_owner_hit,
+                output_text="".join(output_chunks),
             )
         except Exception as exc:
             ended = time.perf_counter()
@@ -169,6 +177,8 @@ async def run_benchmark(
         if warmup_errors:
             raise RuntimeError(f"warmup failed: {warmup_errors[0]}")
 
+        spec_decode_before = await fetch_spec_decode_metrics(endpoint, session)
+
         monitor = NvmlMonitor(benchmark.monitor_interval_sec)
         stop_monitor = asyncio.Event()
         monitor_task = asyncio.create_task(monitor.run(stop_monitor))
@@ -199,6 +209,7 @@ async def run_benchmark(
         wall_time_s = time.perf_counter() - measured_started
         stop_monitor.set()
         await monitor_task
+        spec_decode_after = await fetch_spec_decode_metrics(endpoint, session)
 
     summary = summarize_requests(
         records,
@@ -219,6 +230,10 @@ async def run_benchmark(
             },
             "endpoint": endpoint,
             "nvml_sample_count": len(monitor.samples),
+            "spec_decode_metrics": spec_decode_delta(
+                spec_decode_before,
+                spec_decode_after,
+            ),
         }
     )
     request_rows = [record.to_dict() for record in records]
