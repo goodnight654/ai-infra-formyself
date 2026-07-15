@@ -176,7 +176,10 @@ async def _run_one(
     server_config = load_runtime_config(server_config_path)
     mode = base_config.rollout_schedule
     mode_label = "sync" if mode == "synchronous" else "async"
-    run_dir = raw_root / mode_label / f"repeat-{repeat:02d}"
+    # Generated configs live inside run_dir. Make every configured artifact
+    # path absolute so RLConfig does not resolve it relative to that file a
+    # second time (which would silently create run_dir/benchmarks/raw/...).
+    run_dir = (raw_root / mode_label / f"repeat-{repeat:02d}").absolute()
     run_dir.mkdir(parents=True, exist_ok=False)
     resolved_config = _materialize_config(
         base_config,
