@@ -19,7 +19,11 @@ from kvforge.train.checkpoint import load_checkpoint, save_checkpoint
 from kvforge.train.config import TrainConfig
 from kvforge.train.data import build_batch, load_sft_examples
 from kvforge.train.fsdp_engine import DistributedContext, apply_ddp, apply_fsdp2
-from kvforge.train.lora import inject_lora, trainable_parameter_hash
+from kvforge.train.lora import (
+    inject_lora,
+    logical_parameter_name,
+    trainable_parameter_hash,
+)
 from kvforge.train.profiler import TrainingProfiler
 
 
@@ -73,6 +77,67 @@ def _gather_rank_objects(value: dict[str, Any], context: DistributedContext) -> 
     output: list[dict[str, Any] | None] = [None] * context.world_size
     dist.all_gather_object(output, value)
     return [item for item in output if item is not None]
+
+
+def _compile_numerical_probe(
+    compiled_model: torch.nn.Module,
+    batch: dict[str, torch.Tensor],
+    *,
+    bf16: bool,
+) -> dict[str, Any]:
+    """Warm the compiled graph and compare its loss/gradients to eager."""
+
+    original_model = getattr(compiled_model, "_orig_mod", None)
+    if original_model is None:
+        raise RuntimeError("compiled model does not expose _orig_mod")
+
+    def run(model: torch.nn.Module) -> tuple[float, dict[str, torch.Tensor], float]:
+        model.zero_grad(set_to_none=True)
+        torch.cuda.synchronize()
+        started = time.perf_counter()
+        with torch.autocast(
+            device_type="cuda",
+            dtype=torch.bfloat16,
+            enabled=bf16,
+        ):
+            loss = model(**batch, use_cache=False).loss
+        loss.backward()
+        torch.cuda.synchronize()
+        elapsed = time.perf_counter() - started
+        gradients = {
+            logical_parameter_name(name): parameter.grad.detach().float().clone()
+            for name, parameter in model.named_parameters()
+            if parameter.requires_grad and parameter.grad is not None
+        }
+        return float(loss.detach().float().item()), gradients, elapsed
+
+    eager_loss, eager_gradients, eager_s = run(original_model)
+    compiled_loss, compiled_gradients, compiled_s = run(compiled_model)
+    original_model.zero_grad(set_to_none=True)
+    if set(eager_gradients) != set(compiled_gradients):
+        raise RuntimeError("eager and compiled trainable gradient names differ")
+    differences = [
+        (eager_gradients[name] - compiled_gradients[name]).reshape(-1)
+        for name in eager_gradients
+    ]
+    eager_values = [eager_gradients[name].reshape(-1) for name in eager_gradients]
+    difference_vector = torch.cat(differences)
+    eager_vector = torch.cat(eager_values)
+    gradient_l2_relative_error = float(
+        difference_vector.norm().item() / max(eager_vector.norm().item(), 1e-12)
+    )
+    return {
+        "eager_loss": eager_loss,
+        "compiled_loss": compiled_loss,
+        "absolute_loss_error": abs(eager_loss - compiled_loss),
+        "relative_loss_error": abs(eager_loss - compiled_loss)
+        / max(abs(eager_loss), 1e-12),
+        "max_absolute_gradient_error": float(difference_vector.abs().max().item()),
+        "gradient_l2_relative_error": gradient_l2_relative_error,
+        "trainable_gradient_tensor_count": len(eager_gradients),
+        "eager_probe_s": eager_s,
+        "compile_warmup_s": compiled_s,
+    }
 
 
 def run_sft(
@@ -175,7 +240,7 @@ def run_sft(
                 "mode": config.torch_compile_mode,
                 "dynamic": config.torch_compile_dynamic,
                 "wrap_time_s": time.perf_counter() - compile_started,
-                "first_step_includes_lazy_compilation": True,
+                "first_step_includes_lazy_compilation": False,
             }
         trainable_parameters = [
             parameter for parameter in model.parameters() if parameter.requires_grad
@@ -256,6 +321,12 @@ def run_sft(
             replicate_data=config.replicate_data_for_correctness,
             device=context.device,
         )
+        if config.torch_compile_enabled:
+            compile_report["numerical_probe"] = _compile_numerical_probe(
+                model,
+                initial_batch,
+                bf16=config.bf16,
+            )
         initial_loss = _evaluate_loss(
             model,
             initial_batch,

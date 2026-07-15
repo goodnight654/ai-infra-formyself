@@ -28,3 +28,4 @@ def test_training_extension_configs() -> None:
     assert not eager.torch_compile_enabled
     assert compiled.torch_compile_enabled
     assert compiled.torch_compile_backend == "inductor"
+    assert compiled.torch_compile_dynamic

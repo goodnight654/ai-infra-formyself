@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "91c8ad508daf098fc5fcec30b367b3d8284aa2da",
+  "experiment": "G06 SFT eager vs torch.compile inductor",
+  "commands": {
+    "eager": {
+      "command": [
+        "/opt/conda/bin/python",
+        "-m",
+        "kvforge.cli.main",
+        "train",
+        "--config",
+        "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_sft_g06_eager.yaml",
+        "--max-steps",
+        "4"
+      ],
+      "log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g04_g06/qwen-sft-g06-eager.log"
+    },
+    "compile": {
+      "command": [
+        "/opt/conda/bin/python",
+        "-m",
+        "kvforge.cli.main",
+        "train",
+        "--config",
+        "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_sft_g06_compile.yaml",
+        "--max-steps",
+        "4"
+      ],
+      "log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g04_g06/qwen-sft-g06-compile.log"
+    }
+  },
+  "eager_result": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g06/qwen-sft-g06-eager-start000000-end000004.json",
+  "compiled_result": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g06/qwen-sft-g06-compile-start000000-end000004.json",
+  "eager_losses": [
+    1.707087516784668,
+    1.351999044418335,
+    1.3353289365768433,
+    1.3565764427185059
+  ],
+  "compiled_losses": [
+    1.7188690900802612,
+    1.3230091333389282,
+    1.3344792127609253,
+    1.3354308605194092
+  ],
+  "absolute_loss_delta_by_step": [
+    0.011781573295593262,
+    0.02898991107940674,
+    0.0008497238159179688,
+    0.02114558219909668
+  ],
+  "max_absolute_loss_delta": 0.02898991107940674,
+  "loss_tolerance": 1e-05,
+  "loss_match": false,
+  "final_parameter_hash_match": false,
+  "eager_model_load_s": 1.1177580091170967,
+  "compiled_model_load_s": 1.068885067012161,
+  "compile_wrap_s": 0.4632092979736626,
+  "eager_first_step_s": 0.08836087305098772,
+  "compiled_first_step_s": 19.34683050075546,
+  "eager_steady_step_mean_s": 0.035003397768984236,
+  "compiled_steady_step_mean_s": 13.080376147137335,
+  "steady_step_speedup": 0.0026760237913070104,
+  "peak_allocated_bytes": {
+    "eager": 1206623232,
+    "compile": 1226865664
+  },
+  "compile_config": {
+    "enabled": true,
+    "backend": "inductor",
+    "mode": "default",
+    "dynamic": false,
+    "wrap_time_s": 0.4632092979736626,
+    "first_step_includes_lazy_compilation": true
+  },
+  "pass": false,
+  "generated_at_utc": "2026-07-15T15:32:42.806781+00:00"
+}

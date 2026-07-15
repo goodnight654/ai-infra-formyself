@@ -29,7 +29,7 @@ train:
   torch_compile_enabled: true
   torch_compile_backend: inductor
   torch_compile_mode: default
-  torch_compile_dynamic: false
+  torch_compile_dynamic: true
   save_every_steps: 4
   profiler_enabled: false
   profiler_steps: 1
