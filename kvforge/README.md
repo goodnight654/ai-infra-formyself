@@ -26,6 +26,8 @@ GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
   [reports/g07_vllm_optimization_report.md](reports/g07_vllm_optimization_report.md)
 - G08 Speculative Decoding/E11 报告：
   [reports/g08_speculative_decoding_report.md](reports/g08_speculative_decoding_report.md)
+- G10 同步 GRPO/异步 Rollout E9 报告：
+  [reports/g10_async_rollout_report.md](reports/g10_async_rollout_report.md)
 
 ## 五分钟起步
 
@@ -195,6 +197,20 @@ draft + 1.5B target 在并发 1/16 均未加速，该负结果与第一次 model
 完整原理、逐字段检查和故障定位见
 [tutorials/15_speculative_decoding_from_zero.md](tutorials/15_speculative_decoding_from_zero.md)。
 
+G10 同步 GRPO 与 bounded asynchronous rollout 正式矩阵：
+
+```bash
+env -u LD_LIBRARY_PATH python scripts/run_g10_async_rollout_matrix.py
+jq -e '.experiment_complete == true and .matrix_complete == true' \
+  artifacts/g10_sync_async_matrix.json
+```
+
+正式矩阵每轮都重启 GPU1 vLLM，完成同步/异步各 3 轮、共 24 个 optimizer step。异步 lag
+被限制为一步并使用生成时 vLLM token/log-prob；权重 hash、cache reset 和双 GPU NVML 全部
+通过。当前异步 step/s 下降 6.10%，exact-answer 下降 27.08 个百分点，因此
+`deployment_gate_pass=false`，默认仍使用同步。完整原理与负结果解释见
+[tutorials/16_async_rollout_from_zero.md](tutorials/16_async_rollout_from_zero.md)。
+
 ## 目录约定
 
 ```text
@@ -215,4 +231,4 @@ kvforge/
 1. 代码可运行不等于实验已完成；只有保存了命令、版本、原始数据和结果才算实测。
 2. 模拟器或单元测试只能证明逻辑正确性，不能替代双卡/vLLM/FSDP2 性能证据。
 3. 报告里的数值必须能追溯到 `artifacts/` 或 `benchmarks/`。
-4. M0–M5 已完成；Stretch E9–E13 仍明确属于后续扩展，不写成已完成结果。
+4. M0–M5 与 Stretch E9 已完成；E10、E12、E13 仍属于后续扩展，不写成已完成结果。

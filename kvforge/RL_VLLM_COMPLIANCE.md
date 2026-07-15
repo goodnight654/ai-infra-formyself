@@ -36,7 +36,7 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 | G07 | vLLM CUDA Graph 与 O0/O2/O3 | 已完成 | `artifacts/g07_vllm_optimization_matrix.json`、15 次隔离启动、255 个计量请求（另有 60 warmup）、`reports/g07_vllm_optimization_report.md` |
 | G08 | Speculative Decoding / E11 | 已完成 | `artifacts/g08_speculative_decoding_matrix.json`、24 个单元/480 个计量请求、接受率、标准答案质量门槛与失败混杂审计、`reports/g08_speculative_decoding_report.md` |
 | G09 | 双卡 FSDP2 Trainer + 双卡 vLLM 的 Colocate | 待实现 | 真正双卡分阶段复用、Sleep、峰值显存、step timeline、hash |
-| G10 | 异步 Rollout / E9 | 待实现 | sync/async 对照、policy lag 上限、staleness、吞吐和质量 |
+| G10 | 异步 Rollout / E9 | 已完成 | `artifacts/g10_sync_async_matrix.json`、24 个真实 optimizer step、lag/hash/双 GPU NVML、负质量部署门与 `reports/g10_async_rollout_report.md` |
 | G11 | LMCache CPU Offload / E10 | 待实现 | Prefix-only/LMCache、offload 带宽、TTFT、容量、命中与失败边界 |
 | G12 | Triton Fused GRPO Loss / E12 | 待实现 | PyTorch/Triton 数值误差、速度、显存、形状覆盖 |
 | G13 | LoRA Adapter Sync / E13 | 待实现 | adapter/full payload、接收 hash、merge 正确性与同步时间 |
@@ -54,8 +54,8 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 
 1. G01–G03：先建立自动决策与搜索基础；
 2. G04–G06、G21：已补齐训练后端与数值参考；
-3. G14–G18、G19：建立完整、可重复的 benchmark/observability 证据面；
-4. G07–G08、G10–G13：完成推理与 RL Stretch 消融；
+3. G07–G08、G10：已完成推理与第一项 RL Stretch 消融；
+4. G11–G13、G14–G19：补齐其余 Stretch 与完整 benchmark/observability 证据面；
 5. G09、G20：进行双卡 Colocate 与多模型容量边界实验；
 6. G22：最后做破坏性 fault injection 与长期一致性验收。
 

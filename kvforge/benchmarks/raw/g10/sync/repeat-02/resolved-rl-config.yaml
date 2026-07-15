@@ -1,0 +1,50 @@
+name: qwen-g10-sync-r02
+model:
+  path: /home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  tokenizer_path: /home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+rl:
+  dataset_path: /home/wenlong/llmads/infra-formyself/kvforge/data/rl/math_grpo.jsonl
+  output_dir: /home/wenlong/llmads/infra-formyself/kvforge/outputs/g10_formal/qwen-g10-sync-r02
+  result_dir: /home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g10/sync/repeat-02/results
+  replay_path: /home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g10/sync/repeat-02/rollouts.jsonl
+  policy_state_path: /home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g10/sync/repeat-02/policy_state.json
+  placement: split
+  algorithm: grpo
+  rollout_backend: vllm
+  rollout_schedule: synchronous
+  max_policy_lag: 0
+  vllm_url: http://127.0.0.1:8273
+  served_model_name: kvforge-qwen-g10
+  weight_transfer_backend: nccl
+  train_device: 0
+  seed: 20260715
+  max_steps: 4
+  prompts_per_step: 2
+  num_generations: 4
+  max_prompt_len: 128
+  max_completion_len: 24
+  temperature: 0.9
+  top_p: 0.95
+  learning_rate: 0.002
+  weight_decay: 0.0
+  clip_epsilon: 0.2
+  beta: 0.01
+  lora_rank: 8
+  lora_alpha: 16
+  lora_dropout: 0.0
+  lora_targets:
+  - q_proj
+  - v_proj
+  reward_weights:
+    exact_answer: 2.0
+    strict_answer_format: 0.5
+    numeric_proximity: 0.5
+    concise_answer: 0.1
+  save_every_steps: 1
+  sleep_level: 0
+  partial_wake: true
+  reset_prefix_cache: true
+  nccl_master_port: 29732
+  packed_transfer: true
+  transfer_buffer_mib: 64
+  request_timeout_sec: 300

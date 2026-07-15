@@ -487,3 +487,43 @@ engine log 要求每个 variant 的 effective runner 都是 V1。
 `artifacts/g08_model_runner_confounded_failure.json`、
 `artifacts/g08_model_runner_confounded_failure_analysis.json` 和
 `benchmarks/raw/g08_failures/model_runner_confounded/`，没有被正式重跑覆盖。
+
+## T24：G10 的 6 次训练全部成功，但聚合器找不到 result
+
+### 症状
+
+同步/异步各 3 次 trainer 都打印到 step 4、exit code 为 0、没有 traceback，但聚合结果显示：
+
+```text
+expected exactly one trainer result, got []
+```
+
+### 原因与修复
+
+resolved config 位于每个 `run_dir` 内，初版又写入相对 `result_dir`。`RLConfig` 正确地相对配置
+文件解析路径，结果被写入重复的
+`run_dir/benchmarks/raw/g10/.../results`，而聚合器搜索 `run_dir/results`。修复将 run directory
+先转成绝对路径，并增加 `test_g10_runner.py` 防止重复解析。
+
+第一次运行的 24 个 optimizer step 不作为正式矩阵，但全部日志、NVML 和嵌套结果保存在
+`benchmarks/raw/g10_failures/path_resolution/`；汇总和原因分别在
+`artifacts/g10_path_resolution_failure.json` 与
+`artifacts/g10_path_resolution_failure_analysis.json`。修复后使用全新目录和 6 次全新服务冷启动
+重跑，没有覆盖失败证据。
+
+## T25：G10 异步确实重叠，却更慢且质量下降
+
+### 症状
+
+三轮异步的 rollout/trainer overlap 都约 0.277 秒，但 optimizer step/s 比同步低 6.10%；
+exact-answer 从 72.92% 降到 45.83%，reward 从 2.130 降到 1.385。
+
+### 解释与决策
+
+后续 step 的 trainer-work 只有约 0.05–0.06 秒，无法覆盖 0.15–0.17 秒 rollout，仍需 drain
+约 0.09–0.11 秒；权重同步、hash、cache reset 和 probe 也不能与在途 rollout 重叠。异步 batch
+从 step 2 起均有一步 staleness，正式 lag 序列为 `[0,1,1,1]`，两项质量部署门均失败。
+
+这是有效负结果，不是运行器故障：正式 artifact 为 `experiment_complete=true`、
+`deployment_gate_pass=false`。当前默认保持同步 GRPO；不能因为 token/wall 指标受更长 completion
+影响而上涨 14.40%，就宣称异步更快。完整边界见 `reports/g10_async_rollout_report.md`。

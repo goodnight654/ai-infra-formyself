@@ -115,8 +115,8 @@ M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_
 - [x] 自动 Hardware-Aware Placement 与 `KVAutoTuner`；
 - [x] 完整 Model capability probe：版本/架构/GPU/FP8/AWQ/GPTQ 与真实 BF16 load smoke；
 - [x] DDP、QLoRA、`torch.compile` 与 TRL GRPO 数值对照；
-- [x] CUDA Graph/O0–O3 与 Speculative Decoding/E11 已完成；
-- [ ] LMCache 与 E9/E12/E13 待完成；
+- [x] CUDA Graph/O0–O3、Speculative Decoding/E11 与异步 Rollout/E9 已完成；
+- [ ] LMCache/E10 与 E12/E13 待完成；
 - [ ] W1/W3/W4 全矩阵、FP8 长上下文质量 gate、全部系统指标；
 - [ ] 双卡 FSDP2 Colocate、多模型规模边界与 Policy Cache fault injection。
 
@@ -148,6 +148,13 @@ G08 报告：[reports/g08_speculative_decoding_report.md](reports/g08_speculativ
 480 个计量请求失败为 0。16 题质量套件所有 variant 均为 13/16 且与 baseline 答案完全一致；
 当前组合在两个并发档都未加速，按真实负结果报告。第一次 V2/V1 model-runner 混杂矩阵独立
 保留，未覆盖正式证据。
+
+G10 报告：[reports/g10_async_rollout_report.md](reports/g10_async_rollout_report.md)，零基础复现见
+[tutorials/16_async_rollout_from_zero.md](tutorials/16_async_rollout_from_zero.md)。正式矩阵完成
+同步/异步各 3 次、每次 4 个真实 optimizer step；同步 lag 均为 `[0,0,0,0]`，异步均为
+`[0,1,1,1]`，24 次 receiver hash 全部一致。异步发生约 0.277 秒/轮的真实 rollout/trainer
+重叠，但 step/s 下降 6.10%，exact-answer 从 72.92% 降到 45.83%，因此实验完整而部署门失败，
+默认仍使用同步 GRPO。第一次 artifact 相对路径重复解析失败也单独保留。
 
 ## 当前已知机器约束
 

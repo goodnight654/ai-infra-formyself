@@ -1,0 +1,46 @@
+{
+  "mode": "asynchronous_prefetch",
+  "repeat": 1,
+  "status": "error",
+  "resolved_config": "benchmarks/raw/g10/async/repeat-01/resolved-rl-config.yaml",
+  "server_startup_s": 13.039633887819946,
+  "trainer_command": [
+    "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/python",
+    "-m",
+    "kvforge.cli.main",
+    "rl",
+    "--config",
+    "benchmarks/raw/g10/async/repeat-01/resolved-rl-config.yaml"
+  ],
+  "trainer_process_wall_s": 15.233594601973891,
+  "trainer_exit_code": 0,
+  "trainer_log": "benchmarks/raw/g10/async/repeat-01/trainer.log",
+  "trainer_log_sha256": "e7e5392cfd71f6ed885d241592f2fcec403b2b3e76146ccf81755a18bb0c2557",
+  "error": "RuntimeError: expected exactly one trainer result, got []",
+  "lifecycle_nvml_artifact": "benchmarks/raw/g10/async/repeat-01/lifecycle-nvml.jsonl",
+  "lifecycle_nvml": {
+    "0": {
+      "physical_gpu_index": 0,
+      "samples": 146,
+      "baseline_memory_bytes": 670236672,
+      "peak_memory_bytes": 9329573888,
+      "peak_increment_from_baseline_bytes": 8659337216,
+      "mean_gpu_utilization_percent": 0.3424657534246575,
+      "peak_gpu_utilization_percent": 2,
+      "peak_power_watts": 83.909
+    },
+    "1": {
+      "physical_gpu_index": 1,
+      "samples": 146,
+      "baseline_memory_bytes": 670236672,
+      "peak_memory_bytes": 18976538624,
+      "peak_increment_from_baseline_bytes": 18306301952,
+      "mean_gpu_utilization_percent": 1.6095890410958904,
+      "peak_gpu_utilization_percent": 20,
+      "peak_power_watts": 96.152
+    }
+  },
+  "engine_log": "benchmarks/raw/g10/async/repeat-01/engine.log",
+  "engine_log_sha256": "2632c9d56dd54111dfc9842ed481ce56731ffcc23110a576cc1abdd2a06b6dab",
+  "lifecycle_wall_s": 29.895585768856108
+}

@@ -1,0 +1,1071 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 16645.20it/s]
+INFO 07-16 01:58:44 [pynccl.py:113] vLLM is using nccl==2.28.9
+/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/torch/autograd/graph.py:869: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:900.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+qwen-g10-async-r02 step=1 loss=0.021072 reward=1.8071 lag=0 rollout_tok/s=310.23
+qwen-g10-async-r02 step=2 loss=0.772564 reward=1.3495 lag=1 rollout_tok/s=911.24
+qwen-g10-async-r02 step=3 loss=4.104942 reward=1.6635 lag=1 rollout_tok/s=1075.95
+qwen-g10-async-r02 step=4 loss=0.080701 reward=0.5407 lag=1 rollout_tok/s=1009.49
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T17:58:54.018981+00:00",
+  "git_commit": "6fe0fca152615cf8023555bd16323f7d1e000670",
+  "name": "qwen-g10-async-r02",
+  "config": {
+    "name": "qwen-g10-async-r02",
+    "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "dataset_path": "/home/wenlong/llmads/infra-formyself/kvforge/data/rl/math_grpo.jsonl",
+    "output_dir": "/home/wenlong/llmads/infra-formyself/kvforge/outputs/g10_formal/qwen-g10-async-r02",
+    "result_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g10/async/repeat-02/results",
+    "replay_path": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g10/async/repeat-02/rollouts.jsonl",
+    "policy_state_path": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g10/async/repeat-02/policy_state.json",
+    "placement": "split",
+    "algorithm": "grpo",
+    "rollout_backend": "vllm",
+    "rollout_schedule": "asynchronous_prefetch",
+    "max_policy_lag": 1,
+    "vllm_url": "http://127.0.0.1:8273",
+    "served_model_name": "kvforge-qwen-g10",
+    "weight_transfer_backend": "nccl",
+    "train_device": 0,
+    "seed": 20260715,
+    "max_steps": 4,
+    "prompts_per_step": 2,
+    "num_generations": 4,
+    "max_prompt_len": 128,
+    "max_completion_len": 24,
+    "temperature": 0.9,
+    "top_p": 0.95,
+    "learning_rate": 0.002,
+    "weight_decay": 0.0,
+    "clip_epsilon": 0.2,
+    "beta": 0.01,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "lora_targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "reward_weights": [
+      [
+        "exact_answer",
+        2.0
+      ],
+      [
+        "strict_answer_format",
+        0.5
+      ],
+      [
+        "numeric_proximity",
+        0.5
+      ],
+      [
+        "concise_answer",
+        0.1
+      ]
+    ],
+    "save_every_steps": 1,
+    "sleep_level": 0,
+    "partial_wake": true,
+    "reset_prefix_cache": true,
+    "nccl_master_port": 29752,
+    "packed_transfer": true,
+    "transfer_buffer_mib": 64,
+    "request_timeout_sec": 300,
+    "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g10/async/repeat-02/resolved-rl-config.yaml"
+  },
+  "placement": "split",
+  "rollout_backend": "vllm",
+  "rollout_schedule": "asynchronous_prefetch",
+  "max_policy_lag": 1,
+  "max_observed_policy_lag": 1,
+  "policy_lag_sequence": [
+    0,
+    1,
+    1,
+    1
+  ],
+  "weight_transfer_backend": "nccl",
+  "start_step": 0,
+  "target_step": 4,
+  "resume_from": null,
+  "resume_audit": null,
+  "sync_init_s": 0.13949107890948653,
+  "expected_initial_receiver_hash": {
+    "sha256": "c54d7fb6cb008488f0ef105a230e9fe292af03119841e82713a226be2033da58",
+    "parameter_tensors": 170,
+    "bytes": 988065536
+  },
+  "initial_receiver_hash": {
+    "sha256": "c54d7fb6cb008488f0ef105a230e9fe292af03119841e82713a226be2033da58",
+    "parameter_tensors": 170,
+    "bytes": 988065536,
+    "device": "0",
+    "elapsed_s": 0.5883060158230364,
+    "workers": 1
+  },
+  "initial_hash_match": true,
+  "initial_trainable_parameter_hash": "60fde35527f40e395c2e4515bcefc3d8020be2bc8809d8265015b31c03b2091d",
+  "final_trainable_parameter_hash": "5d9dc5526e555334b2edd26e152d90d3812cc5d1b9d5fc2e73ed3ffc91de74f3",
+  "probe_before": {
+    "prompt_index": 0,
+    "generation_index": 0,
+    "prompt": "Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 2 + 3?\nAnswer:",
+    "completion": " 5",
+    "completion_tokens": 3,
+    "latency_s": 0.07570651499554515,
+    "backend": "vllm",
+    "token_ids": [
+      220,
+      20,
+      151643
+    ],
+    "token_log_probs": [
+      -0.0022722873836755753,
+      -0.02067946456372738,
+      -0.5668220520019531
+    ]
+  },
+  "probe_after": {
+    "prompt_index": 0,
+    "generation_index": 0,
+    "prompt": "Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 2 + 3?\nAnswer:",
+    "completion": " NUMBER\nSolution: NUMBER\nQuestion: What is the answer to the problem \"What is 2 + 3?\"",
+    "completion_tokens": 24,
+    "latency_s": 0.14408043306320906,
+    "backend": "vllm",
+    "token_ids": [
+      36836,
+      198,
+      36842,
+      25,
+      36836,
+      198,
+      14582,
+      25,
+      3555,
+      374,
+      279,
+      4226,
+      311,
+      279,
+      3491,
+      330,
+      3838,
+      374,
+      220,
+      17,
+      488,
+      220,
+      18,
+      7521
+    ],
+    "token_log_probs": [
+      -1.4957926273345947,
+      -0.5159857273101807,
+      -0.752005398273468,
+      -0.09671198576688766,
+      -0.30431169271469116,
+      -0.23768207430839539,
+      -0.9641206860542297,
+      -0.04477527365088463,
+      -0.37284982204437256,
+      -0.11844233423471451,
+      -0.6809733510017395,
+      -0.8956485986709595,
+      -0.03784354776144028,
+      -0.5589104294776917,
+      -0.4783436059951782,
+      -0.6881932616233826,
+      -0.04816742613911629,
+      -0.0011092231143265963,
+      -0.04821116104722023,
+      -0.0008646087371744215,
+      -0.021697524935007095,
+      -0.00018070495571009815,
+      -0.0003293210465926677,
+      -0.7175405025482178
+    ]
+  },
+  "probe_text_changed": true,
+  "steps": [
+    {
+      "step": 1,
+      "rollout_schedule": "asynchronous_prefetch",
+      "generation_policy_version": 0,
+      "trainer_policy_version": 0,
+      "policy_lag": 0,
+      "generation_cache_salt": "kvforge-policy-0-d848dcf6b4fe1484",
+      "behavior_log_probs_source": "vllm_generation_response",
+      "loss": 0.021071821451187134,
+      "loss_metrics": {
+        "loss": 0.021071821451187134,
+        "mean_ratio": 1.0066230297088623,
+        "mean_kl": 0.0,
+        "clip_fraction": 0.07999999821186066
+      },
+      "reward_mean": 1.807096242904663,
+      "reward_std": 1.0284181833267212,
+      "reward_min": 0.2567708194255829,
+      "reward_max": 2.5999999046325684,
+      "exact_answer_rate": 0.625,
+      "rewards": [
+        0.6,
+        2.6,
+        0.25677083333333334,
+        2.6,
+        2.6,
+        0.6,
+        2.6,
+        2.6
+      ],
+      "reward_components": [
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 0.3333333333333333,
+          "concise_answer": 0.9010416666666666
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        }
+      ],
+      "advantage_group_means": [
+        -5.960464477539063e-08,
+        2.9802322387695312e-08
+      ],
+      "rollout_wall_s": 0.16116908704861999,
+      "rollout_queue_wait_s": 0.00013939477503299713,
+      "rollout_consumer_wait_s": 0.1611462621949613,
+      "rollout_tokens": 50,
+      "rollout_tokens_per_s": 310.2331899721965,
+      "update_s": 0.21775445993989706,
+      "prefetch": {
+        "step": 2,
+        "generation_policy_version": 0,
+        "queue_wait_s": 0.000243455171585083,
+        "rollout_wall_s": 0.15583091787993908,
+        "drain_wait_s": 8.473172783851624e-06,
+        "trainer_work_s": 0.41719946218654513,
+        "rollout_trainer_overlap_s": 0.15583091787993908
+      },
+      "adapter_hash": "ca67dc4718be437ea49c0aebb82372ba5553c19a14f4af4db82d77cdc2356502",
+      "expected_receiver_hash": {
+        "sha256": "9ced383a4377aadfb7a37468c917a85860f27e645d2963977eac74bc56167d1e",
+        "parameter_tensors": 170,
+        "bytes": 988065536
+      },
+      "receiver_hash": {
+        "sha256": "9ced383a4377aadfb7a37468c917a85860f27e645d2963977eac74bc56167d1e",
+        "parameter_tensors": 170,
+        "bytes": 988065536,
+        "device": "0",
+        "elapsed_s": 0.6228346670977771,
+        "workers": 1
+      },
+      "sync": {
+        "start_s": 0.008718515746295452,
+        "transfer_s": 0.04499904112890363,
+        "finish_s": 0.0050660790875554085,
+        "configured_buffer_bytes": 67108864.0,
+        "effective_buffer_bytes": 272269312.0,
+        "largest_tensor_bytes": 272269312.0
+      },
+      "lifecycle": {
+        "pause_s": 0.02738157007843256,
+        "reset_prefix_cache_s": 0.004896536935120821,
+        "resume_s": 0.004045103210955858
+      },
+      "policy": {
+        "policy_version": 1,
+        "weight_hash": "9ced383a4377aadfb7a37468c917a85860f27e645d2963977eac74bc56167d1e",
+        "cache_salt": "kvforge-policy-1-c1c5fb73fe8c688d",
+        "last_sync_step": 1,
+        "updated_at_utc": "2026-07-15T17:58:47.265239+00:00"
+      },
+      "probe": {
+        "prompt_index": 0,
+        "generation_index": 0,
+        "prompt": "Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 2 + 3?\nAnswer:",
+        "completion": " 5\nQuestion: What is the sum of 2 and 3? \nResponse: 5\nFriend:",
+        "completion_tokens": 24,
+        "latency_s": 0.13025811919942498,
+        "backend": "vllm",
+        "token_ids": [
+          220,
+          20,
+          198,
+          14582,
+          25,
+          3555,
+          374,
+          279,
+          2629,
+          315,
+          220,
+          17,
+          323,
+          220,
+          18,
+          30,
+          715,
+          2582,
+          25,
+          220,
+          20,
+          198,
+          41637,
+          25
+        ],
+        "token_log_probs": [
+          -0.012192835099995136,
+          -0.00610178941860795,
+          -0.013800559565424919,
+          -1.0411696434020996,
+          -0.005069497041404247,
+          -0.11089929938316345,
+          -0.002961299614980817,
+          -0.5779796838760376,
+          -0.4363838732242584,
+          -1.7881377516459906e-06,
+          -0.055504217743873596,
+          -0.10731612890958786,
+          -0.01904335431754589,
+          -0.00026055757189169526,
+          -0.0006231511943042278,
+          -2.1291847229003906,
+          -0.09708116203546524,
+          -1.0660250186920166,
+          -2.729855441430118e-05,
+          -0.09194816648960114,
+          -0.000303818320389837,
+          -0.23115353286266327,
+          -1.3707207441329956,
+          -0.1158546507358551
+        ]
+      },
+      "step_wall_s": 2.2315272390842438
+    },
+    {
+      "step": 2,
+      "rollout_schedule": "asynchronous_prefetch",
+      "generation_policy_version": 0,
+      "trainer_policy_version": 1,
+      "policy_lag": 1,
+      "generation_cache_salt": "kvforge-policy-0-d848dcf6b4fe1484",
+      "behavior_log_probs_source": "vllm_generation_response",
+      "loss": 0.7725639343261719,
+      "loss_metrics": {
+        "loss": 0.7725639343261719,
+        "mean_ratio": 0.9756534099578857,
+        "mean_kl": 75.96190643310547,
+        "clip_fraction": 0.2957746386528015
+      },
+      "reward_mean": 1.3494884967803955,
+      "reward_std": 1.1092084646224976,
+      "reward_min": 0.15580357611179352,
+      "reward_max": 3.0999999046325684,
+      "exact_answer_rate": 0.375,
+      "rewards": [
+        0.15580357142857143,
+        0.5999999999999991,
+        2.6,
+        0.6,
+        0.6,
+        2.571875,
+        3.1,
+        0.5682291666666667
+      ],
+      "reward_components": [
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 0.14285714285714285,
+          "concise_answer": 0.84375
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 0.9999999999999982,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 0.71875
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 1.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 0.6822916666666667
+        }
+      ],
+      "advantage_group_means": [
+        -5.960464477539063e-08,
+        2.9802322387695312e-08
+      ],
+      "rollout_wall_s": 0.15583091787993908,
+      "rollout_queue_wait_s": 0.000243455171585083,
+      "rollout_consumer_wait_s": 0.0,
+      "rollout_tokens": 142,
+      "rollout_tokens_per_s": 911.2440710219316,
+      "update_s": 0.041164583060890436,
+      "prefetch": {
+        "step": 3,
+        "generation_policy_version": 1,
+        "queue_wait_s": 0.00018136994913220406,
+        "rollout_wall_s": 0.1524239699356258,
+        "drain_wait_s": 0.0949696246534586,
+        "trainer_work_s": 0.057688415981829166,
+        "rollout_trainer_overlap_s": 0.05749863293021917
+      },
+      "adapter_hash": "4425400d469e95de076c1e31187e9c0ddf673e55d5e14cbdc69266224b9ba663",
+      "expected_receiver_hash": {
+        "sha256": "91aa80f7ed6dda622fbcd3f2e4801bf08b4f1e5c71f9db47e7f042d323c154ba",
+        "parameter_tensors": 170,
+        "bytes": 988065536
+      },
+      "receiver_hash": {
+        "sha256": "91aa80f7ed6dda622fbcd3f2e4801bf08b4f1e5c71f9db47e7f042d323c154ba",
+        "parameter_tensors": 170,
+        "bytes": 988065536,
+        "device": "0",
+        "elapsed_s": 0.650586639996618,
+        "workers": 1
+      },
+      "sync": {
+        "start_s": 0.006633568089455366,
+        "transfer_s": 0.04375580186024308,
+        "finish_s": 0.005094782914966345,
+        "configured_buffer_bytes": 67108864.0,
+        "effective_buffer_bytes": 272269312.0,
+        "largest_tensor_bytes": 272269312.0
+      },
+      "lifecycle": {
+        "pause_s": 0.027041544672101736,
+        "reset_prefix_cache_s": 0.0047205048613250256,
+        "resume_s": 0.004093668423593044
+      },
+      "policy": {
+        "policy_version": 2,
+        "weight_hash": "91aa80f7ed6dda622fbcd3f2e4801bf08b4f1e5c71f9db47e7f042d323c154ba",
+        "cache_salt": "kvforge-policy-2-18e2694bf5f7d255",
+        "last_sync_step": 2,
+        "updated_at_utc": "2026-07-15T17:58:49.184384+00:00"
+      },
+      "probe": {
+        "prompt_index": 0,
+        "generation_index": 0,
+        "prompt": "Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 2 + 3?\nAnswer:",
+        "completion": " Two plus three equals five. Solution: The sum of two and three is five.\nQuestion: What is the result of",
+        "completion_tokens": 24,
+        "latency_s": 0.14443729305639863,
+        "backend": "vllm",
+        "token_ids": [
+          9043,
+          5519,
+          2326,
+          16819,
+          4236,
+          13,
+          12478,
+          25,
+          576,
+          2629,
+          315,
+          1378,
+          323,
+          2326,
+          374,
+          4236,
+          624,
+          14582,
+          25,
+          3555,
+          374,
+          279,
+          1102,
+          315
+        ],
+        "token_log_probs": [
+          -2.0388259887695312,
+          -0.038343071937561035,
+          -0.0014206803170964122,
+          -2.1280810832977295,
+          -0.0007429938414134085,
+          -0.1283264011144638,
+          -1.8988697528839111,
+          -0.14749135076999664,
+          -2.567809581756592,
+          -1.0813884735107422,
+          -0.012127120047807693,
+          -0.20995520055294037,
+          -0.017383594065904617,
+          -0.0008057684754021466,
+          -0.031508319079875946,
+          -0.019471455365419388,
+          -2.026637077331543,
+          -0.77388995885849,
+          -0.01041371375322342,
+          -0.3050745725631714,
+          -0.043601635843515396,
+          -0.793581485748291,
+          -1.8036400079727173,
+          -0.04349081590771675
+        ]
+      },
+      "step_wall_s": 1.9343178877606988
+    },
+    {
+      "step": 3,
+      "rollout_schedule": "asynchronous_prefetch",
+      "generation_policy_version": 1,
+      "trainer_policy_version": 2,
+      "policy_lag": 1,
+      "generation_cache_salt": "kvforge-policy-1-c1c5fb73fe8c688d",
+      "behavior_log_probs_source": "vllm_generation_response",
+      "loss": 4.1049418449401855,
+      "loss_metrics": {
+        "loss": 4.1049418449401855,
+        "mean_ratio": 0.842470109462738,
+        "mean_kl": 185.55723571777344,
+        "clip_fraction": 0.396341472864151
+      },
+      "reward_mean": 1.6635416746139526,
+      "reward_std": 1.1906733512878418,
+      "reward_min": 0.10000000149011612,
+      "reward_max": 2.5999999046325684,
+      "exact_answer_rate": 0.625,
+      "rewards": [
+        2.5890625,
+        2.5614583333333334,
+        2.5911458333333335,
+        2.5864583333333333,
+        2.6,
+        0.18020833333333333,
+        0.1,
+        0.1
+      ],
+      "reward_components": [
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 0.890625
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 0.6145833333333333
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 0.9114583333333334
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 0.8645833333333334
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 0.16666666666666666,
+          "concise_answer": 0.96875
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 0.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 0.0,
+          "concise_answer": 1.0
+        }
+      ],
+      "advantage_group_means": [
+        0.0,
+        0.0
+      ],
+      "rollout_wall_s": 0.1524239699356258,
+      "rollout_queue_wait_s": 0.00018136994913220406,
+      "rollout_consumer_wait_s": 0.0,
+      "rollout_tokens": 164,
+      "rollout_tokens_per_s": 1075.9462574637257,
+      "update_s": 0.0489320307970047,
+      "prefetch": {
+        "step": 4,
+        "generation_policy_version": 2,
+        "queue_wait_s": 0.0001994478516280651,
+        "rollout_wall_s": 0.17434461181983352,
+        "drain_wait_s": 0.11055196495726705,
+        "trainer_work_s": 0.06403256813064218,
+        "rollout_trainer_overlap_s": 0.06382408598437905
+      },
+      "adapter_hash": "e84f0fe8ff4120ded51c8f36ac0f363b4da179a89d010ad54d48bf9b1f8d1f37",
+      "expected_receiver_hash": {
+        "sha256": "a06d8adfe4677fc16d5e9f2debb9bfa741478ebd59d89eea1649a7249debfc73",
+        "parameter_tensors": 170,
+        "bytes": 988065536
+      },
+      "receiver_hash": {
+        "sha256": "a06d8adfe4677fc16d5e9f2debb9bfa741478ebd59d89eea1649a7249debfc73",
+        "parameter_tensors": 170,
+        "bytes": 988065536,
+        "device": "0",
+        "elapsed_s": 0.865752724930644,
+        "workers": 1
+      },
+      "sync": {
+        "start_s": 0.006776819005608559,
+        "transfer_s": 0.044699769001454115,
+        "finish_s": 0.006592235062271357,
+        "configured_buffer_bytes": 67108864.0,
+        "effective_buffer_bytes": 272269312.0,
+        "largest_tensor_bytes": 272269312.0
+      },
+      "lifecycle": {
+        "pause_s": 0.027134908828884363,
+        "reset_prefix_cache_s": 0.005334342829883099,
+        "resume_s": 0.004024602007120848
+      },
+      "policy": {
+        "policy_version": 3,
+        "weight_hash": "a06d8adfe4677fc16d5e9f2debb9bfa741478ebd59d89eea1649a7249debfc73",
+        "cache_salt": "kvforge-policy-3-f31f539ff8f3a5d0",
+        "last_sync_step": 3,
+        "updated_at_utc": "2026-07-15T17:58:51.079627+00:00"
+      },
+      "probe": {
+        "prompt_index": 0,
+        "generation_index": 0,
+        "prompt": "Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 2 + 3?\nAnswer:",
+        "completion": " NUMBER\nSolution: NUMBER\nExplanation: The answer to the problem \"What is 2 + 3?\" is \"",
+        "completion_tokens": 24,
+        "latency_s": 0.14685202995315194,
+        "backend": "vllm",
+        "token_ids": [
+          36836,
+          198,
+          36842,
+          25,
+          36836,
+          198,
+          69769,
+          25,
+          576,
+          4226,
+          311,
+          279,
+          3491,
+          330,
+          3838,
+          374,
+          220,
+          17,
+          488,
+          220,
+          18,
+          7521,
+          374,
+          330
+        ],
+        "token_log_probs": [
+          -1.2495858669281006,
+          -0.3654766082763672,
+          -0.6903765797615051,
+          -0.1279052197933197,
+          -0.44177475571632385,
+          -0.20485815405845642,
+          -1.387119174003601,
+          -0.022090326994657516,
+          -1.666052222251892,
+          -0.9183031320571899,
+          -1.737281322479248,
+          -0.2599293887615204,
+          -0.23254281282424927,
+          -1.2699108123779297,
+          -0.03371734917163849,
+          -9.417489309271332e-06,
+          -0.0031439659651368856,
+          -5.364274329622276e-05,
+          -0.003688676515594125,
+          -3.0040289857424796e-05,
+          -1.9073304429184645e-05,
+          -0.2600476145744324,
+          -0.044579535722732544,
+          -1.1796141862869263
+        ]
+      },
+      "step_wall_s": 2.0981504460796714
+    },
+    {
+      "step": 4,
+      "rollout_schedule": "asynchronous_prefetch",
+      "generation_policy_version": 2,
+      "trainer_policy_version": 3,
+      "policy_lag": 1,
+      "generation_cache_salt": "kvforge-policy-2-18e2694bf5f7d255",
+      "behavior_log_probs_source": "vllm_generation_response",
+      "loss": 0.08070071786642075,
+      "loss_metrics": {
+        "loss": 0.08070071786642075,
+        "mean_ratio": 0.9472498297691345,
+        "mean_kl": 0.7397167086601257,
+        "clip_fraction": 0.4431818127632141
+      },
+      "reward_mean": 0.5406562685966492,
+      "reward_std": 0.7886026501655579,
+      "reward_min": 0.10000000149011612,
+      "reward_max": 2.5859375,
+      "exact_answer_rate": 0.125,
+      "rewards": [
+        0.16249999999999998,
+        0.1265625,
+        0.2468276515151515,
+        0.4041666666666667,
+        2.5859375,
+        0.1,
+        0.12008928571428572,
+        0.5791666666666666
+      ],
+      "reward_components": [
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 0.16666666666666666,
+          "concise_answer": 0.7916666666666666
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 0.08333333333333333,
+          "concise_answer": 0.8489583333333334
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 0.303030303030303,
+          "concise_answer": 0.953125
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 0.6666666666666666,
+          "concise_answer": 0.7083333333333333
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 0.859375
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 0.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 0.07142857142857142,
+          "concise_answer": 0.84375
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 0.7916666666666666
+        }
+      ],
+      "advantage_group_means": [
+        4.470348358154297e-08,
+        1.4901161193847656e-08
+      ],
+      "rollout_wall_s": 0.17434461181983352,
+      "rollout_queue_wait_s": 0.0001994478516280651,
+      "rollout_consumer_wait_s": 0.0,
+      "rollout_tokens": 176,
+      "rollout_tokens_per_s": 1009.494920220862,
+      "update_s": 0.039314917754381895,
+      "prefetch": null,
+      "adapter_hash": "5d9dc5526e555334b2edd26e152d90d3812cc5d1b9d5fc2e73ed3ffc91de74f3",
+      "expected_receiver_hash": {
+        "sha256": "82a5ed71cbbd5343f36ea3d2f847d89e63b6b10ad540c4dc23190f67815f3a4a",
+        "parameter_tensors": 170,
+        "bytes": 988065536
+      },
+      "receiver_hash": {
+        "sha256": "82a5ed71cbbd5343f36ea3d2f847d89e63b6b10ad540c4dc23190f67815f3a4a",
+        "parameter_tensors": 170,
+        "bytes": 988065536,
+        "device": "0",
+        "elapsed_s": 0.6946140010841191,
+        "workers": 1
+      },
+      "sync": {
+        "start_s": 0.007531044073402882,
+        "transfer_s": 0.04606759129092097,
+        "finish_s": 0.005916000809520483,
+        "configured_buffer_bytes": 67108864.0,
+        "effective_buffer_bytes": 272269312.0,
+        "largest_tensor_bytes": 272269312.0
+      },
+      "lifecycle": {
+        "pause_s": 0.0274235550314188,
+        "reset_prefix_cache_s": 0.005501401145011187,
+        "resume_s": 0.0037420950829982758
+      },
+      "policy": {
+        "policy_version": 4,
+        "weight_hash": "82a5ed71cbbd5343f36ea3d2f847d89e63b6b10ad540c4dc23190f67815f3a4a",
+        "cache_salt": "kvforge-policy-4-52bad0b0522e5d3d",
+        "last_sync_step": 4,
+        "updated_at_utc": "2026-07-15T17:58:53.055156+00:00"
+      },
+      "probe": {
+        "prompt_index": 0,
+        "generation_index": 0,
+        "prompt": "Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 2 + 3?\nAnswer:",
+        "completion": " NUMBER\nSolution: NUMBER\nQuestion: What is the answer to the problem \"What is 2 + 3?\"",
+        "completion_tokens": 24,
+        "latency_s": 0.14408043306320906,
+        "backend": "vllm",
+        "token_ids": [
+          36836,
+          198,
+          36842,
+          25,
+          36836,
+          198,
+          14582,
+          25,
+          3555,
+          374,
+          279,
+          4226,
+          311,
+          279,
+          3491,
+          330,
+          3838,
+          374,
+          220,
+          17,
+          488,
+          220,
+          18,
+          7521
+        ],
+        "token_log_probs": [
+          -1.4957926273345947,
+          -0.5159857273101807,
+          -0.752005398273468,
+          -0.09671198576688766,
+          -0.30431169271469116,
+          -0.23768207430839539,
+          -0.9641206860542297,
+          -0.04477527365088463,
+          -0.37284982204437256,
+          -0.11844233423471451,
+          -0.6809733510017395,
+          -0.8956485986709595,
+          -0.03784354776144028,
+          -0.5589104294776917,
+          -0.4783436059951782,
+          -0.6881932616233826,
+          -0.04816742613911629,
+          -0.0011092231143265963,
+          -0.04821116104722023,
+          -0.0008646087371744215,
+          -0.021697524935007095,
+          -0.00018070495571009815,
+          -0.0003293210465926677,
+          -0.7175405025482178
+        ]
+      },
+      "step_wall_s": 1.7848642030730844
+    }
+  ],
+  "training_wall_s": 8.12815063400194,
+  "optimizer_steps_per_s": 0.4921168639846648,
+  "rollout_tokens_per_training_wall_s": 65.45154290996042,
+  "exact_answer_rate": 0.4375,
+  "reward_mean": 1.340195670723915,
+  "rollout_trainer_overlap_s": 0.2771536367945373,
+  "rollout_consumer_wait_s": 0.1611462621949613,
+  "prefetch_drain_wait_s": 0.2055300627835095,
+  "peak_allocated_bytes": 2353810944,
+  "peak_reserved_bytes": 7287603200,
+  "lora": {
+    "replaced_modules": [
+      "model.layers.0.self_attn.q_proj",
+      "model.layers.0.self_attn.v_proj",
+      "model.layers.1.self_attn.q_proj",
+      "model.layers.1.self_attn.v_proj",
+      "model.layers.2.self_attn.q_proj",
+      "model.layers.2.self_attn.v_proj",
+      "model.layers.3.self_attn.q_proj",
+      "model.layers.3.self_attn.v_proj",
+      "model.layers.4.self_attn.q_proj",
+      "model.layers.4.self_attn.v_proj",
+      "model.layers.5.self_attn.q_proj",
+      "model.layers.5.self_attn.v_proj",
+      "model.layers.6.self_attn.q_proj",
+      "model.layers.6.self_attn.v_proj",
+      "model.layers.7.self_attn.q_proj",
+      "model.layers.7.self_attn.v_proj",
+      "model.layers.8.self_attn.q_proj",
+      "model.layers.8.self_attn.v_proj",
+      "model.layers.9.self_attn.q_proj",
+      "model.layers.9.self_attn.v_proj",
+      "model.layers.10.self_attn.q_proj",
+      "model.layers.10.self_attn.v_proj",
+      "model.layers.11.self_attn.q_proj",
+      "model.layers.11.self_attn.v_proj",
+      "model.layers.12.self_attn.q_proj",
+      "model.layers.12.self_attn.v_proj",
+      "model.layers.13.self_attn.q_proj",
+      "model.layers.13.self_attn.v_proj",
+      "model.layers.14.self_attn.q_proj",
+      "model.layers.14.self_attn.v_proj",
+      "model.layers.15.self_attn.q_proj",
+      "model.layers.15.self_attn.v_proj",
+      "model.layers.16.self_attn.q_proj",
+      "model.layers.16.self_attn.v_proj",
+      "model.layers.17.self_attn.q_proj",
+      "model.layers.17.self_attn.v_proj",
+      "model.layers.18.self_attn.q_proj",
+      "model.layers.18.self_attn.v_proj",
+      "model.layers.19.self_attn.q_proj",
+      "model.layers.19.self_attn.v_proj",
+      "model.layers.20.self_attn.q_proj",
+      "model.layers.20.self_attn.v_proj",
+      "model.layers.21.self_attn.q_proj",
+      "model.layers.21.self_attn.v_proj",
+      "model.layers.22.self_attn.q_proj",
+      "model.layers.22.self_attn.v_proj",
+      "model.layers.23.self_attn.q_proj",
+      "model.layers.23.self_attn.v_proj"
+    ],
+    "total_parameters": 494573440,
+    "trainable_parameters": 540672,
+    "trainable_fraction": 0.0010932087254827108
+  },
+  "checkpoint": {
+    "schema_version": 1,
+    "step": 4,
+    "trainable_parameter_hash": "5d9dc5526e555334b2edd26e152d90d3812cc5d1b9d5fc2e73ed3ffc91de74f3",
+    "checkpoint_bytes": 6609583,
+    "save_time_s": 0.019471611827611923,
+    "policy_state": {
+      "policy_version": 4,
+      "weight_hash": "82a5ed71cbbd5343f36ea3d2f847d89e63b6b10ad540c4dc23190f67815f3a4a",
+      "cache_salt": "kvforge-policy-4-52bad0b0522e5d3d",
+      "last_sync_step": 4,
+      "updated_at_utc": "2026-07-15T17:58:53.055156+00:00"
+    },
+    "config_name": "qwen-g10-async-r02",
+    "path": "/home/wenlong/llmads/infra-formyself/kvforge/outputs/g10_formal/qwen-g10-async-r02/qwen-g10-async-r02/step-000004"
+  },
+  "policy": {
+    "policy_version": 4,
+    "weight_hash": "82a5ed71cbbd5343f36ea3d2f847d89e63b6b10ad540c4dc23190f67815f3a4a",
+    "cache_salt": "kvforge-policy-4-52bad0b0522e5d3d",
+    "last_sync_step": 4,
+    "updated_at_utc": "2026-07-15T17:58:53.055156+00:00"
+  },
+  "prefix_reset_count": 4,
+  "environment": {
+    "torch": "2.11.0+cu129",
+    "cuda": "12.9",
+    "nccl": [
+      2,
+      28,
+      9
+    ],
+    "nccl_p2p_disable": "1"
+  },
+  "result_path": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g10/async/repeat-02/results/qwen-g10-async-r02-start000000-end000004.json"
+}

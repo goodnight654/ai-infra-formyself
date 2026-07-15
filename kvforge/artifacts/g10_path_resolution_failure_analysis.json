@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "experiment": "G10 first formal aggregation attempt",
+  "classification": "runner_artifact_path_resolution_failure",
+  "training_processes_succeeded": 6,
+  "trainer_process_failures": 0,
+  "optimizer_steps_completed": 24,
+  "formal_conclusion_allowed": false,
+  "root_cause": "The generated RL config contained relative artifact paths even though the config itself lived inside the run directory. RLConfig correctly resolved those paths relative to the config file, producing run_dir/benchmarks/raw/g10/...; the first aggregator searched run_dir/results and found no files.",
+  "fix_commit": "6fe0fca152615cf8023555bd16323f7d1e000670",
+  "fix": "Resolve run_dir to an absolute path before writing result_dir, replay_path, and policy_state_path, with a regression test that rejects the duplicated path pattern.",
+  "preserved_summary": "artifacts/g10_path_resolution_failure.json",
+  "preserved_processed_summary": "benchmarks/processed/g10_path_resolution_failure.json",
+  "preserved_raw_root": "benchmarks/raw/g10_failures/path_resolution",
+  "replacement_formal_summary": "artifacts/g10_sync_async_matrix.json",
+  "replacement_raw_root": "benchmarks/raw/g10"
+}
