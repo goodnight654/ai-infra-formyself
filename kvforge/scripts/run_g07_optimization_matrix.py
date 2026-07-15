@@ -89,9 +89,6 @@ print(json.dumps({
 """
     environment = os.environ.copy()
     environment.pop("LD_LIBRARY_PATH", None)
-    cache_root = (raw_root / "cache" / variant).absolute()
-    cache_root.mkdir(parents=True, exist_ok=True)
-    environment["VLLM_CACHE_ROOT"] = str(cache_root)
     completed = subprocess.run(
         [str(runtime_python), "-c", code],
         cwd=ROOT,
@@ -146,6 +143,9 @@ async def _run_round(
     round_dir.mkdir(parents=True, exist_ok=True)
     environment = os.environ.copy()
     environment.pop("LD_LIBRARY_PATH", None)
+    cache_root = (raw_root / "cache" / variant).absolute()
+    cache_root.mkdir(parents=True, exist_ok=True)
+    environment["VLLM_CACHE_ROOT"] = str(cache_root)
     supervisor = ManagedProcess(
         name=f"g07-{variant}-round-{round_index}",
         command=[

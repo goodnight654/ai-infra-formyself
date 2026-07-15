@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_at_local": "2026-07-16T00:21:00+08:00",
+  "implementation_commit": "1d1f3160d0169bda612df1fd9af0e95b0ba7cb9a",
+  "command": [
+    "env",
+    "-u",
+    "LD_LIBRARY_PATH",
+    "python",
+    "scripts/run_g07_optimization_matrix.py",
+    "--rounds",
+    "3"
+  ],
+  "status": "failed_before_vllm_start",
+  "error_type": "NameError",
+  "error": "name 'raw_root' is not defined",
+  "failure_location": "_runtime_provenance",
+  "root_cause": "the isolated cache environment block was inserted into the provenance helper instead of _run_round",
+  "gpu_process_started": false,
+  "formal_result_contaminated": false,
+  "fix": "create and export the per-variant cache root inside _run_round, where raw_root and variant are in scope"
+}
