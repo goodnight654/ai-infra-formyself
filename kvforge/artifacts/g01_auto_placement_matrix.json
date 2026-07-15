@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T14:53:46.789631+00:00",
+  "implementation_commit": "9be6839efe344ea9993b9dc2f6db0d99bde8f3c9",
+  "hardware_manifest": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/hardware_manifest.json",
+  "model_manifest": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/model_manifest.json",
+  "scenarios": [
+    {
+      "name": "current_qwen_0_5b_throughput",
+      "scope": "real current manifests",
+      "inputs": {
+        "gpu_count": 2,
+        "per_gpu_memory_bytes": 102641958912,
+        "model_weight_bytes": 988097824,
+        "kv_bytes_per_token": 12288,
+        "input_tokens": 128,
+        "output_tokens": 64,
+        "concurrency": 32,
+        "objective": "throughput",
+        "gpu_memory_utilization": 0.25,
+        "interconnect": "pcie",
+        "model_overhead_factor": 1.15,
+        "tp_workspace_bytes": 2147483648
+      },
+      "decision": {
+        "mode": "dp",
+        "replicas": 2,
+        "tensor_parallel_size": 1,
+        "gpu_assignments": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "reason": "one replica fits per GPU and concurrent throughput is the objective; independent replicas avoid per-layer pcie communication",
+        "automatic": true,
+        "objective": "throughput",
+        "interconnect": "pcie",
+        "required_kv_tokens": 6144,
+        "candidate_memory": [
+          {
+            "mode": "single",
+            "supported": true,
+            "fits": true,
+            "required_bytes_per_gpu": 1211809969,
+            "available_bytes_per_gpu": 25660489728
+          },
+          {
+            "mode": "dp",
+            "supported": true,
+            "fits": true,
+            "required_bytes_per_gpu": 1211809969,
+            "available_bytes_per_gpu": 25660489728
+          },
+          {
+            "mode": "tp",
+            "supported": true,
+            "fits": true,
+            "required_bytes_per_gpu": 2753388633,
+            "available_bytes_per_gpu": 25660489728
+          }
+        ]
+      }
+    },
+    {
+      "name": "current_qwen_0_5b_latency",
+      "scope": "real current manifests",
+      "inputs": {
+        "gpu_count": 2,
+        "per_gpu_memory_bytes": 102641958912,
+        "model_weight_bytes": 988097824,
+        "kv_bytes_per_token": 12288,
+        "input_tokens": 128,
+        "output_tokens": 64,
+        "concurrency": 1,
+        "objective": "latency",
+        "gpu_memory_utilization": 0.25,
+        "interconnect": "pcie",
+        "model_overhead_factor": 1.15,
+        "tp_workspace_bytes": 2147483648
+      },
+      "decision": {
+        "mode": "single",
+        "replicas": 1,
+        "tensor_parallel_size": 1,
+        "gpu_assignments": [
+          [
+            0
+          ]
+        ],
+        "reason": "the workload fits one GPU and does not require replica throughput",
+        "automatic": true,
+        "objective": "latency",
+        "interconnect": "pcie",
+        "required_kv_tokens": 192,
+        "candidate_memory": [
+          {
+            "mode": "single",
+            "supported": true,
+            "fits": true,
+            "required_bytes_per_gpu": 1138671793,
+            "available_bytes_per_gpu": 25660489728
+          },
+          {
+            "mode": "dp",
+            "supported": true,
+            "fits": true,
+            "required_bytes_per_gpu": 1138671793,
+            "available_bytes_per_gpu": 25660489728
+          },
+          {
+            "mode": "tp",
+            "supported": true,
+            "fits": true,
+            "required_bytes_per_gpu": 2716819545,
+            "available_bytes_per_gpu": 25660489728
+          }
+        ]
+      }
+    },
+    {
+      "name": "synthetic_single_gpu_capacity_boundary",
+      "scope": "counterfactual weight size; logic coverage only, not a model benchmark",
+      "inputs": {
+        "gpu_count": 2,
+        "per_gpu_memory_bytes": 102641958912,
+        "model_weight_bytes": 118111600640,
+        "kv_bytes_per_token": 12288,
+        "input_tokens": 128,
+        "output_tokens": 64,
+        "concurrency": 1,
+        "objective": "capacity",
+        "gpu_memory_utilization": 0.9,
+        "interconnect": "pcie",
+        "model_overhead_factor": 1.15,
+        "tp_workspace_bytes": 2147483648
+      },
+      "decision": {
+        "mode": "tp",
+        "replicas": 1,
+        "tensor_parallel_size": 2,
+        "gpu_assignments": [
+          [
+            0,
+            1
+          ]
+        ],
+        "reason": "one replica exceeds per-GPU capacity; tensor parallelism is required to fit",
+        "automatic": true,
+        "objective": "capacity",
+        "interconnect": "pcie",
+        "required_kv_tokens": 192,
+        "candidate_memory": [
+          {
+            "mode": "single",
+            "supported": true,
+            "fits": false,
+            "required_bytes_per_gpu": 135830700031,
+            "available_bytes_per_gpu": 92377763020
+          },
+          {
+            "mode": "dp",
+            "supported": true,
+            "fits": false,
+            "required_bytes_per_gpu": 135830700031,
+            "available_bytes_per_gpu": 92377763020
+          },
+          {
+            "mode": "tp",
+            "supported": true,
+            "fits": true,
+            "required_bytes_per_gpu": 70062833664,
+            "available_bytes_per_gpu": 92377763020
+          }
+        ]
+      }
+    }
+  ]
+}

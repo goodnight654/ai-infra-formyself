@@ -296,3 +296,20 @@ deterministic probe 的 exact answer 只有 6.25%，文本与 BF16 完全一致�
 合成 workload 后得到的 runtime scale 不能当作可靠离线 calibration。保留这个变体是为了
 证明容量指标必须绑定质量 gate。当前安全决策不是“禁用所有 FP8”，而是 default FP8 只作为
 候选，dynamic 变体明确不通过，真正上线前必须换真实校准与长上下文质量集。
+
+## T14：从 `scripts/` 直接运行自动放置矩阵时找不到 kvforge
+
+### 症状
+
+首次直接执行 `python scripts/run_auto_placement_matrix.py` 时，在读取 manifest 之前报：
+
+```text
+ModuleNotFoundError: No module named 'kvforge'
+```
+
+### 原因与修复
+
+Python 把 `scripts/` 而不是仓库根目录放在模块搜索路径首位；当前 shell 又没有安装 editable
+包。脚本现在会在导入 `kvforge` 前把项目根目录加入 `sys.path`，因此克隆后可直接运行；
+`python -m pip install -e .` 仍是日常开发的推荐方式。失败发生在任何 artifact 写入之前，
+所以没有混入 G01 正式矩阵。

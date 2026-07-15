@@ -112,7 +112,8 @@ M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_
 
 以下类别均未完成，不能从 M0–M5 第一版状态中推导为已实现：
 
-- [ ] 自动 Hardware-Aware Placement、`KVAutoTuner`、完整 Model capability probe；
+- [x] 自动 Hardware-Aware Placement 与 `KVAutoTuner`；
+- [ ] 完整 Model capability probe；
 - [ ] DDP、QLoRA、`torch.compile` 与 TRL GRPO 数值对照；
 - [ ] CUDA Graph/O0–O3、Speculative、LMCache 与 E9–E13；
 - [ ] W1/W3/W4 全矩阵、FP8 长上下文质量 gate、全部系统指标；
@@ -120,6 +121,9 @@ M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_
 
 每一项的 ID、验收 artifact 和顺序统一维护在
 [RL_VLLM_COMPLIANCE.md](RL_VLLM_COMPLIANCE.md)。
+
+G01–G02 报告：[reports/g01_g02_auto_placement_tuning_report.md](reports/g01_g02_auto_placement_tuning_report.md)，
+零基础复现见 [tutorials/10_auto_placement_and_kv_tuning.md](tutorials/10_auto_placement_and_kv_tuning.md)。
 
 ## 当前已知机器约束
 

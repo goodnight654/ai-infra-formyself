@@ -16,6 +16,8 @@ GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
   [RL_VLLM_COMPLIANCE.md](RL_VLLM_COMPLIANCE.md)
 - 完整进度与证据：[PROJECT_STATUS.md](PROJECT_STATUS.md)
 - 零基础教程入口：[tutorials/README.md](tutorials/README.md)
+- G01–G02 自动放置与 KV 调优报告：
+  [reports/g01_g02_auto_placement_tuning_report.md](reports/g01_g02_auto_placement_tuning_report.md)
 
 ## 五分钟起步
 
@@ -116,6 +118,21 @@ python scripts/render_m5_reports.py
 - [dashboards/grafana/README.md](dashboards/grafana/README.md)
 - `benchmarks/results.parquet`：136 行、52 列统一实验表；
 - `benchmarks/raw_requests.jsonl`：1,424 行请求/rollout 证据。
+
+G01 自动放置与 G02 KV 自动调参：
+
+```bash
+python scripts/run_auto_placement_matrix.py
+env -u LD_LIBRARY_PATH ../.venv-vllm/bin/python scripts/run_kv_autotuner.py \
+  --config configs/serve/qwen_single.yaml --port 8270 \
+  --input-len 512 --output-len 128 --concurrency 8 --requests 16 \
+  --gpu-memory-utilization 0.20 0.25 \
+  --max-num-seqs 64 128 --max-num-batched-tokens 4096 8192 \
+  --block-size 16 --kv-cache-dtype auto --chunked-prefill 1 --prefix-caching 1
+```
+
+原理、结果解读与安全清理见
+[tutorials/10_auto_placement_and_kv_tuning.md](tutorials/10_auto_placement_and_kv_tuning.md)。
 
 ## 目录约定
 

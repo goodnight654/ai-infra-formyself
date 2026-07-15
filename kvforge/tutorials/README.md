@@ -18,10 +18,12 @@ LLM Infra、分布式训练、vLLM 或强化学习经验，但需要愿意运行
 | 7 | [07_weight_sync_and_policy_cache.md](07_weight_sync_and_policy_cache.md) | 验证 NCCL/IPC 权重同步、Sleep 与 KV 版本隔离 |
 | 8 | [08_ablation_and_reporting.md](08_ablation_and_reporting.md) | 设计 E1–E8、读请求级指标、生成 Parquet/Grafana 和诚实报告 |
 | 9 | [09_end_to_end_demo.md](09_end_to_end_demo.md) | 从空终端复现 GRPO、权重同步、Cache Version 和最终报告 |
+| 10 | [10_auto_placement_and_kv_tuning.md](10_auto_placement_and_kv_tuning.md) | 自动选择 Single/DP/TP，并运行可审计的 KV 约束搜索 |
 | 附录 | [troubleshooting.md](troubleshooting.md) | 持续维护所有真实故障、定位过程和回退方案 |
 
-M0–M5 的十章主线和故障附录现已全部完成。每章命令都对应本仓库当前接口；正式 GPU
-结果与失败边界保存在 `artifacts/` 和 `benchmarks/`，教程不会用示意数字替代实测证据。
+M0–M5 的前十章主线已经完成；全文扩展会随着 G01–G22 实现持续增加章节。每章命令都对应
+本仓库当前接口；正式 GPU 结果与失败边界保存在 `artifacts/` 和 `benchmarks/`，教程不会用
+示意数字替代实测证据。
 
 ## 每章统一结构
 

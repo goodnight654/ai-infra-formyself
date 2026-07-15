@@ -27,8 +27,8 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 
 | ID | `RL_VLLM.md` 范围 | 当前状态 | 完成所需证据 |
 | --- | --- | --- | --- |
-| G01 | Hardware-Aware **自动** Placement | 待实现 | 模型/拓扑/显存/并发驱动的 auto 决策器、单测、Single/TP/DP 决策 artifact |
-| G02 | `KVAutoTuner` | 待实现 | 约束搜索器、OOM/error 处理、候选级 JSONL、最优配置与复现实验 |
+| G01 | Hardware-Aware **自动** Placement | 已完成 | `artifacts/g01_auto_placement_matrix.json`、`reports/g01_g02_auto_placement_tuning_report.md` |
+| G02 | `KVAutoTuner` | 已完成 | `artifacts/g02_kv_autotuner_summary.json`、`benchmarks/raw/g02_kv_autotuner_candidates.jsonl` |
 | G03 | Model Registry 的 FP8/AWQ/GPTQ 与 vLLM 可加载性检查 | 待实现 | capability probe、版本原因、真实模型 smoke artifact |
 | G04 | SFT DDP | 待实现 | DDP 配置、双卡 loss/hash/resume、吞吐/显存/Profiler |
 | G05 | QLoRA | 待实现 | 4-bit base + LoRA 路径、依赖边界、正确性与显存 artifact |
