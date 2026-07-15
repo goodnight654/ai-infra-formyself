@@ -33,9 +33,19 @@ def extract_vllm_engine_resolution(log_text: str) -> dict[str, Any]:
                 "Graph capturing finished",
                 "Capturing CUDA graphs",
                 "CUDAGraph capture",
+                "Directly load the compiled graph",
+                "Directly load AOT compilation",
+                "saved AOT compiled function",
+                "Dynamo bytecode transform time",
             )
         )
     ]
+    if "saved AOT compiled function" in log_text:
+        compile_cache_status = "built"
+    elif "Directly load the compiled graph" in log_text:
+        compile_cache_status = "hit"
+    else:
+        compile_cache_status = "not_used"
     return {
         "config_line_found": bool(config_line),
         "enforce_eager": (
@@ -50,6 +60,7 @@ def extract_vllm_engine_resolution(log_text: str) -> dict[str, Any]:
             if (value := match(r"'max_cudagraph_capture_size': ([0-9]+)"))
             else None
         ),
+        "compile_cache_status": compile_cache_status,
         "events": events,
     }
 
@@ -81,8 +92,16 @@ def summarize_g07_records(records: list[dict[str, Any]]) -> dict[str, Any]:
             "successful_rounds": len(successful),
         }
         if successful:
+            by_round = sorted(successful, key=lambda item: int(item["round"]))
+            warm_cache_rounds = by_round[1:]
             summary.update(
                 {
+                    "first_startup_s": float(by_round[0]["startup_health_s"]),
+                    "warm_cache_startup_s": (
+                        _metric(item["startup_health_s"] for item in warm_cache_rounds)
+                        if warm_cache_rounds
+                        else None
+                    ),
                     "startup_health_s": _metric(
                         item["startup_health_s"] for item in successful
                     ),
@@ -123,6 +142,12 @@ def summarize_g07_records(records: list[dict[str, Any]]) -> dict[str, Any]:
                             for item in successful
                         }
                     ),
+                    "compile_cache_status_by_round": {
+                        str(item["round"]): item["engine_resolution"][
+                            "compile_cache_status"
+                        ]
+                        for item in by_round
+                    },
                 }
             )
         summaries[variant] = summary
@@ -154,10 +179,21 @@ def summarize_g07_records(records: list[dict[str, Any]]) -> dict[str, Any]:
             failures.append(f"{variant} resolved eager state mismatch")
         if summary.get("resolved_cudagraph_modes") != [expected_graph]:
             failures.append(f"{variant} resolved CUDA graph state mismatch")
+        cache_by_round = summary.get("compile_cache_status_by_round") or {}
+        if variant in {"default_graph", "o2", "o3"}:
+            if cache_by_round.get("1") != "built":
+                failures.append(f"{variant} did not build an isolated cache in round 1")
+            if any(
+                status != "hit"
+                for round_id, status in cache_by_round.items()
+                if round_id != "1"
+            ):
+                failures.append(f"{variant} did not reuse its cache after round 1")
+        elif any(status != "not_used" for status in cache_by_round.values()):
+            failures.append(f"{variant} unexpectedly used a compile cache")
 
     return {
         "variants": summaries,
         "validation_failures": failures,
         "pass": not failures,
     }
-

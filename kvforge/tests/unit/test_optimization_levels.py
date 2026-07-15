@@ -10,6 +10,7 @@ def test_extract_vllm_engine_resolution_reads_effective_config() -> None:
     log = """
 Initializing a V1 LLM engine with config: enforce_eager=False, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: 3>, 'max_cudagraph_capture_size': 32}
 Graph capturing finished in 2 secs
+saved AOT compiled function to /tmp/cache/model
 """
     result = extract_vllm_engine_resolution(log)
     assert result["config_line_found"]
@@ -17,12 +18,20 @@ Graph capturing finished in 2 secs
     assert result["compilation_mode"] == "VLLM_COMPILE"
     assert result["cudagraph_mode"] == "FULL_AND_PIECEWISE"
     assert result["max_cudagraph_capture_size"] == 32
-    assert len(result["events"]) == 1
+    assert result["compile_cache_status"] == "built"
+    assert len(result["events"]) == 2
 
 
-def _record(variant: str, *, eager: bool, graph: str) -> dict[str, object]:
+def _record(
+    variant: str,
+    *,
+    eager: bool,
+    graph: str,
+    round_index: int = 1,
+) -> dict[str, object]:
     return {
         "variant": variant,
+        "round": round_index,
         "status": "ok",
         "startup_health_s": 10.0,
         "first_request": {
@@ -42,6 +51,9 @@ def _record(variant: str, *, eager: bool, graph: str) -> dict[str, object]:
             "enforce_eager": eager,
             "compilation_mode": "NONE" if graph == "NONE" else "VLLM_COMPILE",
             "cudagraph_mode": graph,
+            "compile_cache_status": (
+                "built" if graph == "FULL_AND_PIECEWISE" else "not_used"
+            ),
         },
     }
 
@@ -57,4 +69,4 @@ def test_summarize_g07_records_requires_expected_effective_modes() -> None:
     result = summarize_g07_records(records)
     assert result["pass"]
     assert result["variants"]["o2"]["steady_output_tokens_per_s"]["mean"] == 500.0
-
+    assert result["variants"]["o2"]["first_startup_s"] == 10.0

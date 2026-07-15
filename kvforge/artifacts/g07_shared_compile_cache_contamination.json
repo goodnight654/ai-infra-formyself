@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_at_local": "2026-07-16T00:16:00+08:00",
+  "implementation_commit": "b6bc00c6adb37ad74e24c659b7a76e57c1c8ebce",
+  "status": "rejected_as_formal_startup_comparison",
+  "formal_result_contaminated": false,
+  "root_cause": "default graph, explicit O2, and O3 shared the global VLLM_CACHE_ROOT, so default graph built the compile cache before the O2 and O3 first rounds",
+  "observations": {
+    "default_graph_round_1_startup_health_s": 27.073962185997516,
+    "default_graph_round_1_cache_status": "built",
+    "o2_round_1_startup_health_s": 14.565779163967818,
+    "o2_round_1_cache_status": "hit_cache_built_by_default_graph",
+    "o3_round_1_startup_health_s": 15.065441788174212,
+    "o3_round_1_cache_status": "hit_cache_built_by_default_graph"
+  },
+  "retained_logs": [
+    {
+      "path": "benchmarks/raw/g07_failures/shared-cache-default-round1.log",
+      "sha256": "91c7ce9db8a02fd2d0c5512d872809ee7137792809fc5a5f03381a4d6a0c18f2"
+    },
+    {
+      "path": "benchmarks/raw/g07_failures/shared-cache-o2-round1.log",
+      "sha256": "0960ad5aaedbb2f6d9618718950e36ebbd5ba2aa84802895df1dd2feef626069"
+    },
+    {
+      "path": "benchmarks/raw/g07_failures/shared-cache-o3-round1.log",
+      "sha256": "5047c7c2b19a3e92cd6a86dbdc6c7ffe231895145be5e2a45e7ef4ca494b7445"
+    }
+  ],
+  "fix": "assign one isolated VLLM_CACHE_ROOT per variant; require round 1 to build its own cache and later rounds to hit only that variant cache"
+}

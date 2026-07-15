@@ -89,6 +89,9 @@ print(json.dumps({
 """
     environment = os.environ.copy()
     environment.pop("LD_LIBRARY_PATH", None)
+    cache_root = (raw_root / "cache" / variant).absolute()
+    cache_root.mkdir(parents=True, exist_ok=True)
+    environment["VLLM_CACHE_ROOT"] = str(cache_root)
     completed = subprocess.run(
         [str(runtime_python), "-c", code],
         cwd=ROOT,
@@ -165,6 +168,7 @@ async def _run_round(
         "round": round_index,
         "config_path": str(config_path),
         "config": config.to_dict(),
+        "isolated_vllm_cache_root": str(cache_root),
         "status": "running",
     }
     engine_log_copy = round_dir / "engine.log"
@@ -245,6 +249,11 @@ def _write_result(
     provenance: dict[str, Any],
 ) -> dict[str, Any]:
     aggregate = summarize_g07_records(records)
+    expected_records = rounds * 5
+    complete = len(records) == expected_records and all(
+        summary["rounds"] == rounds
+        for summary in aggregate["variants"].values()
+    )
     result = {
         "schema_version": 1,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -252,7 +261,12 @@ def _write_result(
         "experiment": "G07 vLLM eager/default CUDA Graph/O0/O2/O3",
         "runtime_provenance": provenance,
         "methodology": {
-            "cold_start_rounds_per_variant": rounds,
+            "process_cold_start_rounds_per_variant": rounds,
+            "compile_cache_protocol": (
+                "each variant has an isolated VLLM_CACHE_ROOT; round 1 starts with an "
+                "empty variant cache and rounds 2+ measure process cold starts with a warm "
+                "compile cache"
+            ),
             "first_request": {
                 "warmup_requests": 0,
                 "concurrency": 1,
@@ -280,10 +294,17 @@ def _write_result(
                 "the installed vLLM runtime reports equal O2/O3 config dictionaries; "
                 "both remain separately measured because RL_VLLM.md requires both"
             ),
+            "startup_cache_scope": (
+                "round 1 is first-use compilation; later rounds preserve only that variant's "
+                "compile cache, so first-use and normal restart costs are reported separately"
+            ),
         },
         "records": records,
         **aggregate,
     }
+    result["matrix_complete"] = complete
+    result["expected_record_count"] = expected_records
+    result["pass"] = bool(aggregate["pass"] and complete)
     output.parent.mkdir(parents=True, exist_ok=True)
     processed_output.parent.mkdir(parents=True, exist_ok=True)
     serialized = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
@@ -319,6 +340,10 @@ async def async_main() -> int:
     if variants != required:
         parser.error(
             f"configs must cover exactly {sorted(required)}; got {sorted(variants)}"
+        )
+    if not args.resume and (args.raw_root / "cache").exists():
+        parser.error(
+            "raw-root already contains compile caches; use a fresh --raw-root or --resume"
         )
     commit = _git_commit()
     provenance = _runtime_provenance(configs[0])
@@ -387,4 +412,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
