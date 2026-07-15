@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T13:23:20.509976+00:00",
+  "git_commit": "02b646fc1314617b69d122555cef0302a2a07691",
+  "name": "qwen-grpo-colocate",
+  "config": {
+    "name": "qwen-grpo-colocate",
+    "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "dataset_path": "/home/wenlong/llmads/infra-formyself/kvforge/data/rl/math_grpo.jsonl",
+    "output_dir": "/home/wenlong/llmads/infra-formyself/kvforge/outputs/m4",
+    "result_dir": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/m4",
+    "replay_path": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m4_colocate_rollouts.jsonl",
+    "policy_state_path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/m4_colocate_policy_state.json",
+    "placement": "colocate",
+    "algorithm": "grpo",
+    "rollout_backend": "vllm",
+    "vllm_url": "http://127.0.0.1:8252",
+    "served_model_name": "kvforge-qwen-rl",
+    "weight_transfer_backend": "ipc",
+    "train_device": 0,
+    "seed": 20260715,
+    "max_steps": 1,
+    "prompts_per_step": 2,
+    "num_generations": 4,
+    "max_prompt_len": 128,
+    "max_completion_len": 24,
+    "temperature": 0.9,
+    "top_p": 0.95,
+    "learning_rate": 0.002,
+    "weight_decay": 0.0,
+    "clip_epsilon": 0.2,
+    "beta": 0.01,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "lora_targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "reward_weights": [
+      [
+        "exact_answer",
+        2.0
+      ],
+      [
+        "strict_answer_format",
+        0.5
+      ],
+      [
+        "numeric_proximity",
+        0.5
+      ],
+      [
+        "concise_answer",
+        0.1
+      ]
+    ],
+    "save_every_steps": 1,
+    "sleep_level": 2,
+    "partial_wake": true,
+    "reset_prefix_cache": true,
+    "nccl_master_port": 29571,
+    "packed_transfer": true,
+    "transfer_buffer_mib": 64,
+    "request_timeout_sec": 300,
+    "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/rl/qwen_grpo_colocate.yaml"
+  },
+  "placement": "colocate",
+  "rollout_backend": "vllm",
+  "weight_transfer_backend": "ipc",
+  "start_step": 0,
+  "target_step": 1,
+  "resume_from": null,
+  "resume_audit": null,
+  "sync_init_s": 0.00701890280470252,
+  "expected_initial_receiver_hash": {
+    "sha256": "c54d7fb6cb008488f0ef105a230e9fe292af03119841e82713a226be2033da58",
+    "parameter_tensors": 170,
+    "bytes": 988065536
+  },
+  "initial_receiver_hash": {
+    "sha256": "c54d7fb6cb008488f0ef105a230e9fe292af03119841e82713a226be2033da58",
+    "parameter_tensors": 170,
+    "bytes": 988065536,
+    "device": "0",
+    "elapsed_s": 0.6807592487893999,
+    "workers": 1
+  },
+  "initial_hash_match": true,
+  "initial_trainable_parameter_hash": "60fde35527f40e395c2e4515bcefc3d8020be2bc8809d8265015b31c03b2091d",
+  "final_trainable_parameter_hash": "9bf3f8e17a4455c563fc09b63748f4cc62609a21d014db8d738f33746fc29a8c",
+  "probe_before": {
+    "prompt_index": 0,
+    "generation_index": 0,
+    "prompt": "Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 2 + 3?\nAnswer:",
+    "completion": " 5",
+    "completion_tokens": 3,
+    "latency_s": 0.07420519972220063,
+    "backend": "vllm"
+  },
+  "probe_after": {
+    "prompt_index": 0,
+    "generation_index": 0,
+    "prompt": "Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 2 + 3?\nAnswer:",
+    "completion": " <answer>5</answer>",
+    "completion_tokens": 8,
+    "latency_s": 0.05532401893287897,
+    "backend": "vllm"
+  },
+  "probe_text_changed": true,
+  "steps": [
+    {
+      "step": 1,
+      "loss": -7.450580596923828e-08,
+      "loss_metrics": {
+        "loss": -7.450580596923828e-08,
+        "mean_ratio": 1.0,
+        "mean_kl": 0.0,
+        "clip_fraction": 0.0
+      },
+      "reward_mean": 1.8499999046325684,
+      "reward_std": 0.968245804309845,
+      "reward_min": 0.6000000238418579,
+      "reward_max": 2.5999999046325684,
+      "rewards": [
+        0.6,
+        2.6,
+        0.6,
+        2.6,
+        2.6,
+        0.6,
+        2.6,
+        2.6
+      ],
+      "reward_components": [
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        }
+      ],
+      "advantage_group_means": [
+        5.960464477539063e-08,
+        2.9802322387695312e-08
+      ],
+      "rollout_wall_s": 0.13863897882401943,
+      "rollout_tokens": 23,
+      "rollout_tokens_per_s": 165.89850989305768,
+      "update_s": 0.23910123389214277,
+      "adapter_hash": "9bf3f8e17a4455c563fc09b63748f4cc62609a21d014db8d738f33746fc29a8c",
+      "expected_receiver_hash": {
+        "sha256": "926bd92bf5e75e97c20435630fd11c6a61a03d2e7381cd85e00253b4cac2b3b8",
+        "parameter_tensors": 170,
+        "bytes": 988065536
+      },
+      "receiver_hash": {
+        "sha256": "926bd92bf5e75e97c20435630fd11c6a61a03d2e7381cd85e00253b4cac2b3b8",
+        "parameter_tensors": 170,
+        "bytes": 988065536,
+        "device": "0",
+        "elapsed_s": 0.6672368166036904,
+        "workers": 1
+      },
+      "sync": {
+        "start_s": 0.007626140955835581,
+        "transfer_s": 0.9600044023245573,
+        "finish_s": 0.006070109084248543,
+        "configured_buffer_bytes": 67108864.0,
+        "effective_buffer_bytes": 272269312.0,
+        "largest_tensor_bytes": 272269312.0
+      },
+      "lifecycle": {
+        "pause_s": 0.02780520496889949,
+        "sleep_s": 0.04021539865061641,
+        "wake_weights_s": 0.009348518680781126,
+        "reset_prefix_cache_s": 0.006639888044446707,
+        "wake_kv_s": 0.030820089392364025,
+        "resume_s": 0.004202345851808786
+      },
+      "policy": {
+        "policy_version": 1,
+        "weight_hash": "926bd92bf5e75e97c20435630fd11c6a61a03d2e7381cd85e00253b4cac2b3b8",
+        "cache_salt": "kvforge-policy-1-7b0eaaa22f19abc3",
+        "last_sync_step": 1,
+        "updated_at_utc": "2026-07-15T13:23:18.649309+00:00"
+      },
+      "probe": {
+        "prompt_index": 0,
+        "generation_index": 0,
+        "prompt": "Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 2 + 3?\nAnswer:",
+        "completion": " <answer>5</answer>",
+        "completion_tokens": 8,
+        "latency_s": 0.05532401893287897,
+        "backend": "vllm"
+      }
+    }
+  ],
+  "training_wall_s": 3.249616108369082,
+  "peak_allocated_bytes": 1803004416,
+  "peak_reserved_bytes": 2520776704,
+  "lora": {
+    "replaced_modules": [
+      "model.layers.0.self_attn.q_proj",
+      "model.layers.0.self_attn.v_proj",
+      "model.layers.1.self_attn.q_proj",
+      "model.layers.1.self_attn.v_proj",
+      "model.layers.2.self_attn.q_proj",
+      "model.layers.2.self_attn.v_proj",
+      "model.layers.3.self_attn.q_proj",
+      "model.layers.3.self_attn.v_proj",
+      "model.layers.4.self_attn.q_proj",
+      "model.layers.4.self_attn.v_proj",
+      "model.layers.5.self_attn.q_proj",
+      "model.layers.5.self_attn.v_proj",
+      "model.layers.6.self_attn.q_proj",
+      "model.layers.6.self_attn.v_proj",
+      "model.layers.7.self_attn.q_proj",
+      "model.layers.7.self_attn.v_proj",
+      "model.layers.8.self_attn.q_proj",
+      "model.layers.8.self_attn.v_proj",
+      "model.layers.9.self_attn.q_proj",
+      "model.layers.9.self_attn.v_proj",
+      "model.layers.10.self_attn.q_proj",
+      "model.layers.10.self_attn.v_proj",
+      "model.layers.11.self_attn.q_proj",
+      "model.layers.11.self_attn.v_proj",
+      "model.layers.12.self_attn.q_proj",
+      "model.layers.12.self_attn.v_proj",
+      "model.layers.13.self_attn.q_proj",
+      "model.layers.13.self_attn.v_proj",
+      "model.layers.14.self_attn.q_proj",
+      "model.layers.14.self_attn.v_proj",
+      "model.layers.15.self_attn.q_proj",
+      "model.layers.15.self_attn.v_proj",
+      "model.layers.16.self_attn.q_proj",
+      "model.layers.16.self_attn.v_proj",
+      "model.layers.17.self_attn.q_proj",
+      "model.layers.17.self_attn.v_proj",
+      "model.layers.18.self_attn.q_proj",
+      "model.layers.18.self_attn.v_proj",
+      "model.layers.19.self_attn.q_proj",
+      "model.layers.19.self_attn.v_proj",
+      "model.layers.20.self_attn.q_proj",
+      "model.layers.20.self_attn.v_proj",
+      "model.layers.21.self_attn.q_proj",
+      "model.layers.21.self_attn.v_proj",
+      "model.layers.22.self_attn.q_proj",
+      "model.layers.22.self_attn.v_proj",
+      "model.layers.23.self_attn.q_proj",
+      "model.layers.23.self_attn.v_proj"
+    ],
+    "total_parameters": 494573440,
+    "trainable_parameters": 540672,
+    "trainable_fraction": 0.0010932087254827108
+  },
+  "checkpoint": {
+    "schema_version": 1,
+    "step": 1,
+    "trainable_parameter_hash": "9bf3f8e17a4455c563fc09b63748f4cc62609a21d014db8d738f33746fc29a8c",
+    "checkpoint_bytes": 6609583,
+    "save_time_s": 0.023284807801246643,
+    "policy_state": {
+      "policy_version": 1,
+      "weight_hash": "926bd92bf5e75e97c20435630fd11c6a61a03d2e7381cd85e00253b4cac2b3b8",
+      "cache_salt": "kvforge-policy-1-7b0eaaa22f19abc3",
+      "last_sync_step": 1,
+      "updated_at_utc": "2026-07-15T13:23:18.649309+00:00"
+    },
+    "config_name": "qwen-grpo-colocate",
+    "path": "/home/wenlong/llmads/infra-formyself/kvforge/outputs/m4/qwen-grpo-colocate/step-000001"
+  },
+  "policy": {
+    "policy_version": 1,
+    "weight_hash": "926bd92bf5e75e97c20435630fd11c6a61a03d2e7381cd85e00253b4cac2b3b8",
+    "cache_salt": "kvforge-policy-1-7b0eaaa22f19abc3",
+    "last_sync_step": 1,
+    "updated_at_utc": "2026-07-15T13:23:18.649309+00:00"
+  },
+  "prefix_reset_count": 1,
+  "environment": {
+    "torch": "2.11.0+cu129",
+    "cuda": "12.9",
+    "nccl": [
+      2,
+      28,
+      9
+    ],
+    "nccl_p2p_disable": null
+  },
+  "result_path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/m4/qwen-grpo-colocate-start000000-end000001.json"
+}

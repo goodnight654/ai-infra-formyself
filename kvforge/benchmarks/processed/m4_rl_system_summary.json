@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "02b646fc1314617b69d122555cef0302a2a07691",
+  "model": "Qwen2.5-0.5B-Instruct",
+  "formal_optimizer_steps": 4,
+  "correctness": {
+    "direct_receiver_hash_match_all_syncs": true,
+    "receiver_hash_checks": 8,
+    "split_probe_changed_step_0_to_1": true,
+    "split_probe_before": " 5",
+    "split_probe_after_step_1": " <answer>5</answer>",
+    "resume_trainable_hash_match": true,
+    "policy_versions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "unique_cache_salts": 4,
+    "prefix_reset_count": 4
+  },
+  "split": {
+    "placement": "GPU0 trainer + GPU1 vLLM",
+    "weight_transfer_backend": "NCCL",
+    "steps": [
+      {
+        "step": 1,
+        "reward_mean": 1.8499999046325684,
+        "reward_std": 0.968245804309845,
+        "rollout_tokens_per_s": 193.1442801985283,
+        "weight_transfer_s": 0.044834788888692856,
+        "reset_prefix_cache_s": 0.005110777914524078,
+        "receiver_hash_match": true
+      },
+      {
+        "step": 2,
+        "reward_mean": 3.0999999046325684,
+        "reward_std": 0.0,
+        "rollout_tokens_per_s": 434.88344464433465,
+        "weight_transfer_s": 0.04583571432158351,
+        "reset_prefix_cache_s": 0.005618841852992773,
+        "receiver_hash_match": true
+      },
+      {
+        "step": 3,
+        "reward_mean": 3.0374999046325684,
+        "reward_std": 0.16535945236682892,
+        "rollout_tokens_per_s": 381.39151189910757,
+        "weight_transfer_s": 0.04388876911252737,
+        "reset_prefix_cache_s": 0.005023713689297438,
+        "receiver_hash_match": true
+      },
+      {
+        "step": 4,
+        "reward_mean": 1.4832817316055298,
+        "reward_std": 1.2617827653884888,
+        "rollout_tokens_per_s": 323.88457712143656,
+        "weight_transfer_s": 0.04451536573469639,
+        "reset_prefix_cache_s": 0.004845698829740286,
+        "receiver_hash_match": true
+      }
+    ],
+    "mean_weight_transfer_s": 0.04476865951437503,
+    "mean_rollout_tokens_per_s": 333.32595346585174,
+    "peak_allocated_bytes": 2353643008,
+    "peak_reserved_bytes": 6782189568,
+    "final_policy_version": 4,
+    "final_policy_weight_hash": "031fffc46edff2072eb9d3579c2c41d0f9b9a67f918b84901f3472eb99370d9e",
+    "final_trainable_parameter_hash": "7cdb300aa36aa4cb219a64967a938be4b568155f5532457de19414a334696956"
+  },
+  "colocate": {
+    "placement": "GPU0 trainer + GPU0 vLLM, separate processes",
+    "weight_transfer_backend": "CUDA IPC",
+    "weight_transfer_s": 0.9600044023245573,
+    "configured_buffer_bytes": 67108864.0,
+    "effective_buffer_bytes": 272269312.0,
+    "largest_tensor_bytes": 272269312.0,
+    "rollout_tokens_per_s": 165.89850989305768,
+    "lifecycle_s": {
+      "pause_s": 0.02780520496889949,
+      "sleep_s": 0.04021539865061641,
+      "wake_weights_s": 0.009348518680781126,
+      "reset_prefix_cache_s": 0.006639888044446707,
+      "wake_kv_s": 0.030820089392364025,
+      "resume_s": 0.004202345851808786
+    },
+    "peak_allocated_bytes_trainer_process": 1803004416,
+    "peak_reserved_bytes_trainer_process": 2520776704,
+    "probe_changed_step_0_to_1": true
+  },
+  "sleep_mode": {
+    "ready_before_mib": 12863,
+    "minimum_sleeping_mib": 807,
+    "released_level1_mib": 12056,
+    "released_level2_mib": 12056,
+    "weights_only_mib": 1827,
+    "latency_s": {
+      "level1_sleep": 0.6088548791594803,
+      "level1_wake": 0.0567213948816061,
+      "level2_sleep": 0.03992560226470232,
+      "level2_wake_weights": 0.0116373710334301,
+      "level2_wake_kv": 0.03140746522694826
+    }
+  },
+  "environment": {
+    "schema_version": 1,
+    "captured_at_local": "2026-07-15",
+    "interpreter": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/python",
+    "python": "3.13.13",
+    "torch": "2.11.0+cu129",
+    "torch_cuda": "12.9",
+    "torch_nccl": "2.28.9",
+    "vllm": "0.25.1",
+    "transformers": "5.13.1",
+    "ray": "2.56.0",
+    "ray_install_scope": "existing isolated .venv-vllm only",
+    "trl_runtime": null,
+    "trl_boundary": "Current TRL documentation advertises vLLM 0.13-0.23 compatibility, while this pinned runtime uses vLLM 0.25.1; GRPO correctness is checked against an independent scalar reference instead of installing an incompatible runtime.",
+    "stable_nccl_environment": {
+      "NCCL_P2P_DISABLE": "1",
+      "LD_LIBRARY_PATH": "unset for formal commands"
+    }
+  },
+  "evidence": {
+    "split_first": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/m4/qwen-grpo-split-start000000-end000001.json",
+    "split_resume": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/m4/qwen-grpo-split-start000001-end000004.json",
+    "colocate": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/m4/qwen-grpo-colocate-start000000-end000001.json",
+    "sleep_probe": "artifacts/m4_sleep_probe.json"
+  },
+  "claim_boundaries": [
+    "Four optimizer steps validate the closed loop, not convergence.",
+    "Split reward is non-monotonic and falls at step 4.",
+    "IPC is slower than NCCL in this implementation and workload; no universal backend ranking is claimed.",
+    "Trainer peak CUDA memory excludes the colocated vLLM process; NVML sleep samples describe total device memory."
+  ]
+}

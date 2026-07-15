@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T13:23:31.340075+00:00",
+  "url": "http://127.0.0.1:8252",
+  "physical_gpu": 0,
+  "samples": [
+    {
+      "stage": "ready_before",
+      "memory": {
+        "used_mib": 12863,
+        "free_mib": 84386,
+        "total_mib": 97887
+      },
+      "is_sleeping": false
+    },
+    {
+      "stage": "level1_sleeping",
+      "memory": {
+        "used_mib": 807,
+        "free_mib": 96442,
+        "total_mib": 97887
+      },
+      "is_sleeping": true
+    },
+    {
+      "stage": "level1_ready",
+      "memory": {
+        "used_mib": 12341,
+        "free_mib": 84908,
+        "total_mib": 97887
+      },
+      "is_sleeping": false
+    },
+    {
+      "stage": "level2_sleeping",
+      "memory": {
+        "used_mib": 807,
+        "free_mib": 96442,
+        "total_mib": 97887
+      },
+      "is_sleeping": true
+    },
+    {
+      "stage": "level2_weights_only",
+      "memory": {
+        "used_mib": 1827,
+        "free_mib": 95422,
+        "total_mib": 97887
+      },
+      "is_sleeping": true
+    },
+    {
+      "stage": "level2_ready",
+      "memory": {
+        "used_mib": 12341,
+        "free_mib": 84908,
+        "total_mib": 97887
+      },
+      "is_sleeping": false
+    }
+  ],
+  "latency_s": {
+    "level1_sleep": 0.6088548791594803,
+    "level1_wake": 0.0567213948816061,
+    "level2_sleep": 0.03992560226470232,
+    "level2_wake_weights": 0.0116373710334301,
+    "level2_wake_kv": 0.03140746522694826
+  },
+  "released_mib": {
+    "level1": 12056,
+    "level2": 12056,
+    "level2_weights_only": 11036
+  }
+}

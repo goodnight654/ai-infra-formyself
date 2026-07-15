@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "captured_at_local": "2026-07-15",
+  "interpreter": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/python",
+  "python": "3.13.13",
+  "torch": "2.11.0+cu129",
+  "torch_cuda": "12.9",
+  "torch_nccl": "2.28.9",
+  "vllm": "0.25.1",
+  "transformers": "5.13.1",
+  "ray": "2.56.0",
+  "ray_install_scope": "existing isolated .venv-vllm only",
+  "trl_runtime": null,
+  "trl_boundary": "Current TRL documentation advertises vLLM 0.13-0.23 compatibility, while this pinned runtime uses vLLM 0.25.1; GRPO correctness is checked against an independent scalar reference instead of installing an incompatible runtime.",
+  "stable_nccl_environment": {
+    "NCCL_P2P_DISABLE": "1",
+    "LD_LIBRARY_PATH": "unset for formal commands"
+  }
+}

@@ -10,8 +10,8 @@
 | M1 统一推理与压测 | 已完成 | serve/infer/bench、Single/TP2/DP2、JSONL/Parquet、NVML、真实 9 组矩阵 |
 | M2 KV Control Plane | 已完成 | 144 个真实请求、三种路由、Prometheus 命中、Policy 隔离与 Reset |
 | M3 SFT/FSDP2 训练 | 已完成 | Single/FSDP2 逐步 Loss=0 差异、双模式 resume hash、Profiler、显存/吞吐 |
-| M4 GRPO 与权重同步 | 进行中 | 下一步实现 reward、group advantage、vLLM rollout 与 policy sync |
-| M5 消融与最终报告 | 待开始 | — |
+| M4 GRPO 与权重同步 | 已完成 | Split/Colocate、5 次 receiver hash、Resume、NCCL/IPC、Sleep、Policy Cache |
+| M5 消融与最终报告 | 进行中 | 正在统一 E1–E8、W1–W5 与最终 Parquet/报告/Dashboard |
 
 ## M0 检查清单
 
@@ -68,6 +68,20 @@ M2 报告：[reports/m2_kv_control_plane_report.md](reports/m2_kv_control_plane_
 - [x] 完成 M3 报告与零基础教程。
 
 M3 报告：[reports/m3_training_framework_report.md](reports/m3_training_framework_report.md)。
+
+## M4 检查清单
+
+- [x] 实现 `kvforge rl --algorithm grpo`、Reward plugins、Group Advantage 与 clipped Loss。
+- [x] 支持 vLLM Rollout 和可审计 token ids/reward components replay。
+- [x] Split 模式完成 4 个 optimizer steps，NCCL 每次 sender/receiver hash 一致。
+- [x] Colocate 模式完成 CUDA IPC + Sleep Level 2 + partial wake。
+- [x] 固定探针在 step 0 → 1 发生预期格式变化。
+- [x] Policy Version v0 → v4、四个唯一 cache salt、每步 Prefix Cache Reset。
+- [x] 从 step 1 checkpoint 恢复到 step 4，trainable hash 一致。
+- [x] 独立 Sleep probe 验证 Level 1/2 均释放约 12,056 MiB。
+- [x] 完成 M4 报告和两章零基础教程，并保留非单调 reward 与失败边界。
+
+M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_report.md)。
 
 ## 当前已知机器约束
 
