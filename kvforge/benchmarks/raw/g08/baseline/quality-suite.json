@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "endpoint": "http://127.0.0.1:8272",
+  "concurrency": 8,
+  "records": [
+    {
+      "task_id": "arithmetic-add",
+      "question": "What is 7 + 5?",
+      "options": {
+        "A": "10",
+        "B": "11",
+        "C": "12",
+        "D": "13"
+      },
+      "expected": "C",
+      "raw_output": "A",
+      "answer": "A",
+      "correct": false,
+      "latency_ms": 26.430776808410883,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "task_id": "arithmetic-multiply",
+      "question": "What is 9 × 6?",
+      "options": {
+        "A": "45",
+        "B": "54",
+        "C": "63",
+        "D": "72"
+      },
+      "expected": "B",
+      "raw_output": "B",
+      "answer": "B",
+      "correct": true,
+      "latency_ms": 26.128540746867657,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "task_id": "arithmetic-subtract",
+      "question": "What is 100 - 37?",
+      "options": {
+        "A": "57",
+        "B": "67",
+        "C": "73",
+        "D": "63"
+      },
+      "expected": "D",
+      "raw_output": "A",
+      "answer": "A",
+      "correct": false,
+      "latency_ms": 33.19687908515334,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "task_id": "arithmetic-divide",
+      "question": "What is 81 ÷ 9?",
+      "options": {
+        "A": "9",
+        "B": "8",
+        "C": "7",
+        "D": "6"
+      },
+      "expected": "A",
+      "raw_output": "A",
+      "answer": "A",
+      "correct": true,
+      "latency_ms": 33.00668532028794,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "task_id": "number-sequence",
+      "question": "Which number comes next: 2, 4, 6, 8, ...?",
+      "options": {
+        "A": "9",
+        "B": "10",
+        "C": "11",
+        "D": "12"
+      },
+      "expected": "B",
+      "raw_output": "D",
+      "answer": "D",
+      "correct": false,
+      "latency_ms": 33.385288901627064,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "task_id": "capital-france",
+      "question": "What is the capital of France?",
+      "options": {
+        "A": "Rome",
+        "B": "Madrid",
+        "C": "Paris",
+        "D": "Berlin"
+      },
+      "expected": "C",
+      "raw_output": "C",
+      "answer": "C",
+      "correct": true,
+      "latency_ms": 33.27712183818221,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "task_id": "water-freezing",
+      "question": "At standard pressure, at which Celsius temperature does water freeze?",
+      "options": {
+        "A": "100",
+        "B": "0",
+        "C": "32",
+        "D": "-100"
+      },
+      "expected": "B",
+      "raw_output": "B",
+      "answer": "B",
+      "correct": true,
+      "latency_ms": 33.23488822206855,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "task_id": "english-synonym",
+      "question": "Which word is closest in meaning to 'huge'?",
+      "options": {
+        "A": "enormous",
+        "B": "tiny",
+        "C": "silent",
+        "D": "early"
+      },
+      "expected": "A",
+      "raw_output": "A",
+      "answer": "A",
+      "correct": true,
+      "latency_ms": 32.81720308586955,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "task_id": "odd-number",
+      "question": "Which number is odd?",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "8",
+        "D": "7"
+      },
+      "expected": "D",
+      "raw_output": "D",
+      "answer": "D",
+      "correct": true,
+      "latency_ms": 25.85399802774191,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "task_id": "logic-syllogism",
+      "question": "All cats are mammals. Mimi is a cat. Is Mimi a mammal?",
+      "options": {
+        "A": "yes",
+        "B": "no",
+        "C": "unknown",
+        "D": "both yes and no"
+      },
+      "expected": "A",
+      "raw_output": "A",
+      "answer": "A",
+      "correct": true,
+      "latency_ms": 25.667840149253607,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "task_id": "chinese-add",
+      "question": "15 加 27 等于多少？",
+      "options": {
+        "A": "32",
+        "B": "40",
+        "C": "42",
+        "D": "52"
+      },
+      "expected": "C",
+      "raw_output": "C",
+      "answer": "C",
+      "correct": true,
+      "latency_ms": 25.915652979165316,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "task_id": "chinese-season",
+      "question": "春、夏、秋之后是哪一个季节？",
+      "options": {
+        "A": "春",
+        "B": "夏",
+        "C": "秋",
+        "D": "冬"
+      },
+      "expected": "D",
+      "raw_output": "D",
+      "answer": "D",
+      "correct": true,
+      "latency_ms": 25.893427897244692,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "task_id": "binary-conversion",
+      "question": "What is binary 1010 in decimal?",
+      "options": {
+        "A": "8",
+        "B": "10",
+        "C": "12",
+        "D": "14"
+      },
+      "expected": "B",
+      "raw_output": "B",
+      "answer": "B",
+      "correct": true,
+      "latency_ms": 25.88964207097888,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "task_id": "python-length",
+      "question": "In Python, what is len('kvforge')?",
+      "options": {
+        "A": "7",
+        "B": "6",
+        "C": "8",
+        "D": "9"
+      },
+      "expected": "A",
+      "raw_output": "A",
+      "answer": "A",
+      "correct": true,
+      "latency_ms": 25.806383695453405,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "task_id": "list-maximum",
+      "question": "What is the maximum value in [3, 9, 4]?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "9",
+        "D": "16"
+      },
+      "expected": "C",
+      "raw_output": "C",
+      "answer": "C",
+      "correct": true,
+      "latency_ms": 25.777849834412336,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "task_id": "boolean-and",
+      "question": "What is True AND False?",
+      "options": {
+        "A": "True",
+        "B": "both",
+        "C": "unknown",
+        "D": "False"
+      },
+      "expected": "D",
+      "raw_output": "D",
+      "answer": "D",
+      "correct": true,
+      "latency_ms": 25.777448900043964,
+      "status": "ok",
+      "error": ""
+    }
+  ],
+  "task_count": 16,
+  "expected_task_count": 16,
+  "successful_tasks": 16,
+  "correct_tasks": 13,
+  "accuracy": 0.8125,
+  "strict_format_tasks": 16,
+  "strict_format_rate": 1.0,
+  "missing_task_ids": [],
+  "unexpected_task_ids": [],
+  "answers": {
+    "arithmetic-add": "A",
+    "arithmetic-multiply": "B",
+    "arithmetic-subtract": "A",
+    "arithmetic-divide": "A",
+    "number-sequence": "D",
+    "capital-france": "C",
+    "water-freezing": "B",
+    "english-synonym": "A",
+    "odd-number": "D",
+    "logic-syllogism": "A",
+    "chinese-add": "C",
+    "chinese-season": "D",
+    "binary-conversion": "B",
+    "python-length": "A",
+    "list-maximum": "C",
+    "boolean-and": "D"
+  },
+  "baseline_comparison": null,
+  "errors": [],
+  "artifact": "benchmarks/raw/g08/baseline/quality-suite.json"
+}

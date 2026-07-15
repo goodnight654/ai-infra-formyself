@@ -1,6 +1,6 @@
 # RL_VLLM 全文实施与证据矩阵
 
-最后更新：2026-07-15
+最后更新：2026-07-16
 
 本文件逐条跟踪根目录 `RL_VLLM.md`，用于区分：
 
@@ -34,7 +34,7 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 | G05 | QLoRA | 已完成 | `artifacts/g05_qlora_training.json`、真实 168 个 `Linear4bit`、resume/hash 与显存证据 |
 | G06 | SFT `torch.compile` | 已完成 | `artifacts/g06_torch_compile_training.json`；FP32 数值门槛通过，BF16 失败边界独立保留 |
 | G07 | vLLM CUDA Graph 与 O0/O2/O3 | 已完成 | `artifacts/g07_vllm_optimization_matrix.json`、15 次隔离启动、255 个计量请求（另有 60 warmup）、`reports/g07_vllm_optimization_report.md` |
-| G08 | Speculative Decoding / E11 | 待实现 | draft/target、不同 speculative tokens、低/高并发、接受率与质量 |
+| G08 | Speculative Decoding / E11 | 已完成 | `artifacts/g08_speculative_decoding_matrix.json`、24 个单元/480 个计量请求、接受率、标准答案质量门槛与失败混杂审计、`reports/g08_speculative_decoding_report.md` |
 | G09 | 双卡 FSDP2 Trainer + 双卡 vLLM 的 Colocate | 待实现 | 真正双卡分阶段复用、Sleep、峰值显存、step timeline、hash |
 | G10 | 异步 Rollout / E9 | 待实现 | sync/async 对照、policy lag 上限、staleness、吞吐和质量 |
 | G11 | LMCache CPU Offload / E10 | 待实现 | Prefix-only/LMCache、offload 带宽、TTFT、容量、命中与失败边界 |

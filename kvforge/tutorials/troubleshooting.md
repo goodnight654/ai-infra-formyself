@@ -457,3 +457,33 @@ cache environment block 被放进 `_runtime_provenance`，但 `raw_root` 和 `va
 `_run_round` 的作用域。当前实现先独立完成 provenance，再在 `_run_round` 创建
 `raw_root/cache/<variant>` 并注入 supervisor 环境。失败没有生成正式 record，保存在
 `artifacts/g07_isolated_cache_runner_nameerror.json`。
+
+## T23：Speculative 矩阵请求全成功，但 baseline 与 spec 的输出无法公平比较
+
+### 症状
+
+第一次 G08 矩阵 24 个单元、480 个请求都成功，接受率和吞吐也完整，但 engine log 显示：
+
+```text
+baseline: Using V2 Model Runner
+spec1/3/5: draft_model unsupported by V2; using the V1 model runner instead
+```
+
+长序列 exact-match 只有 25%–43.75%。此时不能把差异全部解释为 speculative decoding，因为
+model runner 也同时改变。
+
+### 原因与修复
+
+安装的 vLLM 0.25.1 默认允许普通 Qwen 使用 V2，但 `draft_model` 路径会回退 V1。正式四份配置
+统一设置 `use_v2_model_runner: false`，KVForge 转为 `VLLM_USE_V2_MODEL_RUNNER=0`；聚合器再从
+engine log 要求每个 variant 的 effective runner 都是 V1。
+
+控制 runner 后，长自回归文本仍可能在一个 token 分歧后改变全部后缀，因此全文 exact-match
+保留为诊断，不再作为唯一质量门槛。正式门槛改为 16 个有标准答案的封闭任务：准确率和严格
+格式不得低于 75%，且所有 speculative variant 不得低于 baseline。正式结果四者均为 13/16、
+格式 100%，speculative 与 baseline 答案完全一致。
+
+被拒绝的第一次矩阵与分类保存在
+`artifacts/g08_model_runner_confounded_failure.json`、
+`artifacts/g08_model_runner_confounded_failure_analysis.json` 和
+`benchmarks/raw/g08_failures/model_runner_confounded/`，没有被正式重跑覆盖。

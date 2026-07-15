@@ -24,6 +24,8 @@ GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
   [reports/g04_g06_training_extensions_report.md](reports/g04_g06_training_extensions_report.md)
 - G07 vLLM CUDA Graph/O0/O2/O3 报告：
   [reports/g07_vllm_optimization_report.md](reports/g07_vllm_optimization_report.md)
+- G08 Speculative Decoding/E11 报告：
+  [reports/g08_speculative_decoding_report.md](reports/g08_speculative_decoding_report.md)
 
 ## 五分钟起步
 
@@ -178,6 +180,20 @@ jq -e '.pass == true and .matrix_complete == true' \
 使用独立 `VLLM_CACHE_ROOT`，区分空缓存首次编译与缓存后重启。详细原理、artifact 字段和安全
 续跑见
 [tutorials/14_vllm_cuda_graph_and_optimization_levels.md](tutorials/14_vllm_cuda_graph_and_optimization_levels.md)。
+
+G08 baseline/Spec1/Spec3/Spec5 低/高并发矩阵：
+
+```bash
+env -u LD_LIBRARY_PATH python scripts/run_g08_speculative_matrix.py
+jq -e '.pass == true and .matrix_complete == true and .actual_run_count == 24' \
+  artifacts/g08_speculative_decoding_matrix.json
+```
+
+正式矩阵固定同一 V1 model runner，完成 480 个计量请求和 96 个 warmup；接受率从 vLLM
+Prometheus counter 的计量窗口差值计算，16 个标准答案质量任务用于回归 gate。当前 0.5B
+draft + 1.5B target 在并发 1/16 均未加速，该负结果与第一次 model-runner 混杂失败均保留。
+完整原理、逐字段检查和故障定位见
+[tutorials/15_speculative_decoding_from_zero.md](tutorials/15_speculative_decoding_from_zero.md)。
 
 ## 目录约定
 
