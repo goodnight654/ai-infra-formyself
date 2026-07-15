@@ -5,7 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from kvforge.models.registry import inspect_model, kv_bytes_per_token
+from kvforge.models.registry import (
+    detect_quantization_method,
+    inspect_model,
+    kv_bytes_per_token,
+)
 
 
 def test_qwen_style_gqa_config_and_kv_capacity(tmp_path: Path) -> None:
@@ -26,6 +30,10 @@ def test_qwen_style_gqa_config_and_kv_capacity(tmp_path: Path) -> None:
     assert manifest["structure"]["head_dim"] == 64
     assert manifest["kv_estimate"]["bytes_per_token"] == 12_288
     assert manifest["kv_estimate"]["estimated_total_token_capacity"] == 87_381
+    assert manifest["checkpoint_quantization_method"] is None
+    assert not manifest["quantization_capabilities"]["fp8"][
+        "checkpoint_declares_format"
+    ]
 
 
 def test_invalid_kv_dimension_is_rejected() -> None:
@@ -62,3 +70,24 @@ def test_safetensors_header_provides_exact_stored_parameter_count(tmp_path: Path
     assert manifest["stored_tensors"]["parameter_count"] == 6
     assert manifest["stored_tensors"]["tensor_count"] == 1
     assert manifest["stored_tensors"]["dtype_elements"] == {"F32": 6}
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("fp8", "fp8"),
+        ("fbgemm_fp8", "fp8"),
+        ("awq_marlin", "awq"),
+        ("auto-awq", "awq"),
+        ("gptq_marlin", "gptq"),
+        ("auto_gptq", "gptq"),
+        ("unknown_future_format", "unknown_future_format"),
+    ],
+)
+def test_quantization_method_aliases_are_normalized(raw: str, expected: str) -> None:
+    config = {"quantization_config": {"quant_method": raw}}
+    assert detect_quantization_method(config) == expected
+
+
+def test_quantization_method_is_none_for_native_checkpoint() -> None:
+    assert detect_quantization_method({"torch_dtype": "bfloat16"}) is None

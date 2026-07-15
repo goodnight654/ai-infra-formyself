@@ -1,0 +1,58 @@
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from kvforge.models.capability import probe_model_capabilities
+
+
+def test_probe_uses_requested_runtime_and_preserves_process_evidence(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    model_path = tmp_path / "model"
+    model_path.mkdir()
+    runtime_python = tmp_path / "python"
+    runtime_python.write_text("", encoding="utf-8")
+
+    def fake_run(command: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+        output = Path(command[command.index("--output") + 1])
+        output.write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "status": "ok",
+                    "formats": {"fp8": {"runtime_format_supported": True}},
+                    "vllm_load_status": "not_run",
+                }
+            ),
+            encoding="utf-8",
+        )
+        return subprocess.CompletedProcess(command, 0, "runtime stdout", "")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    result = probe_model_capabilities(
+        model_path,
+        runtime_python=runtime_python,
+        run_load_smoke=False,
+    )
+    command = result["probe_process"]["command"]
+    assert command[0] == str(runtime_python.resolve())
+    assert "--run-load-smoke" not in command
+    assert result["formats"]["fp8"]["runtime_format_supported"]
+    assert result["probe_process"]["stdout"] == "runtime stdout"
+
+
+def test_probe_rejects_invalid_memory_fraction(tmp_path: Path) -> None:
+    model_path = tmp_path / "model"
+    model_path.mkdir()
+    runtime_python = tmp_path / "python"
+    runtime_python.write_text("", encoding="utf-8")
+    with pytest.raises(ValueError, match="gpu_memory_utilization"):
+        probe_model_capabilities(
+            model_path,
+            runtime_python=runtime_python,
+            gpu_memory_utilization=0,
+        )

@@ -18,6 +18,18 @@ DTYPE_BYTES = {
     "fp8": 1,
 }
 
+QUANTIZATION_ALIASES = {
+    "fp8": "fp8",
+    "fbgemm_fp8": "fp8",
+    "compressed-tensors-fp8": "fp8",
+    "awq": "awq",
+    "auto_awq": "awq",
+    "awq_marlin": "awq",
+    "gptq": "gptq",
+    "auto_gptq": "gptq",
+    "gptq_marlin": "gptq",
+}
+
 
 def kv_bytes_per_token(
     *,
@@ -38,6 +50,24 @@ def _first(config: dict[str, Any], *keys: str, default: Any = None) -> Any:
         if value is not None:
             return value
     return default
+
+
+def detect_quantization_method(config: dict[str, Any]) -> str | None:
+    """Normalize the checkpoint-declared weight quantization method.
+
+    This deliberately describes the files on disk. Runtime support is probed
+    separately because a vLLM installation supporting AWQ does not turn an
+    unquantized BF16 checkpoint into an AWQ checkpoint.
+    """
+
+    quantization = config.get("quantization_config")
+    if not isinstance(quantization, dict):
+        return None
+    raw = _first(quantization, "quant_method", "method", "format")
+    if raw is None:
+        return None
+    normalized = str(raw).strip().lower().replace("-", "_")
+    return QUANTIZATION_ALIASES.get(normalized, normalized)
 
 
 def _weight_files(model_path: Path) -> list[dict[str, Any]]:
@@ -129,6 +159,7 @@ def inspect_model(
 
     weight_files = _weight_files(model_path)
     safetensors_summary = _safetensors_parameter_summary(model_path)
+    checkpoint_quantization = detect_quantization_method(config)
     return {
         "schema_version": 1,
         "model_path": str(model_path),
@@ -148,6 +179,14 @@ def inspect_model(
             "attention_type": attention_type,
         },
         "quantization_config": config.get("quantization_config"),
+        "checkpoint_quantization_method": checkpoint_quantization,
+        "quantization_capabilities": {
+            name: {
+                "checkpoint_declares_format": checkpoint_quantization == name,
+                "runtime_status": "not_probed",
+            }
+            for name in ("fp8", "awq", "gptq")
+        },
         "weight_files": weight_files,
         "weight_bytes_on_disk": sum(item["bytes"] for item in weight_files),
         "stored_tensors": safetensors_summary,

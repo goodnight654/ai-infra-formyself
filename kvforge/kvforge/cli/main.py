@@ -53,6 +53,17 @@ def _build_parser() -> argparse.ArgumentParser:
         type=float,
         help="If supplied, estimate the total KV token capacity",
     )
+    probe = model_commands.add_parser(
+        "probe",
+        help="Probe FP8/AWQ/GPTQ support and optionally load the checkpoint with vLLM",
+    )
+    probe.add_argument("--model-path", type=Path, required=True)
+    probe.add_argument("--runtime-python", type=Path, required=True)
+    probe.add_argument("--output", type=Path, required=True)
+    probe.add_argument("--run-load-smoke", action="store_true")
+    probe.add_argument("--timeout-sec", type=float, default=300.0)
+    probe.add_argument("--max-model-len", type=int, default=128)
+    probe.add_argument("--gpu-memory-utilization", type=float, default=0.10)
 
     placement = top.add_parser("placement", help="Recommend a hardware-aware placement")
     placement_commands = placement.add_subparsers(dest="placement_command", required=True)
@@ -125,6 +136,25 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0
+
+    if args.domain == "model" and args.model_command == "probe":
+        from kvforge.models.capability import probe_model_capabilities
+
+        result = probe_model_capabilities(
+            args.model_path,
+            runtime_python=args.runtime_python,
+            run_load_smoke=args.run_load_smoke,
+            timeout_sec=args.timeout_sec,
+            max_model_len=args.max_model_len,
+            gpu_memory_utilization=args.gpu_memory_utilization,
+        )
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(
+            json.dumps(result, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 0 if result.get("status") == "ok" else 2
 
     if args.domain == "placement" and args.placement_command == "recommend":
         from kvforge.runtime.placement import AutoPlacementProfile, recommend_placement
