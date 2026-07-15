@@ -29,7 +29,9 @@ class DistributedContext:
             return cls(mode, 0, 0, 1, torch.device("cuda", 0))
         world_size = int(os.environ.get("WORLD_SIZE", "1"))
         if world_size != 2:
-            raise RuntimeError("fsdp2 mode must be launched with torchrun --nproc-per-node=2")
+            raise RuntimeError(
+                f"{mode} mode must be launched with torchrun --nproc-per-node=2"
+            )
         local_rank = int(os.environ["LOCAL_RANK"])
         torch.cuda.set_device(local_rank)
         owns = False
@@ -99,4 +101,30 @@ def apply_fsdp2(model: nn.Module, context: DistributedContext, bf16: bool) -> di
         "sharded_layers": len(layers),
         "param_dtype": "bfloat16" if bf16 else "original",
         "reduce_dtype": "float32" if bf16 else "original",
+    }
+
+
+def apply_ddp(
+    model: nn.Module,
+    context: DistributedContext,
+) -> tuple[nn.Module, dict[str, Any]]:
+    if context.mode != "ddp":
+        return model, {"enabled": False}
+    from torch.nn.parallel import DistributedDataParallel
+
+    wrapped = DistributedDataParallel(
+        model,
+        device_ids=[context.local_rank],
+        output_device=context.local_rank,
+        broadcast_buffers=False,
+        find_unused_parameters=False,
+        gradient_as_bucket_view=True,
+    )
+    return wrapped, {
+        "enabled": True,
+        "api": "torch.nn.parallel.DistributedDataParallel",
+        "world_size": context.world_size,
+        "broadcast_buffers": False,
+        "find_unused_parameters": False,
+        "gradient_as_bucket_view": True,
     }

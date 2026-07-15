@@ -14,3 +14,17 @@ def test_m3_configs_resolve_local_paths() -> None:
     assert fsdp.activation_checkpointing
     assert single.dataset_path.is_file()
     assert fsdp.lora_targets == ("q_proj", "v_proj")
+
+
+def test_training_extension_configs() -> None:
+    root = Path(__file__).resolve().parents[2]
+    ddp = load_train_config(root / "configs/train/qwen_sft_ddp.yaml")
+    qlora = load_train_config(root / "configs/train/qwen_sft_qlora.yaml")
+    eager = load_train_config(root / "configs/train/qwen_sft_g06_eager.yaml")
+    compiled = load_train_config(root / "configs/train/qwen_sft_g06_compile.yaml")
+    assert ddp.mode == "ddp"
+    assert ddp.replicate_data_for_correctness
+    assert qlora.qlora_enabled and qlora.qlora_quant_type == "nf4"
+    assert not eager.torch_compile_enabled
+    assert compiled.torch_compile_enabled
+    assert compiled.torch_compile_backend == "inductor"

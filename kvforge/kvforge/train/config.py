@@ -42,6 +42,13 @@ class TrainConfig:
     lora_alpha: float = 16.0
     lora_dropout: float = 0.0
     lora_targets: tuple[str, ...] = ("q_proj", "v_proj")
+    qlora_enabled: bool = False
+    qlora_quant_type: str = "nf4"
+    qlora_double_quant: bool = True
+    torch_compile_enabled: bool = False
+    torch_compile_backend: str = "inductor"
+    torch_compile_mode: str = "default"
+    torch_compile_dynamic: bool = False
     save_every_steps: int = 2
     profiler_enabled: bool = True
     profiler_steps: int = 2
@@ -90,8 +97,8 @@ def load_train_config(path: Path) -> TrainConfig:
 def validate_train_config(config: TrainConfig) -> None:
     if config.algorithm != "sft":
         raise ValueError("M3 train config currently supports algorithm=sft")
-    if config.mode not in {"single", "fsdp2"}:
-        raise ValueError("mode must be single or fsdp2")
+    if config.mode not in {"single", "ddp", "fsdp2"}:
+        raise ValueError("mode must be single, ddp, or fsdp2")
     if not config.model_path.is_dir() or not config.tokenizer_path.is_dir():
         raise FileNotFoundError("model/tokenizer path does not exist")
     if not config.dataset_path.is_file():
@@ -113,3 +120,15 @@ def validate_train_config(config: TrainConfig) -> None:
         raise ValueError("lora_dropout must be in [0, 1)")
     if not config.lora_targets:
         raise ValueError("at least one LoRA target is required")
+    if config.qlora_enabled and not config.lora_enabled:
+        raise ValueError("QLoRA requires lora_enabled=true")
+    if config.qlora_enabled and config.mode != "single":
+        raise ValueError("the audited QLoRA path currently supports mode=single")
+    if config.qlora_quant_type not in {"nf4", "fp4"}:
+        raise ValueError("qlora_quant_type must be nf4 or fp4")
+    if config.torch_compile_enabled and config.mode == "fsdp2":
+        raise ValueError("the audited torch.compile path currently excludes fsdp2")
+    if not config.torch_compile_backend:
+        raise ValueError("torch_compile_backend must be non-empty")
+    if not config.torch_compile_mode:
+        raise ValueError("torch_compile_mode must be non-empty")

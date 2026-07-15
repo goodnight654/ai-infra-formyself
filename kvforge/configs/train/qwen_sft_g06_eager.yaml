@@ -1,0 +1,32 @@
+name: qwen-sft-g06-eager
+
+model:
+  path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  tokenizer_path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+
+train:
+  algorithm: sft
+  mode: single
+  dataset_path: ../../data/sft/math_train.jsonl
+  output_dir: ../../outputs/g06
+  result_dir: ../../artifacts/g06
+  seed: 20260715
+  max_steps: 4
+  batch_size_per_rank: 1
+  gradient_accumulation_steps: 1
+  learning_rate: 0.0002
+  weight_decay: 0.0
+  max_seq_len: 128
+  bf16: true
+  fused_adamw: true
+  activation_checkpointing: false
+  replicate_data_for_correctness: true
+  lora_enabled: true
+  lora_rank: 8
+  lora_alpha: 16
+  lora_dropout: 0.0
+  lora_targets: [q_proj, v_proj]
+  torch_compile_enabled: false
+  save_every_steps: 4
+  profiler_enabled: false
+  profiler_steps: 1

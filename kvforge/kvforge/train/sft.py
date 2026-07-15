@@ -18,7 +18,7 @@ import torch.distributed as dist
 from kvforge.train.checkpoint import load_checkpoint, save_checkpoint
 from kvforge.train.config import TrainConfig
 from kvforge.train.data import build_batch, load_sft_examples
-from kvforge.train.fsdp_engine import DistributedContext, apply_fsdp2
+from kvforge.train.fsdp_engine import DistributedContext, apply_ddp, apply_fsdp2
 from kvforge.train.lora import inject_lora, trainable_parameter_hash
 from kvforge.train.profiler import TrainingProfiler
 
@@ -85,7 +85,7 @@ def run_sft(
         if max_steps_override <= 0:
             raise ValueError("max_steps_override must be positive")
         config = replace(config, max_steps=max_steps_override)
-    if config.mode == "fsdp2" and config.nccl_p2p_disable:
+    if config.mode in {"ddp", "fsdp2"} and config.nccl_p2p_disable:
         os.environ["NCCL_P2P_DISABLE"] = "1"
     context = DistributedContext.create(config.mode)
     try:
@@ -98,11 +98,34 @@ def run_sft(
             config.tokenizer_path,
             local_files_only=True,
         )
-        model = AutoModelForCausalLM.from_pretrained(
-            config.model_path,
-            local_files_only=True,
-            dtype=torch.bfloat16 if config.bf16 else torch.float32,
-        )
+        model_load_started = time.perf_counter()
+        if config.qlora_enabled:
+            try:
+                from transformers import BitsAndBytesConfig
+            except ImportError as exc:
+                raise RuntimeError(
+                    "QLoRA requires transformers BitsAndBytesConfig and bitsandbytes"
+                ) from exc
+            quantization_config = BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_quant_type=config.qlora_quant_type,
+                bnb_4bit_use_double_quant=config.qlora_double_quant,
+                bnb_4bit_compute_dtype=torch.bfloat16 if config.bf16 else torch.float32,
+            )
+            model = AutoModelForCausalLM.from_pretrained(
+                config.model_path,
+                local_files_only=True,
+                dtype=torch.bfloat16 if config.bf16 else torch.float32,
+                quantization_config=quantization_config,
+                device_map={"": context.local_rank},
+            )
+        else:
+            model = AutoModelForCausalLM.from_pretrained(
+                config.model_path,
+                local_files_only=True,
+                dtype=torch.bfloat16 if config.bf16 else torch.float32,
+            )
+        model_load_s = time.perf_counter() - model_load_started
         model.config.use_cache = False
         if config.activation_checkpointing:
             model.gradient_checkpointing_enable(
@@ -126,8 +149,34 @@ def run_sft(
                 "trainable_parameters": total,
                 "trainable_fraction": 1.0,
             }
-        model.to(context.device)
+        if not config.qlora_enabled:
+            model.to(context.device)
         fsdp_report = apply_fsdp2(model, context, config.bf16)
+        model, ddp_report = apply_ddp(model, context)
+        compile_report: dict[str, Any] = {
+            "enabled": False,
+            "backend": None,
+            "mode": None,
+            "dynamic": None,
+            "wrap_time_s": 0.0,
+        }
+        if config.torch_compile_enabled:
+            compile_started = time.perf_counter()
+            model = torch.compile(
+                model,
+                backend=config.torch_compile_backend,
+                mode=config.torch_compile_mode,
+                dynamic=config.torch_compile_dynamic,
+                fullgraph=False,
+            )
+            compile_report = {
+                "enabled": True,
+                "backend": config.torch_compile_backend,
+                "mode": config.torch_compile_mode,
+                "dynamic": config.torch_compile_dynamic,
+                "wrap_time_s": time.perf_counter() - compile_started,
+                "first_step_includes_lazy_compilation": True,
+            }
         trainable_parameters = [
             parameter for parameter in model.parameters() if parameter.requires_grad
         ]
@@ -280,6 +329,13 @@ def run_sft(
         training_wall_s = time.perf_counter() - training_started
         profiler_summary = profiler.stop()
         final_hash = trainable_parameter_hash(model)
+        rank_hash_records = _gather_rank_objects(
+            {"rank": context.rank, "trainable_parameter_hash": final_hash},
+            context,
+        )
+        rank_hash_match = len(
+            {item["trainable_parameter_hash"] for item in rank_hash_records}
+        ) == 1
         rank_runtime = {
             "rank": context.rank,
             "device": str(context.device),
@@ -320,7 +376,22 @@ def run_sft(
             ),
             "rank_runtimes": rank_runtimes,
             "lora": lora_report,
+            "qlora": {
+                "enabled": config.qlora_enabled,
+                "weight_bits": 4 if config.qlora_enabled else None,
+                "quant_type": config.qlora_quant_type if config.qlora_enabled else None,
+                "double_quant": config.qlora_double_quant if config.qlora_enabled else None,
+                "compute_dtype": (
+                    "bfloat16" if config.qlora_enabled and config.bf16 else
+                    "float32" if config.qlora_enabled else None
+                ),
+            },
             "fsdp2": fsdp_report,
+            "ddp": ddp_report,
+            "torch_compile": compile_report,
+            "model_load_s": model_load_s,
+            "rank_trainable_parameter_hashes": rank_hash_records,
+            "rank_trainable_parameter_hash_match": rank_hash_match,
             "activation_checkpointing": config.activation_checkpointing,
             "checkpoint": last_checkpoint,
             "environment": {
