@@ -20,6 +20,8 @@ LLM Infra、分布式训练、vLLM 或强化学习经验，但需要愿意运行
 | 9 | [09_end_to_end_demo.md](09_end_to_end_demo.md) | 从空终端复现 GRPO、权重同步、Cache Version 和最终报告 |
 | 10 | [10_auto_placement_and_kv_tuning.md](10_auto_placement_and_kv_tuning.md) | 自动选择 Single/DP/TP，并运行可审计的 KV 约束搜索 |
 | 11 | [11_model_capability_probe.md](11_model_capability_probe.md) | 区分量化格式、运行时/硬件支持并真实加载模型 |
+| 12 | [12_training_extensions.md](12_training_extensions.md) | 从零理解并实测 DDP、NF4 QLoRA 与 `torch.compile` 数值门槛 |
+| 13 | [13_grpo_trl_reference.md](13_grpo_trl_reference.md) | 用真实 TRL 源码对照 GRPO loss、mask、KL 与梯度 |
 | 附录 | [troubleshooting.md](troubleshooting.md) | 持续维护所有真实故障、定位过程和回退方案 |
 
 M0–M5 的前十章主线已经完成；全文扩展会随着 G01–G22 实现持续增加章节。每章命令都对应

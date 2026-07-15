@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T15:22:57.198277+00:00",
+  "implementation_commit": "db4a20862c6464615661207b9fe0641b9d52c5f3",
+  "experiment": "G21 KVForge GRPO vs installed TRL GRPOTrainer._compute_loss",
+  "reference": {
+    "trl_version": "1.8.0",
+    "source_path": "/home/wenlong/.local/lib/python3.13/site-packages/trl/trainer/grpo_trainer.py",
+    "source_sha256": "52d9a6c1e298df35d0da4a6fa17874d750ee627f6ac15393c8860d74d1ba4917",
+    "loss_type": "grpo",
+    "importance_sampling_level": "token",
+    "gradient_accumulation_steps": 1
+  },
+  "dtype": "float64",
+  "clip_epsilon": 0.2,
+  "tolerance": 1e-12,
+  "cases": [
+    {
+      "seed": 17,
+      "batch": 4,
+      "tokens": 5,
+      "beta": 0.0,
+      "active_tokens": 12,
+      "kvforge_loss": -0.054324034019679834,
+      "trl_loss": -0.054324034019679834,
+      "absolute_loss_error": 0.0,
+      "max_absolute_gradient_error": 0.0
+    },
+    {
+      "seed": 23,
+      "batch": 8,
+      "tokens": 7,
+      "beta": 0.04,
+      "active_tokens": 29,
+      "kvforge_loss": 0.4761235057396364,
+      "trl_loss": 0.4761235057396364,
+      "absolute_loss_error": 0.0,
+      "max_absolute_gradient_error": 0.0
+    },
+    {
+      "seed": 31,
+      "batch": 3,
+      "tokens": 11,
+      "beta": 0.1,
+      "active_tokens": 22,
+      "kvforge_loss": -0.07524383358338747,
+      "trl_loss": -0.07524383358338747,
+      "absolute_loss_error": 0.0,
+      "max_absolute_gradient_error": 0.0
+    }
+  ],
+  "max_absolute_loss_error": 0.0,
+  "max_absolute_gradient_error": 0.0,
+  "pass": true
+}

@@ -30,9 +30,9 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 | G01 | Hardware-Aware **自动** Placement | 已完成 | `artifacts/g01_auto_placement_matrix.json`、`reports/g01_g02_auto_placement_tuning_report.md` |
 | G02 | `KVAutoTuner` | 已完成 | `artifacts/g02_kv_autotuner_summary.json`、`benchmarks/raw/g02_kv_autotuner_candidates.jsonl` |
 | G03 | Model Registry 的 FP8/AWQ/GPTQ 与 vLLM 可加载性检查 | 已完成 | `artifacts/g03_model_capability_probe.json`、`reports/g03_model_registry_capability_report.md` |
-| G04 | SFT DDP | 待实现 | DDP 配置、双卡 loss/hash/resume、吞吐/显存/Profiler |
-| G05 | QLoRA | 待实现 | 4-bit base + LoRA 路径、依赖边界、正确性与显存 artifact |
-| G06 | SFT `torch.compile` | 待实现 | eager/compile warmup、启动时间、step time、数值一致性 |
+| G04 | SFT DDP | 已完成 | `artifacts/g04_ddp_training.json`、`reports/g04_g06_training_extensions_report.md` |
+| G05 | QLoRA | 已完成 | `artifacts/g05_qlora_training.json`、真实 168 个 `Linear4bit`、resume/hash 与显存证据 |
+| G06 | SFT `torch.compile` | 已完成 | `artifacts/g06_torch_compile_training.json`；FP32 数值门槛通过，BF16 失败边界独立保留 |
 | G07 | vLLM CUDA Graph 与 O0/O2/O3 | 待实现 | eager/default/O0/O2/O3 多轮启动、首轮、稳态吞吐与显存 |
 | G08 | Speculative Decoding / E11 | 待实现 | draft/target、不同 speculative tokens、低/高并发、接受率与质量 |
 | G09 | 双卡 FSDP2 Trainer + 双卡 vLLM 的 Colocate | 待实现 | 真正双卡分阶段复用、Sleep、峰值显存、step timeline、hash |
@@ -47,13 +47,13 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 | G18 | 全部系统指标 | 待实现 | SM Activity、Memory Bandwidth、Preemption、Recomputed、KV idle-before-evict |
 | G19 | 全配置实验方法学 | 待实现 | 每配置 warmup+多轮、均值/方差、commit、依赖和 container/image provenance |
 | G20 | 多模型规模策略 | 待实现 | 至少覆盖单卡可放与单卡不可放边界；7B–70B 未跑项必须逐档实测或明确环境阻塞 |
-| G21 | GRPO 的 TRL 数值对照 | 待实现 | 随机小 batch 对照、误差容限、版本锁和测试 artifact |
+| G21 | GRPO 的 TRL 数值对照 | 已完成 | `artifacts/g21_trl_grpo_reference.json`、TRL 版本/源码 hash、三组 loss/gradient 零误差 |
 | G22 | Policy Cache 并发/崩溃压力验证 | 待实现 | in-flight abort、reader 线性化、hash mismatch、crash recovery fault injection |
 
 ## 实施顺序
 
 1. G01–G03：先建立自动决策与搜索基础；
-2. G04–G06、G21：补齐训练后端与数值参考；
+2. G04–G06、G21：已补齐训练后端与数值参考；
 3. G14–G18、G19：建立完整、可重复的 benchmark/observability 证据面；
 4. G07–G08、G10–G13：完成推理与 RL Stretch 消融；
 5. G09、G20：进行双卡 Colocate 与多模型容量边界实验；

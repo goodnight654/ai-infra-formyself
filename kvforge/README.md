@@ -20,6 +20,8 @@ GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
   [reports/g01_g02_auto_placement_tuning_report.md](reports/g01_g02_auto_placement_tuning_report.md)
 - G03 Model Registry capability 报告：
   [reports/g03_model_registry_capability_report.md](reports/g03_model_registry_capability_report.md)
+- G04–G06/G21 训练扩展与 TRL 数值对照报告：
+  [reports/g04_g06_training_extensions_report.md](reports/g04_g06_training_extensions_report.md)
 
 ## 五分钟起步
 
@@ -147,6 +149,20 @@ env -u LD_LIBRARY_PATH python -m kvforge.cli.main model probe \
 ```
 
 字段解释和 manifest 合并见 [tutorials/11_model_capability_probe.md](tutorials/11_model_capability_probe.md)。
+
+G04–G06 DDP、QLoRA 与编译训练正式矩阵：
+
+```bash
+python -m pip install -e '.[qlora,trl-reference]'
+NCCL_P2P_DISABLE=1 python scripts/run_training_extensions.py
+python scripts/run_trl_grpo_reference.py
+```
+
+结果分别写入 `artifacts/g04_ddp_training.json`、`g05_qlora_training.json`、
+`g06_torch_compile_training.json` 和 `g21_trl_grpo_reference.json`。G06 正式门槛使用 FP32；
+BF16 compile 的数值失败独立保留，不能从 FP32 结果外推。完整概念、逐项命令和故障诊断见
+[tutorials/12_training_extensions.md](tutorials/12_training_extensions.md) 与
+[tutorials/13_grpo_trl_reference.md](tutorials/13_grpo_trl_reference.md)。
 
 ## 目录约定
 

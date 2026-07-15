@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "57305e0d95e9723b5b3f0e33973e6eb4581a9be7",
+  "experiment": "G04 Single vs two-GPU DDP replicated-batch correctness",
+  "data_semantics": "Both DDP ranks intentionally receive the same batch for numerical comparison; unique-token throughput is not a data-scaling claim.",
+  "commands": {
+    "single": [
+      {
+        "phase": "initial",
+        "command": [
+          "/opt/conda/bin/python",
+          "-m",
+          "kvforge.cli.main",
+          "train",
+          "--config",
+          "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_sft_g04_single.yaml",
+          "--max-steps",
+          "2"
+        ],
+        "log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g04_g06/qwen-sft-g04-single-initial.log"
+      },
+      {
+        "phase": "resume",
+        "command": [
+          "/opt/conda/bin/python",
+          "-m",
+          "kvforge.cli.main",
+          "train",
+          "--config",
+          "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_sft_g04_single.yaml",
+          "--resume-from",
+          "/home/wenlong/llmads/infra-formyself/kvforge/outputs/g04/qwen-sft-g04-single/step-000002",
+          "--max-steps",
+          "4"
+        ],
+        "log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g04_g06/qwen-sft-g04-single-resume.log"
+      }
+    ],
+    "ddp": [
+      {
+        "phase": "initial",
+        "command": [
+          "/opt/conda/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--standalone",
+          "--nproc-per-node=2",
+          "-m",
+          "kvforge.cli.main",
+          "train",
+          "--config",
+          "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_sft_ddp.yaml",
+          "--max-steps",
+          "2"
+        ],
+        "log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g04_g06/qwen-sft-ddp-initial.log"
+      },
+      {
+        "phase": "resume",
+        "command": [
+          "/opt/conda/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--standalone",
+          "--nproc-per-node=2",
+          "-m",
+          "kvforge.cli.main",
+          "train",
+          "--config",
+          "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_sft_ddp.yaml",
+          "--resume-from",
+          "/home/wenlong/llmads/infra-formyself/kvforge/outputs/g04/qwen-sft-ddp/step-000002",
+          "--max-steps",
+          "4"
+        ],
+        "log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g04_g06/qwen-sft-ddp-resume.log"
+      }
+    ]
+  },
+  "single": {
+    "losses": [
+      1.707087516784668,
+      1.351999044418335,
+      1.3353289365768433,
+      1.3565764427185059
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "loss": 1.707087516784668,
+        "forward_s": 0.034340007696300745,
+        "backward_s": 0.04998011188581586,
+        "optimizer_s": 0.04653556598350406,
+        "step_time_s": 0.13085568556562066,
+        "compute_tokens": 58,
+        "unique_tokens": 58,
+        "compute_tokens_per_s": 443.23637715316954,
+        "unique_tokens_per_s": 443.23637715316954
+      },
+      {
+        "step": 2,
+        "loss": 1.351999044418335,
+        "forward_s": 0.02700383821502328,
+        "backward_s": 0.044125928077846766,
+        "optimizer_s": 0.001532203983515501,
+        "step_time_s": 0.07266197027638555,
+        "compute_tokens": 64,
+        "unique_tokens": 64,
+        "compute_tokens_per_s": 880.7908697845949,
+        "unique_tokens_per_s": 880.7908697845949
+      },
+      {
+        "step": 3,
+        "loss": 1.3353289365768433,
+        "forward_s": 0.034548009280115366,
+        "backward_s": 0.048402267042547464,
+        "optimizer_s": 0.035569215193390846,
+        "step_time_s": 0.11851949151605368,
+        "compute_tokens": 63,
+        "unique_tokens": 63,
+        "compute_tokens_per_s": 531.5581360848695,
+        "unique_tokens_per_s": 531.5581360848695
+      },
+      {
+        "step": 4,
+        "loss": 1.3565764427185059,
+        "forward_s": 0.026195319835096598,
+        "backward_s": 0.04371614567935467,
+        "optimizer_s": 0.001810623798519373,
+        "step_time_s": 0.07172208931297064,
+        "compute_tokens": 58,
+        "unique_tokens": 58,
+        "compute_tokens_per_s": 808.6769439594525,
+        "unique_tokens_per_s": 808.6769439594525
+      }
+    ],
+    "initial_loss": 1.707087516784668,
+    "final_hash": "c02549fce3ad318079a9c429aec0dab738fb2ef88f4aa38fa84913cd5cdef5b2",
+    "resume_hash_match": true,
+    "rank_hash_match": true,
+    "mean_compute_tokens_per_s": 666.0655817455216,
+    "mean_unique_tokens_per_s": 666.0655817455216,
+    "peak_allocated_bytes": 1206623232,
+    "peak_reserved_bytes": 1382023168,
+    "profiler_communication_us_by_rank": [
+      0.0
+    ],
+    "checkpoint_bytes": 7221023,
+    "result_artifacts": [
+      "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g04/qwen-sft-g04-single-start000000-end000002.json",
+      "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g04/qwen-sft-g04-single-start000002-end000004.json"
+    ],
+    "qlora": {
+      "enabled": false,
+      "weight_bits": null,
+      "quant_type": null,
+      "double_quant": null,
+      "compute_dtype": null,
+      "linear4bit_module_count": 0,
+      "bitsandbytes_version": null,
+      "frozen_parameter_storage_bytes": null
+    },
+    "ddp": {
+      "enabled": false
+    }
+  },
+  "ddp": {
+    "losses": [
+      1.707087516784668,
+      1.351999044418335,
+      1.3353289365768433,
+      1.3565764427185059
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "loss": 1.707087516784668,
+        "forward_s": 0.029434353346005082,
+        "backward_s": 0.048076788894832134,
+        "optimizer_s": 0.04529177234508097,
+        "step_time_s": 0.12280291458591819,
+        "compute_tokens": 116,
+        "unique_tokens": 58,
+        "compute_tokens_per_s": 944.602987568682,
+        "unique_tokens_per_s": 472.301493784341
+      },
+      {
+        "step": 2,
+        "loss": 1.351999044418335,
+        "forward_s": 0.027368510607630014,
+        "backward_s": 0.044663287000730634,
+        "optimizer_s": 0.0014984975568950176,
+        "step_time_s": 0.07353029516525567,
+        "compute_tokens": 128,
+        "unique_tokens": 64,
+        "compute_tokens_per_s": 1740.7790858492597,
+        "unique_tokens_per_s": 870.3895429246298
+      },
+      {
+        "step": 3,
+        "loss": 1.3353289365768433,
+        "forward_s": 0.028288815869018435,
+        "backward_s": 0.05251448252238333,
+        "optimizer_s": 0.048691482516005635,
+        "step_time_s": 0.1294947809074074,
+        "compute_tokens": 126,
+        "unique_tokens": 63,
+        "compute_tokens_per_s": 973.0121871868622,
+        "unique_tokens_per_s": 486.5060935934311
+      },
+      {
+        "step": 4,
+        "loss": 1.3565764427185059,
+        "forward_s": 0.02629649150185287,
+        "backward_s": 0.04643822135403752,
+        "optimizer_s": 0.001573788234964013,
+        "step_time_s": 0.0743085010908544,
+        "compute_tokens": 116,
+        "unique_tokens": 58,
+        "compute_tokens_per_s": 1561.0596135988649,
+        "unique_tokens_per_s": 780.5298067994324
+      }
+    ],
+    "initial_loss": 1.707087516784668,
+    "final_hash": "c02549fce3ad318079a9c429aec0dab738fb2ef88f4aa38fa84913cd5cdef5b2",
+    "resume_hash_match": true,
+    "rank_hash_match": true,
+    "mean_compute_tokens_per_s": 1304.863468550917,
+    "mean_unique_tokens_per_s": 652.4317342754586,
+    "peak_allocated_bytes": 1535355904,
+    "peak_reserved_bytes": 1652555776,
+    "profiler_communication_us_by_rank": [
+      518.0749999999971,
+      2438.7869999999675
+    ],
+    "checkpoint_bytes": 7253910,
+    "result_artifacts": [
+      "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g04/qwen-sft-ddp-start000000-end000002.json",
+      "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g04/qwen-sft-ddp-start000002-end000004.json"
+    ],
+    "qlora": {
+      "enabled": false,
+      "weight_bits": null,
+      "quant_type": null,
+      "double_quant": null,
+      "compute_dtype": null,
+      "linear4bit_module_count": 0,
+      "bitsandbytes_version": null,
+      "frozen_parameter_storage_bytes": null
+    },
+    "ddp": {
+      "enabled": true,
+      "api": "torch.nn.parallel.DistributedDataParallel",
+      "world_size": 2,
+      "broadcast_buffers": false,
+      "find_unused_parameters": false,
+      "gradient_as_bucket_view": true
+    }
+  },
+  "absolute_loss_delta_by_step": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_absolute_loss_delta": 0.0,
+  "loss_tolerance": 1e-05,
+  "loss_match": true,
+  "final_parameter_hash_match": true,
+  "resume_pass": true,
+  "rank_hash_pass": true,
+  "pass": true,
+  "generated_at_utc": "2026-07-15T15:46:44.572348+00:00"
+}

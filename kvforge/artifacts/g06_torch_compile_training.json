@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "57305e0d95e9723b5b3f0e33973e6eb4581a9be7",
+  "experiment": "G06 SFT eager vs torch.compile inductor",
+  "commands": {
+    "eager": {
+      "command": [
+        "/opt/conda/bin/python",
+        "-m",
+        "kvforge.cli.main",
+        "train",
+        "--config",
+        "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_sft_g06_eager.yaml",
+        "--max-steps",
+        "4"
+      ],
+      "log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g04_g06/qwen-sft-g06-eager.log"
+    },
+    "compile": {
+      "command": [
+        "/opt/conda/bin/python",
+        "-m",
+        "kvforge.cli.main",
+        "train",
+        "--config",
+        "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_sft_g06_compile.yaml",
+        "--max-steps",
+        "4"
+      ],
+      "log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g04_g06/qwen-sft-g06-compile.log"
+    }
+  },
+  "eager_result": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g06/qwen-sft-g06-eager-start000000-end000004.json",
+  "compiled_result": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g06/qwen-sft-g06-compile-start000000-end000004.json",
+  "eager_losses": [
+    1.7151485681533813,
+    1.3030201196670532,
+    1.3098318576812744,
+    1.3053163290023804
+  ],
+  "compiled_losses": [
+    1.7151470184326172,
+    1.303022027015686,
+    1.3098312616348267,
+    1.30531644821167
+  ],
+  "absolute_loss_delta_by_step": [
+    1.5497207641601562e-06,
+    1.9073486328125e-06,
+    5.960464477539062e-07,
+    1.1920928955078125e-07
+  ],
+  "max_absolute_loss_delta": 1.9073486328125e-06,
+  "precision_scope": "FP32 eager attention for the formal numerical gate",
+  "training_trajectory_scope": "reported as an FP32 optimizer trajectory after the same-batch numerical gate; the rejected BF16 compile attempts are preserved as separate failure artifacts",
+  "numerical_probe": {
+    "eager_loss": 1.7151485681533813,
+    "compiled_loss": 1.7151470184326172,
+    "absolute_loss_error": 1.5497207641601562e-06,
+    "relative_loss_error": 9.035489944924519e-07,
+    "max_absolute_gradient_error": 5.535781383514404e-06,
+    "gradient_l2_relative_error": 1.0478596969751019e-05,
+    "trainable_gradient_tensor_count": 96,
+    "eager_probe_s": 0.19522882718592882,
+    "compile_warmup_s": 62.5432589398697
+  },
+  "numerical_probe_tolerances": {
+    "relative_loss_error": 0.0001,
+    "gradient_l2_relative_error": 0.01
+  },
+  "numerical_probe_pass": true,
+  "final_parameter_hash_match": false,
+  "eager_model_load_s": 0.21857544174417853,
+  "compiled_model_load_s": 0.22877214616164565,
+  "compile_wrap_s": 0.4578557428903878,
+  "eager_first_step_s": 0.07498709857463837,
+  "compiled_first_step_s": 0.03038518689572811,
+  "eager_steady_step_mean_s": 0.04498154844623059,
+  "compiled_steady_step_mean_s": 0.01747006515506655,
+  "steady_step_speedup": 2.574778516678019,
+  "peak_allocated_bytes": {
+    "eager": 2263290368,
+    "compile": 2277048320
+  },
+  "compile_config": {
+    "enabled": true,
+    "backend": "inductor",
+    "mode": "default",
+    "dynamic": true,
+    "wrap_time_s": 0.4578557428903878,
+    "first_step_includes_lazy_compilation": false,
+    "numerical_probe": {
+      "eager_loss": 1.7151485681533813,
+      "compiled_loss": 1.7151470184326172,
+      "absolute_loss_error": 1.5497207641601562e-06,
+      "relative_loss_error": 9.035489944924519e-07,
+      "max_absolute_gradient_error": 5.535781383514404e-06,
+      "gradient_l2_relative_error": 1.0478596969751019e-05,
+      "trainable_gradient_tensor_count": 96,
+      "eager_probe_s": 0.19522882718592882,
+      "compile_warmup_s": 62.5432589398697
+    }
+  },
+  "pass": true,
+  "generated_at_utc": "2026-07-15T15:46:44.572348+00:00"
+}

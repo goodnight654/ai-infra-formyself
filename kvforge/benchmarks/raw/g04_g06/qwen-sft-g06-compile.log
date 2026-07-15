@@ -1,0 +1,266 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 243/290 [00:00<00:00, 2429.00it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2595.50it/s]
+/home/wenlong/.local/lib/python3.13/site-packages/torch/_inductor/compile_fx.py:322: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+/home/wenlong/.local/lib/python3.13/site-packages/torch/_inductor/lowering.py:7836: UserWarning:
+Online softmax is disabled on the fly since Inductor decides to
+split the reduction. Cut an issue to PyTorch if this is an
+important use case and you want to speed it up with online
+softmax.
+
+  warnings.warn(
+qwen-sft-g06-compile step=1 loss=1.715147 unique_tok/s=1908.82
+qwen-sft-g06-compile step=2 loss=1.303022 unique_tok/s=4551.43
+qwen-sft-g06-compile step=3 loss=1.309831 unique_tok/s=4895.97
+qwen-sft-g06-compile step=4 loss=1.305316 unique_tok/s=4615.70
+/home/wenlong/.local/lib/python3.13/site-packages/torch/distributed/checkpoint/utils.py:483: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to save in a single process.
+  return func(*args, **kwargs)
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T15:46:41.681378+00:00",
+  "git_commit": "57305e0d95e9723b5b3f0e33973e6eb4581a9be7",
+  "name": "qwen-sft-g06-compile",
+  "invocation_name": "qwen-sft-g06-compile-start000000-end000004",
+  "config": {
+    "name": "qwen-sft-g06-compile",
+    "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "dataset_path": "/home/wenlong/llmads/infra-formyself/kvforge/data/sft/math_train.jsonl",
+    "output_dir": "/home/wenlong/llmads/infra-formyself/kvforge/outputs/g06",
+    "result_dir": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g06",
+    "mode": "single",
+    "algorithm": "sft",
+    "seed": 20260715,
+    "max_steps": 4,
+    "batch_size_per_rank": 1,
+    "gradient_accumulation_steps": 1,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0,
+    "max_seq_len": 128,
+    "bf16": false,
+    "fused_adamw": true,
+    "activation_checkpointing": false,
+    "replicate_data_for_correctness": true,
+    "lora_enabled": true,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "lora_targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "qlora_enabled": false,
+    "qlora_quant_type": "nf4",
+    "qlora_double_quant": true,
+    "torch_compile_enabled": true,
+    "torch_compile_backend": "inductor",
+    "torch_compile_mode": "default",
+    "torch_compile_dynamic": true,
+    "attention_implementation": "eager",
+    "save_every_steps": 4,
+    "profiler_enabled": false,
+    "profiler_steps": 1,
+    "nccl_p2p_disable": true,
+    "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_sft_g06_compile.yaml"
+  },
+  "mode": "single",
+  "world_size": 1,
+  "start_step": 0,
+  "target_step": 4,
+  "resume_from": null,
+  "resume_audit": null,
+  "initial_loss": 1.7151470184326172,
+  "initial_trainable_parameter_hash": "60fde35527f40e395c2e4515bcefc3d8020be2bc8809d8265015b31c03b2091d",
+  "final_trainable_parameter_hash": "1c12a10bb87e623a9578271dafcbe123697431b310eac5d552288f8b487b4a7c",
+  "steps": [
+    {
+      "step": 1,
+      "loss": 1.7151470184326172,
+      "forward_s": 0.006529354956001043,
+      "backward_s": 0.005884150043129921,
+      "optimizer_s": 0.017971681896597147,
+      "step_time_s": 0.03038518689572811,
+      "compute_tokens": 58,
+      "unique_tokens": 58,
+      "compute_tokens_per_s": 1908.824855974616,
+      "unique_tokens_per_s": 1908.824855974616
+    },
+    {
+      "step": 2,
+      "loss": 1.303022027015686,
+      "forward_s": 0.007213470991700888,
+      "backward_s": 0.005730883684009314,
+      "optimizer_s": 0.0011171740479767323,
+      "step_time_s": 0.014061528723686934,
+      "compute_tokens": 64,
+      "unique_tokens": 64,
+      "compute_tokens_per_s": 4551.4254714134095,
+      "unique_tokens_per_s": 4551.4254714134095
+    },
+    {
+      "step": 3,
+      "loss": 1.3098312616348267,
+      "forward_s": 0.006083847023546696,
+      "backward_s": 0.0055996510200202465,
+      "optimizer_s": 0.0011842376552522182,
+      "step_time_s": 0.01286773569881916,
+      "compute_tokens": 63,
+      "unique_tokens": 63,
+      "compute_tokens_per_s": 4895.966273676367,
+      "unique_tokens_per_s": 4895.966273676367
+    },
+    {
+      "step": 4,
+      "loss": 1.30531644821167,
+      "forward_s": 0.005856707692146301,
+      "backward_s": 0.005563373677432537,
+      "optimizer_s": 0.0011457279324531555,
+      "step_time_s": 0.012565809302031994,
+      "compute_tokens": 58,
+      "unique_tokens": 58,
+      "compute_tokens_per_s": 4615.699522880785,
+      "unique_tokens_per_s": 4615.699522880785
+    }
+  ],
+  "training_wall_s": 0.1634481381624937,
+  "total_compute_tokens": 243,
+  "total_unique_tokens": 243,
+  "compute_tokens_per_s": 1486.710113261853,
+  "unique_tokens_per_s": 1486.710113261853,
+  "peak_allocated_bytes": 2277048320,
+  "peak_reserved_bytes": 2405433344,
+  "rank_runtimes": [
+    {
+      "rank": 0,
+      "device": "cuda:0",
+      "peak_allocated_bytes": 2277048320,
+      "peak_reserved_bytes": 2405433344,
+      "profiler": {
+        "enabled": false
+      }
+    }
+  ],
+  "lora": {
+    "replaced_modules": [
+      "model.layers.0.self_attn.q_proj",
+      "model.layers.0.self_attn.v_proj",
+      "model.layers.1.self_attn.q_proj",
+      "model.layers.1.self_attn.v_proj",
+      "model.layers.2.self_attn.q_proj",
+      "model.layers.2.self_attn.v_proj",
+      "model.layers.3.self_attn.q_proj",
+      "model.layers.3.self_attn.v_proj",
+      "model.layers.4.self_attn.q_proj",
+      "model.layers.4.self_attn.v_proj",
+      "model.layers.5.self_attn.q_proj",
+      "model.layers.5.self_attn.v_proj",
+      "model.layers.6.self_attn.q_proj",
+      "model.layers.6.self_attn.v_proj",
+      "model.layers.7.self_attn.q_proj",
+      "model.layers.7.self_attn.v_proj",
+      "model.layers.8.self_attn.q_proj",
+      "model.layers.8.self_attn.v_proj",
+      "model.layers.9.self_attn.q_proj",
+      "model.layers.9.self_attn.v_proj",
+      "model.layers.10.self_attn.q_proj",
+      "model.layers.10.self_attn.v_proj",
+      "model.layers.11.self_attn.q_proj",
+      "model.layers.11.self_attn.v_proj",
+      "model.layers.12.self_attn.q_proj",
+      "model.layers.12.self_attn.v_proj",
+      "model.layers.13.self_attn.q_proj",
+      "model.layers.13.self_attn.v_proj",
+      "model.layers.14.self_attn.q_proj",
+      "model.layers.14.self_attn.v_proj",
+      "model.layers.15.self_attn.q_proj",
+      "model.layers.15.self_attn.v_proj",
+      "model.layers.16.self_attn.q_proj",
+      "model.layers.16.self_attn.v_proj",
+      "model.layers.17.self_attn.q_proj",
+      "model.layers.17.self_attn.v_proj",
+      "model.layers.18.self_attn.q_proj",
+      "model.layers.18.self_attn.v_proj",
+      "model.layers.19.self_attn.q_proj",
+      "model.layers.19.self_attn.v_proj",
+      "model.layers.20.self_attn.q_proj",
+      "model.layers.20.self_attn.v_proj",
+      "model.layers.21.self_attn.q_proj",
+      "model.layers.21.self_attn.v_proj",
+      "model.layers.22.self_attn.q_proj",
+      "model.layers.22.self_attn.v_proj",
+      "model.layers.23.self_attn.q_proj",
+      "model.layers.23.self_attn.v_proj"
+    ],
+    "total_parameters": 494573440,
+    "trainable_parameters": 540672,
+    "trainable_fraction": 0.0010932087254827108
+  },
+  "qlora": {
+    "enabled": false,
+    "weight_bits": null,
+    "quant_type": null,
+    "double_quant": null,
+    "compute_dtype": null,
+    "linear4bit_module_count": 0,
+    "bitsandbytes_version": null,
+    "frozen_parameter_storage_bytes": null
+  },
+  "fsdp2": {
+    "enabled": false,
+    "sharded_layers": 0
+  },
+  "ddp": {
+    "enabled": false
+  },
+  "torch_compile": {
+    "enabled": true,
+    "backend": "inductor",
+    "mode": "default",
+    "dynamic": true,
+    "wrap_time_s": 0.4578557428903878,
+    "first_step_includes_lazy_compilation": false,
+    "numerical_probe": {
+      "eager_loss": 1.7151485681533813,
+      "compiled_loss": 1.7151470184326172,
+      "absolute_loss_error": 1.5497207641601562e-06,
+      "relative_loss_error": 9.035489944924519e-07,
+      "max_absolute_gradient_error": 5.535781383514404e-06,
+      "gradient_l2_relative_error": 1.0478596969751019e-05,
+      "trainable_gradient_tensor_count": 96,
+      "eager_probe_s": 0.19522882718592882,
+      "compile_warmup_s": 62.5432589398697
+    }
+  },
+  "model_load_s": 0.22877214616164565,
+  "rank_trainable_parameter_hashes": [
+    {
+      "rank": 0,
+      "trainable_parameter_hash": "1c12a10bb87e623a9578271dafcbe123697431b310eac5d552288f8b487b4a7c"
+    }
+  ],
+  "rank_trainable_parameter_hash_match": true,
+  "activation_checkpointing": false,
+  "checkpoint": {
+    "schema_version": 1,
+    "step": 4,
+    "world_size": 1,
+    "mode": "single",
+    "trainable_parameter_hash": "1c12a10bb87e623a9578271dafcbe123697431b310eac5d552288f8b487b4a7c",
+    "save_time_s": 0.09030125895515084,
+    "checkpoint_bytes": 7221024,
+    "state_scope": "trainable parameters plus optimizer; frozen base weights come from model_path",
+    "storage_backend": "torch.distributed.checkpoint",
+    "config_name": "qwen-sft-g06-compile",
+    "path": "/home/wenlong/llmads/infra-formyself/kvforge/outputs/g06/qwen-sft-g06-compile/step-000004"
+  },
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "nccl": [
+      2,
+      28,
+      9
+    ],
+    "nccl_p2p_disable": "1"
+  },
+  "result_path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g06/qwen-sft-g06-compile-start000000-end000004.json"
+}

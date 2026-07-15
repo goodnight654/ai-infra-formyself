@@ -340,3 +340,87 @@ FileNotFoundError: [Errno 2] No such file or directory: 'ninja'
 `bin/` 前置到子进程 `PATH`。两次失败分别保存在
 `artifacts/g03_runtime_python_symlink_failure.json` 与 `artifacts/g03_runtime_path_failure.json`；
 修复后的正式 smoke 为 `artifacts/g03_model_capability_probe.json`。
+
+## T16：DDP 训练正常，但 adapter-only checkpoint 的 model entry 为 0
+
+### 症状
+
+两卡 loss 与 rank hash 一致，保存 checkpoint 时却发现 optimizer 有约 300 个 entry，而 model
+entry 是 0；resume 无法恢复 adapter。
+
+### 原因与修复
+
+DDP wrapper 的 state-dict key 与未包装 module 的 trainable parameter name 不在同一命名空间。
+早期过滤器用 module name 直接筛 DDP state，所有 adapter key 都被误删。当前实现先取得正确的
+wrapper-aware state dict，再按归一化后的 trainable key 过滤，并在 artifact 中同时验证 model
+entry 数、rank hash 与 resume hash。历史失败保存在
+`artifacts/g04_ddp_resume_filter_failure.json` 和
+`benchmarks/raw/g04_failures/ddp-resume-filter.log`。
+
+## T17：QLoRA adapter 留在 CPU，或原生 DCP 无法保存 `Params4bit`
+
+### 症状一：设备不一致
+
+4-bit base 已由量化 loader 放到 CUDA，但新创建的 LoRA `A/B` 参数仍在 CPU，第一次 forward
+报 matmul device mismatch。
+
+当前实现从 base layer 的真实 device/dtype 创建 adapter。失败证据为
+`artifacts/g05_qlora_adapter_device_failure.json`。
+
+### 症状二：DCP 序列化失败
+
+adapter 已能训练，但保存时 Distributed Checkpoint 遍历 bitsandbytes `Params4bit` 的量化状态，
+遇到 `absmax` 非普通 tensor 状态而失败。
+
+当前 QLoRA 路径改用显式 adapter tensor + optimizer state 的原生 checkpoint；冻结 4-bit base 不
+重复保存，resume 时从同一模型和同一 NF4/double-quant 配置重建。失败证据为
+`artifacts/g05_qlora_dcp_failure.json`，正式恢复证据在
+`artifacts/g05_qlora_training.json`。
+
+## T18：`torch.compile` static 图反复编译
+
+### 症状
+
+compile wrapper 很快返回，但前几个不同 sequence shape 的 step 各耗时约 19 秒，且 loss 与 eager
+轨迹偏离，完全没有稳态收益。
+
+### 原因与修复
+
+static graph 为每个新 shape 重新 trace/compile。SFT batch 的实际 token 长度不同，因此正式配置
+开启 `torch_compile_dynamic: true`。不过 dynamic 只解决重编译，不自动保证数值一致；仍必须运行
+同一 batch 的 loss/gradient gate。失败证据为 `artifacts/g06_static_compile_gate_failure.json`
+和 `benchmarks/raw/g06_failures/static-shape-recompile.log`。
+
+## T19：BF16 compile 很快，但 loss/gradient 数值门槛失败
+
+### 症状
+
+BF16 dynamic compile 已出现约 3× 稳态速度，但同一 batch 的数值 probe 超过预先设定容限：
+
+- SDPA attention：loss 相对误差约 0.0069，gradient L2 相对误差约 0.079；
+- eager attention：loss 相对误差约 0.0163，gradient L2 相对误差约 0.173。
+
+### 决策
+
+速度不能覆盖训练正确性。两条 BF16 配置均拒绝，正式 G06 改为 FP32、eager attention、dynamic
+Inductor，并在 loss `1e-4`、gradient L2 `1e-2` 门槛内通过。失败证据为
+`artifacts/g06_dynamic_sdpa_gate_failure.json` 和
+`artifacts/g06_bf16_eager_attention_gate_failure.json`。因此只能声明 FP32 compile 支持域，
+不能把 G06 写成 BF16 compile 已通过。
+
+## T20：直接运行 TRL 对照脚本时找不到 `kvforge`
+
+### 症状
+
+`python scripts/run_trl_grpo_reference.py` 在导入参考实现前报：
+
+```text
+ModuleNotFoundError: No module named 'kvforge'
+```
+
+### 原因与修复
+
+直接执行脚本时，Python 把 `scripts/` 而不是仓库根目录放到 `sys.path` 首位。当前脚本会在导入
+`kvforge` 前插入项目根目录。失败发生在 TRL reference 执行前，没有生成或污染数值结果；证据
+保存在 `artifacts/g21_direct_script_import_failure.json`。正式结果同时锁定 TRL 版本、源码路径
+和源码 SHA-256，见 `artifacts/g21_trl_grpo_reference.json`。

@@ -114,7 +114,7 @@ M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_
 
 - [x] 自动 Hardware-Aware Placement 与 `KVAutoTuner`；
 - [x] 完整 Model capability probe：版本/架构/GPU/FP8/AWQ/GPTQ 与真实 BF16 load smoke；
-- [ ] DDP、QLoRA、`torch.compile` 与 TRL GRPO 数值对照；
+- [x] DDP、QLoRA、`torch.compile` 与 TRL GRPO 数值对照；
 - [ ] CUDA Graph/O0–O3、Speculative、LMCache 与 E9–E13；
 - [ ] W1/W3/W4 全矩阵、FP8 长上下文质量 gate、全部系统指标；
 - [ ] 双卡 FSDP2 Colocate、多模型规模边界与 Policy Cache fault injection。
@@ -127,6 +127,13 @@ G01–G02 报告：[reports/g01_g02_auto_placement_tuning_report.md](reports/g01
 
 G03 报告：[reports/g03_model_registry_capability_report.md](reports/g03_model_registry_capability_report.md)，
 零基础复现见 [tutorials/11_model_capability_probe.md](tutorials/11_model_capability_probe.md)。
+
+G04–G06/G21 报告：
+[reports/g04_g06_training_extensions_report.md](reports/g04_g06_training_extensions_report.md)。
+DDP、QLoRA、编译训练的零基础复现见
+[tutorials/12_training_extensions.md](tutorials/12_training_extensions.md)，GRPO 对 TRL 数值对照见
+[tutorials/13_grpo_trl_reference.md](tutorials/13_grpo_trl_reference.md)。G06 的通过支持域为 FP32；
+两条 BF16 compile 数值失败作为限制保留，不能外推为 BF16 已通过。
 
 ## 当前已知机器约束
 

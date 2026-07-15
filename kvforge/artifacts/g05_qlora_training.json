@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "57305e0d95e9723b5b3f0e33973e6eb4581a9be7",
+  "experiment": "G05 NF4 double-quantized QLoRA load, train, checkpoint, and resume",
+  "commands": [
+    {
+      "phase": "initial",
+      "command": [
+        "/opt/conda/bin/python",
+        "-m",
+        "kvforge.cli.main",
+        "train",
+        "--config",
+        "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_sft_qlora.yaml",
+        "--max-steps",
+        "2"
+      ],
+      "log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g04_g06/qwen-sft-qlora-initial.log"
+    },
+    {
+      "phase": "resume",
+      "command": [
+        "/opt/conda/bin/python",
+        "-m",
+        "kvforge.cli.main",
+        "train",
+        "--config",
+        "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_sft_qlora.yaml",
+        "--resume-from",
+        "/home/wenlong/llmads/infra-formyself/kvforge/outputs/g05/qwen-sft-qlora/step-000002",
+        "--max-steps",
+        "4"
+      ],
+      "log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g04_g06/qwen-sft-qlora-resume.log"
+    }
+  ],
+  "qlora": {
+    "losses": [
+      1.7901175022125244,
+      1.3878331184387207,
+      1.464321255683899,
+      1.4761037826538086
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "loss": 1.7901175022125244,
+        "forward_s": 0.05323173897340894,
+        "backward_s": 0.06785597465932369,
+        "optimizer_s": 0.04607401369139552,
+        "step_time_s": 0.16716172732412815,
+        "compute_tokens": 58,
+        "unique_tokens": 58,
+        "compute_tokens_per_s": 346.96937467951295,
+        "unique_tokens_per_s": 346.96937467951295
+      },
+      {
+        "step": 2,
+        "loss": 1.3878331184387207,
+        "forward_s": 0.05221898574382067,
+        "backward_s": 0.06379184406250715,
+        "optimizer_s": 0.0015663872472941875,
+        "step_time_s": 0.11757721705362201,
+        "compute_tokens": 64,
+        "unique_tokens": 64,
+        "compute_tokens_per_s": 544.3231401778484,
+        "unique_tokens_per_s": 544.3231401778484
+      },
+      {
+        "step": 3,
+        "loss": 1.464321255683899,
+        "forward_s": 0.05419664829969406,
+        "backward_s": 0.06397804105654359,
+        "optimizer_s": 0.04188581230118871,
+        "step_time_s": 0.16006050165742636,
+        "compute_tokens": 63,
+        "unique_tokens": 63,
+        "compute_tokens_per_s": 393.6011654820212,
+        "unique_tokens_per_s": 393.6011654820212
+      },
+      {
+        "step": 4,
+        "loss": 1.4761037826538086,
+        "forward_s": 0.05120821623131633,
+        "backward_s": 0.05864459089934826,
+        "optimizer_s": 0.0018366537988185883,
+        "step_time_s": 0.11168946092948318,
+        "compute_tokens": 58,
+        "unique_tokens": 58,
+        "compute_tokens_per_s": 519.2969821621681,
+        "unique_tokens_per_s": 519.2969821621681
+      }
+    ],
+    "initial_loss": 1.7901175022125244,
+    "final_hash": "4e75499d8ce9a4b64b8490ebbe1be92735e04d999ac66bdce70689bb414a20bd",
+    "resume_hash_match": true,
+    "rank_hash_match": true,
+    "mean_compute_tokens_per_s": 451.04766562538765,
+    "mean_unique_tokens_per_s": 451.04766562538765,
+    "peak_allocated_bytes": 667975680,
+    "peak_reserved_bytes": 805306368,
+    "profiler_communication_us_by_rank": [
+      0.0
+    ],
+    "checkpoint_bytes": 6605115,
+    "result_artifacts": [
+      "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g05/qwen-sft-qlora-start000000-end000002.json",
+      "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g05/qwen-sft-qlora-start000002-end000004.json"
+    ],
+    "qlora": {
+      "enabled": true,
+      "weight_bits": 4,
+      "quant_type": "nf4",
+      "double_quant": true,
+      "compute_dtype": "bfloat16",
+      "linear4bit_module_count": 168,
+      "bitsandbytes_version": "0.49.2",
+      "frozen_parameter_storage_bytes": 451325696
+    },
+    "ddp": {
+      "enabled": false
+    }
+  },
+  "bf16_lora_peak_allocated_bytes": 1206623232,
+  "qlora_peak_allocated_bytes": 667975680,
+  "peak_allocated_reduction_bytes": 538647552,
+  "finite_losses": true,
+  "actual_linear4bit_modules": 168,
+  "resume_pass": true,
+  "rank_hash_pass": true,
+  "pass": true,
+  "generated_at_utc": "2026-07-15T15:46:44.572348+00:00"
+}

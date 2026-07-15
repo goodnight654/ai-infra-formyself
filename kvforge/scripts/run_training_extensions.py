@@ -283,9 +283,10 @@ def main() -> int:
         "compiled_losses": compiled_losses,
         "absolute_loss_delta_by_step": compile_loss_deltas,
         "max_absolute_loss_delta": max(compile_loss_deltas),
+        "precision_scope": "FP32 eager attention for the formal numerical gate",
         "training_trajectory_scope": (
-            "reported for BF16 drift observation; the correctness gate uses the same-batch "
-            "pre-update loss and adapter-gradient probe"
+            "reported as an FP32 optimizer trajectory after the same-batch numerical gate; "
+            "the rejected BF16 compile attempts are preserved as separate failure artifacts"
         ),
         "numerical_probe": numerical_probe,
         "numerical_probe_tolerances": {
