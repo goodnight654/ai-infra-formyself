@@ -76,6 +76,12 @@ def _build_parser() -> argparse.ArgumentParser:
     train.add_argument("--algorithm", choices=("sft",), default="sft")
     train.add_argument("--resume-from", type=Path)
     train.add_argument("--max-steps", type=int)
+
+    rl = top.add_parser("rl", help="Run config-driven online RL")
+    rl.add_argument("--config", type=Path, required=True)
+    rl.add_argument("--algorithm", choices=("grpo",), default="grpo")
+    rl.add_argument("--resume-from", type=Path)
+    rl.add_argument("--max-steps", type=int)
     return parser
 
 
@@ -158,6 +164,23 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         if result.get("rank", 0) == 0:
             print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.domain == "rl":
+        from kvforge.rl.config import load_rl_config
+        from kvforge.rl.trainer import run_grpo
+
+        config = load_rl_config(args.config)
+        if config.algorithm != args.algorithm:
+            raise ValueError(
+                f"CLI algorithm {args.algorithm} does not match config {config.algorithm}"
+            )
+        result = run_grpo(
+            config,
+            resume_from=args.resume_from,
+            max_steps_override=args.max_steps,
+        )
+        print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0
 
     raise AssertionError("unreachable command")

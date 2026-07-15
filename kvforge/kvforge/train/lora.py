@@ -30,14 +30,24 @@ class LoRALinear(nn.Module):
         self.alpha = alpha
         self.scaling = alpha / rank
         self.dropout = nn.Dropout(dropout) if dropout else nn.Identity()
+        self.adapters_enabled = True
         self.lora_A = nn.Parameter(torch.empty(rank, base.in_features, dtype=torch.float32))
         self.lora_B = nn.Parameter(torch.zeros(base.out_features, rank, dtype=torch.float32))
         nn.init.kaiming_uniform_(self.lora_A, a=math.sqrt(5))
 
     def forward(self, inputs: torch.Tensor) -> torch.Tensor:
         base_output = self.base(inputs)
+        if not self.adapters_enabled:
+            return base_output
         update = F.linear(F.linear(self.dropout(inputs), self.lora_A), self.lora_B)
         return base_output + update * self.scaling
+
+    @torch.no_grad()
+    def merged_weight(self) -> torch.Tensor:
+        update = self.lora_B.to(torch.float32) @ self.lora_A.to(torch.float32)
+        return (self.base.weight.to(torch.float32) + update * self.scaling).to(
+            self.base.weight.dtype
+        )
 
 
 @dataclass(frozen=True)
@@ -101,3 +111,22 @@ def trainable_parameter_hash(model: nn.Module) -> str:
             tensor = tensor.full_tensor()
         digest.update(tensor.float().cpu().contiguous().numpy().tobytes())
     return digest.hexdigest()
+
+
+class LoRAEnabled:
+    """Temporarily toggle every KVForge LoRA adapter in a model."""
+
+    def __init__(self, model: nn.Module, enabled: bool) -> None:
+        self.modules = [module for module in model.modules() if isinstance(module, LoRALinear)]
+        self.enabled = enabled
+        self.previous: list[bool] = []
+
+    def __enter__(self) -> "LoRAEnabled":
+        self.previous = [module.adapters_enabled for module in self.modules]
+        for module in self.modules:
+            module.adapters_enabled = self.enabled
+        return self
+
+    def __exit__(self, *exc_info: object) -> None:
+        for module, enabled in zip(self.modules, self.previous):
+            module.adapters_enabled = enabled

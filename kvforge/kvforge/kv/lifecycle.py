@@ -15,7 +15,12 @@ class EngineLifecycle(str, Enum):
 
 _ALLOWED = {
     EngineLifecycle.READY: {EngineLifecycle.PAUSED, EngineLifecycle.SLEEPING, EngineLifecycle.FAILED},
-    EngineLifecycle.PAUSED: {EngineLifecycle.READY, EngineLifecycle.SYNCING, EngineLifecycle.FAILED},
+    EngineLifecycle.PAUSED: {
+        EngineLifecycle.READY,
+        EngineLifecycle.SLEEPING,
+        EngineLifecycle.SYNCING,
+        EngineLifecycle.FAILED,
+    },
     EngineLifecycle.SLEEPING: {EngineLifecycle.READY, EngineLifecycle.SYNCING, EngineLifecycle.FAILED},
     EngineLifecycle.SYNCING: {EngineLifecycle.READY, EngineLifecycle.FAILED},
     EngineLifecycle.FAILED: {EngineLifecycle.READY},

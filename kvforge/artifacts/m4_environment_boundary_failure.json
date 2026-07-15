@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "stage": "split_weight_transfer_initialization",
+  "command_interpreter": "/opt/conda/bin/python",
+  "error_type": "ModuleNotFoundError",
+  "error": "No module named 'vllm'",
+  "state_mutation": "none beyond creation of the version-0 policy state",
+  "resolution": "run M4 with ../.venv-vllm/bin/python so trainer and server share the vLLM 0.25.1 / Torch CUDA 12.9 stack",
+  "follow_up_boundary": {
+    "error": "loopback GET /get_world_size was captured by an exported HTTP proxy and returned 502",
+    "state_mutation": "none",
+    "resolution": "the local control-plane opener now uses an empty ProxyHandler"
+  },
+  "nccl_server_boundary": {
+    "error": "vLLM receiver crashed in cuMemExportToShareableHandle while joining the trainer weight-transfer group",
+    "cause": "the stable NCCL_P2P_DISABLE=1 fallback was previously attached only to TP greater than 1, not to TP1 plus external NCCL weight transfer",
+    "state_mutation": "none; crash occurred during one-time transfer initialization before receiver hash, rollout, or optimizer step",
+    "resolution": "apply NCCL_P2P_DISABLE=1 to nccl and sparse_nccl weight-transfer servers as well"
+  },
+  "mixed_precision_boundary": {
+    "error": "the first local log-probability forward saw BF16 activations and FP32 LoRA matrices without autocast",
+    "state_mutation": "NCCL initialization and rollout completed, but no backward, optimizer, policy-version, weight-transfer, or checkpoint mutation occurred",
+    "resolution": "run policy/reference log-probability forwards under CUDA BF16 autocast, matching the verified M3 training path"
+  },
+  "ipc_buffer_boundary": {
+    "error": "configured 64 MiB packed IPC buffer was smaller than the 272269312-byte embedding tensor",
+    "state_mutation": "no weight payload or checkpoint was written; policy state rolled back from the tentative version to v0",
+    "resolution": "derive effective buffer size as max(configured buffer, largest physical tensor) and record all three byte counts"
+  },
+  "ipc_proxy_boundary": {
+    "error": "vLLM IPC engine uses requests internally and its POST /update_weights was captured by the exported proxy, returning HTTP 502",
+    "state_mutation": "the local vLLM endpoint received no payload; no checkpoint was written and the tentative policy version rolled back",
+    "resolution": "append 127.0.0.1 and localhost to both NO_PROXY and no_proxy before importing or invoking the IPC sender"
+  }
+}

@@ -1,0 +1,183 @@
+"""Transformers and OpenAI-compatible vLLM rollout backends."""
+
+from __future__ import annotations
+
+import json
+import time
+import urllib.error
+import urllib.request
+from dataclasses import asdict, dataclass
+from typing import Any, Protocol
+
+
+@dataclass(frozen=True)
+class Rollout:
+    prompt_index: int
+    generation_index: int
+    prompt: str
+    completion: str
+    completion_tokens: int
+    latency_s: float
+    backend: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+class RolloutBackend(Protocol):
+    def generate(
+        self,
+        prompts: list[str],
+        *,
+        num_generations: int,
+        max_tokens: int,
+        temperature: float,
+        top_p: float,
+        seed: int,
+        cache_salt: str,
+    ) -> list[Rollout]: ...
+
+
+def _json_request(
+    method: str,
+    url: str,
+    payload: dict[str, Any] | None,
+    timeout: float,
+) -> tuple[Any, float]:
+    data = None if payload is None else json.dumps(payload).encode("utf-8")
+    request = urllib.request.Request(
+        url,
+        data=data,
+        method=method,
+        headers={"Content-Type": "application/json"},
+    )
+    started = time.perf_counter()
+    # The lab shell may export corporate HTTP proxies that incorrectly capture
+    # loopback traffic. The vLLM control/data plane is intentionally local, so
+    # bypass proxy discovery rather than relying on a mutable NO_PROXY value.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(request, timeout=timeout) as response:
+            body = response.read()
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"{method} {url} failed with HTTP {exc.code}: {body}") from exc
+    return (json.loads(body) if body else None), time.perf_counter() - started
+
+
+class VLLMRolloutBackend:
+    def __init__(self, base_url: str, model: str, timeout: float = 300.0) -> None:
+        self.base_url = base_url.rstrip("/")
+        self.model = model
+        self.timeout = timeout
+
+    def generate(
+        self,
+        prompts: list[str],
+        *,
+        num_generations: int,
+        max_tokens: int,
+        temperature: float,
+        top_p: float,
+        seed: int,
+        cache_salt: str,
+    ) -> list[Rollout]:
+        output: list[Rollout] = []
+        for prompt_index, prompt in enumerate(prompts):
+            payload = {
+                "model": self.model,
+                "prompt": prompt,
+                "n": num_generations,
+                "max_tokens": max_tokens,
+                "temperature": temperature,
+                "top_p": top_p,
+                "seed": seed + prompt_index,
+                "cache_salt": cache_salt,
+                "return_token_ids": True,
+            }
+            body, latency = _json_request(
+                "POST", f"{self.base_url}/v1/completions", payload, self.timeout
+            )
+            choices = sorted(body["choices"], key=lambda item: int(item["index"]))
+            if len(choices) != num_generations:
+                raise RuntimeError(
+                    f"vLLM returned {len(choices)} choices, expected {num_generations}"
+                )
+            per_choice_latency = latency / len(choices)
+            for generation_index, choice in enumerate(choices):
+                token_ids = choice.get("token_ids") or []
+                output.append(
+                    Rollout(
+                        prompt_index=prompt_index,
+                        generation_index=generation_index,
+                        prompt=prompt,
+                        completion=str(choice["text"]),
+                        completion_tokens=len(token_ids),
+                        latency_s=per_choice_latency,
+                        backend="vllm",
+                    )
+                )
+        return output
+
+
+class TransformersRolloutBackend:
+    def __init__(self, model: Any, tokenizer: Any, device: Any) -> None:
+        self.model = model
+        self.tokenizer = tokenizer
+        self.device = device
+
+    def generate(
+        self,
+        prompts: list[str],
+        *,
+        num_generations: int,
+        max_tokens: int,
+        temperature: float,
+        top_p: float,
+        seed: int,
+        cache_salt: str,
+    ) -> list[Rollout]:
+        del cache_salt
+        import torch
+
+        output: list[Rollout] = []
+        for prompt_index, prompt in enumerate(prompts):
+            inputs = self.tokenizer(prompt, return_tensors="pt").to(self.device)
+            generator = torch.Generator(device=self.device).manual_seed(seed + prompt_index)
+            started = time.perf_counter()
+            with torch.no_grad():
+                sequences = self.model.generate(
+                    **inputs,
+                    do_sample=temperature > 0,
+                    temperature=max(temperature, 1e-6),
+                    top_p=top_p,
+                    max_new_tokens=max_tokens,
+                    num_return_sequences=num_generations,
+                    pad_token_id=self.tokenizer.pad_token_id,
+                    generator=generator,
+                )
+            torch.cuda.synchronize(self.device)
+            latency = time.perf_counter() - started
+            prompt_tokens = int(inputs["input_ids"].shape[1])
+            for generation_index, sequence in enumerate(sequences):
+                completion_ids = sequence[prompt_tokens:]
+                output.append(
+                    Rollout(
+                        prompt_index=prompt_index,
+                        generation_index=generation_index,
+                        prompt=prompt,
+                        completion=self.tokenizer.decode(completion_ids, skip_special_tokens=True),
+                        completion_tokens=int(completion_ids.numel()),
+                        latency_s=latency / num_generations,
+                        backend="transformers",
+                    )
+                )
+        return output
+
+
+__all__ = [
+    "Rollout",
+    "TransformersRolloutBackend",
+    "VLLMRolloutBackend",
+    "_json_request",
+]

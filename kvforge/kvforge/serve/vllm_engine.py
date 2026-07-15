@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 from dataclasses import dataclass
 from pathlib import Path
@@ -72,6 +73,17 @@ def build_engine_spec(
     command.append("--enable-chunked-prefill" if serve.enable_chunked_prefill else "--no-enable-chunked-prefill")
     if serve.enforce_eager:
         command.append("--enforce-eager")
+    if serve.enable_sleep_mode:
+        command.append("--enable-sleep-mode")
+    if serve.weight_transfer_backend:
+        command.extend(
+            [
+                "--weight-transfer-config",
+                json.dumps({"backend": serve.weight_transfer_backend}),
+            ]
+        )
+    if serve.worker_extension_cls:
+        command.extend(["--worker-extension-cls", serve.worker_extension_cls])
     if tp_size > 1 and serve.disable_custom_all_reduce:
         command.append("--disable-custom-all-reduce")
     if model.trust_remote_code:
@@ -90,12 +102,25 @@ def build_engine_spec(
         environment["VLLM_SERVER_DEV_MODE"] = "1"
     else:
         environment.pop("VLLM_SERVER_DEV_MODE", None)
-    if tp_size > 1 and serve.nccl_p2p_disable:
+    if serve.allow_insecure_serialization:
+        environment["VLLM_ALLOW_INSECURE_SERIALIZATION"] = "1"
+    else:
+        environment.pop("VLLM_ALLOW_INSECURE_SERIALIZATION", None)
+    if (
+        serve.nccl_p2p_disable
+        and (tp_size > 1 or serve.weight_transfer_backend in {"nccl", "sparse_nccl"})
+    ):
         environment["NCCL_P2P_DISABLE"] = "1"
     else:
         environment.pop("NCCL_P2P_DISABLE", None)
     vllm_bin_dir = str(serve.vllm_bin.parent)
     environment["PATH"] = f"{vllm_bin_dir}:{environment.get('PATH', '')}"
+    package_root = str(Path(__file__).resolve().parents[2])
+    environment["PYTHONPATH"] = (
+        f"{package_root}:{environment['PYTHONPATH']}"
+        if environment.get("PYTHONPATH")
+        else package_root
+    )
     engine_name = name or f"{config.name}-{serve.parallel_mode}"
     return EngineSpec(
         name=engine_name,

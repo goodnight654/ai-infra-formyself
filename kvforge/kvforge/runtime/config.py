@@ -60,6 +60,10 @@ class ServeConfig:
     enable_kv_cache_metrics: bool = True
     kv_cache_metrics_sample: float = 1.0
     enable_dev_endpoints: bool = False
+    enable_sleep_mode: bool = False
+    weight_transfer_backend: str | None = None
+    worker_extension_cls: str = ""
+    allow_insecure_serialization: bool = False
 
 
 @dataclass(frozen=True)
@@ -201,6 +205,10 @@ def validate_runtime_config(config: RuntimeConfig) -> None:
         raise ValueError("backend_metrics_interval_sec must be positive")
     if not 0 < config.serve.kv_cache_metrics_sample <= 1:
         raise ValueError("kv_cache_metrics_sample must be in (0, 1]")
+    if config.serve.weight_transfer_backend not in {None, "nccl", "ipc", "sparse_nccl"}:
+        raise ValueError("unsupported weight_transfer_backend")
+    if config.serve.allow_insecure_serialization and config.serve.weight_transfer_backend != "ipc":
+        raise ValueError("insecure serialization is only required by HTTP IPC transfer")
     for value in (
         config.benchmark.input_len,
         config.benchmark.output_len,

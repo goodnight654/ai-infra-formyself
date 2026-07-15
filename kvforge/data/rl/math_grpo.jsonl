@@ -1,0 +1,16 @@
+{"prompt":"Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 2 + 3?\nAnswer:","reference":"<answer>5</answer>"}
+{"prompt":"Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 9 - 4?\nAnswer:","reference":"<answer>5</answer>"}
+{"prompt":"Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 6 + 7?\nAnswer:","reference":"<answer>13</answer>"}
+{"prompt":"Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 8 times 3?\nAnswer:","reference":"<answer>24</answer>"}
+{"prompt":"Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 21 divided by 7?\nAnswer:","reference":"<answer>3</answer>"}
+{"prompt":"Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 15 + 6?\nAnswer:","reference":"<answer>21</answer>"}
+{"prompt":"Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 18 - 11?\nAnswer:","reference":"<answer>7</answer>"}
+{"prompt":"Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 5 times 5?\nAnswer:","reference":"<answer>25</answer>"}
+{"prompt":"Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 32 divided by 8?\nAnswer:","reference":"<answer>4</answer>"}
+{"prompt":"Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 17 + 9?\nAnswer:","reference":"<answer>26</answer>"}
+{"prompt":"Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 40 - 13?\nAnswer:","reference":"<answer>27</answer>"}
+{"prompt":"Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 7 times 6?\nAnswer:","reference":"<answer>42</answer>"}
+{"prompt":"Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 54 divided by 9?\nAnswer:","reference":"<answer>6</answer>"}
+{"prompt":"Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 23 + 19?\nAnswer:","reference":"<answer>42</answer>"}
+{"prompt":"Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 50 - 18?\nAnswer:","reference":"<answer>32</answer>"}
+{"prompt":"Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 12 times 4?\nAnswer:","reference":"<answer>48</answer>"}

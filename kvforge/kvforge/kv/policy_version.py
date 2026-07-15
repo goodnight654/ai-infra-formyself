@@ -84,6 +84,17 @@ class PolicyVersionManager:
         self._persist()
         return self._state
 
+    def restore(self, state: PolicyState | dict[str, Any]) -> PolicyState:
+        """Restore an audited state during checkpoint resume or failed-sync rollback."""
+
+        restored = state if isinstance(state, PolicyState) else PolicyState(**state)
+        expected_salt = self._salt(restored.policy_version, restored.weight_hash)
+        if restored.cache_salt != expected_salt:
+            raise ValueError("policy state cache_salt does not match version and weight_hash")
+        self._state = restored
+        self._persist()
+        return self._state
+
     def route_key(self, prefix_tokens: Iterable[int]) -> str:
         digest = hashlib.sha256()
         digest.update(str(self._state.policy_version).encode("ascii"))
