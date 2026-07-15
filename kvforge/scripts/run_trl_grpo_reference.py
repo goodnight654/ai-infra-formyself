@@ -5,17 +5,22 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from kvforge.rl.grpo import grpo_loss
 from kvforge.rl.trl_reference import trl_grpo_loss
 
 
 def main() -> int:
-    root = Path(__file__).resolve().parents[1]
+    root = ROOT
     cases = [
         {"seed": 17, "batch": 4, "tokens": 5, "beta": 0.0},
         {"seed": 23, "batch": 8, "tokens": 7, "beta": 0.04},

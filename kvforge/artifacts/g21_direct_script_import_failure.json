@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "observed_at_local": "2026-07-15T23:18:00+08:00",
+  "implementation_commit": "6abdfd7",
+  "command": [
+    "env",
+    "-u",
+    "LD_LIBRARY_PATH",
+    "python",
+    "scripts/run_trl_grpo_reference.py"
+  ],
+  "status": "failed_before_reference_execution",
+  "error_type": "ModuleNotFoundError",
+  "error": "No module named 'kvforge'",
+  "root_cause": "direct script execution placed scripts/ rather than the project root first on sys.path",
+  "formal_result_contaminated": false
+}
