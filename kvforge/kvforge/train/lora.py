@@ -31,8 +31,23 @@ class LoRALinear(nn.Module):
         self.scaling = alpha / rank
         self.dropout = nn.Dropout(dropout) if dropout else nn.Identity()
         self.adapters_enabled = True
-        self.lora_A = nn.Parameter(torch.empty(rank, base.in_features, dtype=torch.float32))
-        self.lora_B = nn.Parameter(torch.zeros(base.out_features, rank, dtype=torch.float32))
+        device = base.weight.device
+        self.lora_A = nn.Parameter(
+            torch.empty(
+                rank,
+                base.in_features,
+                dtype=torch.float32,
+                device=device,
+            )
+        )
+        self.lora_B = nn.Parameter(
+            torch.zeros(
+                base.out_features,
+                rank,
+                dtype=torch.float32,
+                device=device,
+            )
+        )
         nn.init.kaiming_uniform_(self.lora_A, a=math.sqrt(5))
 
     def forward(self, inputs: torch.Tensor) -> torch.Tensor:

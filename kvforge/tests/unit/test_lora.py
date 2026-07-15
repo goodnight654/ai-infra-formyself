@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import torch
+import pytest
 from torch import nn
 
 from kvforge.train.lora import (
@@ -67,3 +68,13 @@ def test_trainable_hash_ignores_transparent_wrapper_prefixes() -> None:
     compiled_like = Wrapper("_orig_mod", ddp_like)
     assert trainable_parameter_hash(compiled_like) == direct_hash
     assert logical_parameter_name("_orig_mod.module.weight") == "weight"
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA is required")
+def test_lora_parameters_follow_preplaced_base_device() -> None:
+    base = nn.Linear(4, 4).to("cuda:0")
+    wrapped = LoRALinear(base, rank=2, alpha=4, dropout=0)
+    assert wrapped.lora_A.device == base.weight.device
+    assert wrapped.lora_B.device == base.weight.device
+    output = wrapped(torch.randn(2, 4, device="cuda:0"))
+    assert output.device.type == "cuda"

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "observed_at_local": "2026-07-15T23:25:00+08:00",
+  "implementation_commit": "adde1d0",
+  "status": "failed_before_initial_loss",
+  "bitsandbytes_weights_loaded": true,
+  "failure_log": "benchmarks/raw/g05_failures/qlora-adapter-device.log",
+  "error_type": "RuntimeError",
+  "error": "Expected all tensors to be on the same device, but LoRA mat2 remained on CPU while inputs were on cuda:0",
+  "root_cause": "adapter parameters were injected after device_map loading and used the default CPU device",
+  "formal_result_contaminated": false
+}
