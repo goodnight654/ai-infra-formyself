@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T15:05:35.003186+00:00",
+  "status": "probe_failed",
+  "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+  "vllm_load_status": "failed",
+  "error_type": "ModuleNotFoundError",
+  "error": "No module named 'vllm'",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/wenlong/llmads/infra-formyself/kvforge/kvforge/models/vllm_probe.py\", line 215, in main\n    report = _build_runtime_report(model_path)\n  File \"/home/wenlong/llmads/infra-formyself/kvforge/kvforge/models/vllm_probe.py\", line 47, in _build_runtime_report\n    import vllm\nModuleNotFoundError: No module named 'vllm'\n",
+  "probe_process": {
+    "command": [
+      "/opt/conda/bin/python3.13",
+      "-m",
+      "kvforge.models.vllm_probe",
+      "--model-path",
+      "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "--output",
+      "/tmp/kvforge-model-probe-uxfv2j1i/probe.json",
+      "--max-model-len",
+      "128",
+      "--gpu-memory-utilization",
+      "0.1",
+      "--run-load-smoke"
+    ],
+    "exit_code": 2,
+    "timeout_sec": 300.0,
+    "timed_out": false,
+    "stdout": "",
+    "stderr": ""
+  }
+}

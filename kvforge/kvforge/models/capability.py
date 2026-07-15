@@ -27,7 +27,9 @@ def probe_model_capabilities(
     """
 
     model_path = Path(model_path).expanduser().resolve()
-    runtime_python = Path(runtime_python).expanduser().resolve()
+    # Keep the venv launcher path intact. Resolving its symlink to the base
+    # interpreter changes sys.prefix and silently drops the venv site-packages.
+    runtime_python = Path(os.path.abspath(Path(runtime_python).expanduser()))
     if not model_path.is_dir():
         raise FileNotFoundError(f"model path is not a directory: {model_path}")
     if not runtime_python.is_file():
