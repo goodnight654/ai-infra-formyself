@@ -22,3 +22,9 @@ def test_dp_replica_spec_is_single_gpu_and_single_tp(tmp_path: Path) -> None:
     assert spec.command[tp_index + 1] == "1"
     assert spec.environment["CUDA_VISIBLE_DEVICES"] == "0"
 
+
+def test_calibrated_fp8_config_enables_dynamic_scale_flag() -> None:
+    config = load_runtime_config(Path("configs/serve/qwen_m5_kv_fp8_calibrated.yaml"))
+    spec = build_engine_spec(config)
+    assert config.serve.kv_cache_dtype == "fp8"
+    assert "--calculate-kv-scales" in spec.command

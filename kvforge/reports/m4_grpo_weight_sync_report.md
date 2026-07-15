@@ -87,9 +87,10 @@ memory混为一谈。进程退出时出现 PyTorch CUDA IPC producer teardown wa
 
 ## 5. Policy-Versioned Cache 正确性
 
-更新不是先递增版本再尝试传输。流程先构造 tentative state，只有 transfer、receiver hash
-和 cache reset 成功后才原子提交新 policy state；失败时回滚。每个版本将 weight hash 和
-version 编入独立 `cache_salt`，并对 vLLM 执行显式 reset。这样同时具备：
+M4 正式成功路径中，版本、权重和 cache 都一致。随后在 M5 的事务审计中发现原实现会先把
+tentative version 写盘、失败后再回滚，存在极短的外部可观察窗口；现已改为内存 preview，
+只有 receiver hash 和 reset 成功后才原子 commit。每个版本将 weight hash 和 version 编入
+独立 `cache_salt`，并对 vLLM 执行显式 reset。这样同时具备：
 
 1. 不同 policy 的 hash key 不同，不能跨版本命中；
 2. 旧 block 被显式清理，不长期占用容量；

@@ -71,6 +71,8 @@ def build_engine_spec(
         )
     command.append("--enable-prefix-caching" if serve.enable_prefix_caching else "--no-enable-prefix-caching")
     command.append("--enable-chunked-prefill" if serve.enable_chunked_prefill else "--no-enable-chunked-prefill")
+    if serve.calculate_kv_scales:
+        command.append("--calculate-kv-scales")
     if serve.enforce_eager:
         command.append("--enforce-eager")
     if serve.enable_sleep_mode:

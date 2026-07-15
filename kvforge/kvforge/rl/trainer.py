@@ -304,7 +304,7 @@ def run_grpo(
         merged = merged_hf_state(model)
         expected_receiver = parameter_hash(vllm_canonical_state(model).items())
         previous_policy = policy_manager.state
-        new_policy = policy_manager.update(
+        candidate_policy = policy_manager.preview(
             weight_hash=expected_receiver["sha256"], last_sync_step=step_number
         )
         lifecycle_metrics: dict[str, float] = {}
@@ -330,13 +330,19 @@ def run_grpo(
                         "receiver weight hash mismatch: "
                         f"expected {expected_receiver['sha256']}, got {receiver_hash['sha256']}"
                     )
+                # Publish the logical version only after physical receiver
+                # weights and cache reset have both been verified.
+                new_policy = policy_manager.commit(candidate_policy)
                 if config.sleep_level:
                     tags = ("kv_cache",) if config.partial_wake else ()
                     lifecycle_metrics["wake_kv_s"] = control.wake(tags)
                 lifecycle.transition(EngineLifecycle.READY)
                 lifecycle_metrics["resume_s"] = control.resume()
+            else:
+                new_policy = policy_manager.commit(candidate_policy)
         except BaseException:
-            policy_manager.restore(previous_policy)
+            if policy_manager.state != previous_policy:
+                policy_manager.restore(previous_policy)
             if lifecycle.state != EngineLifecycle.FAILED:
                 try:
                     lifecycle.transition(EngineLifecycle.FAILED)

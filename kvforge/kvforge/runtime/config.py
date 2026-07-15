@@ -45,6 +45,7 @@ class ServeConfig:
     max_num_seqs: int = 128
     max_num_batched_tokens: int = 8192
     kv_cache_dtype: str = "auto"
+    calculate_kv_scales: bool = False
     vllm_bin: Path = Path("vllm")
     log_dir: Path = Path("benchmarks/raw/server_logs")
     router_policy: str = "round_robin"

@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from kvforge.benchmark.metrics import RequestRecord, summarize_requests
-from kvforge.benchmark.workloads import build_prompt_tokens
+from kvforge.benchmark.workloads import BenchmarkRequest, build_prompt_tokens
 from kvforge.observability.nvml_monitor import NvmlMonitor
 from kvforge.runtime.config import BenchmarkConfig, RuntimeConfig
 
@@ -270,3 +270,131 @@ def with_benchmark_overrides(
         concurrency=concurrency if concurrency is not None else benchmark.concurrency,
         requests=requests if requests is not None else benchmark.requests,
     )
+
+
+async def run_planned_benchmark(
+    config: RuntimeConfig,
+    output_dir: Path,
+    *,
+    requests: list[BenchmarkRequest],
+    concurrency: int,
+    warmup_requests: int = 3,
+) -> dict[str, object]:
+    """Run a heterogeneous request plan while preserving request-level evidence."""
+
+    import aiohttp
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    if not requests or concurrency <= 0:
+        raise ValueError("planned benchmark requires requests and positive concurrency")
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    run_id = (
+        f"{config.name}-mixed-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}-"
+        f"{uuid.uuid4().hex[:8]}"
+    )
+    endpoint = f"http://{config.serve.host}:{config.serve.port}"
+    semaphore = asyncio.Semaphore(concurrency)
+    timeout = aiohttp.ClientTimeout(total=config.benchmark.request_timeout_sec)
+    suite_started = time.perf_counter()
+
+    async with aiohttp.ClientSession(timeout=timeout) as session:
+        warmup_plan = requests[: min(warmup_requests, len(requests))]
+        warmups = await asyncio.gather(
+            *[
+                _one_request(
+                    session,
+                    semaphore,
+                    endpoint=endpoint,
+                    model=config.model.served_name,
+                    prompt_tokens_payload=list(spec.prompt_tokens),
+                    output_len=spec.output_len,
+                    request_id=f"warmup-{spec.workload}-{index}",
+                    suite_started=suite_started,
+                )
+                for index, spec in enumerate(warmup_plan)
+            ]
+        )
+        errors = [record.error for record in warmups if record.status != "ok"]
+        if errors:
+            raise RuntimeError(f"planned warmup failed: {errors[0]}")
+
+        monitor = NvmlMonitor(config.benchmark.monitor_interval_sec)
+        stop_monitor = asyncio.Event()
+        monitor_task = asyncio.create_task(monitor.run(stop_monitor))
+        measured_started = time.perf_counter()
+        records = await asyncio.gather(
+            *[
+                _one_request(
+                    session,
+                    semaphore,
+                    endpoint=endpoint,
+                    model=config.model.served_name,
+                    prompt_tokens_payload=list(spec.prompt_tokens),
+                    output_len=spec.output_len,
+                    request_id=f"{spec.workload}-{index:05d}",
+                    suite_started=measured_started,
+                )
+                for index, spec in enumerate(requests)
+            ]
+        )
+        wall_time_s = time.perf_counter() - measured_started
+        stop_monitor.set()
+        await monitor_task
+
+    benchmark = config.benchmark
+    summary = summarize_requests(
+        records,
+        wall_time_s=wall_time_s,
+        slo_ttft_ms=benchmark.slo_ttft_ms,
+        slo_itl_ms=benchmark.slo_itl_ms,
+        slo_e2e_ms=benchmark.slo_e2e_ms,
+    )
+    counts: dict[str, int] = {}
+    for spec in requests:
+        counts[spec.workload] = counts.get(spec.workload, 0) + 1
+    summary.update(
+        {
+            "schema_version": 1,
+            "run_id": run_id,
+            "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "config": config.to_dict(),
+            "benchmark_kind": "heterogeneous_plan",
+            "concurrency": concurrency,
+            "workload_counts": counts,
+            "nvml_sample_count": len(monitor.samples),
+        }
+    )
+    request_rows = []
+    for spec, record in zip(requests, records):
+        row = record.to_dict()
+        row.update(
+            {
+                "workload": spec.workload,
+                "requested_input_len": len(spec.prompt_tokens),
+                "requested_output_len": spec.output_len,
+            }
+        )
+        request_rows.append(row)
+    requests_jsonl = output_dir / f"{run_id}-requests.jsonl"
+    requests_jsonl.write_text(
+        "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in request_rows),
+        encoding="utf-8",
+    )
+    requests_parquet = output_dir / f"{run_id}-requests.parquet"
+    pq.write_table(pa.Table.from_pylist(request_rows), requests_parquet)
+    nvml_jsonl = output_dir / f"{run_id}-nvml.jsonl"
+    nvml_jsonl.write_text(
+        "".join(json.dumps(row) + "\n" for row in monitor.as_dicts()),
+        encoding="utf-8",
+    )
+    summary["artifacts"] = {
+        "requests_jsonl": str(requests_jsonl),
+        "requests_parquet": str(requests_parquet),
+        "nvml_jsonl": str(nvml_jsonl),
+    }
+    summary_path = output_dir / f"{run_id}-summary.json"
+    summary["artifacts"]["summary_json"] = str(summary_path)
+    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return summary

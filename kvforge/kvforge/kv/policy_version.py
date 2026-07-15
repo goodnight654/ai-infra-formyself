@@ -74,13 +74,32 @@ class PolicyVersionManager:
         return self._state
 
     def update(self, *, weight_hash: str, last_sync_step: int) -> PolicyState:
+        return self.commit(
+            self.preview(weight_hash=weight_hash, last_sync_step=last_sync_step)
+        )
+
+    def preview(self, *, weight_hash: str, last_sync_step: int) -> PolicyState:
+        """Build the next state without making it visible or durable."""
+
         if last_sync_step < self._state.last_sync_step:
             raise ValueError("last_sync_step cannot move backwards")
-        self._state = self._build_state(
+        return self._build_state(
             self._state.policy_version + 1,
             weight_hash,
             last_sync_step,
         )
+
+    def commit(self, state: PolicyState) -> PolicyState:
+        """Atomically publish a previously previewed direct successor state."""
+
+        if state.policy_version != self._state.policy_version + 1:
+            raise ValueError("committed policy must be the direct successor")
+        if state.last_sync_step < self._state.last_sync_step:
+            raise ValueError("last_sync_step cannot move backwards")
+        expected_salt = self._salt(state.policy_version, state.weight_hash)
+        if state.cache_salt != expected_salt:
+            raise ValueError("policy state cache_salt does not match version and weight_hash")
+        self._state = state
         self._persist()
         return self._state
 
