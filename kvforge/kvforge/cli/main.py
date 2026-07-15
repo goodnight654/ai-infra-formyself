@@ -9,6 +9,7 @@ prepared environment.
 from __future__ import annotations
 
 import argparse
+import asyncio
 import json
 from pathlib import Path
 from typing import Sequence
@@ -52,6 +53,23 @@ def _build_parser() -> argparse.ArgumentParser:
         type=float,
         help="If supplied, estimate the total KV token capacity",
     )
+
+    serve = top.add_parser("serve", help="Run a config-driven vLLM service")
+    serve.add_argument("--config", type=Path, required=True)
+
+    infer = top.add_parser("infer", help="Run config-driven offline inference")
+    infer.add_argument("--config", type=Path, required=True)
+    infer.add_argument("--prompt", action="append", default=[])
+    infer.add_argument("--max-tokens", type=int, default=64)
+    infer.add_argument("--output", type=Path, required=True)
+
+    bench = top.add_parser("bench", help="Benchmark a running KVForge service")
+    bench.add_argument("--config", type=Path, required=True)
+    bench.add_argument("--output-dir", type=Path, required=True)
+    bench.add_argument("--input-len", type=int)
+    bench.add_argument("--output-len", type=int)
+    bench.add_argument("--concurrency", type=int)
+    bench.add_argument("--requests", type=int)
     return parser
 
 
@@ -80,9 +98,46 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0
 
+    if args.domain == "serve":
+        from kvforge.runtime.config import load_runtime_config
+        from kvforge.serve.api_server import run_server
+
+        return run_server(load_runtime_config(args.config))
+
+    if args.domain == "infer":
+        from kvforge.runtime.config import load_runtime_config
+        from kvforge.serve.offline import run_offline_inference
+
+        prompts = args.prompt or ["Explain why KV cache improves autoregressive decoding."]
+        result = run_offline_inference(
+            load_runtime_config(args.config),
+            prompts,
+            args.output,
+            max_tokens=args.max_tokens,
+        )
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.domain == "bench":
+        from kvforge.benchmark.runner import run_benchmark, with_benchmark_overrides
+        from kvforge.runtime.config import load_runtime_config
+
+        config = load_runtime_config(args.config)
+        benchmark = with_benchmark_overrides(
+            config.benchmark,
+            input_len=args.input_len,
+            output_len=args.output_len,
+            concurrency=args.concurrency,
+            requests=args.requests,
+        )
+        result = asyncio.run(
+            run_benchmark(config, args.output_dir, benchmark_override=benchmark)
+        )
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 2 if result["failed_requests"] else 0
+
     raise AssertionError("unreachable command")
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

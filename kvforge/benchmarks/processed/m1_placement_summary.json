@@ -1,0 +1,1252 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T11:57:11.288366+00:00",
+  "git_commit": "bd14aae8069d17d4070e68e0985bbb37ad155241",
+  "experiment": "M1 Single vs TP2 vs independent-replica DP2",
+  "input_len": 128,
+  "output_len": 64,
+  "summaries": [
+    {
+      "request_count": 16,
+      "successful_requests": 16,
+      "failed_requests": 0,
+      "wall_time_s": 5.955550488084555,
+      "requests_per_s": 2.6865694501308774,
+      "input_tokens_per_s": 343.8808896167523,
+      "output_tokens_per_s": 171.94044480837616,
+      "total_tokens_per_s": 515.8213344251285,
+      "good_requests": 16,
+      "goodput_requests_per_s": 2.6865694501308774,
+      "slo": {
+        "ttft_ms": 100,
+        "itl_ms": 10,
+        "e2e_ms": 5000
+      },
+      "mean_ttft_ms": 13.758340763160959,
+      "p50_ttft_ms": 13.668265426531434,
+      "p95_ttft_ms": 14.59879381582141,
+      "p99_ttft_ms": 15.232513751834631,
+      "mean_itl_ms": 5.6341648594261935,
+      "p50_itl_ms": 5.662542660646732,
+      "p95_itl_ms": 5.704467694851614,
+      "p99_itl_ms": 5.716994267311835,
+      "mean_tpot_ms": 5.63471742105552,
+      "p50_tpot_ms": 5.663222444820262,
+      "p95_tpot_ms": 5.704894499291504,
+      "p99_tpot_ms": 5.717596107177319,
+      "mean_e2e_ms": 368.7455382896587,
+      "p50_e2e_ms": 370.2933203894645,
+      "p95_e2e_ms": 373.3997830422595,
+      "p99_e2e_ms": 375.31959565822035,
+      "errors": [],
+      "schema_version": 1,
+      "run_id": "qwen-single-20260715T115554Z-a9511cc6",
+      "generated_at_utc": "2026-07-15T11:56:02.264338+00:00",
+      "config": {
+        "name": "qwen-single",
+        "model": {
+          "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "served_name": "kvforge-qwen",
+          "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "trust_remote_code": false,
+          "dtype": "bfloat16",
+          "max_model_len": 4096
+        },
+        "serve": {
+          "parallel_mode": "single",
+          "host": "127.0.0.1",
+          "port": 8200,
+          "tensor_parallel_size": 1,
+          "data_parallel_size": 1,
+          "replica_ports": [],
+          "cuda_devices": [
+            0
+          ],
+          "gpu_memory_utilization": 0.25,
+          "enable_prefix_caching": true,
+          "enable_chunked_prefill": true,
+          "enforce_eager": true,
+          "disable_custom_all_reduce": true,
+          "nccl_p2p_disable": true,
+          "max_num_seqs": 128,
+          "max_num_batched_tokens": 8192,
+          "kv_cache_dtype": "auto",
+          "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+          "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs"
+        },
+        "benchmark": {
+          "input_len": 128,
+          "output_len": 64,
+          "concurrency": 4,
+          "requests": 16,
+          "warmup_requests": 4,
+          "prompt_token_id": 100,
+          "unique_prompts": true,
+          "request_timeout_sec": 300,
+          "monitor_interval_sec": 0.1,
+          "slo_ttft_ms": 100,
+          "slo_itl_ms": 10,
+          "slo_e2e_ms": 5000
+        },
+        "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_single.yaml"
+      },
+      "benchmark": {
+        "input_len": 128,
+        "output_len": 64,
+        "concurrency": 1,
+        "requests": 16,
+        "warmup_requests": 4,
+        "prompt_token_id": 100,
+        "unique_prompts": true,
+        "request_timeout_sec": 300,
+        "monitor_interval_sec": 0.1,
+        "slo_ttft_ms": 100,
+        "slo_itl_ms": 10,
+        "slo_e2e_ms": 5000
+      },
+      "endpoint": "http://127.0.0.1:8200",
+      "nvml_sample_count": 118,
+      "artifacts": {
+        "requests_jsonl": "benchmarks/raw/m1/qwen-single/qwen-single-20260715T115554Z-a9511cc6-requests.jsonl",
+        "requests_parquet": "benchmarks/raw/m1/qwen-single/qwen-single-20260715T115554Z-a9511cc6-requests.parquet",
+        "nvml_jsonl": "benchmarks/raw/m1/qwen-single/qwen-single-20260715T115554Z-a9511cc6-nvml.jsonl",
+        "summary_json": "benchmarks/raw/m1/qwen-single/qwen-single-20260715T115554Z-a9511cc6-summary.json"
+      },
+      "nvml_by_gpu": {
+        "0": {
+          "samples": 59,
+          "peak_memory_bytes": 27006468096,
+          "mean_gpu_utilization_percent": 26.322033898305083,
+          "peak_power_watts": 155.778,
+          "max_temperature_c": 33
+        },
+        "1": {
+          "samples": 59,
+          "peak_memory_bytes": 670236672,
+          "mean_gpu_utilization_percent": 0.0,
+          "peak_power_watts": 9.456,
+          "max_temperature_c": 26
+        }
+      },
+      "placement": {
+        "mode": "single",
+        "replicas": 1,
+        "tensor_parallel_size": 1,
+        "gpu_assignments": [
+          [
+            0
+          ]
+        ],
+        "reason": "explicit single-replica configuration"
+      },
+      "git_commit": "bd14aae8069d17d4070e68e0985bbb37ad155241"
+    },
+    {
+      "request_count": 16,
+      "successful_requests": 16,
+      "failed_requests": 0,
+      "wall_time_s": 0.883927573915571,
+      "requests_per_s": 18.101030528015016,
+      "input_tokens_per_s": 2316.931907585922,
+      "output_tokens_per_s": 1158.465953792961,
+      "total_tokens_per_s": 3475.397861378883,
+      "good_requests": 16,
+      "goodput_requests_per_s": 18.101030528015016,
+      "slo": {
+        "ttft_ms": 100,
+        "itl_ms": 10,
+        "e2e_ms": 5000
+      },
+      "mean_ttft_ms": 22.05228662933223,
+      "p50_ttft_ms": 22.932619089260697,
+      "p95_ttft_ms": 23.881568922661245,
+      "p99_ttft_ms": 23.911182465963066,
+      "mean_itl_ms": 6.26306248355716,
+      "p50_itl_ms": 6.255827792402771,
+      "p95_itl_ms": 6.340997768492098,
+      "p99_itl_ms": 6.3541505489468815,
+      "mean_tpot_ms": 6.263232580201316,
+      "p50_tpot_ms": 6.25596665925095,
+      "p95_tpot_ms": 6.3411984832898245,
+      "p99_tpot_ms": 6.354423179586846,
+      "mean_e2e_ms": 416.63593918201514,
+      "p50_e2e_ms": 416.646983474493,
+      "p95_e2e_ms": 417.385900975205,
+      "p99_e2e_ms": 417.73339931387454,
+      "errors": [],
+      "schema_version": 1,
+      "run_id": "qwen-single-20260715T115602Z-cbe42fd3",
+      "generated_at_utc": "2026-07-15T11:56:03.583029+00:00",
+      "config": {
+        "name": "qwen-single",
+        "model": {
+          "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "served_name": "kvforge-qwen",
+          "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "trust_remote_code": false,
+          "dtype": "bfloat16",
+          "max_model_len": 4096
+        },
+        "serve": {
+          "parallel_mode": "single",
+          "host": "127.0.0.1",
+          "port": 8200,
+          "tensor_parallel_size": 1,
+          "data_parallel_size": 1,
+          "replica_ports": [],
+          "cuda_devices": [
+            0
+          ],
+          "gpu_memory_utilization": 0.25,
+          "enable_prefix_caching": true,
+          "enable_chunked_prefill": true,
+          "enforce_eager": true,
+          "disable_custom_all_reduce": true,
+          "nccl_p2p_disable": true,
+          "max_num_seqs": 128,
+          "max_num_batched_tokens": 8192,
+          "kv_cache_dtype": "auto",
+          "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+          "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs"
+        },
+        "benchmark": {
+          "input_len": 128,
+          "output_len": 64,
+          "concurrency": 4,
+          "requests": 16,
+          "warmup_requests": 4,
+          "prompt_token_id": 100,
+          "unique_prompts": true,
+          "request_timeout_sec": 300,
+          "monitor_interval_sec": 0.1,
+          "slo_ttft_ms": 100,
+          "slo_itl_ms": 10,
+          "slo_e2e_ms": 5000
+        },
+        "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_single.yaml"
+      },
+      "benchmark": {
+        "input_len": 128,
+        "output_len": 64,
+        "concurrency": 8,
+        "requests": 16,
+        "warmup_requests": 4,
+        "prompt_token_id": 100,
+        "unique_prompts": true,
+        "request_timeout_sec": 300,
+        "monitor_interval_sec": 0.1,
+        "slo_ttft_ms": 100,
+        "slo_itl_ms": 10,
+        "slo_e2e_ms": 5000
+      },
+      "endpoint": "http://127.0.0.1:8200",
+      "nvml_sample_count": 18,
+      "artifacts": {
+        "requests_jsonl": "benchmarks/raw/m1/qwen-single/qwen-single-20260715T115602Z-cbe42fd3-requests.jsonl",
+        "requests_parquet": "benchmarks/raw/m1/qwen-single/qwen-single-20260715T115602Z-cbe42fd3-requests.parquet",
+        "nvml_jsonl": "benchmarks/raw/m1/qwen-single/qwen-single-20260715T115602Z-cbe42fd3-nvml.jsonl",
+        "summary_json": "benchmarks/raw/m1/qwen-single/qwen-single-20260715T115602Z-cbe42fd3-summary.json"
+      },
+      "nvml_by_gpu": {
+        "0": {
+          "samples": 9,
+          "peak_memory_bytes": 27006468096,
+          "mean_gpu_utilization_percent": 26.0,
+          "peak_power_watts": 146.415,
+          "max_temperature_c": 33
+        },
+        "1": {
+          "samples": 9,
+          "peak_memory_bytes": 670236672,
+          "mean_gpu_utilization_percent": 0.0,
+          "peak_power_watts": 9.277,
+          "max_temperature_c": 26
+        }
+      },
+      "placement": {
+        "mode": "single",
+        "replicas": 1,
+        "tensor_parallel_size": 1,
+        "gpu_assignments": [
+          [
+            0
+          ]
+        ],
+        "reason": "explicit single-replica configuration"
+      },
+      "git_commit": "bd14aae8069d17d4070e68e0985bbb37ad155241"
+    },
+    {
+      "request_count": 64,
+      "successful_requests": 64,
+      "failed_requests": 0,
+      "wall_time_s": 0.9866777886636555,
+      "requests_per_s": 64.86413369726385,
+      "input_tokens_per_s": 8302.609113249773,
+      "output_tokens_per_s": 4151.304556624887,
+      "total_tokens_per_s": 12453.913669874659,
+      "good_requests": 64,
+      "goodput_requests_per_s": 64.86413369726385,
+      "slo": {
+        "ttft_ms": 100,
+        "itl_ms": 10,
+        "e2e_ms": 5000
+      },
+      "mean_ttft_ms": 33.25252438662574,
+      "p50_ttft_ms": 31.85161971487105,
+      "p95_ttft_ms": 42.10147375706583,
+      "p99_ttft_ms": 42.22085777204484,
+      "mean_itl_ms": 6.867872248611612,
+      "p50_itl_ms": 6.81881424379609,
+      "p95_itl_ms": 7.367772080506834,
+      "p99_itl_ms": 7.373806569607011,
+      "mean_tpot_ms": 6.8680867663629,
+      "p50_tpot_ms": 6.819028222549056,
+      "p95_tpot_ms": 7.368096627945464,
+      "p99_tpot_ms": 7.374049629129114,
+      "mean_e2e_ms": 465.9419906674884,
+      "p50_e2e_ms": 457.3231376707554,
+      "p95_e2e_ms": 505.2259442862123,
+      "p99_e2e_ms": 506.68980948626995,
+      "errors": [],
+      "schema_version": 1,
+      "run_id": "qwen-single-20260715T115603Z-85e980d2",
+      "generated_at_utc": "2026-07-15T11:56:04.981694+00:00",
+      "config": {
+        "name": "qwen-single",
+        "model": {
+          "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "served_name": "kvforge-qwen",
+          "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "trust_remote_code": false,
+          "dtype": "bfloat16",
+          "max_model_len": 4096
+        },
+        "serve": {
+          "parallel_mode": "single",
+          "host": "127.0.0.1",
+          "port": 8200,
+          "tensor_parallel_size": 1,
+          "data_parallel_size": 1,
+          "replica_ports": [],
+          "cuda_devices": [
+            0
+          ],
+          "gpu_memory_utilization": 0.25,
+          "enable_prefix_caching": true,
+          "enable_chunked_prefill": true,
+          "enforce_eager": true,
+          "disable_custom_all_reduce": true,
+          "nccl_p2p_disable": true,
+          "max_num_seqs": 128,
+          "max_num_batched_tokens": 8192,
+          "kv_cache_dtype": "auto",
+          "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+          "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs"
+        },
+        "benchmark": {
+          "input_len": 128,
+          "output_len": 64,
+          "concurrency": 4,
+          "requests": 16,
+          "warmup_requests": 4,
+          "prompt_token_id": 100,
+          "unique_prompts": true,
+          "request_timeout_sec": 300,
+          "monitor_interval_sec": 0.1,
+          "slo_ttft_ms": 100,
+          "slo_itl_ms": 10,
+          "slo_e2e_ms": 5000
+        },
+        "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_single.yaml"
+      },
+      "benchmark": {
+        "input_len": 128,
+        "output_len": 64,
+        "concurrency": 32,
+        "requests": 64,
+        "warmup_requests": 4,
+        "prompt_token_id": 100,
+        "unique_prompts": true,
+        "request_timeout_sec": 300,
+        "monitor_interval_sec": 0.1,
+        "slo_ttft_ms": 100,
+        "slo_itl_ms": 10,
+        "slo_e2e_ms": 5000
+      },
+      "endpoint": "http://127.0.0.1:8200",
+      "nvml_sample_count": 20,
+      "artifacts": {
+        "requests_jsonl": "benchmarks/raw/m1/qwen-single/qwen-single-20260715T115603Z-85e980d2-requests.jsonl",
+        "requests_parquet": "benchmarks/raw/m1/qwen-single/qwen-single-20260715T115603Z-85e980d2-requests.parquet",
+        "nvml_jsonl": "benchmarks/raw/m1/qwen-single/qwen-single-20260715T115603Z-85e980d2-nvml.jsonl",
+        "summary_json": "benchmarks/raw/m1/qwen-single/qwen-single-20260715T115603Z-85e980d2-summary.json"
+      },
+      "nvml_by_gpu": {
+        "0": {
+          "samples": 10,
+          "peak_memory_bytes": 27006468096,
+          "mean_gpu_utilization_percent": 27.0,
+          "peak_power_watts": 149.976,
+          "max_temperature_c": 34
+        },
+        "1": {
+          "samples": 10,
+          "peak_memory_bytes": 670236672,
+          "mean_gpu_utilization_percent": 0.0,
+          "peak_power_watts": 8.667,
+          "max_temperature_c": 26
+        }
+      },
+      "placement": {
+        "mode": "single",
+        "replicas": 1,
+        "tensor_parallel_size": 1,
+        "gpu_assignments": [
+          [
+            0
+          ]
+        ],
+        "reason": "explicit single-replica configuration"
+      },
+      "git_commit": "bd14aae8069d17d4070e68e0985bbb37ad155241"
+    },
+    {
+      "request_count": 16,
+      "successful_requests": 16,
+      "failed_requests": 0,
+      "wall_time_s": 8.143284325953573,
+      "requests_per_s": 1.9648092046849182,
+      "input_tokens_per_s": 251.49557819966952,
+      "output_tokens_per_s": 125.74778909983476,
+      "total_tokens_per_s": 377.2433672995043,
+      "good_requests": 16,
+      "goodput_requests_per_s": 1.9648092046849182,
+      "slo": {
+        "ttft_ms": 100,
+        "itl_ms": 10,
+        "e2e_ms": 5000
+      },
+      "mean_ttft_ms": 10.182419762713835,
+      "p50_ttft_ms": 10.189962340518832,
+      "p95_ttft_ms": 11.050294968299568,
+      "p99_ttft_ms": 11.135890684090555,
+      "mean_itl_ms": 7.893876924682113,
+      "p50_itl_ms": 7.891033787191624,
+      "p95_itl_ms": 8.080686534947109,
+      "p99_itl_ms": 8.12266533233462,
+      "mean_tpot_ms": 7.894317236533093,
+      "p50_tpot_ms": 7.891569696810274,
+      "p95_tpot_ms": 8.081087110830204,
+      "p99_tpot_ms": 8.123013159881037,
+      "mean_e2e_ms": 507.5244056642987,
+      "p50_e2e_ms": 507.04636075533926,
+      "p95_e2e_ms": 519.0212493762374,
+      "p99_e2e_ms": 522.211723588407,
+      "errors": [],
+      "schema_version": 1,
+      "run_id": "qwen-tp2-20260715T115625Z-edb0be2a",
+      "generated_at_utc": "2026-07-15T11:56:36.041180+00:00",
+      "config": {
+        "name": "qwen-tp2",
+        "model": {
+          "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "served_name": "kvforge-qwen",
+          "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "trust_remote_code": false,
+          "dtype": "bfloat16",
+          "max_model_len": 4096
+        },
+        "serve": {
+          "parallel_mode": "tp",
+          "host": "127.0.0.1",
+          "port": 8200,
+          "tensor_parallel_size": 2,
+          "data_parallel_size": 1,
+          "replica_ports": [],
+          "cuda_devices": [
+            0,
+            1
+          ],
+          "gpu_memory_utilization": 0.25,
+          "enable_prefix_caching": true,
+          "enable_chunked_prefill": true,
+          "enforce_eager": true,
+          "disable_custom_all_reduce": true,
+          "nccl_p2p_disable": true,
+          "max_num_seqs": 128,
+          "max_num_batched_tokens": 8192,
+          "kv_cache_dtype": "auto",
+          "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+          "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs"
+        },
+        "benchmark": {
+          "input_len": 128,
+          "output_len": 64,
+          "concurrency": 4,
+          "requests": 16,
+          "warmup_requests": 4,
+          "prompt_token_id": 100,
+          "unique_prompts": true,
+          "request_timeout_sec": 300,
+          "monitor_interval_sec": 0.1,
+          "slo_ttft_ms": 100,
+          "slo_itl_ms": 10,
+          "slo_e2e_ms": 5000
+        },
+        "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_tp2.yaml"
+      },
+      "benchmark": {
+        "input_len": 128,
+        "output_len": 64,
+        "concurrency": 1,
+        "requests": 16,
+        "warmup_requests": 4,
+        "prompt_token_id": 100,
+        "unique_prompts": true,
+        "request_timeout_sec": 300,
+        "monitor_interval_sec": 0.1,
+        "slo_ttft_ms": 100,
+        "slo_itl_ms": 10,
+        "slo_e2e_ms": 5000
+      },
+      "endpoint": "http://127.0.0.1:8200",
+      "nvml_sample_count": 162,
+      "artifacts": {
+        "requests_jsonl": "benchmarks/raw/m1/qwen-tp2/qwen-tp2-20260715T115625Z-edb0be2a-requests.jsonl",
+        "requests_parquet": "benchmarks/raw/m1/qwen-tp2/qwen-tp2-20260715T115625Z-edb0be2a-requests.parquet",
+        "nvml_jsonl": "benchmarks/raw/m1/qwen-tp2/qwen-tp2-20260715T115625Z-edb0be2a-nvml.jsonl",
+        "summary_json": "benchmarks/raw/m1/qwen-tp2/qwen-tp2-20260715T115625Z-edb0be2a-summary.json"
+      },
+      "nvml_by_gpu": {
+        "0": {
+          "samples": 81,
+          "peak_memory_bytes": 27425964032,
+          "mean_gpu_utilization_percent": 20.506172839506174,
+          "peak_power_watts": 121.336,
+          "max_temperature_c": 33
+        },
+        "1": {
+          "samples": 81,
+          "peak_memory_bytes": 27425964032,
+          "mean_gpu_utilization_percent": 96.25925925925925,
+          "peak_power_watts": 126.897,
+          "max_temperature_c": 31
+        }
+      },
+      "placement": {
+        "mode": "tp",
+        "replicas": 1,
+        "tensor_parallel_size": 2,
+        "gpu_assignments": [
+          [
+            0,
+            1
+          ]
+        ],
+        "reason": "model or experiment explicitly requests tensor parallelism"
+      },
+      "git_commit": "bd14aae8069d17d4070e68e0985bbb37ad155241"
+    },
+    {
+      "request_count": 16,
+      "successful_requests": 16,
+      "failed_requests": 0,
+      "wall_time_s": 1.163670820184052,
+      "requests_per_s": 13.749592859490418,
+      "input_tokens_per_s": 1759.9478860147735,
+      "output_tokens_per_s": 879.9739430073868,
+      "total_tokens_per_s": 2639.92182902216,
+      "good_requests": 16,
+      "goodput_requests_per_s": 13.749592859490418,
+      "slo": {
+        "ttft_ms": 100,
+        "itl_ms": 10,
+        "e2e_ms": 5000
+      },
+      "mean_ttft_ms": 25.319628446595743,
+      "p50_ttft_ms": 24.824894731864333,
+      "p95_ttft_ms": 30.463588307611644,
+      "p99_ttft_ms": 30.547717749141157,
+      "mean_itl_ms": 8.6142861922752,
+      "p50_itl_ms": 8.619890208282168,
+      "p95_itl_ms": 8.635240411090237,
+      "p99_itl_ms": 8.635430995167958,
+      "mean_tpot_ms": 8.614464233341138,
+      "p50_tpot_ms": 8.62011619074832,
+      "p95_tpot_ms": 8.63540724902931,
+      "p99_tpot_ms": 8.635570935624104,
+      "mean_e2e_ms": 568.0308751470875,
+      "p50_e2e_ms": 568.7902108766139,
+      "p95_e2e_ms": 571.5902656083927,
+      "p99_e2e_ms": 571.7369452817366,
+      "errors": [],
+      "schema_version": 1,
+      "run_id": "qwen-tp2-20260715T115636Z-5addd762",
+      "generated_at_utc": "2026-07-15T11:56:37.799407+00:00",
+      "config": {
+        "name": "qwen-tp2",
+        "model": {
+          "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "served_name": "kvforge-qwen",
+          "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "trust_remote_code": false,
+          "dtype": "bfloat16",
+          "max_model_len": 4096
+        },
+        "serve": {
+          "parallel_mode": "tp",
+          "host": "127.0.0.1",
+          "port": 8200,
+          "tensor_parallel_size": 2,
+          "data_parallel_size": 1,
+          "replica_ports": [],
+          "cuda_devices": [
+            0,
+            1
+          ],
+          "gpu_memory_utilization": 0.25,
+          "enable_prefix_caching": true,
+          "enable_chunked_prefill": true,
+          "enforce_eager": true,
+          "disable_custom_all_reduce": true,
+          "nccl_p2p_disable": true,
+          "max_num_seqs": 128,
+          "max_num_batched_tokens": 8192,
+          "kv_cache_dtype": "auto",
+          "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+          "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs"
+        },
+        "benchmark": {
+          "input_len": 128,
+          "output_len": 64,
+          "concurrency": 4,
+          "requests": 16,
+          "warmup_requests": 4,
+          "prompt_token_id": 100,
+          "unique_prompts": true,
+          "request_timeout_sec": 300,
+          "monitor_interval_sec": 0.1,
+          "slo_ttft_ms": 100,
+          "slo_itl_ms": 10,
+          "slo_e2e_ms": 5000
+        },
+        "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_tp2.yaml"
+      },
+      "benchmark": {
+        "input_len": 128,
+        "output_len": 64,
+        "concurrency": 8,
+        "requests": 16,
+        "warmup_requests": 4,
+        "prompt_token_id": 100,
+        "unique_prompts": true,
+        "request_timeout_sec": 300,
+        "monitor_interval_sec": 0.1,
+        "slo_ttft_ms": 100,
+        "slo_itl_ms": 10,
+        "slo_e2e_ms": 5000
+      },
+      "endpoint": "http://127.0.0.1:8200",
+      "nvml_sample_count": 24,
+      "artifacts": {
+        "requests_jsonl": "benchmarks/raw/m1/qwen-tp2/qwen-tp2-20260715T115636Z-5addd762-requests.jsonl",
+        "requests_parquet": "benchmarks/raw/m1/qwen-tp2/qwen-tp2-20260715T115636Z-5addd762-requests.parquet",
+        "nvml_jsonl": "benchmarks/raw/m1/qwen-tp2/qwen-tp2-20260715T115636Z-5addd762-nvml.jsonl",
+        "summary_json": "benchmarks/raw/m1/qwen-tp2/qwen-tp2-20260715T115636Z-5addd762-summary.json"
+      },
+      "nvml_by_gpu": {
+        "0": {
+          "samples": 12,
+          "peak_memory_bytes": 27425964032,
+          "mean_gpu_utilization_percent": 19.083333333333332,
+          "peak_power_watts": 115.934,
+          "max_temperature_c": 33
+        },
+        "1": {
+          "samples": 12,
+          "peak_memory_bytes": 27425964032,
+          "mean_gpu_utilization_percent": 96.0,
+          "peak_power_watts": 122.687,
+          "max_temperature_c": 31
+        }
+      },
+      "placement": {
+        "mode": "tp",
+        "replicas": 1,
+        "tensor_parallel_size": 2,
+        "gpu_assignments": [
+          [
+            0,
+            1
+          ]
+        ],
+        "reason": "model or experiment explicitly requests tensor parallelism"
+      },
+      "git_commit": "bd14aae8069d17d4070e68e0985bbb37ad155241"
+    },
+    {
+      "request_count": 64,
+      "successful_requests": 64,
+      "failed_requests": 0,
+      "wall_time_s": 1.1837683478370309,
+      "requests_per_s": 54.064631916320565,
+      "input_tokens_per_s": 6920.272885289032,
+      "output_tokens_per_s": 3460.136442644516,
+      "total_tokens_per_s": 10380.409327933548,
+      "good_requests": 64,
+      "goodput_requests_per_s": 54.064631916320565,
+      "slo": {
+        "ttft_ms": 100,
+        "itl_ms": 10,
+        "e2e_ms": 5000
+      },
+      "mean_ttft_ms": 38.0224709660979,
+      "p50_ttft_ms": 38.647714303806424,
+      "p95_ttft_ms": 51.49635176640004,
+      "p99_ttft_ms": 51.73456462100148,
+      "mean_itl_ms": 8.536514325001802,
+      "p50_itl_ms": 8.566509961845384,
+      "p95_itl_ms": 8.66838616784662,
+      "p99_itl_ms": 8.668659270948005,
+      "mean_tpot_ms": 8.536662577835303,
+      "p50_tpot_ms": 8.5666372204229,
+      "p95_tpot_ms": 8.668516344568204,
+      "p99_tpot_ms": 8.668781494692205,
+      "mean_e2e_ms": 575.832213369722,
+      "p50_e2e_ms": 566.7589211370796,
+      "p95_e2e_ms": 591.3808222394437,
+      "p99_e2e_ms": 591.78560920991,
+      "errors": [],
+      "schema_version": 1,
+      "run_id": "qwen-tp2-20260715T115637Z-777f1aa9",
+      "generated_at_utc": "2026-07-15T11:56:39.581032+00:00",
+      "config": {
+        "name": "qwen-tp2",
+        "model": {
+          "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "served_name": "kvforge-qwen",
+          "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "trust_remote_code": false,
+          "dtype": "bfloat16",
+          "max_model_len": 4096
+        },
+        "serve": {
+          "parallel_mode": "tp",
+          "host": "127.0.0.1",
+          "port": 8200,
+          "tensor_parallel_size": 2,
+          "data_parallel_size": 1,
+          "replica_ports": [],
+          "cuda_devices": [
+            0,
+            1
+          ],
+          "gpu_memory_utilization": 0.25,
+          "enable_prefix_caching": true,
+          "enable_chunked_prefill": true,
+          "enforce_eager": true,
+          "disable_custom_all_reduce": true,
+          "nccl_p2p_disable": true,
+          "max_num_seqs": 128,
+          "max_num_batched_tokens": 8192,
+          "kv_cache_dtype": "auto",
+          "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+          "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs"
+        },
+        "benchmark": {
+          "input_len": 128,
+          "output_len": 64,
+          "concurrency": 4,
+          "requests": 16,
+          "warmup_requests": 4,
+          "prompt_token_id": 100,
+          "unique_prompts": true,
+          "request_timeout_sec": 300,
+          "monitor_interval_sec": 0.1,
+          "slo_ttft_ms": 100,
+          "slo_itl_ms": 10,
+          "slo_e2e_ms": 5000
+        },
+        "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_tp2.yaml"
+      },
+      "benchmark": {
+        "input_len": 128,
+        "output_len": 64,
+        "concurrency": 32,
+        "requests": 64,
+        "warmup_requests": 4,
+        "prompt_token_id": 100,
+        "unique_prompts": true,
+        "request_timeout_sec": 300,
+        "monitor_interval_sec": 0.1,
+        "slo_ttft_ms": 100,
+        "slo_itl_ms": 10,
+        "slo_e2e_ms": 5000
+      },
+      "endpoint": "http://127.0.0.1:8200",
+      "nvml_sample_count": 24,
+      "artifacts": {
+        "requests_jsonl": "benchmarks/raw/m1/qwen-tp2/qwen-tp2-20260715T115637Z-777f1aa9-requests.jsonl",
+        "requests_parquet": "benchmarks/raw/m1/qwen-tp2/qwen-tp2-20260715T115637Z-777f1aa9-requests.parquet",
+        "nvml_jsonl": "benchmarks/raw/m1/qwen-tp2/qwen-tp2-20260715T115637Z-777f1aa9-nvml.jsonl",
+        "summary_json": "benchmarks/raw/m1/qwen-tp2/qwen-tp2-20260715T115637Z-777f1aa9-summary.json"
+      },
+      "nvml_by_gpu": {
+        "0": {
+          "samples": 12,
+          "peak_memory_bytes": 27428061184,
+          "mean_gpu_utilization_percent": 19.666666666666668,
+          "peak_power_watts": 126.579,
+          "max_temperature_c": 34
+        },
+        "1": {
+          "samples": 12,
+          "peak_memory_bytes": 27428061184,
+          "mean_gpu_utilization_percent": 96.91666666666667,
+          "peak_power_watts": 133.978,
+          "max_temperature_c": 32
+        }
+      },
+      "placement": {
+        "mode": "tp",
+        "replicas": 1,
+        "tensor_parallel_size": 2,
+        "gpu_assignments": [
+          [
+            0,
+            1
+          ]
+        ],
+        "reason": "model or experiment explicitly requests tensor parallelism"
+      },
+      "git_commit": "bd14aae8069d17d4070e68e0985bbb37ad155241"
+    },
+    {
+      "request_count": 16,
+      "successful_requests": 16,
+      "failed_requests": 0,
+      "wall_time_s": 5.885048645082861,
+      "requests_per_s": 2.7187540774821786,
+      "input_tokens_per_s": 348.00052191771886,
+      "output_tokens_per_s": 174.00026095885943,
+      "total_tokens_per_s": 522.0007828765783,
+      "good_requests": 16,
+      "goodput_requests_per_s": 2.7187540774821786,
+      "slo": {
+        "ttft_ms": 100,
+        "itl_ms": 10,
+        "e2e_ms": 5000
+      },
+      "mean_ttft_ms": 15.193702245596796,
+      "p50_ttft_ms": 15.108098508790135,
+      "p95_ttft_ms": 16.293942579068244,
+      "p99_ttft_ms": 16.629680548794568,
+      "mean_itl_ms": 5.573469694585555,
+      "p50_itl_ms": 5.565625061059283,
+      "p95_itl_ms": 5.729696948066472,
+      "p99_itl_ms": 5.821764176075775,
+      "mean_tpot_ms": 5.574152285661844,
+      "p50_tpot_ms": 5.5663305933454215,
+      "p95_tpot_ms": 5.730505859006255,
+      "p99_tpot_ms": 5.822476650780392,
+      "mean_e2e_ms": 366.36529624229297,
+      "p50_e2e_ms": 366.0147818736732,
+      "p95_e2e_ms": 377.3327429080382,
+      "p99_e2e_ms": 382.1603237884119,
+      "errors": [],
+      "schema_version": 1,
+      "run_id": "qwen-dp2-20260715T115658Z-19903f6a",
+      "generated_at_utc": "2026-07-15T11:57:05.840484+00:00",
+      "config": {
+        "name": "qwen-dp2",
+        "model": {
+          "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "served_name": "kvforge-qwen",
+          "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "trust_remote_code": false,
+          "dtype": "bfloat16",
+          "max_model_len": 4096
+        },
+        "serve": {
+          "parallel_mode": "dp",
+          "host": "127.0.0.1",
+          "port": 8200,
+          "tensor_parallel_size": 1,
+          "data_parallel_size": 2,
+          "replica_ports": [
+            8211,
+            8212
+          ],
+          "cuda_devices": [
+            0,
+            1
+          ],
+          "gpu_memory_utilization": 0.25,
+          "enable_prefix_caching": true,
+          "enable_chunked_prefill": true,
+          "enforce_eager": true,
+          "disable_custom_all_reduce": true,
+          "nccl_p2p_disable": true,
+          "max_num_seqs": 128,
+          "max_num_batched_tokens": 8192,
+          "kv_cache_dtype": "auto",
+          "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+          "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs"
+        },
+        "benchmark": {
+          "input_len": 128,
+          "output_len": 64,
+          "concurrency": 4,
+          "requests": 16,
+          "warmup_requests": 4,
+          "prompt_token_id": 100,
+          "unique_prompts": true,
+          "request_timeout_sec": 300,
+          "monitor_interval_sec": 0.1,
+          "slo_ttft_ms": 100,
+          "slo_itl_ms": 10,
+          "slo_e2e_ms": 5000
+        },
+        "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_dp2.yaml"
+      },
+      "benchmark": {
+        "input_len": 128,
+        "output_len": 64,
+        "concurrency": 1,
+        "requests": 16,
+        "warmup_requests": 4,
+        "prompt_token_id": 100,
+        "unique_prompts": true,
+        "request_timeout_sec": 300,
+        "monitor_interval_sec": 0.1,
+        "slo_ttft_ms": 100,
+        "slo_itl_ms": 10,
+        "slo_e2e_ms": 5000
+      },
+      "endpoint": "http://127.0.0.1:8200",
+      "nvml_sample_count": 118,
+      "artifacts": {
+        "requests_jsonl": "benchmarks/raw/m1/qwen-dp2/qwen-dp2-20260715T115658Z-19903f6a-requests.jsonl",
+        "requests_parquet": "benchmarks/raw/m1/qwen-dp2/qwen-dp2-20260715T115658Z-19903f6a-requests.parquet",
+        "nvml_jsonl": "benchmarks/raw/m1/qwen-dp2/qwen-dp2-20260715T115658Z-19903f6a-nvml.jsonl",
+        "summary_json": "benchmarks/raw/m1/qwen-dp2/qwen-dp2-20260715T115658Z-19903f6a-summary.json"
+      },
+      "nvml_by_gpu": {
+        "0": {
+          "samples": 59,
+          "peak_memory_bytes": 27006468096,
+          "mean_gpu_utilization_percent": 12.033898305084746,
+          "peak_power_watts": 130.214,
+          "max_temperature_c": 35
+        },
+        "1": {
+          "samples": 59,
+          "peak_memory_bytes": 27006468096,
+          "mean_gpu_utilization_percent": 13.40677966101695,
+          "peak_power_watts": 124.064,
+          "max_temperature_c": 32
+        }
+      },
+      "placement": {
+        "mode": "dp",
+        "replicas": 2,
+        "tensor_parallel_size": 1,
+        "gpu_assignments": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "reason": "independent replicas avoid layer-wise TP communication"
+      },
+      "git_commit": "bd14aae8069d17d4070e68e0985bbb37ad155241"
+    },
+    {
+      "request_count": 16,
+      "successful_requests": 16,
+      "failed_requests": 0,
+      "wall_time_s": 0.8294057450257242,
+      "requests_per_s": 19.290920150913298,
+      "input_tokens_per_s": 2469.237779316902,
+      "output_tokens_per_s": 1234.618889658451,
+      "total_tokens_per_s": 3703.8566689753534,
+      "good_requests": 16,
+      "goodput_requests_per_s": 19.290920150913298,
+      "slo": {
+        "ttft_ms": 100,
+        "itl_ms": 10,
+        "e2e_ms": 5000
+      },
+      "mean_ttft_ms": 19.55189890577458,
+      "p50_ttft_ms": 21.19701076298952,
+      "p95_ttft_ms": 21.87080797739327,
+      "p99_ttft_ms": 21.995759243145585,
+      "mean_itl_ms": 6.060786439486528,
+      "p50_itl_ms": 6.05403545815202,
+      "p95_itl_ms": 6.1472301807491085,
+      "p99_itl_ms": 6.1653022646963125,
+      "mean_tpot_ms": 6.061086894035162,
+      "p50_tpot_ms": 6.054224095322073,
+      "p95_tpot_ms": 6.14769943243277,
+      "p99_tpot_ms": 6.1666428573459156,
+      "mean_e2e_ms": 401.4003732299898,
+      "p50_e2e_ms": 401.927795028314,
+      "p95_e2e_ms": 403.9544961415231,
+      "p99_e2e_ms": 404.071659501642,
+      "errors": [],
+      "schema_version": 1,
+      "run_id": "qwen-dp2-20260715T115705Z-79d898bc",
+      "generated_at_utc": "2026-07-15T11:57:07.089718+00:00",
+      "config": {
+        "name": "qwen-dp2",
+        "model": {
+          "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "served_name": "kvforge-qwen",
+          "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "trust_remote_code": false,
+          "dtype": "bfloat16",
+          "max_model_len": 4096
+        },
+        "serve": {
+          "parallel_mode": "dp",
+          "host": "127.0.0.1",
+          "port": 8200,
+          "tensor_parallel_size": 1,
+          "data_parallel_size": 2,
+          "replica_ports": [
+            8211,
+            8212
+          ],
+          "cuda_devices": [
+            0,
+            1
+          ],
+          "gpu_memory_utilization": 0.25,
+          "enable_prefix_caching": true,
+          "enable_chunked_prefill": true,
+          "enforce_eager": true,
+          "disable_custom_all_reduce": true,
+          "nccl_p2p_disable": true,
+          "max_num_seqs": 128,
+          "max_num_batched_tokens": 8192,
+          "kv_cache_dtype": "auto",
+          "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+          "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs"
+        },
+        "benchmark": {
+          "input_len": 128,
+          "output_len": 64,
+          "concurrency": 4,
+          "requests": 16,
+          "warmup_requests": 4,
+          "prompt_token_id": 100,
+          "unique_prompts": true,
+          "request_timeout_sec": 300,
+          "monitor_interval_sec": 0.1,
+          "slo_ttft_ms": 100,
+          "slo_itl_ms": 10,
+          "slo_e2e_ms": 5000
+        },
+        "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_dp2.yaml"
+      },
+      "benchmark": {
+        "input_len": 128,
+        "output_len": 64,
+        "concurrency": 8,
+        "requests": 16,
+        "warmup_requests": 4,
+        "prompt_token_id": 100,
+        "unique_prompts": true,
+        "request_timeout_sec": 300,
+        "monitor_interval_sec": 0.1,
+        "slo_ttft_ms": 100,
+        "slo_itl_ms": 10,
+        "slo_e2e_ms": 5000
+      },
+      "endpoint": "http://127.0.0.1:8200",
+      "nvml_sample_count": 18,
+      "artifacts": {
+        "requests_jsonl": "benchmarks/raw/m1/qwen-dp2/qwen-dp2-20260715T115705Z-79d898bc-requests.jsonl",
+        "requests_parquet": "benchmarks/raw/m1/qwen-dp2/qwen-dp2-20260715T115705Z-79d898bc-requests.parquet",
+        "nvml_jsonl": "benchmarks/raw/m1/qwen-dp2/qwen-dp2-20260715T115705Z-79d898bc-nvml.jsonl",
+        "summary_json": "benchmarks/raw/m1/qwen-dp2/qwen-dp2-20260715T115705Z-79d898bc-summary.json"
+      },
+      "nvml_by_gpu": {
+        "0": {
+          "samples": 9,
+          "peak_memory_bytes": 27006468096,
+          "mean_gpu_utilization_percent": 27.0,
+          "peak_power_watts": 132.41,
+          "max_temperature_c": 35
+        },
+        "1": {
+          "samples": 9,
+          "peak_memory_bytes": 27006468096,
+          "mean_gpu_utilization_percent": 27.0,
+          "peak_power_watts": 131.006,
+          "max_temperature_c": 32
+        }
+      },
+      "placement": {
+        "mode": "dp",
+        "replicas": 2,
+        "tensor_parallel_size": 1,
+        "gpu_assignments": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "reason": "independent replicas avoid layer-wise TP communication"
+      },
+      "git_commit": "bd14aae8069d17d4070e68e0985bbb37ad155241"
+    },
+    {
+      "request_count": 64,
+      "successful_requests": 64,
+      "failed_requests": 0,
+      "wall_time_s": 0.8768840031698346,
+      "requests_per_s": 72.98570822212217,
+      "input_tokens_per_s": 9342.170652431638,
+      "output_tokens_per_s": 4671.085326215819,
+      "total_tokens_per_s": 14013.255978647456,
+      "good_requests": 64,
+      "goodput_requests_per_s": 72.98570822212217,
+      "slo": {
+        "ttft_ms": 100,
+        "itl_ms": 10,
+        "e2e_ms": 5000
+      },
+      "mean_ttft_ms": 26.321466866647825,
+      "p50_ttft_ms": 24.18671501800418,
+      "p95_ttft_ms": 42.517439275979996,
+      "p99_ttft_ms": 43.31591595429927,
+      "mean_itl_ms": 6.273993910341117,
+      "p50_itl_ms": 6.264718570968225,
+      "p95_itl_ms": 6.526796296904129,
+      "p99_itl_ms": 6.530465873638316,
+      "mean_tpot_ms": 6.2742021880925645,
+      "p50_tpot_ms": 6.265007510101276,
+      "p95_tpot_ms": 6.526918458707986,
+      "p99_tpot_ms": 6.530618737747391,
+      "mean_e2e_ms": 421.5962047164794,
+      "p50_e2e_ms": 416.13385058008134,
+      "p95_e2e_ms": 438.24765803292394,
+      "p99_e2e_ms": 438.8113731890917,
+      "errors": [],
+      "schema_version": 1,
+      "run_id": "qwen-dp2-20260715T115707Z-2b19d548",
+      "generated_at_utc": "2026-07-15T11:57:08.409658+00:00",
+      "config": {
+        "name": "qwen-dp2",
+        "model": {
+          "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "served_name": "kvforge-qwen",
+          "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "trust_remote_code": false,
+          "dtype": "bfloat16",
+          "max_model_len": 4096
+        },
+        "serve": {
+          "parallel_mode": "dp",
+          "host": "127.0.0.1",
+          "port": 8200,
+          "tensor_parallel_size": 1,
+          "data_parallel_size": 2,
+          "replica_ports": [
+            8211,
+            8212
+          ],
+          "cuda_devices": [
+            0,
+            1
+          ],
+          "gpu_memory_utilization": 0.25,
+          "enable_prefix_caching": true,
+          "enable_chunked_prefill": true,
+          "enforce_eager": true,
+          "disable_custom_all_reduce": true,
+          "nccl_p2p_disable": true,
+          "max_num_seqs": 128,
+          "max_num_batched_tokens": 8192,
+          "kv_cache_dtype": "auto",
+          "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+          "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs"
+        },
+        "benchmark": {
+          "input_len": 128,
+          "output_len": 64,
+          "concurrency": 4,
+          "requests": 16,
+          "warmup_requests": 4,
+          "prompt_token_id": 100,
+          "unique_prompts": true,
+          "request_timeout_sec": 300,
+          "monitor_interval_sec": 0.1,
+          "slo_ttft_ms": 100,
+          "slo_itl_ms": 10,
+          "slo_e2e_ms": 5000
+        },
+        "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_dp2.yaml"
+      },
+      "benchmark": {
+        "input_len": 128,
+        "output_len": 64,
+        "concurrency": 32,
+        "requests": 64,
+        "warmup_requests": 4,
+        "prompt_token_id": 100,
+        "unique_prompts": true,
+        "request_timeout_sec": 300,
+        "monitor_interval_sec": 0.1,
+        "slo_ttft_ms": 100,
+        "slo_itl_ms": 10,
+        "slo_e2e_ms": 5000
+      },
+      "endpoint": "http://127.0.0.1:8200",
+      "nvml_sample_count": 18,
+      "artifacts": {
+        "requests_jsonl": "benchmarks/raw/m1/qwen-dp2/qwen-dp2-20260715T115707Z-2b19d548-requests.jsonl",
+        "requests_parquet": "benchmarks/raw/m1/qwen-dp2/qwen-dp2-20260715T115707Z-2b19d548-requests.parquet",
+        "nvml_jsonl": "benchmarks/raw/m1/qwen-dp2/qwen-dp2-20260715T115707Z-2b19d548-nvml.jsonl",
+        "summary_json": "benchmarks/raw/m1/qwen-dp2/qwen-dp2-20260715T115707Z-2b19d548-summary.json"
+      },
+      "nvml_by_gpu": {
+        "0": {
+          "samples": 9,
+          "peak_memory_bytes": 27006468096,
+          "mean_gpu_utilization_percent": 26.0,
+          "peak_power_watts": 142.033,
+          "max_temperature_c": 35
+        },
+        "1": {
+          "samples": 9,
+          "peak_memory_bytes": 27006468096,
+          "mean_gpu_utilization_percent": 25.0,
+          "peak_power_watts": 137.653,
+          "max_temperature_c": 33
+        }
+      },
+      "placement": {
+        "mode": "dp",
+        "replicas": 2,
+        "tensor_parallel_size": 1,
+        "gpu_assignments": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "reason": "independent replicas avoid layer-wise TP communication"
+      },
+      "git_commit": "bd14aae8069d17d4070e68e0985bbb37ad155241"
+    }
+  ]
+}

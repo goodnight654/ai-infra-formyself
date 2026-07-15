@@ -147,3 +147,31 @@ world size=2 时旧公式多了一倍。KVForge 已用官方 `busbw` 对齐并�
 per-rank input 与 concatenated output。旧 artifact 保留为历史记录，但不再作为当前
 链路带宽结论。
 
+## T7：本地 vLLM 已启动，但健康检查一直得到 502
+
+### 症状
+
+vLLM 日志显示 `Application startup complete`，但 supervisor 等待超过一分钟；直接
+`curl http://127.0.0.1:8200/health` 得到 502。
+
+### 原因
+
+桌面环境设置了 `http_proxy/https_proxy`。Python `urllib` 默认读取这些变量，把
+`127.0.0.1` 健康检查错误地发到代理；502 来自代理，不是 vLLM。
+
+### 修复
+
+`wait_for_http()` 使用 `ProxyHandler({})` 显式关闭环境代理。aiohttp benchmark 默认也不
+读取环境代理。本地回环地址不应依赖用户是否正确设置 `NO_PROXY`。
+
+### 清理提示
+
+若在 supervisor 修复前强制中断，检查：
+
+```bash
+ps -eo pid,ppid,stat,cmd | rg 'vllm serve|VLLM::'
+nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv
+```
+
+只终止本轮确定的 vLLM PID，不使用模糊的全局 `pkill`。
+

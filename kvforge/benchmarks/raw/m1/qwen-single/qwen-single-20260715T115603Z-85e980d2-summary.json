@@ -1,0 +1,135 @@
+{
+  "request_count": 64,
+  "successful_requests": 64,
+  "failed_requests": 0,
+  "wall_time_s": 0.9866777886636555,
+  "requests_per_s": 64.86413369726385,
+  "input_tokens_per_s": 8302.609113249773,
+  "output_tokens_per_s": 4151.304556624887,
+  "total_tokens_per_s": 12453.913669874659,
+  "good_requests": 64,
+  "goodput_requests_per_s": 64.86413369726385,
+  "slo": {
+    "ttft_ms": 100,
+    "itl_ms": 10,
+    "e2e_ms": 5000
+  },
+  "mean_ttft_ms": 33.25252438662574,
+  "p50_ttft_ms": 31.85161971487105,
+  "p95_ttft_ms": 42.10147375706583,
+  "p99_ttft_ms": 42.22085777204484,
+  "mean_itl_ms": 6.867872248611612,
+  "p50_itl_ms": 6.81881424379609,
+  "p95_itl_ms": 7.367772080506834,
+  "p99_itl_ms": 7.373806569607011,
+  "mean_tpot_ms": 6.8680867663629,
+  "p50_tpot_ms": 6.819028222549056,
+  "p95_tpot_ms": 7.368096627945464,
+  "p99_tpot_ms": 7.374049629129114,
+  "mean_e2e_ms": 465.9419906674884,
+  "p50_e2e_ms": 457.3231376707554,
+  "p95_e2e_ms": 505.2259442862123,
+  "p99_e2e_ms": 506.68980948626995,
+  "errors": [],
+  "schema_version": 1,
+  "run_id": "qwen-single-20260715T115603Z-85e980d2",
+  "generated_at_utc": "2026-07-15T11:56:04.981694+00:00",
+  "config": {
+    "name": "qwen-single",
+    "model": {
+      "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "served_name": "kvforge-qwen",
+      "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "trust_remote_code": false,
+      "dtype": "bfloat16",
+      "max_model_len": 4096
+    },
+    "serve": {
+      "parallel_mode": "single",
+      "host": "127.0.0.1",
+      "port": 8200,
+      "tensor_parallel_size": 1,
+      "data_parallel_size": 1,
+      "replica_ports": [],
+      "cuda_devices": [
+        0
+      ],
+      "gpu_memory_utilization": 0.25,
+      "enable_prefix_caching": true,
+      "enable_chunked_prefill": true,
+      "enforce_eager": true,
+      "disable_custom_all_reduce": true,
+      "nccl_p2p_disable": true,
+      "max_num_seqs": 128,
+      "max_num_batched_tokens": 8192,
+      "kv_cache_dtype": "auto",
+      "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+      "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs"
+    },
+    "benchmark": {
+      "input_len": 128,
+      "output_len": 64,
+      "concurrency": 4,
+      "requests": 16,
+      "warmup_requests": 4,
+      "prompt_token_id": 100,
+      "unique_prompts": true,
+      "request_timeout_sec": 300,
+      "monitor_interval_sec": 0.1,
+      "slo_ttft_ms": 100,
+      "slo_itl_ms": 10,
+      "slo_e2e_ms": 5000
+    },
+    "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_single.yaml"
+  },
+  "benchmark": {
+    "input_len": 128,
+    "output_len": 64,
+    "concurrency": 32,
+    "requests": 64,
+    "warmup_requests": 4,
+    "prompt_token_id": 100,
+    "unique_prompts": true,
+    "request_timeout_sec": 300,
+    "monitor_interval_sec": 0.1,
+    "slo_ttft_ms": 100,
+    "slo_itl_ms": 10,
+    "slo_e2e_ms": 5000
+  },
+  "endpoint": "http://127.0.0.1:8200",
+  "nvml_sample_count": 20,
+  "artifacts": {
+    "requests_jsonl": "benchmarks/raw/m1/qwen-single/qwen-single-20260715T115603Z-85e980d2-requests.jsonl",
+    "requests_parquet": "benchmarks/raw/m1/qwen-single/qwen-single-20260715T115603Z-85e980d2-requests.parquet",
+    "nvml_jsonl": "benchmarks/raw/m1/qwen-single/qwen-single-20260715T115603Z-85e980d2-nvml.jsonl",
+    "summary_json": "benchmarks/raw/m1/qwen-single/qwen-single-20260715T115603Z-85e980d2-summary.json"
+  },
+  "nvml_by_gpu": {
+    "0": {
+      "samples": 10,
+      "peak_memory_bytes": 27006468096,
+      "mean_gpu_utilization_percent": 27.0,
+      "peak_power_watts": 149.976,
+      "max_temperature_c": 34
+    },
+    "1": {
+      "samples": 10,
+      "peak_memory_bytes": 670236672,
+      "mean_gpu_utilization_percent": 0.0,
+      "peak_power_watts": 8.667,
+      "max_temperature_c": 26
+    }
+  },
+  "placement": {
+    "mode": "single",
+    "replicas": 1,
+    "tensor_parallel_size": 1,
+    "gpu_assignments": [
+      [
+        0
+      ]
+    ],
+    "reason": "explicit single-replica configuration"
+  },
+  "git_commit": "bd14aae8069d17d4070e68e0985bbb37ad155241"
+}

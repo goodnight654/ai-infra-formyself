@@ -11,7 +11,7 @@ LLM Infra、分布式训练、vLLM 或强化学习经验，但需要愿意运行
 | 0 | [00_project_overview.md](00_project_overview.md) | 理解项目解决的问题、M0-M5 和证据规则 |
 | 1 | [01_environment_and_hardware.md](01_environment_and_hardware.md) | 建环境、识别两张 GPU、读拓扑并完成 NCCL 基线 |
 | 2 | [02_model_registry_and_kv_math.md](02_model_registry_and_kv_math.md) | 读取模型结构并手算/验证 KV Cache |
-| 3 | `03_vllm_serving_and_benchmark.md` | 待 M1：启动 Single/TP/DP 服务并读懂 TTFT/ITL |
+| 3 | [03_vllm_serving_and_benchmark.md](03_vllm_serving_and_benchmark.md) | 启动 Single/TP/DP 服务并读懂 TTFT/ITL |
 | 4 | `04_prefix_cache_and_router.md` | 待 M2：实现和验证 Prefix-Aware Router |
 | 5 | `05_sft_and_fsdp2.md` | 待 M3：完成 SFT、FSDP2、LoRA 与断点恢复 |
 | 6 | `06_grpo_from_first_principles.md` | 待 M4：从公式到代码实现 GRPO |

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T11:58:00.229151+00:00",
+  "config": {
+    "name": "qwen-single",
+    "model": {
+      "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "served_name": "kvforge-qwen",
+      "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "trust_remote_code": false,
+      "dtype": "bfloat16",
+      "max_model_len": 4096
+    },
+    "serve": {
+      "parallel_mode": "single",
+      "host": "127.0.0.1",
+      "port": 8200,
+      "tensor_parallel_size": 1,
+      "data_parallel_size": 1,
+      "replica_ports": [],
+      "cuda_devices": [
+        0
+      ],
+      "gpu_memory_utilization": 0.25,
+      "enable_prefix_caching": true,
+      "enable_chunked_prefill": true,
+      "enforce_eager": true,
+      "disable_custom_all_reduce": true,
+      "nccl_p2p_disable": true,
+      "max_num_seqs": 128,
+      "max_num_batched_tokens": 8192,
+      "kv_cache_dtype": "auto",
+      "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+      "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs"
+    },
+    "benchmark": {
+      "input_len": 128,
+      "output_len": 64,
+      "concurrency": 4,
+      "requests": 16,
+      "warmup_requests": 4,
+      "prompt_token_id": 100,
+      "unique_prompts": true,
+      "request_timeout_sec": 300,
+      "monitor_interval_sec": 0.1,
+      "slo_ttft_ms": 100,
+      "slo_itl_ms": 10,
+      "slo_e2e_ms": 5000
+    },
+    "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_single.yaml"
+  },
+  "torch": "2.11.0+cu129",
+  "vllm": "0.25.1",
+  "load_seconds": 5.121438688598573,
+  "generation_seconds": 0.13349225232377648,
+  "prompts": [
+    "Explain why paged KV cache helps serving in one sentence."
+  ],
+  "outputs": [
+    " Paged KV cache improves performance by reducing the overhead of loading data into memory,"
+  ],
+  "status": "ok"
+}

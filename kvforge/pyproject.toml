@@ -10,12 +10,13 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
 authors = [{name = "KVForge contributors"}]
-dependencies = []
+dependencies = ["PyYAML>=6.0"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
 hardware = ["torch>=2.6"]
 model = ["safetensors>=0.4"]
+benchmark = ["aiohttp>=3.10", "nvidia-ml-py>=12", "pyarrow>=18"]
 
 [project.scripts]
 kvforge = "kvforge.cli.main:main"
@@ -27,4 +28,3 @@ include = ["kvforge*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
-

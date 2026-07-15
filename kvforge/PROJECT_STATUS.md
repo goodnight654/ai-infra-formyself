@@ -7,8 +7,8 @@
 | 里程碑 | 状态 | 当前证据 |
 | --- | --- | --- |
 | M0 硬件与环境基线 | 已完成 | 硬件清单、PyTorch/NCCL 三轮稳定性、官方 nccl-tests、TP2 vLLM smoke |
-| M1 统一推理与压测 | 进行中 | 下一步实现统一配置、Single/TP/DP 启动与请求级指标 |
-| M2 KV Control Plane | 待开始 | — |
+| M1 统一推理与压测 | 已完成 | serve/infer/bench、Single/TP2/DP2、JSONL/Parquet、NVML、真实 9 组矩阵 |
+| M2 KV Control Plane | 进行中 | 下一步实现 Policy Version、KV Budget 与 Prefix-Affinity Router |
 | M3 SFT/FSDP2 训练 | 待开始 | — |
 | M4 GRPO 与权重同步 | 待开始 | — |
 | M5 消融与最终报告 | 待开始 | — |
@@ -33,12 +33,25 @@ M0 报告：[reports/m0_hardware_environment_report.md](reports/m0_hardware_envi
 
 ## M1 检查清单
 
-- [ ] 定义统一模型与 Serving 配置 schema。
-- [ ] 实现 `kvforge serve`、`kvforge infer`、`kvforge bench`。
-- [ ] 支持 Single、TP=2 和双 Replica DP=2 的生命周期管理。
-- [ ] 保存请求级 JSONL/Parquet 与 NVML 时序采样。
-- [ ] 统一计算 TTFT、ITL、TPOT、E2E、吞吐与 Goodput。
-- [ ] 自动生成吞吐—延迟曲线并完成 M1 报告。
+- [x] 定义统一模型与 Serving 配置 schema。
+- [x] 实现 `kvforge serve`、`kvforge infer`、`kvforge bench`。
+- [x] 支持 Single、TP=2 和双独立 Replica DP=2 的生命周期管理。
+- [x] 保存请求级 JSONL/Parquet 与 NVML 时序采样。
+- [x] 统一计算 TTFT、ITL、TPOT、E2E、吞吐与 Goodput。
+- [x] 完成 9 组、192 个正式请求，failed=0。
+- [x] 自动生成吞吐—延迟曲线并完成 M1 报告。
+
+M1 报告：[reports/m1_unified_serving_report.md](reports/m1_unified_serving_report.md)。
+
+## M2 检查清单
+
+- [ ] 实现 `KVBudgetEstimator` 并用 vLLM profiling 校准。
+- [ ] 实现持久化 `PolicyVersionManager`、weight hash 和 cache salt。
+- [ ] 实现 Round-Robin、Least-Queue、Prefix-Affinity 三种路由。
+- [ ] 评分同时考虑 prefix affinity、queue、KV 水位和请求成本。
+- [ ] 暴露路由决策、版本、命中代理指标和 Prometheus 指标。
+- [ ] 验证 Policy 更新后旧版本 prefix 不能命中。
+- [ ] 用共享前缀 workload 实测三种路由并完成 M2 报告。
 
 ## 当前已知机器约束
 

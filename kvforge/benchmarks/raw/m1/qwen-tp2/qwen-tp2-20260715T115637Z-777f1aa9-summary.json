@@ -1,0 +1,137 @@
+{
+  "request_count": 64,
+  "successful_requests": 64,
+  "failed_requests": 0,
+  "wall_time_s": 1.1837683478370309,
+  "requests_per_s": 54.064631916320565,
+  "input_tokens_per_s": 6920.272885289032,
+  "output_tokens_per_s": 3460.136442644516,
+  "total_tokens_per_s": 10380.409327933548,
+  "good_requests": 64,
+  "goodput_requests_per_s": 54.064631916320565,
+  "slo": {
+    "ttft_ms": 100,
+    "itl_ms": 10,
+    "e2e_ms": 5000
+  },
+  "mean_ttft_ms": 38.0224709660979,
+  "p50_ttft_ms": 38.647714303806424,
+  "p95_ttft_ms": 51.49635176640004,
+  "p99_ttft_ms": 51.73456462100148,
+  "mean_itl_ms": 8.536514325001802,
+  "p50_itl_ms": 8.566509961845384,
+  "p95_itl_ms": 8.66838616784662,
+  "p99_itl_ms": 8.668659270948005,
+  "mean_tpot_ms": 8.536662577835303,
+  "p50_tpot_ms": 8.5666372204229,
+  "p95_tpot_ms": 8.668516344568204,
+  "p99_tpot_ms": 8.668781494692205,
+  "mean_e2e_ms": 575.832213369722,
+  "p50_e2e_ms": 566.7589211370796,
+  "p95_e2e_ms": 591.3808222394437,
+  "p99_e2e_ms": 591.78560920991,
+  "errors": [],
+  "schema_version": 1,
+  "run_id": "qwen-tp2-20260715T115637Z-777f1aa9",
+  "generated_at_utc": "2026-07-15T11:56:39.581032+00:00",
+  "config": {
+    "name": "qwen-tp2",
+    "model": {
+      "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "served_name": "kvforge-qwen",
+      "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "trust_remote_code": false,
+      "dtype": "bfloat16",
+      "max_model_len": 4096
+    },
+    "serve": {
+      "parallel_mode": "tp",
+      "host": "127.0.0.1",
+      "port": 8200,
+      "tensor_parallel_size": 2,
+      "data_parallel_size": 1,
+      "replica_ports": [],
+      "cuda_devices": [
+        0,
+        1
+      ],
+      "gpu_memory_utilization": 0.25,
+      "enable_prefix_caching": true,
+      "enable_chunked_prefill": true,
+      "enforce_eager": true,
+      "disable_custom_all_reduce": true,
+      "nccl_p2p_disable": true,
+      "max_num_seqs": 128,
+      "max_num_batched_tokens": 8192,
+      "kv_cache_dtype": "auto",
+      "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+      "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs"
+    },
+    "benchmark": {
+      "input_len": 128,
+      "output_len": 64,
+      "concurrency": 4,
+      "requests": 16,
+      "warmup_requests": 4,
+      "prompt_token_id": 100,
+      "unique_prompts": true,
+      "request_timeout_sec": 300,
+      "monitor_interval_sec": 0.1,
+      "slo_ttft_ms": 100,
+      "slo_itl_ms": 10,
+      "slo_e2e_ms": 5000
+    },
+    "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_tp2.yaml"
+  },
+  "benchmark": {
+    "input_len": 128,
+    "output_len": 64,
+    "concurrency": 32,
+    "requests": 64,
+    "warmup_requests": 4,
+    "prompt_token_id": 100,
+    "unique_prompts": true,
+    "request_timeout_sec": 300,
+    "monitor_interval_sec": 0.1,
+    "slo_ttft_ms": 100,
+    "slo_itl_ms": 10,
+    "slo_e2e_ms": 5000
+  },
+  "endpoint": "http://127.0.0.1:8200",
+  "nvml_sample_count": 24,
+  "artifacts": {
+    "requests_jsonl": "benchmarks/raw/m1/qwen-tp2/qwen-tp2-20260715T115637Z-777f1aa9-requests.jsonl",
+    "requests_parquet": "benchmarks/raw/m1/qwen-tp2/qwen-tp2-20260715T115637Z-777f1aa9-requests.parquet",
+    "nvml_jsonl": "benchmarks/raw/m1/qwen-tp2/qwen-tp2-20260715T115637Z-777f1aa9-nvml.jsonl",
+    "summary_json": "benchmarks/raw/m1/qwen-tp2/qwen-tp2-20260715T115637Z-777f1aa9-summary.json"
+  },
+  "nvml_by_gpu": {
+    "0": {
+      "samples": 12,
+      "peak_memory_bytes": 27428061184,
+      "mean_gpu_utilization_percent": 19.666666666666668,
+      "peak_power_watts": 126.579,
+      "max_temperature_c": 34
+    },
+    "1": {
+      "samples": 12,
+      "peak_memory_bytes": 27428061184,
+      "mean_gpu_utilization_percent": 96.91666666666667,
+      "peak_power_watts": 133.978,
+      "max_temperature_c": 32
+    }
+  },
+  "placement": {
+    "mode": "tp",
+    "replicas": 1,
+    "tensor_parallel_size": 2,
+    "gpu_assignments": [
+      [
+        0,
+        1
+      ]
+    ],
+    "reason": "model or experiment explicitly requests tensor parallelism"
+  },
+  "git_commit": "bd14aae8069d17d4070e68e0985bbb37ad155241"
+}

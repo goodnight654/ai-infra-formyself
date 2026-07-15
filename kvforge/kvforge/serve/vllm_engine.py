@@ -1,0 +1,95 @@
+"""Build and run vLLM engine processes from typed KVForge config."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+from kvforge.runtime.config import RuntimeConfig
+from kvforge.runtime.process_manager import ManagedProcess
+
+
+@dataclass(frozen=True)
+class EngineSpec:
+    name: str
+    command: tuple[str, ...]
+    environment: dict[str, str]
+    port: int
+    log_path: Path
+
+    def managed_process(self) -> ManagedProcess:
+        return ManagedProcess(self.name, self.command, self.environment, self.log_path)
+
+
+def build_engine_spec(
+    config: RuntimeConfig,
+    *,
+    port: int | None = None,
+    cuda_devices: tuple[int, ...] | None = None,
+    name: str | None = None,
+) -> EngineSpec:
+    model = config.model
+    serve = config.serve
+    selected_port = port if port is not None else serve.port
+    selected_devices = cuda_devices if cuda_devices is not None else serve.cuda_devices
+    tp_size = serve.tensor_parallel_size if serve.parallel_mode == "tp" else 1
+    command = [
+        str(serve.vllm_bin),
+        "serve",
+        str(model.path),
+        "--host",
+        serve.host,
+        "--port",
+        str(selected_port),
+        "--served-model-name",
+        model.served_name,
+        "--tensor-parallel-size",
+        str(tp_size),
+        "--pipeline-parallel-size",
+        "1",
+        "--dtype",
+        model.dtype,
+        "--max-model-len",
+        str(model.max_model_len),
+        "--gpu-memory-utilization",
+        str(serve.gpu_memory_utilization),
+        "--max-num-seqs",
+        str(serve.max_num_seqs),
+        "--max-num-batched-tokens",
+        str(serve.max_num_batched_tokens),
+        "--kv-cache-dtype",
+        serve.kv_cache_dtype,
+        "--no-enable-log-requests",
+    ]
+    command.append("--enable-prefix-caching" if serve.enable_prefix_caching else "--no-enable-prefix-caching")
+    command.append("--enable-chunked-prefill" if serve.enable_chunked_prefill else "--no-enable-chunked-prefill")
+    if serve.enforce_eager:
+        command.append("--enforce-eager")
+    if tp_size > 1 and serve.disable_custom_all_reduce:
+        command.append("--disable-custom-all-reduce")
+    if model.trust_remote_code:
+        command.append("--trust-remote-code")
+    if model.tokenizer_path and model.tokenizer_path != model.path:
+        command.extend(["--tokenizer", str(model.tokenizer_path)])
+
+    environment = os.environ.copy()
+    environment.pop("LD_LIBRARY_PATH", None)
+    environment["CUDA_VISIBLE_DEVICES"] = ",".join(str(device) for device in selected_devices)
+    environment["VLLM_WORKER_MULTIPROC_METHOD"] = "spawn"
+    environment["VLLM_USE_FLASHINFER_SAMPLER"] = "0"
+    if tp_size > 1 and serve.nccl_p2p_disable:
+        environment["NCCL_P2P_DISABLE"] = "1"
+    else:
+        environment.pop("NCCL_P2P_DISABLE", None)
+    vllm_bin_dir = str(serve.vllm_bin.parent)
+    environment["PATH"] = f"{vllm_bin_dir}:{environment.get('PATH', '')}"
+    engine_name = name or f"{config.name}-{serve.parallel_mode}"
+    return EngineSpec(
+        name=engine_name,
+        command=tuple(command),
+        environment=environment,
+        port=selected_port,
+        log_path=serve.log_dir / f"{engine_name}.log",
+    )
+

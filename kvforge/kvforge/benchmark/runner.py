@@ -1,0 +1,243 @@
+"""OpenAI-compatible streaming benchmark with JSONL, Parquet, and NVML output."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import time
+import uuid
+from dataclasses import replace
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from kvforge.benchmark.metrics import RequestRecord, summarize_requests
+from kvforge.benchmark.workloads import exact_token_prompt, prompt_token_id
+from kvforge.observability.nvml_monitor import NvmlMonitor
+from kvforge.runtime.config import BenchmarkConfig, RuntimeConfig
+
+
+async def _one_request(
+    session: Any,
+    semaphore: asyncio.Semaphore,
+    *,
+    endpoint: str,
+    model: str,
+    input_len: int,
+    output_len: int,
+    token_id: int,
+    request_id: str,
+    suite_started: float,
+) -> RequestRecord:
+    payload = {
+        "model": model,
+        "prompt": exact_token_prompt(input_len, token_id),
+        "max_tokens": output_len,
+        "min_tokens": output_len,
+        "temperature": 0.0,
+        "ignore_eos": True,
+        "stream": True,
+        "stream_options": {"include_usage": True, "continuous_usage_stats": True},
+    }
+    async with semaphore:
+        started = time.perf_counter()
+        first_token: float | None = None
+        arrivals: list[float] = []
+        prompt_tokens = 0
+        completion_tokens = 0
+        try:
+            async with session.post(f"{endpoint.rstrip('/')}/v1/completions", json=payload) as response:
+                if response.status != 200:
+                    raise RuntimeError(f"HTTP {response.status}: {(await response.text())[:1000]}")
+                buffer = b""
+                async for raw in response.content.iter_any():
+                    buffer += raw
+                    while b"\n\n" in buffer:
+                        event, buffer = buffer.split(b"\n\n", 1)
+                        for line in event.splitlines():
+                            if not line.startswith(b"data: "):
+                                continue
+                            data = line[6:].strip()
+                            if data == b"[DONE]":
+                                continue
+                            obj = json.loads(data)
+                            now = time.perf_counter()
+                            usage = obj.get("usage") or {}
+                            prompt_tokens = max(prompt_tokens, int(usage.get("prompt_tokens") or 0))
+                            new_total = int(usage.get("completion_tokens") or completion_tokens)
+                            delta = max(0, new_total - completion_tokens)
+                            choices = obj.get("choices") or []
+                            if delta == 0 and choices and choices[0].get("text"):
+                                delta = 1
+                            if delta:
+                                first_token = now if first_token is None else first_token
+                                arrivals.extend([now - started] * delta)
+                                completion_tokens += delta
+            ended = time.perf_counter()
+            if first_token is None:
+                raise RuntimeError("stream ended without a completion token")
+            return RequestRecord(
+                request_id=request_id,
+                endpoint=endpoint,
+                started_offset_s=started - suite_started,
+                e2e_s=ended - started,
+                ttft_s=first_token - started,
+                token_arrival_offsets_s=tuple(arrivals),
+                prompt_tokens=prompt_tokens or input_len,
+                completion_tokens=completion_tokens,
+                status="ok",
+            )
+        except Exception as exc:
+            ended = time.perf_counter()
+            return RequestRecord(
+                request_id=request_id,
+                endpoint=endpoint,
+                started_offset_s=started - suite_started,
+                e2e_s=ended - started,
+                ttft_s=None,
+                token_arrival_offsets_s=(),
+                prompt_tokens=0,
+                completion_tokens=0,
+                status="error",
+                error=f"{type(exc).__name__}: {exc}",
+            )
+
+
+async def run_benchmark(
+    config: RuntimeConfig,
+    output_dir: Path,
+    *,
+    benchmark_override: BenchmarkConfig | None = None,
+) -> dict[str, object]:
+    import aiohttp
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    benchmark = benchmark_override or config.benchmark
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    run_id = f"{config.name}-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:8]}"
+    endpoint = f"http://{config.serve.host}:{config.serve.port}"
+    semaphore = asyncio.Semaphore(benchmark.concurrency)
+    timeout = aiohttp.ClientTimeout(total=benchmark.request_timeout_sec)
+
+    suite_started = time.perf_counter()
+    async with aiohttp.ClientSession(timeout=timeout) as session:
+        warmups = [
+            _one_request(
+                session,
+                semaphore,
+                endpoint=endpoint,
+                model=config.model.served_name,
+                input_len=benchmark.input_len,
+                output_len=benchmark.output_len,
+                token_id=benchmark.prompt_token_id + benchmark.requests + index,
+                request_id=f"warmup-{index}",
+                suite_started=suite_started,
+            )
+            for index in range(benchmark.warmup_requests)
+        ]
+        warmup_records = await asyncio.gather(*warmups)
+        warmup_errors = [record.error for record in warmup_records if record.status != "ok"]
+        if warmup_errors:
+            raise RuntimeError(f"warmup failed: {warmup_errors[0]}")
+
+        monitor = NvmlMonitor(benchmark.monitor_interval_sec)
+        stop_monitor = asyncio.Event()
+        monitor_task = asyncio.create_task(monitor.run(stop_monitor))
+        measured_started = time.perf_counter()
+        records = await asyncio.gather(
+            *[
+                _one_request(
+                    session,
+                    semaphore,
+                    endpoint=endpoint,
+                    model=config.model.served_name,
+                    input_len=benchmark.input_len,
+                    output_len=benchmark.output_len,
+                    token_id=prompt_token_id(
+                        benchmark.prompt_token_id,
+                        index,
+                        benchmark.unique_prompts,
+                    ),
+                    request_id=f"request-{index:05d}",
+                    suite_started=measured_started,
+                )
+                for index in range(benchmark.requests)
+            ]
+        )
+        wall_time_s = time.perf_counter() - measured_started
+        stop_monitor.set()
+        await monitor_task
+
+    summary = summarize_requests(
+        records,
+        wall_time_s=wall_time_s,
+        slo_ttft_ms=benchmark.slo_ttft_ms,
+        slo_itl_ms=benchmark.slo_itl_ms,
+        slo_e2e_ms=benchmark.slo_e2e_ms,
+    )
+    summary.update(
+        {
+            "schema_version": 1,
+            "run_id": run_id,
+            "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "config": config.to_dict(),
+            "benchmark": {
+                key: value
+                for key, value in benchmark.__dict__.items()
+            },
+            "endpoint": endpoint,
+            "nvml_sample_count": len(monitor.samples),
+        }
+    )
+    request_rows = [record.to_dict() for record in records]
+    requests_jsonl = output_dir / f"{run_id}-requests.jsonl"
+    requests_jsonl.write_text(
+        "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in request_rows),
+        encoding="utf-8",
+    )
+    requests_parquet = output_dir / f"{run_id}-requests.parquet"
+    pq.write_table(pa.Table.from_pylist(request_rows), requests_parquet)
+    nvml_jsonl = output_dir / f"{run_id}-nvml.jsonl"
+    nvml_jsonl.write_text(
+        "".join(
+            json.dumps(row, ensure_ascii=False) + "\n"
+            for row in monitor.as_dicts()
+        ),
+        encoding="utf-8",
+    )
+    summary["artifacts"] = {
+        "requests_jsonl": str(requests_jsonl),
+        "requests_parquet": str(requests_parquet),
+        "nvml_jsonl": str(nvml_jsonl),
+    }
+    summary_path = output_dir / f"{run_id}-summary.json"
+    summary_path.write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    summary["artifacts"]["summary_json"] = str(summary_path)
+    summary_path.write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return summary
+
+
+def with_benchmark_overrides(
+    benchmark: BenchmarkConfig,
+    *,
+    input_len: int | None = None,
+    output_len: int | None = None,
+    concurrency: int | None = None,
+    requests: int | None = None,
+) -> BenchmarkConfig:
+    return replace(
+        benchmark,
+        input_len=input_len if input_len is not None else benchmark.input_len,
+        output_len=output_len if output_len is not None else benchmark.output_len,
+        concurrency=concurrency if concurrency is not None else benchmark.concurrency,
+        requests=requests if requests is not None else benchmark.requests,
+    )
+

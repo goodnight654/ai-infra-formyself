@@ -1,0 +1,24 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+from kvforge.runtime.config import load_runtime_config
+from kvforge.serve.vllm_engine import build_engine_spec
+from test_runtime_config import _write_config
+
+
+def test_tp_engine_uses_local_fallback_and_two_visible_devices(tmp_path: Path) -> None:
+    config = load_runtime_config(_write_config(tmp_path, "tp"))
+    spec = build_engine_spec(config)
+    assert "--disable-custom-all-reduce" in spec.command
+    assert spec.environment["NCCL_P2P_DISABLE"] == "1"
+    assert spec.environment["CUDA_VISIBLE_DEVICES"] == "0,1"
+
+
+def test_dp_replica_spec_is_single_gpu_and_single_tp(tmp_path: Path) -> None:
+    config = load_runtime_config(_write_config(tmp_path, "dp"))
+    spec = build_engine_spec(config, port=8101, cuda_devices=(0,), name="replica-0")
+    tp_index = spec.command.index("--tensor-parallel-size")
+    assert spec.command[tp_index + 1] == "1"
+    assert spec.environment["CUDA_VISIBLE_DEVICES"] == "0"
+

@@ -10,8 +10,8 @@ GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
 ## 当前状态
 
 - 分支：`codex/kvforge-rl-vllm`
-- 已完成里程碑：M0 硬件与环境基线
-- 当前里程碑：M1 统一推理与压测框架
+- 已完成里程碑：M0 硬件基线、M1 统一推理与压测框架
+- 当前里程碑：M2 KV Control Plane
 - 完整进度与证据：[PROJECT_STATUS.md](PROJECT_STATUS.md)
 - 零基础教程入口：[tutorials/README.md](tutorials/README.md)
 
@@ -55,6 +55,17 @@ python scripts/run_official_nccl_tests.py
 ```
 
 阶段报告见 [reports/m0_hardware_environment_report.md](reports/m0_hardware_environment_report.md)。
+
+M1 Single/TP2/DP2 一键实测：
+
+```bash
+env -u LD_LIBRARY_PATH ../.venv-vllm/bin/python scripts/run_m1_matrix.py \
+  --configs configs/serve/qwen_single.yaml configs/serve/qwen_tp2.yaml configs/serve/qwen_dp2.yaml \
+  --concurrency 1 8 32 --input-len 128 --output-len 64
+python scripts/render_m1_report.py
+```
+
+报告见 [reports/m1_unified_serving_report.md](reports/m1_unified_serving_report.md)。
 
 ## 目录约定
 
