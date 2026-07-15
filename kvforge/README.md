@@ -18,6 +18,8 @@ GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
 - 零基础教程入口：[tutorials/README.md](tutorials/README.md)
 - G01–G02 自动放置与 KV 调优报告：
   [reports/g01_g02_auto_placement_tuning_report.md](reports/g01_g02_auto_placement_tuning_report.md)
+- G03 Model Registry capability 报告：
+  [reports/g03_model_registry_capability_report.md](reports/g03_model_registry_capability_report.md)
 
 ## 五分钟起步
 
@@ -133,6 +135,18 @@ env -u LD_LIBRARY_PATH ../.venv-vllm/bin/python scripts/run_kv_autotuner.py \
 
 原理、结果解读与安全清理见
 [tutorials/10_auto_placement_and_kv_tuning.md](tutorials/10_auto_placement_and_kv_tuning.md)。
+
+G03 当前 vLLM 能力与真实模型 load smoke：
+
+```bash
+env -u LD_LIBRARY_PATH python -m kvforge.cli.main model probe \
+  --model-path /absolute/path/to/model-snapshot \
+  --runtime-python ../.venv-vllm/bin/python \
+  --run-load-smoke --max-model-len 128 --gpu-memory-utilization 0.10 \
+  --output artifacts/g03_model_capability_probe.json
+```
+
+字段解释和 manifest 合并见 [tutorials/11_model_capability_probe.md](tutorials/11_model_capability_probe.md)。
 
 ## 目录约定
 

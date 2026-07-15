@@ -17,6 +17,62 @@
     "attention_type": "GQA"
   },
   "quantization_config": null,
+  "checkpoint_quantization_method": null,
+  "quantization_capabilities": {
+    "fp8": {
+      "runtime_registered": true,
+      "config_class": "vllm.model_executor.layers.quantization.fp8.Fp8Config",
+      "minimum_compute_capability": 75,
+      "supported_activation_dtypes": [
+        "bfloat16",
+        "float16"
+      ],
+      "config_filenames": [],
+      "hardware_supported": true,
+      "architecture_supported": true,
+      "runtime_format_supported": true,
+      "checkpoint_declares_format": false,
+      "checkpoint_loadable_as_this_format": false,
+      "reason": "runtime can load this format, but this checkpoint does not declare that format"
+    },
+    "awq": {
+      "runtime_registered": true,
+      "config_class": "vllm.model_executor.layers.quantization.auto_awq.AutoAWQConfig",
+      "minimum_compute_capability": 75,
+      "supported_activation_dtypes": [
+        "float16",
+        "bfloat16"
+      ],
+      "config_filenames": [
+        "quantize_config.json",
+        "quant_config.json"
+      ],
+      "hardware_supported": true,
+      "architecture_supported": true,
+      "runtime_format_supported": true,
+      "checkpoint_declares_format": false,
+      "checkpoint_loadable_as_this_format": false,
+      "reason": "runtime can load this format, but this checkpoint does not declare that format"
+    },
+    "gptq": {
+      "runtime_registered": true,
+      "config_class": "vllm.model_executor.layers.quantization.auto_gptq.AutoGPTQConfig",
+      "minimum_compute_capability": 60,
+      "supported_activation_dtypes": [
+        "float16",
+        "bfloat16"
+      ],
+      "config_filenames": [
+        "quantize_config.json"
+      ],
+      "hardware_supported": true,
+      "architecture_supported": true,
+      "runtime_format_supported": true,
+      "checkpoint_declares_format": false,
+      "checkpoint_loadable_as_this_format": false,
+      "reason": "runtime can load this format, but this checkpoint does not declare that format"
+    }
+  },
   "weight_files": [
     {
       "name": "model.safetensors",
@@ -39,5 +95,95 @@
     "estimated_total_token_capacity": 5242880,
     "scope": "theoretical model KV only; excludes allocator/block metadata"
   },
-  "vllm_load_status": "not_probed"
+  "vllm_load_status": "load_and_generate_ok",
+  "vllm_capability_probe": {
+    "artifact": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g03_model_capability_probe.json",
+    "status": "ok",
+    "runtime": {
+      "python": "3.13.13",
+      "torch": "2.11.0+cu129",
+      "torch_cuda": "12.9",
+      "vllm": "0.25.1",
+      "registered_quantization_methods": [
+        "awq",
+        "auto_awq",
+        "fp8",
+        "fbgemm_fp8",
+        "fp_quant",
+        "modelopt",
+        "modelopt_fp4",
+        "modelopt_mxfp8",
+        "modelopt_mixed",
+        "auto_gptq",
+        "gptq",
+        "gptq_marlin",
+        "awq_marlin",
+        "humming",
+        "compressed-tensors",
+        "bitsandbytes",
+        "experts_int8",
+        "quark",
+        "moe_wna16",
+        "torchao",
+        "inc",
+        "mxfp4",
+        "gpt_oss_mxfp4",
+        "deepseek_v4_fp8",
+        "online",
+        "fp8_per_tensor",
+        "fp8_per_block",
+        "fp8_per_channel",
+        "int8_per_channel_weight_only",
+        "mxfp8"
+      ]
+    },
+    "hardware": {
+      "cuda_available": true,
+      "devices": [
+        {
+          "index": 0,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+          "compute_capability": [
+            12,
+            0
+          ],
+          "total_memory_bytes": 101971722240
+        },
+        {
+          "index": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+          "compute_capability": [
+            12,
+            0
+          ],
+          "total_memory_bytes": 101971722240
+        }
+      ]
+    },
+    "architecture": {
+      "checkpoint_architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "supported_by_vllm": true,
+      "registry_size": 356
+    },
+    "load_smoke": {
+      "requested": true,
+      "status": "ok",
+      "scope": "load the checkpoint in its declared/native format and generate one token",
+      "max_model_len": 128,
+      "gpu_memory_utilization": 0.1,
+      "enforce_eager": true,
+      "elapsed_seconds": 8.266551810782403,
+      "prompt_token_count": 7,
+      "completion_token_count": 1,
+      "generated_text": " Thoughts",
+      "finish_reason": "length"
+    },
+    "provenance": {
+      "implementation_commit": "ab9ab5dc5a659f3ee06b8417f7a69327442fde7d",
+      "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "runtime_python": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/python"
+    }
+  }
 }

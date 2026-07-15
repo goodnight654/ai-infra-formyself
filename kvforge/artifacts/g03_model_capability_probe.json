@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T15:08:09.739512+00:00",
+  "status": "ok",
+  "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+  "checkpoint": {
+    "architectures": [
+      "Qwen2ForCausalLM"
+    ],
+    "declared_dtype": "bfloat16",
+    "quantization_method": null
+  },
+  "runtime": {
+    "python": "3.13.13",
+    "torch": "2.11.0+cu129",
+    "torch_cuda": "12.9",
+    "vllm": "0.25.1",
+    "registered_quantization_methods": [
+      "awq",
+      "auto_awq",
+      "fp8",
+      "fbgemm_fp8",
+      "fp_quant",
+      "modelopt",
+      "modelopt_fp4",
+      "modelopt_mxfp8",
+      "modelopt_mixed",
+      "auto_gptq",
+      "gptq",
+      "gptq_marlin",
+      "awq_marlin",
+      "humming",
+      "compressed-tensors",
+      "bitsandbytes",
+      "experts_int8",
+      "quark",
+      "moe_wna16",
+      "torchao",
+      "inc",
+      "mxfp4",
+      "gpt_oss_mxfp4",
+      "deepseek_v4_fp8",
+      "online",
+      "fp8_per_tensor",
+      "fp8_per_block",
+      "fp8_per_channel",
+      "int8_per_channel_weight_only",
+      "mxfp8"
+    ]
+  },
+  "hardware": {
+    "cuda_available": true,
+    "devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "total_memory_bytes": 101971722240
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "total_memory_bytes": 101971722240
+      }
+    ]
+  },
+  "architecture": {
+    "checkpoint_architectures": [
+      "Qwen2ForCausalLM"
+    ],
+    "supported_by_vllm": true,
+    "registry_size": 356
+  },
+  "formats": {
+    "fp8": {
+      "runtime_registered": true,
+      "config_class": "vllm.model_executor.layers.quantization.fp8.Fp8Config",
+      "minimum_compute_capability": 75,
+      "supported_activation_dtypes": [
+        "bfloat16",
+        "float16"
+      ],
+      "config_filenames": [],
+      "hardware_supported": true,
+      "architecture_supported": true,
+      "runtime_format_supported": true,
+      "checkpoint_declares_format": false,
+      "checkpoint_loadable_as_this_format": false,
+      "reason": "runtime can load this format, but this checkpoint does not declare that format"
+    },
+    "awq": {
+      "runtime_registered": true,
+      "config_class": "vllm.model_executor.layers.quantization.auto_awq.AutoAWQConfig",
+      "minimum_compute_capability": 75,
+      "supported_activation_dtypes": [
+        "float16",
+        "bfloat16"
+      ],
+      "config_filenames": [
+        "quantize_config.json",
+        "quant_config.json"
+      ],
+      "hardware_supported": true,
+      "architecture_supported": true,
+      "runtime_format_supported": true,
+      "checkpoint_declares_format": false,
+      "checkpoint_loadable_as_this_format": false,
+      "reason": "runtime can load this format, but this checkpoint does not declare that format"
+    },
+    "gptq": {
+      "runtime_registered": true,
+      "config_class": "vllm.model_executor.layers.quantization.auto_gptq.AutoGPTQConfig",
+      "minimum_compute_capability": 60,
+      "supported_activation_dtypes": [
+        "float16",
+        "bfloat16"
+      ],
+      "config_filenames": [
+        "quantize_config.json"
+      ],
+      "hardware_supported": true,
+      "architecture_supported": true,
+      "runtime_format_supported": true,
+      "checkpoint_declares_format": false,
+      "checkpoint_loadable_as_this_format": false,
+      "reason": "runtime can load this format, but this checkpoint does not declare that format"
+    }
+  },
+  "vllm_load_status": "load_and_generate_ok",
+  "load_smoke": {
+    "requested": true,
+    "status": "ok",
+    "scope": "load the checkpoint in its declared/native format and generate one token",
+    "max_model_len": 128,
+    "gpu_memory_utilization": 0.1,
+    "enforce_eager": true,
+    "elapsed_seconds": 8.266551810782403,
+    "prompt_token_count": 7,
+    "completion_token_count": 1,
+    "generated_text": " Thoughts",
+    "finish_reason": "length"
+  },
+  "probe_process": {
+    "command": [
+      "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/python",
+      "-m",
+      "kvforge.models.vllm_probe",
+      "--model-path",
+      "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "--output",
+      "/tmp/kvforge-model-probe-9pukf991/probe.json",
+      "--max-model-len",
+      "128",
+      "--gpu-memory-utilization",
+      "0.1",
+      "--run-load-smoke"
+    ],
+    "exit_code": 0,
+    "timeout_sec": 300.0,
+    "timed_out": false,
+    "stdout": "INFO 07-15 23:08:10 [api_utils.py:273] non-default args: {'tokenizer': '/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775', 'seed': 17, 'max_model_len': 128, 'gpu_memory_utilization': 0.1, 'max_num_seqs': 1, 'disable_log_stats': True, 'enforce_eager': True, 'model': '/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775'}\nINFO 07-15 23:08:10 [model.py:619] Resolved architecture: Qwen2ForCausalLM\nINFO 07-15 23:08:10 [model.py:1776] Using max model len 128\nINFO 07-15 23:08:10 [scheduler.py:252] Chunked prefill is enabled with max_num_batched_tokens=128.\nINFO 07-15 23:08:10 [vllm.py:1042] Asynchronous scheduling is enabled.\nWARNING 07-15 23:08:10 [vllm.py:1096] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none\nWARNING 07-15 23:08:10 [vllm.py:1144] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.\nINFO 07-15 23:08:10 [kernel.py:292] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])\nINFO 07-15 23:08:10 [vllm.py:1322] Cudagraph is disabled under eager mode\nINFO 07-15 23:08:10 [compilation.py:312] Enabled custom fusions: norm_quant, act_quant\nWARNING 07-15 23:08:11 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized\n(EngineCore pid=2487771) INFO 07-15 23:08:14 [core.py:114] Initializing a V1 LLM engine (v0.25.1) with config: model='/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775', speculative_config=None, tokenizer='/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=128, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=17, served_model_name=/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [128], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, moe_backend='auto', linear_backend='auto')\n(EngineCore pid=2487771) INFO 07-15 23:08:15 [parallel_state.py:1607] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://192.168.3.104:57843 backend=nccl\n(EngineCore pid=2487771) INFO 07-15 23:08:15 [parallel_state.py:1942] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A\n(EngineCore pid=2487771) INFO 07-15 23:08:15 [gpu_worker.py:360] Using V2 Model Runner\n(EngineCore pid=2487771) INFO 07-15 23:08:15 [model_runner.py:281] Loading model from scratch...\n(EngineCore pid=2487771) INFO 07-15 23:08:15 [cuda.py:476] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].\n(EngineCore pid=2487771) INFO 07-15 23:08:15 [flash_attn.py:718] Using FlashAttention version 2\n(EngineCore pid=2487771) INFO 07-15 23:08:15 [weight_utils.py:849] Filesystem type for checkpoints: EXT4. Checkpoint size: 0.92 GiB. Available RAM: 224.91 GiB.\n(EngineCore pid=2487771) INFO 07-15 23:08:15 [weight_utils.py:872] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.\n(EngineCore pid=2487771) INFO 07-15 23:08:16 [default_loader.py:430] Loading weights took 0.14 seconds\n(EngineCore pid=2487771) INFO 07-15 23:08:16 [model_runner.py:302] Model loading took 0.93 GiB and 1.057870 seconds\n(EngineCore pid=2487771) INFO 07-15 23:08:16 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.\n(EngineCore pid=2487771) INFO 07-15 23:08:17 [gpu_worker.py:538] Available KV cache memory: 8.39 GiB\n(EngineCore pid=2487771) INFO 07-15 23:08:17 [kv_cache_utils.py:2146] GPU KV cache size: 732,864 tokens\n(EngineCore pid=2487771) INFO 07-15 23:08:17 [kv_cache_utils.py:2147] Maximum concurrency for 128 tokens per request: 5725.50x\n(EngineCore pid=2487771) INFO 07-15 23:08:17 [deep_gemm.py:175] deep_gemm not found in site-packages, trying vendored vllm.third_party.deep_gemm\n(EngineCore pid=2487771) INFO 07-15 23:08:17 [deep_gemm.py:202] DeepGEMM PDL enabled on vllm.third_party.deep_gemm.\n(EngineCore pid=2487771) INFO 07-15 23:08:17 [kernel_warmup.py:170] Using FlashInfer autotune cache file: /home/wenlong/.cache/vllm/flashinfer_autotune_cache/0.6.13/120f/972fad378e03f8e1f735cf06f42fc976ec987c88358ea406fb1f895f5e8a7139/autotune_configs.json\n(EngineCore pid=2487771) WARNING 07-15 23:08:17 [kernel_warmup.py:199] No FlashInfer autotune cache entries found.Falling back to default tactics.\n(EngineCore pid=2487771) INFO 07-15 23:08:17 [cutedsl_warmup.py:97] Skipping CuTeDSL warmup because no compile units were requested.\n(EngineCore pid=2487771) INFO 07-15 23:08:17 [jit_monitor.py:73] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n(EngineCore pid=2487771) INFO 07-15 23:08:18 [core.py:344] init engine (profile, create kv cache, warmup model) took 1.58 s\n(EngineCore pid=2487771) INFO 07-15 23:08:18 [vllm.py:1042] Asynchronous scheduling is enabled.\n(EngineCore pid=2487771) WARNING 07-15 23:08:18 [vllm.py:1096] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none\n(EngineCore pid=2487771) WARNING 07-15 23:08:18 [vllm.py:1144] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.\n(EngineCore pid=2487771) INFO 07-15 23:08:18 [kernel.py:292] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])\n(EngineCore pid=2487771) INFO 07-15 23:08:18 [vllm.py:1322] Cudagraph is disabled under eager mode\n(EngineCore pid=2487771) INFO 07-15 23:08:18 [compilation.py:312] Enabled custom fusions: norm_quant, act_quant\n(EngineCore pid=2487771) INFO 07-15 23:08:18 [core.py:1214] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=2487771) INFO 07-15 23:08:18 [core.py:1333] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=2487771) INFO 07-15 23:08:18 [core.py:1364] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=2487771) INFO 07-15 23:08:18 [core.py:1227] [shutdown] EngineCore: exiting busy loop\n",
+    "stderr": "(EngineCore pid=2487771) \nLoading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]\n(EngineCore pid=2487771) \nLoading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  9.29it/s]\n(EngineCore pid=2487771) \nLoading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  9.28it/s]\n(EngineCore pid=2487771) \n(EngineCore pid=2487771) <frozen importlib._bootstrap_external>:1325: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.\n(EngineCore pid=2487771) <frozen importlib._bootstrap_external>:1325: FutureWarning: The cuda.nvrtc module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.nvrtc module instead.\n(EngineCore pid=2487771) 2026-07-15 23:08:17,675 - INFO - autotuner.py:651 - flashinfer.jit: [Autotuner]: Autotuning process starts ...\n(EngineCore pid=2487771) 2026-07-15 23:08:17,711 - INFO - autotuner.py:674 - flashinfer.jit: [Autotuner]: Autotuning process ends\n\nRendering prompts:   0%|          | 0/1 [00:00<?, ?it/s]\nRendering prompts: 100%|██████████| 1/1 [00:00<00:00, 140.85it/s]\n\nProcessed prompts:   0%|          | 0/1 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]\nProcessed prompts: 100%|██████████| 1/1 [00:00<00:00, 133.95it/s, est. speed input: 939.58 toks/s, output: 134.11 toks/s]\nProcessed prompts: 100%|██████████| 1/1 [00:00<00:00, 132.92it/s, est. speed input: 939.58 toks/s, output: 134.11 toks/s]\n"
+  },
+  "provenance": {
+    "implementation_commit": "ab9ab5dc5a659f3ee06b8417f7a69327442fde7d",
+    "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "runtime_python": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/python"
+  }
+}

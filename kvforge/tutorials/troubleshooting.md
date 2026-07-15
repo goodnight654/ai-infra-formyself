@@ -313,3 +313,30 @@ Python 把 `scripts/` 而不是仓库根目录放在模块搜索路径首位；�
 包。脚本现在会在导入 `kvforge` 前把项目根目录加入 `sys.path`，因此克隆后可直接运行；
 `python -m pip install -e .` 仍是日常开发的推荐方式。失败发生在任何 artifact 写入之前，
 所以没有混入 G01 正式矩阵。
+
+## T15：Model probe 指定了 venv Python 仍丢失运行环境
+
+### 症状一：vLLM 模块消失
+
+初版对 `/path/to/.venv-vllm/bin/python` 调用了 `Path.resolve()`，命令实际变成它指向的
+`/opt/conda/bin/python3.13`，随后报：
+
+```text
+ModuleNotFoundError: No module named 'vllm'
+```
+
+venv 的 Python launcher 虽是 symlink，但使用 symlink 路径启动时 Python 会识别 venv；提前
+resolve 会破坏这个语义。当前 probe 只转成绝对路径，不解析 symlink。
+
+### 症状二：权重加载后找不到 ninja
+
+保持 venv launcher 后，vLLM 已加载 0.92 GiB 权重，但 FlashInfer warmup 报：
+
+```text
+FileNotFoundError: [Errno 2] No such file or directory: 'ninja'
+```
+
+直接执行 venv Python 不会像 `activate` 一样修改 `PATH`。当前父进程把 runtime Python 所在
+`bin/` 前置到子进程 `PATH`。两次失败分别保存在
+`artifacts/g03_runtime_python_symlink_failure.json` 与 `artifacts/g03_runtime_path_failure.json`；
+修复后的正式 smoke 为 `artifacts/g03_model_capability_probe.json`。
