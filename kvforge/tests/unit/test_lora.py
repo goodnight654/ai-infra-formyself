@@ -1,0 +1,47 @@
+from __future__ import annotations
+
+import torch
+from torch import nn
+
+from kvforge.train.lora import LoRALinear, inject_lora, trainable_parameter_hash
+
+
+class TinyModel(nn.Module):
+    def __init__(self) -> None:
+        super().__init__()
+        self.q_proj = nn.Linear(4, 4)
+        self.other = nn.Linear(4, 2)
+
+    def forward(self, inputs: torch.Tensor) -> torch.Tensor:
+        return self.other(self.q_proj(inputs))
+
+
+def test_lora_injection_starts_as_exact_base_and_freezes_other_weights() -> None:
+    torch.manual_seed(7)
+    model = TinyModel()
+    inputs = torch.randn(2, 4)
+    expected = model(inputs).detach()
+    report = inject_lora(
+        model,
+        targets=["q_proj"],
+        rank=2,
+        alpha=4,
+        dropout=0,
+    )
+    assert isinstance(model.q_proj, LoRALinear)
+    assert torch.equal(model(inputs), expected)
+    assert report.trainable_parameters == 16
+    assert all(
+        "lora_" in name
+        for name, parameter in model.named_parameters()
+        if parameter.requires_grad
+    )
+
+
+def test_trainable_hash_changes_after_adapter_update() -> None:
+    model = TinyModel()
+    inject_lora(model, targets=["q_proj"], rank=2, alpha=4, dropout=0)
+    first = trainable_parameter_hash(model)
+    with torch.no_grad():
+        model.q_proj.lora_B.add_(1)
+    assert trainable_parameter_hash(model) != first

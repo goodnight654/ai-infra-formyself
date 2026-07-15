@@ -70,6 +70,12 @@ def _build_parser() -> argparse.ArgumentParser:
     bench.add_argument("--output-len", type=int)
     bench.add_argument("--concurrency", type=int)
     bench.add_argument("--requests", type=int)
+
+    train = top.add_parser("train", help="Run config-driven post-training")
+    train.add_argument("--config", type=Path, required=True)
+    train.add_argument("--algorithm", choices=("sft",), default="sft")
+    train.add_argument("--resume-from", type=Path)
+    train.add_argument("--max-steps", type=int)
     return parser
 
 
@@ -135,6 +141,24 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 2 if result["failed_requests"] else 0
+
+    if args.domain == "train":
+        from kvforge.train.config import load_train_config
+        from kvforge.train.sft import run_sft
+
+        config = load_train_config(args.config)
+        if config.algorithm != args.algorithm:
+            raise ValueError(
+                f"CLI algorithm {args.algorithm} does not match config {config.algorithm}"
+            )
+        result = run_sft(
+            config,
+            resume_from=args.resume_from,
+            max_steps_override=args.max_steps,
+        )
+        if result.get("rank", 0) == 0:
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 0
 
     raise AssertionError("unreachable command")
 
