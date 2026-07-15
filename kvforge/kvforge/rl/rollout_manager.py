@@ -6,6 +6,7 @@ import json
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 from typing import Any, Protocol
 
@@ -82,8 +83,8 @@ class VLLMRolloutBackend:
         seed: int,
         cache_salt: str,
     ) -> list[Rollout]:
-        output: list[Rollout] = []
-        for prompt_index, prompt in enumerate(prompts):
+        def generate_prompt(item: tuple[int, str]) -> list[Rollout]:
+            prompt_index, prompt = item
             payload = {
                 "model": self.model,
                 "prompt": prompt,
@@ -104,9 +105,10 @@ class VLLMRolloutBackend:
                     f"vLLM returned {len(choices)} choices, expected {num_generations}"
                 )
             per_choice_latency = latency / len(choices)
+            prompt_output: list[Rollout] = []
             for generation_index, choice in enumerate(choices):
                 token_ids = choice.get("token_ids") or []
-                output.append(
+                prompt_output.append(
                     Rollout(
                         prompt_index=prompt_index,
                         generation_index=generation_index,
@@ -117,6 +119,14 @@ class VLLMRolloutBackend:
                         backend="vllm",
                     )
                 )
+            return prompt_output
+
+        # One OpenAI request contains the G completions for one GRPO group.
+        # Submit different prompt groups concurrently so vLLM can continuously
+        # batch their prefill/decode work instead of seeing a serialized client.
+        with ThreadPoolExecutor(max_workers=min(len(prompts), 16) or 1) as executor:
+            per_prompt = list(executor.map(generate_prompt, enumerate(prompts)))
+        output = [rollout for group in per_prompt for rollout in group]
         return output
 
 

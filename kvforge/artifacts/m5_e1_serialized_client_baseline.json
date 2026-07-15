@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "10121d7739bca1cf374da355e17e28623e4a3427",
+  "experiment": "E1 diagnostic before concurrent prompt submission",
+  "workload": {
+    "prompts": 8,
+    "generations_per_prompt": 4,
+    "repetitions": 3,
+    "max_completion_tokens": 24
+  },
+  "transformers": {
+    "tokens_per_s": [
+      444.6207396778218,
+      478.28325863895765,
+      479.0297181964748
+    ],
+    "mean_tokens_per_s": 467.31123883775143,
+    "std_tokens_per_s": 16.047499588468124
+  },
+  "vllm_serialized_http": {
+    "tokens_per_s": [
+      306.98969580529234,
+      347.00458711820266,
+      278.3569641570469
+    ],
+    "mean_tokens_per_s": 310.7837490268473,
+    "std_tokens_per_s": 28.153391322541637
+  },
+  "vllm_over_transformers_ratio": 0.6650465967816156,
+  "diagnosis": "The client sent eight prompt groups sequentially, so vLLM could batch only the four completions within each group and could not continuously batch across prompts.",
+  "formal_main_matrix_inclusion": false,
+  "follow_up": "Submit prompt groups concurrently, preserve deterministic per-prompt seeds and output ordering, then rerun E1 on a new implementation commit."
+}
