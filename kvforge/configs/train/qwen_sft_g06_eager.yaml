@@ -17,7 +17,7 @@ train:
   learning_rate: 0.0002
   weight_decay: 0.0
   max_seq_len: 128
-  bf16: true
+  bf16: false
   fused_adamw: true
   activation_checkpointing: false
   replicate_data_for_correctness: true

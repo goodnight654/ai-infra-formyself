@@ -1,0 +1,266 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 16551.66it/s]
+/home/wenlong/.local/lib/python3.13/site-packages/torch/_inductor/compile_fx.py:322: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+/home/wenlong/.local/lib/python3.13/site-packages/torch/_inductor/lowering.py:7836: UserWarning:
+Online softmax is disabled on the fly since Inductor decides to
+split the reduction. Cut an issue to PyTorch if this is an
+important use case and you want to speed it up with online
+softmax.
+
+  warnings.warn(
+qwen-sft-g06-compile step=1 loss=1.738078 unique_tok/s=1909.77
+qwen-sft-g06-compile step=2 loss=1.336123 unique_tok/s=4513.69
+qwen-sft-g06-compile step=3 loss=1.316728 unique_tok/s=5186.75
+qwen-sft-g06-compile step=4 loss=1.348953 unique_tok/s=4874.77
+/home/wenlong/.local/lib/python3.13/site-packages/torch/distributed/checkpoint/utils.py:483: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to save in a single process.
+  return func(*args, **kwargs)
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T15:43:02.592365+00:00",
+  "git_commit": "1cd4cc5254d8374bac3e361691506e644cbdfb84",
+  "name": "qwen-sft-g06-compile",
+  "invocation_name": "qwen-sft-g06-compile-start000000-end000004",
+  "config": {
+    "name": "qwen-sft-g06-compile",
+    "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "dataset_path": "/home/wenlong/llmads/infra-formyself/kvforge/data/sft/math_train.jsonl",
+    "output_dir": "/home/wenlong/llmads/infra-formyself/kvforge/outputs/g06",
+    "result_dir": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g06",
+    "mode": "single",
+    "algorithm": "sft",
+    "seed": 20260715,
+    "max_steps": 4,
+    "batch_size_per_rank": 1,
+    "gradient_accumulation_steps": 1,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0,
+    "max_seq_len": 128,
+    "bf16": true,
+    "fused_adamw": true,
+    "activation_checkpointing": false,
+    "replicate_data_for_correctness": true,
+    "lora_enabled": true,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "lora_targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "qlora_enabled": false,
+    "qlora_quant_type": "nf4",
+    "qlora_double_quant": true,
+    "torch_compile_enabled": true,
+    "torch_compile_backend": "inductor",
+    "torch_compile_mode": "default",
+    "torch_compile_dynamic": true,
+    "attention_implementation": "eager",
+    "save_every_steps": 4,
+    "profiler_enabled": false,
+    "profiler_steps": 1,
+    "nccl_p2p_disable": true,
+    "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_sft_g06_compile.yaml"
+  },
+  "mode": "single",
+  "world_size": 1,
+  "start_step": 0,
+  "target_step": 4,
+  "resume_from": null,
+  "resume_audit": null,
+  "initial_loss": 1.7380784749984741,
+  "initial_trainable_parameter_hash": "d7097a2d07973a745bf661acfe46b523011bd9ef1af3a667813d7b0e883bc4b9",
+  "final_trainable_parameter_hash": "4288c9ec9627005b94f825a5f5c049b7b57c26489e32192a9904d6dbc8bef391",
+  "steps": [
+    {
+      "step": 1,
+      "loss": 1.7380784749984741,
+      "forward_s": 0.007464156951755285,
+      "backward_s": 0.005876527167856693,
+      "optimizer_s": 0.01702941721305251,
+      "step_time_s": 0.03037010133266449,
+      "compute_tokens": 58,
+      "unique_tokens": 58,
+      "compute_tokens_per_s": 1909.773015397161,
+      "unique_tokens_per_s": 1909.773015397161
+    },
+    {
+      "step": 2,
+      "loss": 1.3361234664916992,
+      "forward_s": 0.007168331183493137,
+      "backward_s": 0.006214178167283535,
+      "optimizer_s": 0.0007965890690684319,
+      "step_time_s": 0.014179098419845104,
+      "compute_tokens": 64,
+      "unique_tokens": 64,
+      "compute_tokens_per_s": 4513.686138917368,
+      "unique_tokens_per_s": 4513.686138917368
+    },
+    {
+      "step": 3,
+      "loss": 1.3167275190353394,
+      "forward_s": 0.005904771853238344,
+      "backward_s": 0.005554981995373964,
+      "optimizer_s": 0.0006865691393613815,
+      "step_time_s": 0.01214632298797369,
+      "compute_tokens": 63,
+      "unique_tokens": 63,
+      "compute_tokens_per_s": 5186.754877371326,
+      "unique_tokens_per_s": 5186.754877371326
+    },
+    {
+      "step": 4,
+      "loss": 1.3489526510238647,
+      "forward_s": 0.005725855007767677,
+      "backward_s": 0.005476690828800201,
+      "optimizer_s": 0.0006954632699489594,
+      "step_time_s": 0.011898009106516838,
+      "compute_tokens": 58,
+      "unique_tokens": 58,
+      "compute_tokens_per_s": 4874.765137659203,
+      "unique_tokens_per_s": 4874.765137659203
+    }
+  ],
+  "training_wall_s": 0.16066905995830894,
+  "total_compute_tokens": 243,
+  "total_unique_tokens": 243,
+  "compute_tokens_per_s": 1512.4256036791069,
+  "unique_tokens_per_s": 1512.4256036791069,
+  "peak_allocated_bytes": 1218434048,
+  "peak_reserved_bytes": 1396703232,
+  "rank_runtimes": [
+    {
+      "rank": 0,
+      "device": "cuda:0",
+      "peak_allocated_bytes": 1218434048,
+      "peak_reserved_bytes": 1396703232,
+      "profiler": {
+        "enabled": false
+      }
+    }
+  ],
+  "lora": {
+    "replaced_modules": [
+      "model.layers.0.self_attn.q_proj",
+      "model.layers.0.self_attn.v_proj",
+      "model.layers.1.self_attn.q_proj",
+      "model.layers.1.self_attn.v_proj",
+      "model.layers.2.self_attn.q_proj",
+      "model.layers.2.self_attn.v_proj",
+      "model.layers.3.self_attn.q_proj",
+      "model.layers.3.self_attn.v_proj",
+      "model.layers.4.self_attn.q_proj",
+      "model.layers.4.self_attn.v_proj",
+      "model.layers.5.self_attn.q_proj",
+      "model.layers.5.self_attn.v_proj",
+      "model.layers.6.self_attn.q_proj",
+      "model.layers.6.self_attn.v_proj",
+      "model.layers.7.self_attn.q_proj",
+      "model.layers.7.self_attn.v_proj",
+      "model.layers.8.self_attn.q_proj",
+      "model.layers.8.self_attn.v_proj",
+      "model.layers.9.self_attn.q_proj",
+      "model.layers.9.self_attn.v_proj",
+      "model.layers.10.self_attn.q_proj",
+      "model.layers.10.self_attn.v_proj",
+      "model.layers.11.self_attn.q_proj",
+      "model.layers.11.self_attn.v_proj",
+      "model.layers.12.self_attn.q_proj",
+      "model.layers.12.self_attn.v_proj",
+      "model.layers.13.self_attn.q_proj",
+      "model.layers.13.self_attn.v_proj",
+      "model.layers.14.self_attn.q_proj",
+      "model.layers.14.self_attn.v_proj",
+      "model.layers.15.self_attn.q_proj",
+      "model.layers.15.self_attn.v_proj",
+      "model.layers.16.self_attn.q_proj",
+      "model.layers.16.self_attn.v_proj",
+      "model.layers.17.self_attn.q_proj",
+      "model.layers.17.self_attn.v_proj",
+      "model.layers.18.self_attn.q_proj",
+      "model.layers.18.self_attn.v_proj",
+      "model.layers.19.self_attn.q_proj",
+      "model.layers.19.self_attn.v_proj",
+      "model.layers.20.self_attn.q_proj",
+      "model.layers.20.self_attn.v_proj",
+      "model.layers.21.self_attn.q_proj",
+      "model.layers.21.self_attn.v_proj",
+      "model.layers.22.self_attn.q_proj",
+      "model.layers.22.self_attn.v_proj",
+      "model.layers.23.self_attn.q_proj",
+      "model.layers.23.self_attn.v_proj"
+    ],
+    "total_parameters": 494573440,
+    "trainable_parameters": 540672,
+    "trainable_fraction": 0.0010932087254827108
+  },
+  "qlora": {
+    "enabled": false,
+    "weight_bits": null,
+    "quant_type": null,
+    "double_quant": null,
+    "compute_dtype": null,
+    "linear4bit_module_count": 0,
+    "bitsandbytes_version": null,
+    "frozen_parameter_storage_bytes": null
+  },
+  "fsdp2": {
+    "enabled": false,
+    "sharded_layers": 0
+  },
+  "ddp": {
+    "enabled": false
+  },
+  "torch_compile": {
+    "enabled": true,
+    "backend": "inductor",
+    "mode": "default",
+    "dynamic": true,
+    "wrap_time_s": 0.4581679590046406,
+    "first_step_includes_lazy_compilation": false,
+    "numerical_probe": {
+      "eager_loss": 1.7102054357528687,
+      "compiled_loss": 1.7380784749984741,
+      "absolute_loss_error": 0.02787303924560547,
+      "relative_loss_error": 0.016298064935886,
+      "max_absolute_gradient_error": 0.040771484375,
+      "gradient_l2_relative_error": 0.17265460438617258,
+      "trainable_gradient_tensor_count": 96,
+      "eager_probe_s": 0.23786367196589708,
+      "compile_warmup_s": 64.07689793081954
+    }
+  },
+  "model_load_s": 1.1846961369737983,
+  "rank_trainable_parameter_hashes": [
+    {
+      "rank": 0,
+      "trainable_parameter_hash": "4288c9ec9627005b94f825a5f5c049b7b57c26489e32192a9904d6dbc8bef391"
+    }
+  ],
+  "rank_trainable_parameter_hash_match": true,
+  "activation_checkpointing": false,
+  "checkpoint": {
+    "schema_version": 1,
+    "step": 4,
+    "world_size": 1,
+    "mode": "single",
+    "trainable_parameter_hash": "4288c9ec9627005b94f825a5f5c049b7b57c26489e32192a9904d6dbc8bef391",
+    "save_time_s": 0.08921416196972132,
+    "checkpoint_bytes": 7221024,
+    "state_scope": "trainable parameters plus optimizer; frozen base weights come from model_path",
+    "storage_backend": "torch.distributed.checkpoint",
+    "config_name": "qwen-sft-g06-compile",
+    "path": "/home/wenlong/llmads/infra-formyself/kvforge/outputs/g06/qwen-sft-g06-compile/step-000004"
+  },
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "nccl": [
+      2,
+      28,
+      9
+    ],
+    "nccl_p2p_disable": "1"
+  },
+  "result_path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g06/qwen-sft-g06-compile-start000000-end000004.json"
+}

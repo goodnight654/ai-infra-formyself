@@ -269,8 +269,8 @@ def main() -> int:
     )
     numerical_probe = compiled["torch_compile"]["numerical_probe"]
     numerical_probe_pass = bool(
-        numerical_probe["relative_loss_error"] <= 0.005
-        and numerical_probe["gradient_l2_relative_error"] <= 0.05
+        numerical_probe["relative_loss_error"] <= 0.0001
+        and numerical_probe["gradient_l2_relative_error"] <= 0.01
     )
     g06 = {
         "schema_version": 1,
@@ -289,8 +289,8 @@ def main() -> int:
         ),
         "numerical_probe": numerical_probe,
         "numerical_probe_tolerances": {
-            "relative_loss_error": 0.005,
-            "gradient_l2_relative_error": 0.05,
+            "relative_loss_error": 0.0001,
+            "gradient_l2_relative_error": 0.01,
         },
         "numerical_probe_pass": numerical_probe_pass,
         "final_parameter_hash_match": (
