@@ -183,12 +183,14 @@ def run_sft(
                 dtype=torch.bfloat16 if config.bf16 else torch.float32,
                 quantization_config=quantization_config,
                 device_map={"": context.local_rank},
+                attn_implementation=config.attention_implementation,
             )
         else:
             model = AutoModelForCausalLM.from_pretrained(
                 config.model_path,
                 local_files_only=True,
                 dtype=torch.bfloat16 if config.bf16 else torch.float32,
+                attn_implementation=config.attention_implementation,
             )
         model_load_s = time.perf_counter() - model_load_started
         model.config.use_cache = False
@@ -322,17 +324,20 @@ def run_sft(
             device=context.device,
         )
         if config.torch_compile_enabled:
-            compile_report["numerical_probe"] = _compile_numerical_probe(
+            numerical_probe = _compile_numerical_probe(
                 model,
                 initial_batch,
                 bf16=config.bf16,
             )
-        initial_loss = _evaluate_loss(
-            model,
-            initial_batch,
-            bf16=config.bf16,
-            context=context,
-        )
+            compile_report["numerical_probe"] = numerical_probe
+            initial_loss = context.mean(float(numerical_probe["compiled_loss"]))
+        else:
+            initial_loss = _evaluate_loss(
+                model,
+                initial_batch,
+                bf16=config.bf16,
+                context=context,
+            )
         initial_hash = trainable_parameter_hash(model)
         context.barrier()
 

@@ -26,6 +26,8 @@ def test_training_extension_configs() -> None:
     assert ddp.replicate_data_for_correctness
     assert qlora.qlora_enabled and qlora.qlora_quant_type == "nf4"
     assert not eager.torch_compile_enabled
+    assert eager.attention_implementation == "eager"
     assert compiled.torch_compile_enabled
     assert compiled.torch_compile_backend == "inductor"
     assert compiled.torch_compile_dynamic
+    assert compiled.attention_implementation == "eager"

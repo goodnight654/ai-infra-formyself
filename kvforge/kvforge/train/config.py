@@ -49,6 +49,7 @@ class TrainConfig:
     torch_compile_backend: str = "inductor"
     torch_compile_mode: str = "default"
     torch_compile_dynamic: bool = False
+    attention_implementation: str = "sdpa"
     save_every_steps: int = 2
     profiler_enabled: bool = True
     profiler_steps: int = 2
@@ -132,3 +133,7 @@ def validate_train_config(config: TrainConfig) -> None:
         raise ValueError("torch_compile_backend must be non-empty")
     if not config.torch_compile_mode:
         raise ValueError("torch_compile_mode must be non-empty")
+    if config.attention_implementation not in {"eager", "sdpa", "flash_attention_2"}:
+        raise ValueError(
+            "attention_implementation must be eager, sdpa, or flash_attention_2"
+        )
