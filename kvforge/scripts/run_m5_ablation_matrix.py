@@ -18,7 +18,7 @@ from contextlib import contextmanager
 from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
-from statistics import mean, pstdev
+from statistics import mean, median, pstdev
 from typing import Any, Iterator
 
 from kvforge.benchmark.runner import (
@@ -192,14 +192,27 @@ def _run_e1(root: Path, raw_root: Path) -> dict[str, Any]:
             f"http://{config.serve.host}:{config.serve.port}",
             config.model.served_name,
         )
-        # One unmeasured warmup per path initializes kernels and allocators.
-        _rollout_measurement(
-            transformers_backend, prompts[:1], references[:1], repetition=-1, name="transformers"
-        )
-        _rollout_measurement(vllm_backend, prompts[:1], references[:1], repetition=-1, name="vllm")
+        # Warm the complete concurrent shape twice. A one-prompt warmup does not
+        # initialize vLLM's eight-request continuous batch and produced a large
+        # first-measurement outlier during the pre-formal smoke run.
+        for warmup_repetition in (-2, -1):
+            _rollout_measurement(
+                transformers_backend,
+                prompts,
+                references,
+                repetition=warmup_repetition,
+                name="transformers",
+            )
+            _rollout_measurement(
+                vllm_backend,
+                prompts,
+                references,
+                repetition=warmup_repetition,
+                name="vllm",
+            )
         memory_after_load_mib = _gpu_memory_mib()
         runs: list[dict[str, Any]] = []
-        for repetition in range(3):
+        for repetition in range(5):
             runs.append(
                 _rollout_measurement(
                     transformers_backend,
@@ -226,6 +239,7 @@ def _run_e1(root: Path, raw_root: Path) -> dict[str, Any]:
         values = [row["tokens_per_s"] for row in runs if row["backend"] == backend]
         aggregate[backend] = {
             "mean_tokens_per_s": mean(values),
+            "median_tokens_per_s": median(values),
             "std_tokens_per_s": pstdev(values),
         }
     aggregate["vllm_speedup"] = (
