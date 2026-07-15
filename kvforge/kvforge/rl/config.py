@@ -28,6 +28,8 @@ class RLConfig:
     placement: str = "split"
     algorithm: str = "grpo"
     rollout_backend: str = "vllm"
+    rollout_schedule: str = "synchronous"
+    max_policy_lag: int = 0
     vllm_url: str = "http://127.0.0.1:8051"
     served_model_name: str = "qwen2.5-0.5b-instruct"
     weight_transfer_backend: str = "nccl"
@@ -120,6 +122,17 @@ def validate_rl_config(config: RLConfig) -> None:
         raise ValueError("placement must be split or colocate")
     if config.rollout_backend not in {"vllm", "transformers"}:
         raise ValueError("rollout_backend must be vllm or transformers")
+    if config.rollout_schedule not in {"synchronous", "asynchronous_prefetch"}:
+        raise ValueError("rollout_schedule must be synchronous or asynchronous_prefetch")
+    if config.max_policy_lag < 0:
+        raise ValueError("max_policy_lag must be non-negative")
+    if config.rollout_schedule == "synchronous" and config.max_policy_lag != 0:
+        raise ValueError("synchronous rollout requires max_policy_lag=0")
+    if config.rollout_schedule == "asynchronous_prefetch":
+        if config.max_policy_lag != 1:
+            raise ValueError("asynchronous_prefetch requires max_policy_lag=1")
+        if config.placement != "split" or config.rollout_backend != "vllm":
+            raise ValueError("asynchronous_prefetch requires split vLLM placement")
     if config.weight_transfer_backend not in {"nccl", "ipc", "none"}:
         raise ValueError("weight_transfer_backend must be nccl, ipc, or none")
     expected = "nccl" if config.placement == "split" else "ipc"

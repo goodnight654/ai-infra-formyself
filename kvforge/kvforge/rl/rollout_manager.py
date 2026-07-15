@@ -20,6 +20,8 @@ class Rollout:
     completion_tokens: int
     latency_s: float
     backend: str
+    token_ids: tuple[int, ...] = ()
+    token_log_probs: tuple[float, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -95,6 +97,10 @@ class VLLMRolloutBackend:
                 "seed": seed + prompt_index,
                 "cache_salt": cache_salt,
                 "return_token_ids": True,
+                # The generated-token log probabilities are the behavior
+                # policy evidence required when a rollout is consumed after
+                # the trainer has advanced to a newer policy version.
+                "logprobs": 1,
             }
             body, latency = _json_request(
                 "POST", f"{self.base_url}/v1/completions", payload, self.timeout
@@ -108,6 +114,11 @@ class VLLMRolloutBackend:
             prompt_output: list[Rollout] = []
             for generation_index, choice in enumerate(choices):
                 token_ids = choice.get("token_ids") or []
+                logprobs = (choice.get("logprobs") or {}).get("token_logprobs") or []
+                if len(logprobs) != len(token_ids) or any(value is None for value in logprobs):
+                    raise RuntimeError(
+                        "vLLM must return one finite behavior log-probability per generated token"
+                    )
                 prompt_output.append(
                     Rollout(
                         prompt_index=prompt_index,
@@ -117,6 +128,8 @@ class VLLMRolloutBackend:
                         completion_tokens=len(token_ids),
                         latency_s=per_choice_latency,
                         backend="vllm",
+                        token_ids=tuple(int(token_id) for token_id in token_ids),
+                        token_log_probs=tuple(float(value) for value in logprobs),
                     )
                 )
             return prompt_output
@@ -189,6 +202,7 @@ class TransformersRolloutBackend:
                         completion_tokens=int(completion_ids.numel()),
                         latency_s=latency / num_generations,
                         backend="transformers",
+                        token_ids=tuple(int(token_id) for token_id in completion_ids.tolist()),
                     )
                 )
         return output

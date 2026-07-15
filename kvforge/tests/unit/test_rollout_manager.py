@@ -16,12 +16,24 @@ def test_vllm_rollout_submits_prompt_groups_concurrently_and_preserves_order(
         del method, url, timeout
         barrier.wait()
         time.sleep(0.01)
+        assert payload["logprobs"] == 1
+        assert payload["return_token_ids"] is True
         prompt = payload["prompt"]
         return (
             {
                 "choices": [
-                    {"index": 1, "text": f"{prompt}-b", "token_ids": [2]},
-                    {"index": 0, "text": f"{prompt}-a", "token_ids": [1]},
+                    {
+                        "index": 1,
+                        "text": f"{prompt}-b",
+                        "token_ids": [2],
+                        "logprobs": {"token_logprobs": [-0.2]},
+                    },
+                    {
+                        "index": 0,
+                        "text": f"{prompt}-a",
+                        "token_ids": [1],
+                        "logprobs": {"token_logprobs": [-0.1]},
+                    },
                 ]
             },
             0.02,
@@ -46,3 +58,5 @@ def test_vllm_rollout_submits_prompt_groups_concurrently_and_preserves_order(
         (1, 1),
     ]
     assert [item.completion for item in output] == ["p0-a", "p0-b", "p1-a", "p1-b"]
+    assert [item.token_ids for item in output] == [(1,), (2,), (1,), (2,)]
+    assert [item.token_log_probs for item in output] == [(-0.1,), (-0.2,), (-0.1,), (-0.2,)]

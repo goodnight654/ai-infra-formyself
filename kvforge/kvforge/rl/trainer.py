@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import random
 import subprocess
@@ -17,13 +18,14 @@ from torch import Tensor, nn
 
 from kvforge.kv.lifecycle import EngineLifecycle, LifecycleController
 from kvforge.kv.policy_version import PolicyVersionManager
+from kvforge.rl.async_rollout import AsyncRolloutPipeline, RolloutRequest, RolloutResult
 from kvforge.rl.checkpoint import load_rl_checkpoint, save_rl_checkpoint
 from kvforge.rl.config import RLConfig
 from kvforge.rl.data import examples_for_step, load_rl_examples
 from kvforge.rl.grpo import GRPOAlgorithm
 from kvforge.rl.replay_buffer import ReplayBuffer
 from kvforge.rl.rewards import RewardInput, score_completion
-from kvforge.rl.rollout_manager import TransformersRolloutBackend, VLLMRolloutBackend
+from kvforge.rl.rollout_manager import Rollout, TransformersRolloutBackend, VLLMRolloutBackend
 from kvforge.rl.weight_sync import (
     VLLMControlClient,
     WeightSynchronizer,
@@ -55,14 +57,23 @@ def _build_token_batch(
     max_prompt_len: int,
     max_completion_len: int,
     device: torch.device,
+    completion_token_ids: list[tuple[int, ...]] | None = None,
 ) -> tuple[dict[str, Tensor], Tensor, list[int]]:
+    if len(prompts) != len(completions):
+        raise ValueError("prompts and completions must have equal length")
+    if completion_token_ids is not None and len(completion_token_ids) != len(completions):
+        raise ValueError("completion_token_ids must have one row per completion")
     rows: list[list[int]] = []
     completion_starts: list[int] = []
     completion_lengths: list[int] = []
     eos = tokenizer.eos_token_id
-    for prompt, completion in zip(prompts, completions):
+    for index, (prompt, completion) in enumerate(zip(prompts, completions)):
         prompt_ids = tokenizer(prompt, add_special_tokens=True)["input_ids"][-max_prompt_len:]
-        completion_ids = tokenizer(completion, add_special_tokens=False)["input_ids"][:max_completion_len]
+        completion_ids = (
+            list(completion_token_ids[index][:max_completion_len])
+            if completion_token_ids is not None
+            else tokenizer(completion, add_special_tokens=False)["input_ids"][:max_completion_len]
+        )
         if not completion_ids:
             if eos is None:
                 raise ValueError("empty completion and tokenizer has no EOS token")
@@ -83,6 +94,51 @@ def _build_token_batch(
         # Logit position j predicts token j+1. Completion begins at token `start`.
         completion_mask[index, max(0, start - 1) : start + length - 1] = 1
     return {"input_ids": input_ids, "attention_mask": attention}, completion_mask, completion_lengths
+
+
+def _behavior_log_probs(
+    rollouts: list[Rollout],
+    completion_mask: Tensor,
+    template: Tensor,
+) -> Tensor:
+    """Place generation-time vLLM log-probs at exact completion positions."""
+
+    if len(rollouts) != completion_mask.shape[0] or template.shape != completion_mask.shape:
+        raise ValueError("rollouts, completion mask, and log-prob template must align")
+    output = template.detach().clone()
+    for row, rollout in enumerate(rollouts):
+        positions = completion_mask[row].nonzero(as_tuple=False).flatten()
+        values = rollout.token_log_probs
+        if len(values) != len(positions):
+            raise ValueError(
+                f"rollout {row} has {len(values)} behavior log-probs for "
+                f"{len(positions)} completion tokens"
+            )
+        if any(not math.isfinite(value) for value in values):
+            raise ValueError(f"rollout {row} contains a non-finite behavior log-probability")
+        output[row, positions] = torch.tensor(values, dtype=output.dtype, device=output.device)
+    return output
+
+
+def _rollout_request(
+    config: RLConfig,
+    *,
+    step_index: int,
+    prompts: list[str],
+    policy_version: int,
+    cache_salt: str,
+) -> RolloutRequest:
+    return RolloutRequest(
+        step=step_index + 1,
+        prompts=tuple(prompts),
+        policy_version=policy_version,
+        cache_salt=cache_salt,
+        num_generations=config.num_generations,
+        max_tokens=config.max_completion_len,
+        temperature=config.temperature,
+        top_p=config.top_p,
+        seed=config.seed + step_index * 100,
+    )
 
 
 def _token_log_probs(model: nn.Module, batch: dict[str, Tensor]) -> Tensor:
@@ -226,22 +282,91 @@ def run_grpo(
     step_records: list[dict[str, Any]] = []
     training_started = time.perf_counter()
     last_checkpoint: dict[str, Any] | None = None
+    async_pipeline = (
+        AsyncRolloutPipeline(backend)
+        if config.rollout_schedule == "asynchronous_prefetch"
+        else None
+    )
+    pending_rollout: RolloutResult | None = None
+    if async_pipeline is not None:
+        initial_examples = examples_for_step(examples, start_step, config.prompts_per_step)
+        async_pipeline.submit(
+            _rollout_request(
+                config,
+                step_index=start_step,
+                prompts=[example.prompt for example in initial_examples],
+                policy_version=policy_manager.state.policy_version,
+                cache_salt=policy_manager.state.cache_salt,
+            )
+        )
 
     for step_index in range(start_step, config.max_steps):
+        step_started = time.perf_counter()
         step_number = step_index + 1
         selected = examples_for_step(examples, step_index, config.prompts_per_step)
         prompts = [example.prompt for example in selected]
-        rollout_started = time.perf_counter()
-        rollouts = backend.generate(
-            prompts,
-            num_generations=config.num_generations,
-            max_tokens=config.max_completion_len,
-            temperature=config.temperature,
-            top_p=config.top_p,
-            seed=config.seed + step_index * 100,
-            cache_salt=policy_manager.state.cache_salt,
-        )
-        rollout_wall_s = time.perf_counter() - rollout_started
+        trainer_policy_version = policy_manager.state.policy_version
+        if async_pipeline is not None:
+            if pending_rollout is None:
+                rollout_result, rollout_wait_s = async_pipeline.take()
+            else:
+                rollout_result = pending_rollout
+                pending_rollout = None
+                rollout_wait_s = 0.0
+            if rollout_result.request.step != step_number:
+                raise RuntimeError(
+                    f"prefetched rollout step {rollout_result.request.step} != {step_number}"
+                )
+            if list(rollout_result.request.prompts) != prompts:
+                raise RuntimeError("prefetched rollout prompts do not match the scheduled dataset slice")
+            rollouts = list(rollout_result.rollouts)
+            rollout_wall_s = rollout_result.rollout_wall_s
+            rollout_queue_wait_s = rollout_result.queue_wait_s
+            generation_policy_version = rollout_result.request.policy_version
+            generation_cache_salt = rollout_result.request.cache_salt
+        else:
+            request = _rollout_request(
+                config,
+                step_index=step_index,
+                prompts=prompts,
+                policy_version=trainer_policy_version,
+                cache_salt=policy_manager.state.cache_salt,
+            )
+            rollout_submitted = time.perf_counter()
+            rollout_started = time.perf_counter()
+            rollouts = backend.generate(
+                prompts,
+                num_generations=request.num_generations,
+                max_tokens=request.max_tokens,
+                temperature=request.temperature,
+                top_p=request.top_p,
+                seed=request.seed,
+                cache_salt=request.cache_salt,
+            )
+            rollout_completed = time.perf_counter()
+            rollout_wall_s = rollout_completed - rollout_started
+            rollout_queue_wait_s = rollout_started - rollout_submitted
+            rollout_wait_s = rollout_completed - rollout_submitted
+            generation_policy_version = request.policy_version
+            generation_cache_salt = request.cache_salt
+        policy_lag = trainer_policy_version - generation_policy_version
+        if policy_lag < 0 or policy_lag > config.max_policy_lag:
+            raise RuntimeError(
+                f"policy lag {policy_lag} outside [0, {config.max_policy_lag}] at step {step_number}"
+            )
+        trainer_work_started = time.perf_counter()
+        next_step = step_index + 1
+        if async_pipeline is not None and next_step < config.max_steps:
+            next_examples = examples_for_step(examples, next_step, config.prompts_per_step)
+            async_pipeline.submit(
+                _rollout_request(
+                    config,
+                    step_index=next_step,
+                    prompts=[example.prompt for example in next_examples],
+                    policy_version=trainer_policy_version,
+                    cache_salt=policy_manager.state.cache_salt,
+                )
+            )
         completions = [rollout.completion for rollout in rollouts]
         expanded_prompts = [rollout.prompt for rollout in rollouts]
         rewards: list[float] = []
@@ -259,8 +384,10 @@ def run_grpo(
                 {
                     **rollout.to_dict(),
                     "step": step_number,
-                    "policy_version": policy_manager.state.policy_version,
-                    "cache_salt": policy_manager.state.cache_salt,
+                    "policy_version": generation_policy_version,
+                    "trainer_policy_version": trainer_policy_version,
+                    "policy_lag": policy_lag,
+                    "cache_salt": generation_cache_salt,
                     "reference": reference,
                     "reward": reward,
                     "reward_components": component,
@@ -277,9 +404,9 @@ def run_grpo(
             max_prompt_len=config.max_prompt_len,
             max_completion_len=config.max_completion_len,
             device=device,
+            completion_token_ids=[rollout.token_ids for rollout in rollouts],
         )
         with torch.no_grad():
-            old_log_probs = _token_log_probs(model, batch)
             with LoRAEnabled(model, False):
                 reference_log_probs = _token_log_probs(model, batch) if config.beta else None
 
@@ -287,6 +414,12 @@ def run_grpo(
         torch.cuda.synchronize(device)
         update_started = time.perf_counter()
         current_log_probs = _token_log_probs(model, batch)
+        if config.rollout_backend == "vllm":
+            old_log_probs = _behavior_log_probs(rollouts, completion_mask, current_log_probs)
+            behavior_log_probs_source = "vllm_generation_response"
+        else:
+            old_log_probs = current_log_probs.detach()
+            behavior_log_probs_source = "current_transformers_policy"
         loss, loss_metrics = algorithm.compute_loss(
             current_log_probs,
             old_log_probs,
@@ -299,6 +432,27 @@ def run_grpo(
         optimizer.step()
         torch.cuda.synchronize(device)
         update_s = time.perf_counter() - update_started
+        trainer_work_completed = time.perf_counter()
+
+        prefetch_audit: dict[str, Any] | None = None
+        if async_pipeline is not None and next_step < config.max_steps:
+            # Generation must finish before the receiver is paused and its
+            # weights mutate. The completed result is consumed next iteration.
+            pending_rollout, prefetch_drain_wait_s = async_pipeline.take()
+            overlap_s = max(
+                0.0,
+                min(pending_rollout.completed_at, trainer_work_completed)
+                - max(pending_rollout.started_at, trainer_work_started),
+            )
+            prefetch_audit = {
+                "step": pending_rollout.request.step,
+                "generation_policy_version": pending_rollout.request.policy_version,
+                "queue_wait_s": pending_rollout.queue_wait_s,
+                "rollout_wall_s": pending_rollout.rollout_wall_s,
+                "drain_wait_s": prefetch_drain_wait_s,
+                "trainer_work_s": trainer_work_completed - trainer_work_started,
+                "rollout_trainer_overlap_s": overlap_s,
+            }
 
         adapter_hash = trainable_parameter_hash(model)
         merged = merged_hf_state(model)
@@ -358,21 +512,34 @@ def run_grpo(
             cache_salt=new_policy.cache_salt,
             max_tokens=config.max_completion_len,
         )
+        exact_answer_rate = sum(item.get("exact_answer", 0.0) for item in components) / len(
+            components
+        )
         record = {
             "step": step_number,
+            "rollout_schedule": config.rollout_schedule,
+            "generation_policy_version": generation_policy_version,
+            "trainer_policy_version": trainer_policy_version,
+            "policy_lag": policy_lag,
+            "generation_cache_salt": generation_cache_salt,
+            "behavior_log_probs_source": behavior_log_probs_source,
             "loss": float(loss.detach().cpu()),
             "loss_metrics": {name: float(value.cpu()) for name, value in loss_metrics.items()},
             "reward_mean": float(reward_tensor.mean().cpu()),
             "reward_std": float(reward_tensor.std(unbiased=False).cpu()),
             "reward_min": float(reward_tensor.min().cpu()),
             "reward_max": float(reward_tensor.max().cpu()),
+            "exact_answer_rate": exact_answer_rate,
             "rewards": rewards,
             "reward_components": components,
             "advantage_group_means": algorithm.compute_advantages(reward_tensor).mean(dim=1).cpu().tolist(),
             "rollout_wall_s": rollout_wall_s,
+            "rollout_queue_wait_s": rollout_queue_wait_s,
+            "rollout_consumer_wait_s": rollout_wait_s,
             "rollout_tokens": sum(completion_lengths),
             "rollout_tokens_per_s": sum(completion_lengths) / rollout_wall_s,
             "update_s": update_s,
+            "prefetch": prefetch_audit,
             "adapter_hash": adapter_hash,
             "expected_receiver_hash": expected_receiver,
             "receiver_hash": receiver_hash,
@@ -380,11 +547,13 @@ def run_grpo(
             "lifecycle": lifecycle_metrics,
             "policy": new_policy.to_dict(),
             "probe": probe_after,
+            "step_wall_s": time.perf_counter() - step_started,
         }
         step_records.append(record)
         print(
             f"{config.name} step={step_number} loss={record['loss']:.6f} "
-            f"reward={record['reward_mean']:.4f} rollout_tok/s={record['rollout_tokens_per_s']:.2f}",
+            f"reward={record['reward_mean']:.4f} lag={policy_lag} "
+            f"rollout_tok/s={record['rollout_tokens_per_s']:.2f}",
             flush=True,
         )
         if step_number % config.save_every_steps == 0 or step_number == config.max_steps:
@@ -399,6 +568,17 @@ def run_grpo(
             )
             last_checkpoint["path"] = str(checkpoint_path)
 
+    if async_pipeline is not None:
+        async_pipeline.close()
+
+    training_wall_s = time.perf_counter() - training_started
+    total_rollout_tokens = sum(record["rollout_tokens"] for record in step_records)
+    total_overlap_s = sum(
+        record["prefetch"]["rollout_trainer_overlap_s"]
+        for record in step_records
+        if record["prefetch"] is not None
+    )
+
     result = {
         "schema_version": 1,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -407,6 +587,10 @@ def run_grpo(
         "config": config.to_dict(),
         "placement": config.placement,
         "rollout_backend": config.rollout_backend,
+        "rollout_schedule": config.rollout_schedule,
+        "max_policy_lag": config.max_policy_lag,
+        "max_observed_policy_lag": max(record["policy_lag"] for record in step_records),
+        "policy_lag_sequence": [record["policy_lag"] for record in step_records],
         "weight_transfer_backend": config.weight_transfer_backend,
         "start_step": start_step,
         "target_step": config.max_steps,
@@ -424,7 +608,21 @@ def run_grpo(
         "probe_after": step_records[-1]["probe"],
         "probe_text_changed": probe_before["completion"] != step_records[-1]["probe"]["completion"],
         "steps": step_records,
-        "training_wall_s": time.perf_counter() - training_started,
+        "training_wall_s": training_wall_s,
+        "optimizer_steps_per_s": len(step_records) / training_wall_s,
+        "rollout_tokens_per_training_wall_s": total_rollout_tokens / training_wall_s,
+        "exact_answer_rate": sum(record["exact_answer_rate"] for record in step_records)
+        / len(step_records),
+        "reward_mean": sum(record["reward_mean"] for record in step_records) / len(step_records),
+        "rollout_trainer_overlap_s": total_overlap_s,
+        "rollout_consumer_wait_s": sum(
+            record["rollout_consumer_wait_s"] for record in step_records
+        ),
+        "prefetch_drain_wait_s": sum(
+            record["prefetch"]["drain_wait_s"]
+            for record in step_records
+            if record["prefetch"] is not None
+        ),
         "peak_allocated_bytes": torch.cuda.max_memory_allocated(device),
         "peak_reserved_bytes": torch.cuda.max_memory_reserved(device),
         "lora": lora_report,
