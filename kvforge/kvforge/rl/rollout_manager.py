@@ -143,9 +143,19 @@ class TransformersRolloutBackend:
         output: list[Rollout] = []
         for prompt_index, prompt in enumerate(prompts):
             inputs = self.tokenizer(prompt, return_tensors="pt").to(self.device)
-            generator = torch.Generator(device=self.device).manual_seed(seed + prompt_index)
             started = time.perf_counter()
-            with torch.no_grad():
+            device_index = (
+                self.device.index
+                if getattr(self.device, "index", None) is not None
+                else torch.cuda.current_device()
+            )
+            # Transformers 5.13 no longer accepts `generator=` as a model kwarg.
+            # Fork CPU/CUDA RNG state around each prompt to preserve deterministic
+            # sampling without mutating the trainer's global RNG stream.
+            with torch.random.fork_rng(devices=[device_index]), torch.no_grad():
+                prompt_seed = seed + prompt_index
+                torch.manual_seed(prompt_seed)
+                torch.cuda.manual_seed(prompt_seed)
                 sequences = self.model.generate(
                     **inputs,
                     do_sample=temperature > 0,
@@ -154,7 +164,6 @@ class TransformersRolloutBackend:
                     max_new_tokens=max_tokens,
                     num_return_sequences=num_generations,
                     pad_token_id=self.tokenizer.pad_token_id,
-                    generator=generator,
                 )
             torch.cuda.synchronize(self.device)
             latency = time.perf_counter() - started

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "failures": [
+    {
+      "group": "E1",
+      "stage": "Transformers rollout warmup",
+      "implementation_commit": "2ea2ad88d3b630f750bf8cb0f4b6f62e64f4e0ee",
+      "error": "Transformers 5.13 rejected generator= as an unused model kwarg",
+      "state_mutation": "none; failure occurred in the first unmeasured warmup and the managed vLLM server was terminated",
+      "resolution": "fork CPU/CUDA RNG state per prompt, seed inside the fork, and call generate without generator=",
+      "formal_sample_inclusion": false
+    }
+  ]
+}
