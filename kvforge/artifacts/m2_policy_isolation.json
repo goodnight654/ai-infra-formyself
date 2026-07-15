@@ -1,0 +1,65 @@
+{
+  "old_policy": {
+    "policy_version": 0,
+    "weight_hash": "f0a62a4d86e57dd5ac645484981288c15febea408def1de858997925056a74aa",
+    "cache_salt": "kvforge-policy-0-681e81b979eaa0f1",
+    "last_sync_step": 0,
+    "updated_at_utc": "2026-07-15T12:26:13.259209+00:00"
+  },
+  "new_policy": {
+    "policy_version": 1,
+    "weight_hash": "m2-synthetic-new-policy-hash",
+    "cache_salt": "kvforge-policy-1-3dfc5b5dbb4acf4e",
+    "last_sync_step": 1,
+    "updated_at_utc": "2026-07-15T12:26:16.081345+00:00"
+  },
+  "old_first": {
+    "cached_tokens": 1792,
+    "prompt_tokens": 2048,
+    "replica_id": "replica-0",
+    "policy_version": "0",
+    "route_key": "f58a3a46e18e11be550a34550008eb73c04b490c18ddbb5b195b3a870559f2d7",
+    "prefix_owner_hit": true
+  },
+  "old_hot": {
+    "cached_tokens": 2032,
+    "prompt_tokens": 2048,
+    "replica_id": "replica-0",
+    "policy_version": "0",
+    "route_key": "f58a3a46e18e11be550a34550008eb73c04b490c18ddbb5b195b3a870559f2d7",
+    "prefix_owner_hit": true
+  },
+  "new_cold_without_reset": {
+    "cached_tokens": 0,
+    "prompt_tokens": 2048,
+    "replica_id": "replica-1",
+    "policy_version": "1",
+    "route_key": "84f76132a3cee31760a5d1107b61f0d8ce8692ff8580f463e111c4e6fde33f3c",
+    "prefix_owner_hit": false
+  },
+  "new_hot_without_reset": {
+    "cached_tokens": 2032,
+    "prompt_tokens": 2048,
+    "replica_id": "replica-1",
+    "policy_version": "1",
+    "route_key": "84f76132a3cee31760a5d1107b61f0d8ce8692ff8580f463e111c4e6fde33f3c",
+    "prefix_owner_hit": true
+  },
+  "explicit_reset": {
+    "status": "ok",
+    "backends": {
+      "replica-0": 200,
+      "replica-1": 200
+    }
+  },
+  "after_explicit_reset": {
+    "cached_tokens": 0,
+    "prompt_tokens": 2048,
+    "replica_id": "replica-1",
+    "policy_version": "1",
+    "route_key": "84f76132a3cee31760a5d1107b61f0d8ce8692ff8580f463e111c4e6fde33f3c",
+    "prefix_owner_hit": false
+  },
+  "salt_isolation_pass": true,
+  "reset_pass": true
+}

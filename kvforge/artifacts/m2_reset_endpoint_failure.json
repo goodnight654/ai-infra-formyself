@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-07-15T12:15:00Z",
+  "stage": "M2 policy-isolation explicit prefix reset",
+  "status": "resolved",
+  "error": "reset_prefix_cache failed on replica-0: HTTP 404",
+  "root_cause": "vLLM 0.25.1 does not register development cache endpoints unless VLLM_SERVER_DEV_MODE=1",
+  "resolution": "KVForge ServeConfig gained enable_dev_endpoints; local M2 configs inject VLLM_SERVER_DEV_MODE=1 only into vLLM children and remain bound to 127.0.0.1",
+  "verification": {
+    "artifact": "artifacts/m2_policy_isolation.json",
+    "replica_0_status": 200,
+    "replica_1_status": 200,
+    "after_reset_cached_tokens": 0
+  },
+  "failed_probe_data": "benchmarks/raw/m2/_failed_reset_probe"
+}

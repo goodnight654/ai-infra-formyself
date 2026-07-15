@@ -175,3 +175,31 @@ nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv
 
 只终止本轮确定的 vLLM PID，不使用模糊的全局 `pkill`。
 
+## T8：`/reset_prefix_cache` 返回 404
+
+### 症状
+
+两个 vLLM 后端健康、生成正常，但 KVForge 调用显式 reset 时得到：
+
+```text
+reset_prefix_cache failed on replica-0: HTTP 404
+```
+
+### 原因
+
+vLLM 0.25.1 把 cache reset、sleep 和 RLHF weight-update API 归入开发端点，默认不注册。
+它们由环境变量 `VLLM_SERVER_DEV_MODE=1` 开启，而不是普通 CLI 参数。
+
+### 修复与安全边界
+
+M2 配置显式设置 `enable_dev_endpoints: true`，KVForge 只给子进程注入上述环境变量，
+且服务绑定 `127.0.0.1`。vLLM 启动日志会显示安全警告。这些端点可以改变缓存和权重，
+不要监听公网，也不要通过无认证反向代理暴露。
+
+验证：
+
+```bash
+curl --noproxy '*' -X POST http://127.0.0.1:8200/kvforge/cache/reset
+```
+
+预期两个后端均返回 200。正式证据保存在 `artifacts/m2_policy_isolation.json`。

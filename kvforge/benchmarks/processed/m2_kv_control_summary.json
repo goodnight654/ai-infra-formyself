@@ -1,0 +1,859 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-15T12:26:19.003264+00:00",
+  "git_commit": "2ba01fd07be8833c937e1bacd236baa719e24ef9",
+  "experiment": "M2 shared-prefix routing and policy-versioned KV cache",
+  "results": [
+    {
+      "router_policy": "round_robin",
+      "config": {
+        "name": "qwen-dp2-m2-round-robin",
+        "model": {
+          "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "served_name": "kvforge-qwen",
+          "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "trust_remote_code": false,
+          "dtype": "bfloat16",
+          "max_model_len": 4096
+        },
+        "serve": {
+          "parallel_mode": "dp",
+          "host": "127.0.0.1",
+          "port": 8200,
+          "tensor_parallel_size": 1,
+          "data_parallel_size": 2,
+          "replica_ports": [
+            8211,
+            8212
+          ],
+          "cuda_devices": [
+            0,
+            1
+          ],
+          "gpu_memory_utilization": 0.25,
+          "enable_prefix_caching": true,
+          "enable_chunked_prefill": true,
+          "enforce_eager": true,
+          "disable_custom_all_reduce": true,
+          "nccl_p2p_disable": true,
+          "max_num_seqs": 128,
+          "max_num_batched_tokens": 8192,
+          "kv_cache_dtype": "auto",
+          "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+          "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs",
+          "router_policy": "round_robin",
+          "stable_prefix_tokens": 1792,
+          "prefix_affinity_weight": 1.0,
+          "queue_weight": 0.2,
+          "kv_watermark_weight": 0.4,
+          "request_cost_weight": 0.1,
+          "policy_state_path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/m2_policy_round_robin.json",
+          "route_log_path": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/round_robin/routing_decisions.jsonl",
+          "backend_metrics_interval_sec": 0.25,
+          "enable_prompt_tokens_details": true,
+          "enable_kv_cache_metrics": true,
+          "kv_cache_metrics_sample": 1.0,
+          "enable_dev_endpoints": true
+        },
+        "benchmark": {
+          "input_len": 2048,
+          "output_len": 32,
+          "concurrency": 8,
+          "requests": 48,
+          "warmup_requests": 0,
+          "prompt_token_id": 100,
+          "unique_prompts": true,
+          "prompt_pattern": "shared_prefix",
+          "shared_prefix_len": 1792,
+          "prefix_groups": 3,
+          "request_timeout_sec": 300,
+          "monitor_interval_sec": 0.1,
+          "slo_ttft_ms": 500,
+          "slo_itl_ms": 10,
+          "slo_e2e_ms": 5000
+        },
+        "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_dp2_m2_round_robin.yaml"
+      },
+      "benchmark": {
+        "request_count": 48,
+        "successful_requests": 48,
+        "failed_requests": 0,
+        "wall_time_s": 1.3060918068513274,
+        "requests_per_s": 36.75086218917216,
+        "input_tokens_per_s": 75265.76576342458,
+        "output_tokens_per_s": 1176.0275900535091,
+        "total_tokens_per_s": 76441.7933534781,
+        "cached_prompt_tokens": 75264,
+        "prompt_cache_hit_rate": 0.765625,
+        "good_requests": 48,
+        "goodput_requests_per_s": 36.75086218917216,
+        "slo": {
+          "ttft_ms": 500,
+          "itl_ms": 10,
+          "e2e_ms": 5000
+        },
+        "mean_ttft_ms": 27.985359066709254,
+        "p50_ttft_ms": 22.91198307648301,
+        "p95_ttft_ms": 70.80424386076629,
+        "p99_ttft_ms": 72.04353926703334,
+        "mean_itl_ms": 5.937234745786515,
+        "p50_itl_ms": 5.875133263367799,
+        "p95_itl_ms": 6.1704053851445355,
+        "p99_itl_ms": 7.047061950208679,
+        "mean_tpot_ms": 5.937862113901784,
+        "p50_tpot_ms": 5.875477026547155,
+        "p95_tpot_ms": 6.170959340318316,
+        "p99_tpot_ms": 7.0474445722216075,
+        "mean_e2e_ms": 212.05908459766457,
+        "p50_e2e_ms": 205.24342567659914,
+        "p95_e2e_ms": 250.33623073250055,
+        "p99_e2e_ms": 250.72257010731846,
+        "errors": [],
+        "schema_version": 1,
+        "run_id": "qwen-dp2-m2-round-robin-20260715T122536Z-db704d04",
+        "generated_at_utc": "2026-07-15T12:25:37.780508+00:00",
+        "config": {
+          "name": "qwen-dp2-m2-round-robin",
+          "model": {
+            "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+            "served_name": "kvforge-qwen",
+            "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+            "trust_remote_code": false,
+            "dtype": "bfloat16",
+            "max_model_len": 4096
+          },
+          "serve": {
+            "parallel_mode": "dp",
+            "host": "127.0.0.1",
+            "port": 8200,
+            "tensor_parallel_size": 1,
+            "data_parallel_size": 2,
+            "replica_ports": [
+              8211,
+              8212
+            ],
+            "cuda_devices": [
+              0,
+              1
+            ],
+            "gpu_memory_utilization": 0.25,
+            "enable_prefix_caching": true,
+            "enable_chunked_prefill": true,
+            "enforce_eager": true,
+            "disable_custom_all_reduce": true,
+            "nccl_p2p_disable": true,
+            "max_num_seqs": 128,
+            "max_num_batched_tokens": 8192,
+            "kv_cache_dtype": "auto",
+            "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+            "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs",
+            "router_policy": "round_robin",
+            "stable_prefix_tokens": 1792,
+            "prefix_affinity_weight": 1.0,
+            "queue_weight": 0.2,
+            "kv_watermark_weight": 0.4,
+            "request_cost_weight": 0.1,
+            "policy_state_path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/m2_policy_round_robin.json",
+            "route_log_path": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/round_robin/routing_decisions.jsonl",
+            "backend_metrics_interval_sec": 0.25,
+            "enable_prompt_tokens_details": true,
+            "enable_kv_cache_metrics": true,
+            "kv_cache_metrics_sample": 1.0,
+            "enable_dev_endpoints": true
+          },
+          "benchmark": {
+            "input_len": 2048,
+            "output_len": 32,
+            "concurrency": 8,
+            "requests": 48,
+            "warmup_requests": 0,
+            "prompt_token_id": 100,
+            "unique_prompts": true,
+            "prompt_pattern": "shared_prefix",
+            "shared_prefix_len": 1792,
+            "prefix_groups": 3,
+            "request_timeout_sec": 300,
+            "monitor_interval_sec": 0.1,
+            "slo_ttft_ms": 500,
+            "slo_itl_ms": 10,
+            "slo_e2e_ms": 5000
+          },
+          "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_dp2_m2_round_robin.yaml"
+        },
+        "benchmark": {
+          "input_len": 2048,
+          "output_len": 32,
+          "concurrency": 8,
+          "requests": 48,
+          "warmup_requests": 0,
+          "prompt_token_id": 100,
+          "unique_prompts": true,
+          "prompt_pattern": "shared_prefix",
+          "shared_prefix_len": 1792,
+          "prefix_groups": 3,
+          "request_timeout_sec": 300,
+          "monitor_interval_sec": 0.1,
+          "slo_ttft_ms": 500,
+          "slo_itl_ms": 10,
+          "slo_e2e_ms": 5000
+        },
+        "endpoint": "http://127.0.0.1:8200",
+        "nvml_sample_count": 26,
+        "artifacts": {
+          "requests_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/round_robin/qwen-dp2-m2-round-robin-20260715T122536Z-db704d04-requests.jsonl",
+          "requests_parquet": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/round_robin/qwen-dp2-m2-round-robin-20260715T122536Z-db704d04-requests.parquet",
+          "nvml_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/round_robin/qwen-dp2-m2-round-robin-20260715T122536Z-db704d04-nvml.jsonl",
+          "summary_json": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/round_robin/qwen-dp2-m2-round-robin-20260715T122536Z-db704d04-summary.json"
+        }
+      },
+      "backend_metrics_before": {
+        "prefix_queries": 0.0,
+        "prefix_hits": 0.0,
+        "prefix_hit_rate": 0.0,
+        "evictions": 0.0
+      },
+      "backend_metrics_after": {
+        "prefix_queries": 98304.0,
+        "prefix_hits": 75264.0,
+        "prefix_hit_rate": 0.765625,
+        "evictions": 40.0
+      },
+      "backend_metric_delta": {
+        "prefix_queries": 98304.0,
+        "prefix_hits": 75264.0,
+        "prefix_hit_rate": 0.765625,
+        "evictions": 40.0
+      },
+      "routing": {
+        "decisions": 48,
+        "by_replica": {
+          "replica-0": 24,
+          "replica-1": 24
+        },
+        "route_keys": 3,
+        "route_keys_split_across_replicas": 3,
+        "prefix_owner_hits": 0,
+        "prefix_owner_hit_rate": 0.0
+      },
+      "kv_budget": [
+        {
+          "bytes_per_token": 12288,
+          "requested_kv_memory_bytes": 24008867184,
+          "theoretical_token_capacity": 1953846,
+          "profiled_kv_memory_bytes": 24008867184,
+          "profiled_token_capacity": 1953856,
+          "calibration_ratio": 1.0000051181106393,
+          "effective_token_capacity": 1758470,
+          "max_concurrency": 845,
+          "tokens_per_request": 2080,
+          "safety_factor": 0.9,
+          "replica_id": "replica-0",
+          "source_log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs/qwen-dp2-m2-round-robin-replica-0.log"
+        },
+        {
+          "bytes_per_token": 12288,
+          "requested_kv_memory_bytes": 24008867184,
+          "theoretical_token_capacity": 1953846,
+          "profiled_kv_memory_bytes": 24008867184,
+          "profiled_token_capacity": 1953856,
+          "calibration_ratio": 1.0000051181106393,
+          "effective_token_capacity": 1758470,
+          "max_concurrency": 845,
+          "tokens_per_request": 2080,
+          "safety_factor": 0.9,
+          "replica_id": "replica-1",
+          "source_log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs/qwen-dp2-m2-round-robin-replica-1.log"
+        }
+      ]
+    },
+    {
+      "router_policy": "least_queue",
+      "config": {
+        "name": "qwen-dp2-m2-least-queue",
+        "model": {
+          "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "served_name": "kvforge-qwen",
+          "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "trust_remote_code": false,
+          "dtype": "bfloat16",
+          "max_model_len": 4096
+        },
+        "serve": {
+          "parallel_mode": "dp",
+          "host": "127.0.0.1",
+          "port": 8200,
+          "tensor_parallel_size": 1,
+          "data_parallel_size": 2,
+          "replica_ports": [
+            8211,
+            8212
+          ],
+          "cuda_devices": [
+            0,
+            1
+          ],
+          "gpu_memory_utilization": 0.25,
+          "enable_prefix_caching": true,
+          "enable_chunked_prefill": true,
+          "enforce_eager": true,
+          "disable_custom_all_reduce": true,
+          "nccl_p2p_disable": true,
+          "max_num_seqs": 128,
+          "max_num_batched_tokens": 8192,
+          "kv_cache_dtype": "auto",
+          "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+          "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs",
+          "router_policy": "least_queue",
+          "stable_prefix_tokens": 1792,
+          "prefix_affinity_weight": 1.0,
+          "queue_weight": 0.2,
+          "kv_watermark_weight": 0.4,
+          "request_cost_weight": 0.1,
+          "policy_state_path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/m2_policy_least_queue.json",
+          "route_log_path": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/least_queue/routing_decisions.jsonl",
+          "backend_metrics_interval_sec": 0.25,
+          "enable_prompt_tokens_details": true,
+          "enable_kv_cache_metrics": true,
+          "kv_cache_metrics_sample": 1.0,
+          "enable_dev_endpoints": true
+        },
+        "benchmark": {
+          "input_len": 2048,
+          "output_len": 32,
+          "concurrency": 8,
+          "requests": 48,
+          "warmup_requests": 0,
+          "prompt_token_id": 100,
+          "unique_prompts": true,
+          "prompt_pattern": "shared_prefix",
+          "shared_prefix_len": 1792,
+          "prefix_groups": 3,
+          "request_timeout_sec": 300,
+          "monitor_interval_sec": 0.1,
+          "slo_ttft_ms": 500,
+          "slo_itl_ms": 10,
+          "slo_e2e_ms": 5000
+        },
+        "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_dp2_m2_least_queue.yaml"
+      },
+      "benchmark": {
+        "request_count": 48,
+        "successful_requests": 48,
+        "failed_requests": 0,
+        "wall_time_s": 1.2690608650445938,
+        "requests_per_s": 37.82324498542733,
+        "input_tokens_per_s": 77462.00573015517,
+        "output_tokens_per_s": 1210.3438395336746,
+        "total_tokens_per_s": 78672.34956968884,
+        "cached_prompt_tokens": 75264,
+        "prompt_cache_hit_rate": 0.765625,
+        "good_requests": 48,
+        "goodput_requests_per_s": 37.82324498542733,
+        "slo": {
+          "ttft_ms": 500,
+          "itl_ms": 10,
+          "e2e_ms": 5000
+        },
+        "mean_ttft_ms": 27.565306789862614,
+        "p50_ttft_ms": 22.901521995663643,
+        "p95_ttft_ms": 66.06951914727688,
+        "p99_ttft_ms": 66.75196584779769,
+        "mean_itl_ms": 5.713256805764651,
+        "p50_itl_ms": 5.650995502008065,
+        "p95_itl_ms": 5.987331256150238,
+        "p99_itl_ms": 6.757082956422481,
+        "mean_tpot_ms": 5.713875683385037,
+        "p50_tpot_ms": 5.651532311833675,
+        "p95_tpot_ms": 5.987978020622846,
+        "p99_tpot_ms": 6.758374648258812,
+        "mean_e2e_ms": 204.69545297479877,
+        "p50_e2e_ms": 198.64286156371236,
+        "p95_e2e_ms": 246.31449659354985,
+        "p99_e2e_ms": 246.67882196605206,
+        "errors": [],
+        "schema_version": 1,
+        "run_id": "qwen-dp2-m2-least-queue-20260715T122555Z-9b827de5",
+        "generated_at_utc": "2026-07-15T12:25:56.350340+00:00",
+        "config": {
+          "name": "qwen-dp2-m2-least-queue",
+          "model": {
+            "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+            "served_name": "kvforge-qwen",
+            "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+            "trust_remote_code": false,
+            "dtype": "bfloat16",
+            "max_model_len": 4096
+          },
+          "serve": {
+            "parallel_mode": "dp",
+            "host": "127.0.0.1",
+            "port": 8200,
+            "tensor_parallel_size": 1,
+            "data_parallel_size": 2,
+            "replica_ports": [
+              8211,
+              8212
+            ],
+            "cuda_devices": [
+              0,
+              1
+            ],
+            "gpu_memory_utilization": 0.25,
+            "enable_prefix_caching": true,
+            "enable_chunked_prefill": true,
+            "enforce_eager": true,
+            "disable_custom_all_reduce": true,
+            "nccl_p2p_disable": true,
+            "max_num_seqs": 128,
+            "max_num_batched_tokens": 8192,
+            "kv_cache_dtype": "auto",
+            "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+            "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs",
+            "router_policy": "least_queue",
+            "stable_prefix_tokens": 1792,
+            "prefix_affinity_weight": 1.0,
+            "queue_weight": 0.2,
+            "kv_watermark_weight": 0.4,
+            "request_cost_weight": 0.1,
+            "policy_state_path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/m2_policy_least_queue.json",
+            "route_log_path": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/least_queue/routing_decisions.jsonl",
+            "backend_metrics_interval_sec": 0.25,
+            "enable_prompt_tokens_details": true,
+            "enable_kv_cache_metrics": true,
+            "kv_cache_metrics_sample": 1.0,
+            "enable_dev_endpoints": true
+          },
+          "benchmark": {
+            "input_len": 2048,
+            "output_len": 32,
+            "concurrency": 8,
+            "requests": 48,
+            "warmup_requests": 0,
+            "prompt_token_id": 100,
+            "unique_prompts": true,
+            "prompt_pattern": "shared_prefix",
+            "shared_prefix_len": 1792,
+            "prefix_groups": 3,
+            "request_timeout_sec": 300,
+            "monitor_interval_sec": 0.1,
+            "slo_ttft_ms": 500,
+            "slo_itl_ms": 10,
+            "slo_e2e_ms": 5000
+          },
+          "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_dp2_m2_least_queue.yaml"
+        },
+        "benchmark": {
+          "input_len": 2048,
+          "output_len": 32,
+          "concurrency": 8,
+          "requests": 48,
+          "warmup_requests": 0,
+          "prompt_token_id": 100,
+          "unique_prompts": true,
+          "prompt_pattern": "shared_prefix",
+          "shared_prefix_len": 1792,
+          "prefix_groups": 3,
+          "request_timeout_sec": 300,
+          "monitor_interval_sec": 0.1,
+          "slo_ttft_ms": 500,
+          "slo_itl_ms": 10,
+          "slo_e2e_ms": 5000
+        },
+        "endpoint": "http://127.0.0.1:8200",
+        "nvml_sample_count": 26,
+        "artifacts": {
+          "requests_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/least_queue/qwen-dp2-m2-least-queue-20260715T122555Z-9b827de5-requests.jsonl",
+          "requests_parquet": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/least_queue/qwen-dp2-m2-least-queue-20260715T122555Z-9b827de5-requests.parquet",
+          "nvml_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/least_queue/qwen-dp2-m2-least-queue-20260715T122555Z-9b827de5-nvml.jsonl",
+          "summary_json": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/least_queue/qwen-dp2-m2-least-queue-20260715T122555Z-9b827de5-summary.json"
+        }
+      },
+      "backend_metrics_before": {
+        "prefix_queries": 0.0,
+        "prefix_hits": 0.0,
+        "prefix_hit_rate": 0.0,
+        "evictions": 0.0
+      },
+      "backend_metrics_after": {
+        "prefix_queries": 98304.0,
+        "prefix_hits": 75264.0,
+        "prefix_hit_rate": 0.765625,
+        "evictions": 40.0
+      },
+      "backend_metric_delta": {
+        "prefix_queries": 98304.0,
+        "prefix_hits": 75264.0,
+        "prefix_hit_rate": 0.765625,
+        "evictions": 40.0
+      },
+      "routing": {
+        "decisions": 48,
+        "by_replica": {
+          "replica-1": 24,
+          "replica-0": 24
+        },
+        "route_keys": 3,
+        "route_keys_split_across_replicas": 3,
+        "prefix_owner_hits": 0,
+        "prefix_owner_hit_rate": 0.0
+      },
+      "kv_budget": [
+        {
+          "bytes_per_token": 12288,
+          "requested_kv_memory_bytes": 24008867184,
+          "theoretical_token_capacity": 1953846,
+          "profiled_kv_memory_bytes": 24008867184,
+          "profiled_token_capacity": 1953856,
+          "calibration_ratio": 1.0000051181106393,
+          "effective_token_capacity": 1758470,
+          "max_concurrency": 845,
+          "tokens_per_request": 2080,
+          "safety_factor": 0.9,
+          "replica_id": "replica-0",
+          "source_log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs/qwen-dp2-m2-least-queue-replica-0.log"
+        },
+        {
+          "bytes_per_token": 12288,
+          "requested_kv_memory_bytes": 24008867184,
+          "theoretical_token_capacity": 1953846,
+          "profiled_kv_memory_bytes": 24008867184,
+          "profiled_token_capacity": 1953856,
+          "calibration_ratio": 1.0000051181106393,
+          "effective_token_capacity": 1758470,
+          "max_concurrency": 845,
+          "tokens_per_request": 2080,
+          "safety_factor": 0.9,
+          "replica_id": "replica-1",
+          "source_log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs/qwen-dp2-m2-least-queue-replica-1.log"
+        }
+      ]
+    },
+    {
+      "router_policy": "prefix_affinity",
+      "config": {
+        "name": "qwen-dp2-m2-prefix-affinity",
+        "model": {
+          "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "served_name": "kvforge-qwen",
+          "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+          "trust_remote_code": false,
+          "dtype": "bfloat16",
+          "max_model_len": 4096
+        },
+        "serve": {
+          "parallel_mode": "dp",
+          "host": "127.0.0.1",
+          "port": 8200,
+          "tensor_parallel_size": 1,
+          "data_parallel_size": 2,
+          "replica_ports": [
+            8211,
+            8212
+          ],
+          "cuda_devices": [
+            0,
+            1
+          ],
+          "gpu_memory_utilization": 0.25,
+          "enable_prefix_caching": true,
+          "enable_chunked_prefill": true,
+          "enforce_eager": true,
+          "disable_custom_all_reduce": true,
+          "nccl_p2p_disable": true,
+          "max_num_seqs": 128,
+          "max_num_batched_tokens": 8192,
+          "kv_cache_dtype": "auto",
+          "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+          "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs",
+          "router_policy": "prefix_affinity",
+          "stable_prefix_tokens": 1792,
+          "prefix_affinity_weight": 2.0,
+          "queue_weight": 0.2,
+          "kv_watermark_weight": 0.4,
+          "request_cost_weight": 0.1,
+          "policy_state_path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/m2_policy_prefix_affinity.json",
+          "route_log_path": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/prefix_affinity/routing_decisions.jsonl",
+          "backend_metrics_interval_sec": 0.25,
+          "enable_prompt_tokens_details": true,
+          "enable_kv_cache_metrics": true,
+          "kv_cache_metrics_sample": 1.0,
+          "enable_dev_endpoints": true
+        },
+        "benchmark": {
+          "input_len": 2048,
+          "output_len": 32,
+          "concurrency": 8,
+          "requests": 48,
+          "warmup_requests": 0,
+          "prompt_token_id": 100,
+          "unique_prompts": true,
+          "prompt_pattern": "shared_prefix",
+          "shared_prefix_len": 1792,
+          "prefix_groups": 3,
+          "request_timeout_sec": 300,
+          "monitor_interval_sec": 0.1,
+          "slo_ttft_ms": 500,
+          "slo_itl_ms": 10,
+          "slo_e2e_ms": 5000
+        },
+        "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_dp2_m2_prefix_affinity.yaml"
+      },
+      "benchmark": {
+        "request_count": 48,
+        "successful_requests": 48,
+        "failed_requests": 0,
+        "wall_time_s": 1.30868302565068,
+        "requests_per_s": 36.67809474042372,
+        "input_tokens_per_s": 75116.73802838777,
+        "output_tokens_per_s": 1173.699031693559,
+        "total_tokens_per_s": 76290.43706008133,
+        "cached_prompt_tokens": 80640,
+        "prompt_cache_hit_rate": 0.8203125,
+        "good_requests": 48,
+        "goodput_requests_per_s": 36.67809474042372,
+        "slo": {
+          "ttft_ms": 500,
+          "itl_ms": 10,
+          "e2e_ms": 5000
+        },
+        "mean_ttft_ms": 27.009859593817964,
+        "p50_ttft_ms": 20.819242345169187,
+        "p95_ttft_ms": 68.1412108708173,
+        "p99_ttft_ms": 68.41482084710151,
+        "mean_itl_ms": 6.00335293891339,
+        "p50_itl_ms": 5.983658675705233,
+        "p95_itl_ms": 6.207778057714384,
+        "p99_itl_ms": 6.995227913252048,
+        "mean_tpot_ms": 6.004091288070746,
+        "p50_tpot_ms": 5.984024234837101,
+        "p95_tpot_ms": 6.208151876325568,
+        "p99_tpot_ms": 6.9962625635126905,
+        "mean_e2e_ms": 213.13668952401108,
+        "p50_e2e_ms": 206.86079212464392,
+        "p95_e2e_ms": 260.28909699525684,
+        "p99_e2e_ms": 260.83624134305865,
+        "errors": [],
+        "schema_version": 1,
+        "run_id": "qwen-dp2-m2-prefix-affinity-20260715T122613Z-36931606",
+        "generated_at_utc": "2026-07-15T12:26:14.968705+00:00",
+        "config": {
+          "name": "qwen-dp2-m2-prefix-affinity",
+          "model": {
+            "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+            "served_name": "kvforge-qwen",
+            "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+            "trust_remote_code": false,
+            "dtype": "bfloat16",
+            "max_model_len": 4096
+          },
+          "serve": {
+            "parallel_mode": "dp",
+            "host": "127.0.0.1",
+            "port": 8200,
+            "tensor_parallel_size": 1,
+            "data_parallel_size": 2,
+            "replica_ports": [
+              8211,
+              8212
+            ],
+            "cuda_devices": [
+              0,
+              1
+            ],
+            "gpu_memory_utilization": 0.25,
+            "enable_prefix_caching": true,
+            "enable_chunked_prefill": true,
+            "enforce_eager": true,
+            "disable_custom_all_reduce": true,
+            "nccl_p2p_disable": true,
+            "max_num_seqs": 128,
+            "max_num_batched_tokens": 8192,
+            "kv_cache_dtype": "auto",
+            "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+            "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs",
+            "router_policy": "prefix_affinity",
+            "stable_prefix_tokens": 1792,
+            "prefix_affinity_weight": 2.0,
+            "queue_weight": 0.2,
+            "kv_watermark_weight": 0.4,
+            "request_cost_weight": 0.1,
+            "policy_state_path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/m2_policy_prefix_affinity.json",
+            "route_log_path": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/prefix_affinity/routing_decisions.jsonl",
+            "backend_metrics_interval_sec": 0.25,
+            "enable_prompt_tokens_details": true,
+            "enable_kv_cache_metrics": true,
+            "kv_cache_metrics_sample": 1.0,
+            "enable_dev_endpoints": true
+          },
+          "benchmark": {
+            "input_len": 2048,
+            "output_len": 32,
+            "concurrency": 8,
+            "requests": 48,
+            "warmup_requests": 0,
+            "prompt_token_id": 100,
+            "unique_prompts": true,
+            "prompt_pattern": "shared_prefix",
+            "shared_prefix_len": 1792,
+            "prefix_groups": 3,
+            "request_timeout_sec": 300,
+            "monitor_interval_sec": 0.1,
+            "slo_ttft_ms": 500,
+            "slo_itl_ms": 10,
+            "slo_e2e_ms": 5000
+          },
+          "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_dp2_m2_prefix_affinity.yaml"
+        },
+        "benchmark": {
+          "input_len": 2048,
+          "output_len": 32,
+          "concurrency": 8,
+          "requests": 48,
+          "warmup_requests": 0,
+          "prompt_token_id": 100,
+          "unique_prompts": true,
+          "prompt_pattern": "shared_prefix",
+          "shared_prefix_len": 1792,
+          "prefix_groups": 3,
+          "request_timeout_sec": 300,
+          "monitor_interval_sec": 0.1,
+          "slo_ttft_ms": 500,
+          "slo_itl_ms": 10,
+          "slo_e2e_ms": 5000
+        },
+        "endpoint": "http://127.0.0.1:8200",
+        "nvml_sample_count": 26,
+        "artifacts": {
+          "requests_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/prefix_affinity/qwen-dp2-m2-prefix-affinity-20260715T122613Z-36931606-requests.jsonl",
+          "requests_parquet": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/prefix_affinity/qwen-dp2-m2-prefix-affinity-20260715T122613Z-36931606-requests.parquet",
+          "nvml_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/prefix_affinity/qwen-dp2-m2-prefix-affinity-20260715T122613Z-36931606-nvml.jsonl",
+          "summary_json": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/m2/prefix_affinity/qwen-dp2-m2-prefix-affinity-20260715T122613Z-36931606-summary.json"
+        }
+      },
+      "backend_metrics_before": {
+        "prefix_queries": 0.0,
+        "prefix_hits": 0.0,
+        "prefix_hit_rate": 0.0,
+        "evictions": 0.0
+      },
+      "backend_metrics_after": {
+        "prefix_queries": 98304.0,
+        "prefix_hits": 80640.0,
+        "prefix_hit_rate": 0.8203125,
+        "evictions": 40.0
+      },
+      "backend_metric_delta": {
+        "prefix_queries": 98304.0,
+        "prefix_hits": 80640.0,
+        "prefix_hit_rate": 0.8203125,
+        "evictions": 40.0
+      },
+      "routing": {
+        "decisions": 48,
+        "by_replica": {
+          "replica-1": 16,
+          "replica-0": 32
+        },
+        "route_keys": 3,
+        "route_keys_split_across_replicas": 0,
+        "prefix_owner_hits": 45,
+        "prefix_owner_hit_rate": 0.9375
+      },
+      "kv_budget": [
+        {
+          "bytes_per_token": 12288,
+          "requested_kv_memory_bytes": 24008867184,
+          "theoretical_token_capacity": 1953846,
+          "profiled_kv_memory_bytes": 24008867184,
+          "profiled_token_capacity": 1953856,
+          "calibration_ratio": 1.0000051181106393,
+          "effective_token_capacity": 1758470,
+          "max_concurrency": 845,
+          "tokens_per_request": 2080,
+          "safety_factor": 0.9,
+          "replica_id": "replica-0",
+          "source_log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs/qwen-dp2-m2-prefix-affinity-replica-0.log"
+        },
+        {
+          "bytes_per_token": 12288,
+          "requested_kv_memory_bytes": 24008867184,
+          "theoretical_token_capacity": 1953846,
+          "profiled_kv_memory_bytes": 24008867184,
+          "profiled_token_capacity": 1953856,
+          "calibration_ratio": 1.0000051181106393,
+          "effective_token_capacity": 1758470,
+          "max_concurrency": 845,
+          "tokens_per_request": 2080,
+          "safety_factor": 0.9,
+          "replica_id": "replica-1",
+          "source_log": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/server_logs/qwen-dp2-m2-prefix-affinity-replica-1.log"
+        }
+      ]
+    }
+  ],
+  "policy_isolation": {
+    "old_policy": {
+      "policy_version": 0,
+      "weight_hash": "f0a62a4d86e57dd5ac645484981288c15febea408def1de858997925056a74aa",
+      "cache_salt": "kvforge-policy-0-681e81b979eaa0f1",
+      "last_sync_step": 0,
+      "updated_at_utc": "2026-07-15T12:26:13.259209+00:00"
+    },
+    "new_policy": {
+      "policy_version": 1,
+      "weight_hash": "m2-synthetic-new-policy-hash",
+      "cache_salt": "kvforge-policy-1-3dfc5b5dbb4acf4e",
+      "last_sync_step": 1,
+      "updated_at_utc": "2026-07-15T12:26:16.081345+00:00"
+    },
+    "old_first": {
+      "cached_tokens": 1792,
+      "prompt_tokens": 2048,
+      "replica_id": "replica-0",
+      "policy_version": "0",
+      "route_key": "f58a3a46e18e11be550a34550008eb73c04b490c18ddbb5b195b3a870559f2d7",
+      "prefix_owner_hit": true
+    },
+    "old_hot": {
+      "cached_tokens": 2032,
+      "prompt_tokens": 2048,
+      "replica_id": "replica-0",
+      "policy_version": "0",
+      "route_key": "f58a3a46e18e11be550a34550008eb73c04b490c18ddbb5b195b3a870559f2d7",
+      "prefix_owner_hit": true
+    },
+    "new_cold_without_reset": {
+      "cached_tokens": 0,
+      "prompt_tokens": 2048,
+      "replica_id": "replica-1",
+      "policy_version": "1",
+      "route_key": "84f76132a3cee31760a5d1107b61f0d8ce8692ff8580f463e111c4e6fde33f3c",
+      "prefix_owner_hit": false
+    },
+    "new_hot_without_reset": {
+      "cached_tokens": 2032,
+      "prompt_tokens": 2048,
+      "replica_id": "replica-1",
+      "policy_version": "1",
+      "route_key": "84f76132a3cee31760a5d1107b61f0d8ce8692ff8580f463e111c4e6fde33f3c",
+      "prefix_owner_hit": true
+    },
+    "explicit_reset": {
+      "status": "ok",
+      "backends": {
+        "replica-0": 200,
+        "replica-1": 200
+      }
+    },
+    "after_explicit_reset": {
+      "cached_tokens": 0,
+      "prompt_tokens": 2048,
+      "replica_id": "replica-1",
+      "policy_version": "1",
+      "route_key": "84f76132a3cee31760a5d1107b61f0d8ce8692ff8580f463e111c4e6fde33f3c",
+      "prefix_owner_hit": false
+    },
+    "salt_isolation_pass": true,
+    "reset_pass": true
+  }
+}

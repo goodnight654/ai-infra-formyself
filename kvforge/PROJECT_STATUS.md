@@ -8,8 +8,8 @@
 | --- | --- | --- |
 | M0 硬件与环境基线 | 已完成 | 硬件清单、PyTorch/NCCL 三轮稳定性、官方 nccl-tests、TP2 vLLM smoke |
 | M1 统一推理与压测 | 已完成 | serve/infer/bench、Single/TP2/DP2、JSONL/Parquet、NVML、真实 9 组矩阵 |
-| M2 KV Control Plane | 进行中 | 下一步实现 Policy Version、KV Budget 与 Prefix-Affinity Router |
-| M3 SFT/FSDP2 训练 | 待开始 | — |
+| M2 KV Control Plane | 已完成 | 144 个真实请求、三种路由、Prometheus 命中、Policy 隔离与 Reset |
+| M3 SFT/FSDP2 训练 | 进行中 | 下一步实现单卡/FSDP2/LoRA SFT、resume 与 profiler |
 | M4 GRPO 与权重同步 | 待开始 | — |
 | M5 消融与最终报告 | 待开始 | — |
 
@@ -45,18 +45,20 @@ M1 报告：[reports/m1_unified_serving_report.md](reports/m1_unified_serving_re
 
 ## M2 检查清单
 
-- [ ] 实现 `KVBudgetEstimator` 并用 vLLM profiling 校准。
-- [ ] 实现持久化 `PolicyVersionManager`、weight hash 和 cache salt。
-- [ ] 实现 Round-Robin、Least-Queue、Prefix-Affinity 三种路由。
-- [ ] 评分同时考虑 prefix affinity、queue、KV 水位和请求成本。
-- [ ] 暴露路由决策、版本、命中代理指标和 Prometheus 指标。
-- [ ] 验证 Policy 更新后旧版本 prefix 不能命中。
-- [ ] 用共享前缀 workload 实测三种路由并完成 M2 报告。
+- [x] 实现 `KVBudgetEstimator` 并用 vLLM profiling 校准。
+- [x] 实现持久化 `PolicyVersionManager`、weight hash 和 cache salt。
+- [x] 实现 Round-Robin、Least-Queue、Prefix-Affinity 三种路由。
+- [x] 评分同时考虑 prefix affinity、queue、KV 水位和请求成本。
+- [x] 暴露路由决策、版本、命中代理指标和 Prometheus 指标。
+- [x] 验证 Policy 更新后旧版本 prefix 不能命中。
+- [x] 用共享前缀 workload 实测三种路由并完成 M2 报告。
+
+M2 报告：[reports/m2_kv_control_plane_report.md](reports/m2_kv_control_plane_report.md)。
 
 ## 当前已知机器约束
 
 - 当前主机为双 RTX PRO 6000 Blackwell。
-- 历史实测显示默认 NCCL P2P/CUMEM 路径在首次 all-reduce 超时；稳定回退为
-  `NCCL_P2P_DISABLE=1`。M0 会重新测量三种 collective，并同时保留回退标记。
+- M0 实测确认默认 NCCL P2P/CUMEM 路径在首次 all-reduce 超时；稳定回退为
+  `NCCL_P2P_DISABLE=1`，三种 collective 与官方 nccl-tests 均已有证据。
 - 根目录的 `.venv-vllm` 是既有隔离推理环境；KVForge M0 会记录它的真实版本，
   但不会把整个虚拟环境提交到 Git。
