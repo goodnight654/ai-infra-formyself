@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: vllm-image-prepull
+  namespace: ai-infra
+  labels:
+    app.kubernetes.io/name: vllm-image-prepull
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vllm-image-prepull
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vllm-image-prepull
+    spec:
+      imagePullSecrets:
+        - name: registry-credentials
+      nodeSelector:
+        infra.example.com/accelerator: nvidia
+      tolerations:
+        - operator: Exists
+      containers:
+        - name: hold-image
+          image: vllm/vllm-openai:v0.25.1
+          imagePullPolicy: IfNotPresent
+          command: [sh, -c, "trap : TERM INT; sleep infinity & wait"]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi

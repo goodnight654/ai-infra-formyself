@@ -1,0 +1,22 @@
+{
+  "root": "orchestration/k8s",
+  "resources": 16,
+  "kinds": {
+    "Namespace": 1,
+    "ResourceQuota": 1,
+    "LimitRange": 1,
+    "PriorityClass": 2,
+    "ConfigMap": 1,
+    "DaemonSet": 1,
+    "NetworkPolicy": 2,
+    "KubeSchedulerConfiguration": 1,
+    "PersistentVolumeClaim": 1,
+    "Job": 2,
+    "Deployment": 1,
+    "Service": 1,
+    "PodDisruptionBudget": 1
+  },
+  "errors": 0,
+  "warnings": 0,
+  "findings": []
+}

@@ -1,0 +1,25 @@
+apiVersion: kubescheduler.config.k8s.io/v1
+kind: KubeSchedulerConfiguration
+profiles:
+  - schedulerName: ai-infra-scheduler
+    plugins:
+      score:
+        enabled:
+          - name: ImageLocality
+            weight: 2
+          - name: NodeResourcesFit
+            weight: 5
+          - name: PodTopologySpread
+            weight: 3
+    pluginConfig:
+      - name: NodeResourcesFit
+        args:
+          scoringStrategy:
+            type: MostAllocated
+            resources:
+              - name: cpu
+                weight: 1
+              - name: memory
+                weight: 1
+              - name: nvidia.com/gpu
+                weight: 5

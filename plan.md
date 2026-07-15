@@ -21,6 +21,8 @@
 * [12. 阶段 6：推理优化与多框架对比 Day 39–45](#12-阶段-6推理优化与多框架对比-day-3945)
 * [13. 阶段 7：Triton Kernel 与 Profiling Day 46–52](#13-阶段-7triton-kernel-与-profiling-day-4652)
 * [14. 阶段 8：项目整合、简历与投递 Day 53–60](#14-阶段-8项目整合简历与投递-day-5360)
+* [14A. 扩展阶段 9：Kubernetes AI 资源编排 Day 61–70](#14a-扩展阶段-9kubernetes-ai-资源编排-day-6170)
+* [14B. 扩展阶段 10：高级并行与推理调度 Day 71–75](#14b-扩展阶段-10高级并行与推理调度-day-7175)
 * [15. 最终项目清单](#15-最终项目清单)
 * [16. 每阶段验收总表](#16-每阶段验收总表)
 * [17. 面试知识点清单](#17-面试知识点清单)
@@ -55,6 +57,7 @@
 8. 能写至少一个 Triton kernel，并与 PyTorch baseline 做对比。
 9. 能写出清晰的 README、实验报告和简历项目描述。
 10. 能在 AI Infra 实习面试中讲清楚训练和推理系统的核心瓶颈。
+11. 能设计 Kubernetes 上 CPU/GPU、共享存储、网络与镜像的资源编排和调度策略。
 
 ---
 
@@ -123,6 +126,7 @@ Day 32–38    vLLM 推理框架核心
 Day 39–45    推理优化与多框架对比
 Day 46–52    Triton kernel 与 profiling
 Day 53–60    项目整合、简历、面试、投递
+Day 61–70    Kubernetes AI 资源编排与调度（扩展）
 ```
 
 最终主线：
@@ -236,12 +240,12 @@ benchmarks/nccl_baseline.csv
 ```
 
 验收标准：
-* [ ] GitHub 仓库已创建。
+* [x] GitHub 仓库已创建。
 * [x] 三个 conda 环境已规划或创建。
-* [x] 能在 4090 上运行 PyTorch CUDA demo。
+* [ ] 能在 4090 上运行 PyTorch CUDA demo（当前主机无 4090，待换机验证）。
 * [x] 能在 Pro6000 ×2 上运行双卡 PyTorch demo。
-* [ ] 已记录所有硬件和软件版本。
-* [ ] 已建立实验记录模板。
+* [x] 已记录所有硬件和软件版本。
+* [x] 已建立实验记录模板。
 
 ---
 
@@ -307,13 +311,13 @@ docs/training_memory_breakdown.md
 ```
 
 验收标准：
-* [ ] 能单卡训练一个 mini GPT。
-* [ ] 能保存和恢复 checkpoint。
-* [ ] 能比较 fp32、fp16、bf16 的速度和显存。
-* [ ] 能解释 batch size 为什么影响显存。
-* [ ] 能解释 Adam optimizer states 为什么占显存。
-* [ ] 能用 torch.profiler 找出耗时最高的 operator。
-* [ ] 能写出单卡训练报告。
+* [x] 能单卡训练一个 mini GPT。
+* [x] 能保存和恢复 checkpoint。
+* [x] 能比较 fp32、fp16、bf16 的速度和显存。
+* [x] 能解释 batch size 为什么影响显存。
+* [x] 能解释 Adam optimizer states 为什么占显存。
+* [x] 能用 torch.profiler 找出耗时最高的 operator。
+* [x] 能写出单卡训练报告。
 
 ### 7.5 必须掌握的面试问题
 * 什么是 autograd？
@@ -383,13 +387,13 @@ docs/ddp_nccl_notes.md
 ```
 
 验收标准：
-* [ ] 能用 `torchrun` 启动双卡训练。
-* [ ] 能解释 rank、local_rank、world_size。
-* [ ] 能解释 DDP 为什么需要 all-reduce。
-* [ ] 能比较单卡和双卡的 tokens/s。
-* [ ] 能分析为什么双卡不一定是单卡 2 倍速度。
-* [ ] 能定位至少一个 NCCL / torchrun 相关问题。
-* [ ] 能输出 DDP benchmark 报告。
+* [x] 能用 `torchrun` 启动双卡训练。
+* [x] 能解释 rank、local_rank、world_size。
+* [x] 能解释 DDP 为什么需要 all-reduce。
+* [x] 能比较单卡和双卡的 tokens/s。
+* [x] 能分析为什么双卡不一定是单卡 2 倍速度。
+* [x] 能定位至少一个 NCCL / torchrun 相关问题。
+* [x] 能输出 DDP benchmark 报告。
 
 ### 8.5 必须掌握的面试问题
 * DDP 的基本原理是什么？
@@ -461,13 +465,13 @@ docs/fsdp_vs_zero.md
 ```
 
 验收标准：
-* [ ] 能跑通 FSDP。
-* [ ] 能解释 FSDP 为什么比 DDP 省显存。
-* [ ] 能解释 ZeRO-1、ZeRO-2、ZeRO-3 的区别。
-* [ ] 能比较 DDP 和 FSDP 的显存占用。
-* [ ] 能比较 DDP 和 FSDP 的速度差异。
-* [ ] 能解释 activation checkpointing 为什么省显存但降低速度。
-* [ ] 能保存和恢复 FSDP checkpoint。
+* [x] 能跑通 FSDP。
+* [x] 能解释 FSDP 为什么比 DDP 省显存。
+* [x] 能解释 ZeRO-1、ZeRO-2、ZeRO-3 的区别。
+* [x] 能比较 DDP 和 FSDP 的显存占用。
+* [x] 能比较 DDP 和 FSDP 的速度差异。
+* [x] 能解释 activation checkpointing 为什么省显存但降低速度。
+* [x] 能保存和恢复 FSDP checkpoint。
 
 ### 9.5 必须掌握的面试问题
 * FSDP 的核心原理是什么？
@@ -540,12 +544,12 @@ docs/dp_tp_pp_cp_cheatsheet.md
 ```
 
 验收标准：
-* [ ] 能解释 DP、TP、PP 的区别。
-* [ ] 能解释 tensor parallel 为什么需要通信。
-* [ ] 能跑通至少一个 tiny 并行训练实验。
-* [ ] 能说明 TP=2 相比 TP=1 的显存和速度变化。
-* [ ] 能画出 transformer block 在 tensor parallel 下的切分方式。
-* [ ] 能写出并行训练总结文档。
+* [x] 能解释 DP、TP、PP 的区别。
+* [x] 能解释 tensor parallel 为什么需要通信。
+* [x] 能跑通至少一个 tiny 并行训练实验。
+* [x] 能说明 TP=2 相比 TP=1 的显存和速度变化。
+* [x] 能画出 transformer block 在 tensor parallel 下的切分方式。
+* [x] 能写出并行训练总结文档。
 
 ### 10.5 必须掌握的面试问题
 * tensor parallel 是如何切 Linear 层的？
@@ -623,13 +627,13 @@ docs/kv_cache_memory_estimator.md
 ```
 
 验收标准：
-* [ ] 能启动 vLLM OpenAI-compatible server。
-* [ ] 能用 benchmark 脚本压测推理服务。
-* [ ] 能记录 TTFT、ITL、tokens/s、p95 latency。
-* [ ] 能解释 prefill 和 decode 的区别。
-* [ ] 能估算 KV cache 显存。
-* [ ] 能比较 tensor_parallel_size=1 和 2 的差异。
-* [ ] 能解释为什么并发提高后吞吐和延迟会同时变化。
+* [x] 能启动 vLLM OpenAI-compatible server。
+* [x] 能用 benchmark 脚本压测推理服务。
+* [x] 能记录 TTFT、ITL、tokens/s、p95 latency。
+* [x] 能解释 prefill 和 decode 的区别。
+* [x] 能估算 KV cache 显存。
+* [x] 能比较 tensor_parallel_size=1 和 2 的差异。
+* [x] 能解释为什么并发提高后吞吐和延迟会同时变化。
 
 ### 11.5 必须掌握的面试问题
 * LLM 推理为什么分为 prefill 和 decode？
@@ -702,12 +706,12 @@ docs/inference_metrics_cheatsheet.md
 ```
 
 验收标准：
-* [ ] 能跑通至少一个 vLLM 优化实验。
-* [ ] 能跑通 SGLang 或 TensorRT-LLM 中至少一个。
-* [ ] 能比较不同推理框架的吞吐和延迟。
-* [ ] 能解释量化对显存、速度和精度的影响。
-* [ ] 能解释 prefix caching 的适用场景。
-* [ ] 能写出推理优化报告。
+* [x] 能跑通至少一个 vLLM 优化实验。
+* [x] 能跑通 SGLang 或 TensorRT-LLM 中至少一个。
+* [x] 能比较不同推理框架的吞吐和延迟。
+* [x] 能解释量化对显存、速度和精度的影响。
+* [x] 能解释 prefix caching 的适用场景。
+* [x] 能写出推理优化报告。
 
 ### 12.5 必须掌握的面试问题
 * vLLM 和 SGLang 的核心差异是什么？
@@ -795,12 +799,12 @@ docs/gpu_kernel_basic_notes.md
 ```
 
 验收标准：
-* [ ] 能写出一个可运行 Triton kernel。
-* [ ] 能和 PyTorch baseline 对比。
-* [ ] 能说明该 kernel 是 memory-bound 还是 compute-bound。
-* [ ] 能用 profiler 截取 trace。
-* [ ] 能解释 fused kernel 为什么可能更快。
-* [ ] 能写出 kernel benchmark 报告。
+* [x] 能写出一个可运行 Triton kernel。
+* [x] 能和 PyTorch baseline 对比。
+* [x] 能说明该 kernel 是 memory-bound 还是 compute-bound。
+* [x] 能用 profiler 截取 trace。
+* [x] 能解释 fused kernel 为什么可能更快。
+* [x] 能写出 kernel benchmark 报告。
 
 ### 13.5 必须掌握的面试问题
 * Triton 和 CUDA 的区别是什么？
@@ -900,13 +904,88 @@ docs/project_pitch.md
 ```
 
 验收标准：
-* [ ] 三个项目都能从 README 跑起来。
-* [ ] 每个项目都有 benchmark 数据。
-* [ ] 每个项目都有清晰的工程结论。
-* [ ] 简历中至少有 3 条 AI Infra 项目经历。
-* [ ] 能讲清楚 DDP、FSDP、NCCL、vLLM、KV cache、Triton。
+* [x] 三个项目都能从 README 跑起来。
+* [x] 每个项目都有 benchmark 数据。
+* [x] 每个项目都有清晰的工程结论。
+* [x] 已准备至少 3 组可写入简历的 AI Infra 项目经历（整份简历待本人排版）。
+* [x] 已形成 DDP、FSDP、NCCL、vLLM、KV cache、Triton 的讲解材料（实际口述待模拟面试验证）。
 * [ ] 至少完成 20 个岗位投递。
 * [ ] 至少完成 3 次模拟面试复盘。
+
+---
+
+## 14A. 扩展阶段 9：Kubernetes AI 资源编排 Day 61–70
+
+### 阶段目标
+
+从单机训练/推理扩展到集群资源管理，能够设计并解释：
+
+```text
+priority queue -> filter -> score -> reserve/bind
+CPU / memory requests and limits
+exclusive GPU / MIG / time-slicing
+PVC / StorageClass / CSI
+CNI / NetworkPolicy / high-speed network tiers
+private registry / image locality / pre-pull
+quota / priority / topology / disruption policy
+```
+
+### 必须产出
+
+```text
+orchestration/resource_scheduler.py
+orchestration/scenarios/*.json
+orchestration/k8s/**/*.yaml
+orchestration/validate_manifests.py
+benchmarks/k8s_scheduler_decisions.json
+benchmarks/k8s_scheduler_strategies.csv
+benchmarks/k8s_manifest_validation.json
+docs/kubernetes_resource_orchestration_tutorial.md
+docs/kubernetes_cluster_validation_tutorial.md
+reports/stage9_kubernetes_orchestration_report.md
+```
+
+### 验收标准
+
+* [x] 本地模拟器支持 CPU、内存、GPU 单位、临时存储、网络和镜像局部性。
+* [x] 实现 priority、Filter、Score、Reserve 和可解释拒绝原因。
+* [x] 完成 binpack / balanced / spread 策略对照。
+* [x] manifests 覆盖 quota、priority、GPU、RWX PVC、NetworkPolicy、镜像预热和 topology spread。
+* [x] 静态策略门禁解析 16 个对象且 errors=0、warnings=0。
+* [x] 写明 GPU sharing、CSI/CNI 和自定义 scheduler 的真实边界。
+* [x] 完成 kubectl、kind/minikube、server-side dry-run、PVC/CNI/GPU 和故障演练教程。
+* [ ] 在真实 Kubernetes 集群完成 server-side dry-run、PVC bind、CNI policy、GPU allocation 和故障演练（当前无目标集群）。
+
+---
+
+## 14B. 扩展阶段 10：高级并行与推理调度 Day 71–75
+
+### 14B.1 阶段目标
+
+补齐从“会跑 TP/vLLM”到“能解释并配置多维服务并行、量化、异步调度和投机解码”的知识与可执行校验面。
+
+### 14B.2 产出
+
+```text
+docs/advanced_parallel_quantization_serving.md
+docs/vllm_async_scheduling.md
+docs/speculative_decoding.md
+scripts/speculative_decoding_math.py
+tests/test_speculative_decoding_math.py
+inference/vllm_bench/run_server.sh
+```
+
+### 14B.3 验收
+
+* [x] 能区分 TP、PP、EP 的切分对象、通信与适用场景。
+* [x] 能说明 EP 不负责 attention head 切分，并给出 GQA/MQA 的 Q/KV-head 与 TP 整除/复制规则。
+* [x] 能比较 GPTQ、AWQ、FP8 的校准方式、数据类型、kernel 与质量边界。
+* [x] vLLM 启动脚本支持 TP/PP/DP/EP、量化、API key、async scheduling 和 speculative config。
+* [x] 能区分客户端 asyncio、continuous batching、chunked prefill 与 engine async scheduling。
+* [x] 给出投机解码精确 rejection sampling、residual distribution、接受率和理想化 speedup 公式。
+* [x] 用自动化测试验证 rejection correction 恢复 target distribution。
+* [x] 说明投机解码解决的瓶颈、论文级代表收益和端到端变慢条件。
+* [ ] PP/EP、GPTQ/AWQ、async on/off 和 speculative decoding 真实 A/B（当前两卡、小模型和 checkpoint 条件不足；不得伪造）。
 
 ---
 
@@ -1028,21 +1107,52 @@ benchmark 与实验记录
 ```
 
 这个项目是你的差异化优势。大多数 AI Infra 实习候选人只有通用 LLM demo，而你可以展示一个真实科研工程场景中的 AI Infra pipeline。
+
+### 15.5 项目四：Kubernetes AI Resource Orchestration Lab
+
+项目定位：
+
+```text
+Kubernetes / scheduler / GPU resource management / CSI / CNI / image lifecycle
+```
+
+项目内容：
+
+```text
+explainable filter-score-reserve simulator
+CPU/GPU/storage/network/image mixed scheduling
+binpack vs spread fragmentation experiment
+ResourceQuota / PriorityClass / PVC / NetworkPolicy
+NVIDIA time-slicing boundary
+manifest policy validation and cluster runbook
+```
+
+最终展示材料：
+
+```text
+orchestration/resource_scheduler.py
+orchestration/k8s/
+benchmarks/k8s_scheduler_strategies.csv
+docs/kubernetes_resource_orchestration_tutorial.md
+reports/stage9_kubernetes_orchestration_report.md
+```
 ---
 
 ## 16. 每阶段验收总表
 
 | 阶段   |        时间 | 核心主题               | 必须产出                                   | 是否完成 |
 | ---- | --------: | ------------------ | -------------------------------------- | ---- |
-| 阶段 0 |   Day 1–3 | 环境与仓库              | env report、GPU inventory、NCCL baseline | [ ]  |
-| 阶段 1 |  Day 4–10 | 单卡训练               | mini GPT、AMP benchmark、显存报告            | [ ]  |
-| 阶段 2 | Day 11–17 | DDP / NCCL         | DDP 脚本、1GPU vs 2GPU benchmark          | [ ]  |
-| 阶段 3 | Day 18–24 | FSDP / ZeRO        | FSDP 脚本、DDP vs FSDP 显存对比               | [ ]  |
-| 阶段 4 | Day 25–31 | 并行训练               | TP 实验、DP/TP/PP 总结                      | [ ]  |
-| 阶段 5 | Day 32–38 | vLLM 推理            | vLLM benchmark、KV cache 估算器            | [ ]  |
-| 阶段 6 | Day 39–45 | 推理优化               | vLLM vs SGLang、量化对比                    | [ ]  |
-| 阶段 7 | Day 46–52 | Triton / Profiling | RMSNorm kernel、profiler 报告             | [ ]  |
-| 阶段 8 | Day 53–60 | 求职转化               | README、简历、项目 pitch、投递记录                | [ ]  |
+| 阶段 0 |   Day 1–3 | 环境与仓库              | env report、GPU inventory、NCCL baseline | [x]  |
+| 阶段 1 |  Day 4–10 | 单卡训练               | mini GPT、AMP benchmark、显存报告            | [x]  |
+| 阶段 2 | Day 11–17 | DDP / NCCL         | DDP 脚本、1GPU vs 2GPU benchmark          | [x]  |
+| 阶段 3 | Day 18–24 | FSDP / ZeRO        | FSDP 脚本、DDP vs FSDP 显存对比               | [x]  |
+| 阶段 4 | Day 25–31 | 并行训练               | TP 实验、DP/TP/PP 总结                      | [x]  |
+| 阶段 5 | Day 32–38 | vLLM 推理            | vLLM benchmark、KV cache 估算器            | [x]  |
+| 阶段 6 | Day 39–45 | 推理优化               | vLLM vs SGLang、量化对比                    | [x]  |
+| 阶段 7 | Day 46–52 | Triton / Profiling | RMSNorm kernel、profiler 报告             | [x]  |
+| 阶段 8 | Day 53–60 | 求职转化               | README、简历、项目 pitch、投递记录                | 部分：工程材料完成，外部行动待执行 |
+| 扩展阶段 9 | Day 61–70 | Kubernetes 编排与调度 | 调度模拟器、manifests、策略实验、教程 | 本地完成；真实集群待验收 |
+| 扩展阶段 10 | Day 71–75 | TP/PP/EP、量化、异步与投机解码 | 部署脚本、公式校验器、专题教程 | 知识与代码完成；多卡/量化/投机 A/B 待验收 |
 
 ---
 
@@ -1323,14 +1433,14 @@ plot_benchmark.py
 ## 22. 9 月前最终验收标准
 到 9 月前，必须达到以下标准：
 ### 22.1 项目验收
-- [ ] 有一个完整 GitHub 仓库。
-- [ ] 有清晰 README。
-- [ ] 有训练框架项目。
-- [ ] 有推理框架项目。
-- [ ] 有 Triton / profiling 项目。
-- [ ] 每个项目都有 benchmark 数据。
-- [ ] 每个项目都有实验报告。
-- [ ] 每个项目都能从 README 复现。
+- [x] 有一个完整 GitHub 仓库（已配置 origin，本轮未推送）。
+- [x] 有清晰 README。
+- [x] 有训练框架项目。
+- [x] 有推理框架项目。
+- [x] 有 Triton / profiling 项目。
+- [x] 每个项目都有 benchmark 数据。
+- [x] 每个项目都有实验报告。
+- [x] 每个项目都能从 README 复现。
 ### 22.2 技术验收
 必须能独立解释：
 - [ ] PyTorch autograd
@@ -1354,14 +1464,14 @@ plot_benchmark.py
 ### 22.3 求职验收
 - [ ] 中文简历完成。
 - [ ] 英文简历完成。
-- [ ] GitHub README 完成。
-- [ ] 3 个项目 pitch 完成。
-- [ ] 30 个面试问题整理完成。
+- [x] GitHub README 完成。
+- [x] 3 个项目 pitch 完成。
+- [x] 30 个以上面试问题整理完成（现有 50 题）。
 - [ ] 20 个岗位投递完成。
 - [ ] 3 次模拟面试完成。
-- [ ] 能 1 分钟介绍自己。
-- [ ] 能 3 分钟介绍项目。
-- [ ] 能 10 分钟深入讲解一个项目。
+- [x] 已准备 1 分钟自我介绍脚本（口述待验证）。
+- [x] 已准备 3 分钟项目介绍脚本（口述待验证）。
+- [x] 已准备 10 分钟深入讲解提纲（口述待验证）。
 ---
 ## 最终总结
 这 60 天最重要的不是“学了多少框架”，而是形成下面这套能力闭环：

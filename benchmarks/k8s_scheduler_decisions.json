@@ -1,0 +1,261 @@
+{
+  "scenario": "cpu-gpu-storage-network-image-mixed",
+  "algorithm": "priority -> filter -> score -> reserve",
+  "decisions": [
+    {
+      "workload": "urgent-inference",
+      "priority": 1000,
+      "status": "scheduled",
+      "chosen_node": "gpu-01",
+      "candidates": [
+        {
+          "node": "cpu-01",
+          "feasible": false,
+          "reasons": [
+            "insufficient gpu_units: requested=1, available=0",
+            "label mismatch infra.example.com/accelerator: required=nvidia, actual=none"
+          ]
+        },
+        {
+          "node": "gpu-01",
+          "feasible": true,
+          "score": 75.9761,
+          "score_components": {
+            "resource_fit": 0.631111,
+            "balance": 0.925814,
+            "image_locality": 1.0,
+            "topology_spread": 0.5,
+            "gpu_conservation": 1.0,
+            "network_headroom": 0.75
+          }
+        },
+        {
+          "node": "gpu-02",
+          "feasible": true,
+          "score": 66.554645,
+          "score_components": {
+            "resource_fit": 0.540556,
+            "balance": 0.92568,
+            "image_locality": 0.0,
+            "topology_spread": 1.0,
+            "gpu_conservation": 1.0,
+            "network_headroom": 0.875
+          }
+        }
+      ],
+      "reserved": {
+        "cpu_m": 8000.0,
+        "memory_mib": 65536.0,
+        "gpu_units": 1.0,
+        "ephemeral_gib": 40.0,
+        "network_gbps": 10.0
+      }
+    },
+    {
+      "workload": "distributed-trainer",
+      "priority": 500,
+      "status": "scheduled",
+      "chosen_node": "gpu-02",
+      "candidates": [
+        {
+          "node": "cpu-01",
+          "feasible": false,
+          "reasons": [
+            "insufficient memory_mib: requested=131072, available=114688",
+            "insufficient gpu_units: requested=4, available=0",
+            "insufficient network_gbps: requested=80, available=22",
+            "label mismatch infra.example.com/accelerator: required=nvidia, actual=none",
+            "label mismatch infra.example.com/network-tier: required=high, actual=standard"
+          ]
+        },
+        {
+          "node": "gpu-01",
+          "feasible": true,
+          "score": 55.154223,
+          "score_components": {
+            "resource_fit": 0.416667,
+            "balance": 0.804726,
+            "image_locality": 0.0,
+            "topology_spread": 1.0,
+            "gpu_conservation": 1.0,
+            "network_headroom": 0.35
+          }
+        },
+        {
+          "node": "gpu-02",
+          "feasible": true,
+          "score": 71.389453,
+          "score_components": {
+            "resource_fit": 0.596667,
+            "balance": 0.850408,
+            "image_locality": 1.0,
+            "topology_spread": 0.5,
+            "gpu_conservation": 1.0,
+            "network_headroom": 0.525
+          }
+        }
+      ],
+      "reserved": {
+        "cpu_m": 16000.0,
+        "memory_mib": 131072.0,
+        "gpu_units": 4.0,
+        "ephemeral_gib": 200.0,
+        "network_gbps": 80.0
+      }
+    },
+    {
+      "workload": "feature-preprocess",
+      "priority": 100,
+      "status": "scheduled",
+      "chosen_node": "cpu-01",
+      "candidates": [
+        {
+          "node": "cpu-01",
+          "feasible": true,
+          "score": 65.751139,
+          "score_components": {
+            "resource_fit": 0.376875,
+            "balance": 0.884034,
+            "image_locality": 1.0,
+            "topology_spread": 0.5,
+            "gpu_conservation": 1.0,
+            "network_headroom": 0.68
+          }
+        },
+        {
+          "node": "gpu-01",
+          "feasible": true,
+          "score": 47.668002,
+          "score_components": {
+            "resource_fit": 0.343056,
+            "balance": 0.89407,
+            "image_locality": 0.0,
+            "topology_spread": 1.0,
+            "gpu_conservation": 0.0,
+            "network_headroom": 0.725
+          }
+        },
+        {
+          "node": "gpu-02",
+          "feasible": true,
+          "score": 48.31209,
+          "score_components": {
+            "resource_fit": 0.433333,
+            "balance": 0.876362,
+            "image_locality": 0.0,
+            "topology_spread": 1.0,
+            "gpu_conservation": 0.0,
+            "network_headroom": 0.5
+          }
+        }
+      ],
+      "reserved": {
+        "cpu_m": 12000.0,
+        "memory_mib": 32768.0,
+        "gpu_units": 0.0,
+        "ephemeral_gib": 120.0,
+        "network_gbps": 5.0
+      }
+    },
+    {
+      "workload": "oversized-gpu-job",
+      "priority": 50,
+      "status": "unschedulable",
+      "chosen_node": null,
+      "candidates": [
+        {
+          "node": "cpu-01",
+          "feasible": false,
+          "reasons": [
+            "insufficient cpu_m: requested=40000, available=14000",
+            "insufficient memory_mib: requested=400000, available=81920",
+            "insufficient gpu_units: requested=8, available=0",
+            "insufficient ephemeral_gib: requested=1000, available=600",
+            "insufficient network_gbps: requested=180, available=17",
+            "label mismatch infra.example.com/accelerator: required=nvidia, actual=none"
+          ]
+        },
+        {
+          "node": "gpu-01",
+          "feasible": false,
+          "reasons": [
+            "insufficient memory_mib: requested=400000, available=360448",
+            "insufficient gpu_units: requested=8, available=5",
+            "insufficient network_gbps: requested=180, available=150"
+          ]
+        },
+        {
+          "node": "gpu-02",
+          "feasible": false,
+          "reasons": [
+            "insufficient memory_mib: requested=400000, available=327680",
+            "insufficient gpu_units: requested=8, available=3",
+            "insufficient network_gbps: requested=180, available=105"
+          ]
+        }
+      ]
+    }
+  ],
+  "final_nodes": [
+    {
+      "name": "cpu-01",
+      "used": {
+        "cpu_m": 18000.0,
+        "memory_mib": 49152.0,
+        "gpu_units": 0.0,
+        "ephemeral_gib": 200.0,
+        "network_gbps": 8.0
+      },
+      "remaining": {
+        "cpu_m": 14000.0,
+        "memory_mib": 81920.0,
+        "gpu_units": 0.0,
+        "ephemeral_gib": 600.0,
+        "network_gbps": 17.0
+      },
+      "running_groups": {
+        "preprocess": 2
+      }
+    },
+    {
+      "name": "gpu-01",
+      "used": {
+        "cpu_m": 20000.0,
+        "memory_mib": 163840.0,
+        "gpu_units": 3.0,
+        "ephemeral_gib": 280.0,
+        "network_gbps": 50.0
+      },
+      "remaining": {
+        "cpu_m": 44000.0,
+        "memory_mib": 360448.0,
+        "gpu_units": 5.0,
+        "ephemeral_gib": 1520.0,
+        "network_gbps": 150.0
+      },
+      "running_groups": {
+        "online-inference": 2
+      }
+    },
+    {
+      "name": "gpu-02",
+      "used": {
+        "cpu_m": 24000.0,
+        "memory_mib": 196608.0,
+        "gpu_units": 5.0,
+        "ephemeral_gib": 300.0,
+        "network_gbps": 95.0
+      },
+      "remaining": {
+        "cpu_m": 40000.0,
+        "memory_mib": 327680.0,
+        "gpu_units": 3.0,
+        "ephemeral_gib": 1500.0,
+        "network_gbps": 105.0
+      },
+      "running_groups": {
+        "distributed-train": 2
+      }
+    }
+  ]
+}

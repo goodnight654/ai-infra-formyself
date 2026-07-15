@@ -1,0 +1,55 @@
+{
+  "name": "binpack-balanced-spread-tradeoff",
+  "nodes": [
+    {
+      "name": "cpu-a",
+      "allocatable": {"cpu_m": 16000, "memory_mib": 65536, "ephemeral_gib": 400, "network_gbps": 25},
+      "used": {"cpu_m": 10000, "memory_mib": 24576, "ephemeral_gib": 40, "network_gbps": 5},
+      "labels": {"infra.example.com/accelerator": "none"},
+      "storage_classes": ["shared-rwx"],
+      "cached_images": ["registry.example.com/ai/worker:1.0.0"]
+    },
+    {
+      "name": "cpu-b",
+      "allocatable": {"cpu_m": 16000, "memory_mib": 65536, "ephemeral_gib": 400, "network_gbps": 25},
+      "used": {"cpu_m": 4000, "memory_mib": 8192, "ephemeral_gib": 40, "network_gbps": 2},
+      "labels": {"infra.example.com/accelerator": "none"},
+      "storage_classes": ["shared-rwx"],
+      "cached_images": []
+    },
+    {
+      "name": "cpu-c",
+      "allocatable": {"cpu_m": 16000, "memory_mib": 65536, "ephemeral_gib": 400, "network_gbps": 25},
+      "used": {"cpu_m": 0, "memory_mib": 0, "ephemeral_gib": 0, "network_gbps": 0},
+      "labels": {"infra.example.com/accelerator": "none"},
+      "storage_classes": ["shared-rwx"],
+      "cached_images": []
+    }
+  ],
+  "workloads": [
+    {
+      "name": "worker-1",
+      "priority": 100,
+      "group": "workers",
+      "image": "registry.example.com/ai/worker:1.0.0",
+      "resources": {"cpu_m": 2000, "memory_mib": 4096, "ephemeral_gib": 20, "network_gbps": 2},
+      "storage_class": "shared-rwx"
+    },
+    {
+      "name": "worker-2",
+      "priority": 100,
+      "group": "workers",
+      "image": "registry.example.com/ai/worker:1.0.0",
+      "resources": {"cpu_m": 2000, "memory_mib": 4096, "ephemeral_gib": 20, "network_gbps": 2},
+      "storage_class": "shared-rwx"
+    },
+    {
+      "name": "worker-3",
+      "priority": 100,
+      "group": "workers",
+      "image": "registry.example.com/ai/worker:1.0.0",
+      "resources": {"cpu_m": 2000, "memory_mib": 4096, "ephemeral_gib": 20, "network_gbps": 2},
+      "storage_class": "shared-rwx"
+    }
+  ]
+}

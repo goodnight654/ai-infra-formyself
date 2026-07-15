@@ -3,3 +3,13 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# Reproducible but large/generated Stage 1 artifacts. Keep CSV/JSON summaries
+# and profiler tables in Git; regenerate binary checkpoints and Chrome traces.
+benchmarks/checkpoints/*.pt
+benchmarks/profiler/**/trace.json
+benchmarks/profiler/**/rank*_trace.json
+benchmarks/checkpoints/fsdp_*/
+.venv-vllm/
+.venv-sglang/
+.cache/

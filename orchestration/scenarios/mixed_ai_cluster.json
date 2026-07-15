@@ -1,0 +1,74 @@
+{
+  "name": "cpu-gpu-storage-network-image-mixed",
+  "nodes": [
+    {
+      "name": "cpu-01",
+      "allocatable": {"cpu_m": 32000, "memory_mib": 131072, "gpu_units": 0, "ephemeral_gib": 800, "network_gbps": 25},
+      "used": {"cpu_m": 6000, "memory_mib": 16384, "gpu_units": 0, "ephemeral_gib": 80, "network_gbps": 3},
+      "labels": {"infra.example.com/accelerator": "none", "infra.example.com/network-tier": "standard", "topology.kubernetes.io/zone": "zone-a"},
+      "storage_classes": ["shared-rwx", "local-nvme"],
+      "cached_images": ["registry.example.com/feature-worker:1.2.0"],
+      "running_groups": {"preprocess": 1}
+    },
+    {
+      "name": "gpu-01",
+      "allocatable": {"cpu_m": 64000, "memory_mib": 524288, "gpu_units": 8, "ephemeral_gib": 1800, "network_gbps": 200},
+      "used": {"cpu_m": 12000, "memory_mib": 98304, "gpu_units": 2, "ephemeral_gib": 240, "network_gbps": 40},
+      "labels": {"infra.example.com/accelerator": "nvidia", "infra.example.com/network-tier": "high", "topology.kubernetes.io/zone": "zone-a"},
+      "storage_classes": ["shared-rwx", "local-nvme"],
+      "cached_images": ["vllm/vllm-openai:v0.25.1"],
+      "running_groups": {"online-inference": 1}
+    },
+    {
+      "name": "gpu-02",
+      "allocatable": {"cpu_m": 64000, "memory_mib": 524288, "gpu_units": 8, "ephemeral_gib": 1800, "network_gbps": 200},
+      "used": {"cpu_m": 8000, "memory_mib": 65536, "gpu_units": 1, "ephemeral_gib": 100, "network_gbps": 15},
+      "labels": {"infra.example.com/accelerator": "nvidia", "infra.example.com/network-tier": "high", "topology.kubernetes.io/zone": "zone-b"},
+      "storage_classes": ["shared-rwx", "local-nvme"],
+      "cached_images": ["registry.example.com/trainer:2.1.0"],
+      "running_groups": {"distributed-train": 1}
+    }
+  ],
+  "workloads": [
+    {
+      "name": "urgent-inference",
+      "priority": 1000,
+      "group": "online-inference",
+      "strategy": "balanced",
+      "image": "vllm/vllm-openai:v0.25.1",
+      "resources": {"cpu_m": 8000, "memory_mib": 65536, "gpu_units": 1, "ephemeral_gib": 40, "network_gbps": 10},
+      "required_labels": {"infra.example.com/accelerator": "nvidia"},
+      "storage_class": "shared-rwx"
+    },
+    {
+      "name": "distributed-trainer",
+      "priority": 500,
+      "group": "distributed-train",
+      "strategy": "spread",
+      "image": "registry.example.com/trainer:2.1.0",
+      "resources": {"cpu_m": 16000, "memory_mib": 131072, "gpu_units": 4, "ephemeral_gib": 200, "network_gbps": 80},
+      "required_labels": {"infra.example.com/accelerator": "nvidia", "infra.example.com/network-tier": "high"},
+      "storage_class": "shared-rwx"
+    },
+    {
+      "name": "feature-preprocess",
+      "priority": 100,
+      "group": "preprocess",
+      "strategy": "binpack",
+      "image": "registry.example.com/feature-worker:1.2.0",
+      "resources": {"cpu_m": 12000, "memory_mib": 32768, "gpu_units": 0, "ephemeral_gib": 120, "network_gbps": 5},
+      "required_labels": {},
+      "storage_class": "shared-rwx"
+    },
+    {
+      "name": "oversized-gpu-job",
+      "priority": 50,
+      "group": "batch",
+      "strategy": "balanced",
+      "image": "registry.example.com/trainer:2.1.0",
+      "resources": {"cpu_m": 40000, "memory_mib": 400000, "gpu_units": 8, "ephemeral_gib": 1000, "network_gbps": 180},
+      "required_labels": {"infra.example.com/accelerator": "nvidia"},
+      "storage_class": "shared-rwx"
+    }
+  ]
+}

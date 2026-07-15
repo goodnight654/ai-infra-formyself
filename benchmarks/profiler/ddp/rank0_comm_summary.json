@@ -1,0 +1,9 @@
+{
+  "rank": 0,
+  "profiled_cuda_kernel_us": 8113.922000000203,
+  "all_reduce_kernel_cuda_us": 3605.752999999996,
+  "all_reduce_fraction_of_profiled_cuda_kernels": 0.44439088766196,
+  "matched_keys": [
+    "ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>)"
+  ]
+}

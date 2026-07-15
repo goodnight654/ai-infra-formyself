@@ -1,0 +1,2 @@
+model,tensor_parallel_size,dtype,gpu_memory_utilization,input_len,output_len,concurrency,requests,successful_requests,failed_requests,wall_time_s,request_per_s,output_tokens_per_s,mean_ttft_ms,p95_ttft_ms,mean_itl_ms,mean_tpot_ms,p50_latency_ms,p95_latency_ms,peak_gpu_memory_total_mib,peak_gpu_memory_per_gpu_mib,errors
+infra-qwen,2,bfloat16,0.8,32,16,1,1,1,0,0.04626683797687292,21.61375282442822,345.82004519085154,19.523221999406815,19.523221999406815,1.6038053358594577,1.6051153341929116,43.59995201230049,43.59995201230049,163082.0,81541.0,

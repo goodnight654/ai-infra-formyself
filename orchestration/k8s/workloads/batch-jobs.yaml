@@ -1,0 +1,95 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: distributed-trainer
+  namespace: ai-infra
+  labels:
+    app.kubernetes.io/name: distributed-trainer
+    app.kubernetes.io/part-of: ai-infra-lab
+spec:
+  completions: 2
+  parallelism: 2
+  completionMode: Indexed
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: distributed-trainer
+    spec:
+      restartPolicy: Never
+      priorityClassName: ai-batch
+      imagePullSecrets:
+        - name: registry-credentials
+      nodeSelector:
+        infra.example.com/accelerator: nvidia
+        infra.example.com/network-tier: high
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: distributed-trainer
+      containers:
+        - name: trainer
+          image: registry.example.com/ai/trainer:2.1.0
+          imagePullPolicy: IfNotPresent
+          command: [python, -m, training.ddp_train]
+          args: [--model-size, medium, --precision, bf16]
+          resources:
+            requests:
+              cpu: "8"
+              memory: 64Gi
+              ephemeral-storage: 100Gi
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "16"
+              memory: 128Gi
+              ephemeral-storage: 200Gi
+              nvidia.com/gpu: "1"
+          volumeMounts:
+            - name: shared-data
+              mountPath: /workspace/shared
+      volumes:
+        - name: shared-data
+          persistentVolumeClaim:
+            claimName: shared-model-cache
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cpu-preprocess
+  namespace: ai-infra
+  labels:
+    app.kubernetes.io/name: cpu-preprocess
+    app.kubernetes.io/part-of: ai-infra-lab
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: cpu-preprocess
+    spec:
+      restartPolicy: Never
+      priorityClassName: ai-batch
+      containers:
+        - name: worker
+          image: registry.example.com/ai/feature-worker:1.2.0
+          imagePullPolicy: IfNotPresent
+          command: [python, -m, pipelines.preprocess]
+          resources:
+            requests:
+              cpu: "8"
+              memory: 16Gi
+              ephemeral-storage: 50Gi
+            limits:
+              cpu: "16"
+              memory: 32Gi
+              ephemeral-storage: 100Gi
+          volumeMounts:
+            - name: shared-data
+              mountPath: /workspace/shared
+      volumes:
+        - name: shared-data
+          persistentVolumeClaim:
+            claimName: shared-model-cache

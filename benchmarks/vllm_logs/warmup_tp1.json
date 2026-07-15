@@ -1,0 +1,52 @@
+{
+  "summary": {
+    "model": "infra-qwen",
+    "tensor_parallel_size": 1,
+    "dtype": "bfloat16",
+    "gpu_memory_utilization": 0.8,
+    "input_len": 32,
+    "output_len": 16,
+    "concurrency": 1,
+    "requests": 1,
+    "successful_requests": 1,
+    "failed_requests": 0,
+    "wall_time_s": 0.039948718156665564,
+    "request_per_s": 25.03209229588627,
+    "output_tokens_per_s": 400.5134767341803,
+    "mean_ttft_ms": 15.668566338717937,
+    "p95_ttft_ms": 15.668566338717937,
+    "mean_itl_ms": 1.4725593850016594,
+    "mean_tpot_ms": 1.475226196149985,
+    "p50_latency_ms": 37.79695928096771,
+    "p95_latency_ms": 37.79695928096771,
+    "peak_gpu_memory_total_mib": 79626.0,
+    "peak_gpu_memory_per_gpu_mib": 79623.0,
+    "errors": ""
+  },
+  "requests": [
+    {
+      "latency_s": 0.03779695928096771,
+      "ttft_s": 0.015668566338717937,
+      "output_tokens": 16,
+      "token_times": [
+        3626548.823020934,
+        3626548.823743679,
+        3626548.825236883,
+        3626548.827137736,
+        3626548.828166583,
+        3626548.829668841,
+        3626548.831208667,
+        3626548.832706759,
+        3626548.834243219,
+        3626548.83573447,
+        3626548.837260555,
+        3626548.838775863,
+        3626548.840275156,
+        3626548.841782162,
+        3626548.843308947,
+        3626548.845109325
+      ],
+      "error": ""
+    }
+  ]
+}

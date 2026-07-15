@@ -1,3 +1,9 @@
+# 单卡训练学习笔记
+
+> 状态：本文件保留阶段 1 的个人知识点笔记。可运行教程见
+> `docs/mini_gpt_training_tutorial.md`，真实实验与验收结果见
+> `reports/day10_single_gpu_training_report.md`。
+
 # 整体内容
 
 |        时间 | 关卡                    | 目标产出                                  | 验收标准                                            | 常见坑                               |

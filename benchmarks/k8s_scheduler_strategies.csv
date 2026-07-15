@@ -1,0 +1,4 @@
+strategy,scheduled,unschedulable,mean_chosen_score,image_locality_hits,cpu_utilization,memory_utilization,gpu_utilization,network_reserved_ratio,placement_nodes,max_node_cpu_utilization,node_cpu_utilization_stdev,largest_remaining_cpu_m,placements
+balanced,3,0,81.00136766666667,3.0,0.4166666666666667,0.22916666666666666,0.0,0.17333333333333334,1,1.0,0.42491829279939874,16000.0,worker-1=cpu-a;worker-2=cpu-a;worker-3=cpu-a
+binpack,3,0,68.75136766666667,3.0,0.4166666666666667,0.22916666666666666,0.0,0.17333333333333334,1,1.0,0.42491829279939874,16000.0,worker-1=cpu-a;worker-2=cpu-a;worker-3=cpu-a
+spread,3,0,81.724534,2.0,0.4166666666666667,0.22916666666666666,0.0,0.17333333333333334,2,0.75,0.23570226039551584,12000.0,worker-1=cpu-c;worker-2=cpu-c;worker-3=cpu-a
