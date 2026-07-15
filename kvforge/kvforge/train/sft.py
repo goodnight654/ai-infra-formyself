@@ -182,6 +182,43 @@ def run_sft(
         ]
         if not trainable_parameters:
             raise RuntimeError("no trainable parameters")
+        qlora_runtime: dict[str, Any] = {
+            "enabled": config.qlora_enabled,
+            "weight_bits": 4 if config.qlora_enabled else None,
+            "quant_type": config.qlora_quant_type if config.qlora_enabled else None,
+            "double_quant": config.qlora_double_quant if config.qlora_enabled else None,
+            "compute_dtype": (
+                "bfloat16"
+                if config.qlora_enabled and config.bf16
+                else "float32"
+                if config.qlora_enabled
+                else None
+            ),
+            "linear4bit_module_count": 0,
+            "bitsandbytes_version": None,
+            "frozen_parameter_storage_bytes": None,
+        }
+        if config.qlora_enabled:
+            import bitsandbytes as bnb
+
+            qlora_runtime.update(
+                {
+                    "linear4bit_module_count": sum(
+                        isinstance(module, bnb.nn.Linear4bit)
+                        for module in model.modules()
+                    ),
+                    "bitsandbytes_version": bnb.__version__,
+                    "frozen_parameter_storage_bytes": sum(
+                        parameter.numel() * parameter.element_size()
+                        for parameter in model.parameters()
+                        if not parameter.requires_grad
+                    ),
+                }
+            )
+            if not qlora_runtime["linear4bit_module_count"]:
+                raise RuntimeError(
+                    "QLoRA requested but no bitsandbytes Linear4bit modules loaded"
+                )
         optimizer = torch.optim.AdamW(
             trainable_parameters,
             lr=config.learning_rate,
@@ -376,16 +413,7 @@ def run_sft(
             ),
             "rank_runtimes": rank_runtimes,
             "lora": lora_report,
-            "qlora": {
-                "enabled": config.qlora_enabled,
-                "weight_bits": 4 if config.qlora_enabled else None,
-                "quant_type": config.qlora_quant_type if config.qlora_enabled else None,
-                "double_quant": config.qlora_double_quant if config.qlora_enabled else None,
-                "compute_dtype": (
-                    "bfloat16" if config.qlora_enabled and config.bf16 else
-                    "float32" if config.qlora_enabled else None
-                ),
-            },
+            "qlora": qlora_runtime,
             "fsdp2": fsdp_report,
             "ddp": ddp_report,
             "torch_compile": compile_report,

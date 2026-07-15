@@ -45,3 +45,19 @@ def test_trainable_hash_changes_after_adapter_update() -> None:
     with torch.no_grad():
         model.q_proj.lora_B.add_(1)
     assert trainable_parameter_hash(model) != first
+
+
+def test_trainable_hash_ignores_transparent_wrapper_prefixes() -> None:
+    base = nn.Linear(4, 3, bias=False)
+    base.weight.requires_grad = True
+
+    class Wrapper(nn.Module):
+        def __init__(self, name: str, module: nn.Module) -> None:
+            super().__init__()
+            setattr(self, name, module)
+
+    direct_hash = trainable_parameter_hash(base)
+    ddp_like = Wrapper("module", base)
+    assert trainable_parameter_hash(ddp_like) == direct_hash
+    compiled_like = Wrapper("_orig_mod", ddp_like)
+    assert trainable_parameter_hash(compiled_like) == direct_hash
