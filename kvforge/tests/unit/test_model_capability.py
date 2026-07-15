@@ -43,6 +43,7 @@ def test_probe_uses_requested_runtime_and_preserves_process_evidence(
     assert "--run-load-smoke" not in command
     assert result["formats"]["fp8"]["runtime_format_supported"]
     assert result["probe_process"]["stdout"] == "runtime stdout"
+    assert "implementation_commit" in result["provenance"]
 
 
 def test_probe_rejects_invalid_memory_fraction(tmp_path: Path) -> None:

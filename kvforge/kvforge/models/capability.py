@@ -10,6 +10,17 @@ from pathlib import Path
 from typing import Any
 
 
+def _implementation_commit(project_root: Path) -> str | None:
+    try:
+        return subprocess.check_output(
+            ["git", "-C", str(project_root), "rev-parse", "HEAD"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 def probe_model_capabilities(
     model_path: Path,
     *,
@@ -86,6 +97,11 @@ def probe_model_capabilities(
                 "process_stdout": exc.stdout or "",
                 "process_stderr": exc.stderr or "",
                 "vllm_load_status": "timeout" if run_load_smoke else "not_run",
+                "provenance": {
+                    "implementation_commit": _implementation_commit(project_root),
+                    "model_path": str(model_path),
+                    "runtime_python": str(runtime_python),
+                },
             }
 
         result: dict[str, Any]
@@ -107,4 +123,9 @@ def probe_model_capabilities(
         }
         if completed.returncode != 0 and result.get("status") == "ok":
             result["status"] = "probe_process_failed"
+        result["provenance"] = {
+            "implementation_commit": _implementation_commit(project_root),
+            "model_path": str(model_path),
+            "runtime_python": str(runtime_python),
+        }
         return result
