@@ -34,7 +34,10 @@ class DistributedContext:
         torch.cuda.set_device(local_rank)
         owns = False
         if not dist.is_initialized():
-            dist.init_process_group(backend="nccl")
+            dist.init_process_group(
+                backend="nccl",
+                device_id=torch.device("cuda", local_rank),
+            )
             owns = True
         return cls(
             mode=mode,

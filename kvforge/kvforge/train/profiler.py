@@ -63,13 +63,17 @@ class TrainingProfiler:
         communication_us = sum(
             device_time(event)
             for event in events
-            if any(marker in str(event.key).lower() for marker in ("nccl", "c10d", "all_gather", "reduce_scatter"))
+            if str(event.key).startswith("ncclDevKernel_")
         )
         summary = {
             "enabled": True,
             "trace_path": str(trace_path),
             "event_count": len(events),
             "communication_self_device_time_us": communication_us,
+            "communication_definition": (
+                "sum of low-level ncclDevKernel_* self device time; parent c10d/FSDP "
+                "events are excluded to avoid double counting"
+            ),
             "top_operators": [
                 {
                     "key": str(event.key),
