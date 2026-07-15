@@ -34,6 +34,11 @@ class RequestRecord:
     completion_tokens: int
     status: str
     error: str = ""
+    cached_prompt_tokens: int = 0
+    replica_id: str = ""
+    policy_version: str = ""
+    route_key: str = ""
+    prefix_owner_hit: bool = False
 
     @property
     def itl_values_s(self) -> tuple[float, ...]:
@@ -82,6 +87,7 @@ def summarize_requests(
     tpots = [record.tpot_s * 1000 for record in successful if record.tpot_s is not None]
     total_prompt = sum(record.prompt_tokens for record in successful)
     total_completion = sum(record.completion_tokens for record in successful)
+    total_cached_prompt = sum(record.cached_prompt_tokens for record in successful)
     good = [
         record
         for record in successful
@@ -108,6 +114,8 @@ def summarize_requests(
         "input_tokens_per_s": total_prompt / wall_time_s if wall_time_s else math.nan,
         "output_tokens_per_s": total_completion / wall_time_s if wall_time_s else math.nan,
         "total_tokens_per_s": (total_prompt + total_completion) / wall_time_s if wall_time_s else math.nan,
+        "cached_prompt_tokens": total_cached_prompt,
+        "prompt_cache_hit_rate": total_cached_prompt / total_prompt if total_prompt else 0.0,
         "good_requests": len(good),
         "goodput_requests_per_s": len(good) / wall_time_s if wall_time_s else math.nan,
         "slo": {
@@ -121,4 +129,3 @@ def summarize_requests(
         **stats("e2e_ms", e2e),
         "errors": sorted({record.error for record in records if record.error}),
     }
-

@@ -47,6 +47,19 @@ class ServeConfig:
     kv_cache_dtype: str = "auto"
     vllm_bin: Path = Path("vllm")
     log_dir: Path = Path("benchmarks/raw/server_logs")
+    router_policy: str = "round_robin"
+    stable_prefix_tokens: int = 128
+    prefix_affinity_weight: float = 1.0
+    queue_weight: float = 0.20
+    kv_watermark_weight: float = 0.40
+    request_cost_weight: float = 0.10
+    policy_state_path: Path = Path("artifacts/policy_state.json")
+    route_log_path: Path = Path("benchmarks/raw/routing_decisions.jsonl")
+    backend_metrics_interval_sec: float = 0.25
+    enable_prompt_tokens_details: bool = True
+    enable_kv_cache_metrics: bool = True
+    kv_cache_metrics_sample: float = 1.0
+    enable_dev_endpoints: bool = False
 
 
 @dataclass(frozen=True)
@@ -58,6 +71,9 @@ class BenchmarkConfig:
     warmup_requests: int = 4
     prompt_token_id: int = 100
     unique_prompts: bool = True
+    prompt_pattern: str = "exact"
+    shared_prefix_len: int = 0
+    prefix_groups: int = 1
     request_timeout_sec: float = 300.0
     monitor_interval_sec: float = 0.1
     slo_ttft_ms: float = 100.0
@@ -110,9 +126,22 @@ def load_runtime_config(path: Path) -> RuntimeConfig:
         serve_data.pop("log_dir", "../../benchmarks/raw/server_logs"),
         base,
     )
+    policy_state_path = _expand_path(
+        serve_data.pop("policy_state_path", "../../artifacts/policy_state.json"),
+        base,
+    )
+    route_log_path = _expand_path(
+        serve_data.pop(
+            "route_log_path",
+            "../../benchmarks/raw/routing_decisions.jsonl",
+        ),
+        base,
+    )
     serve = ServeConfig(
         vllm_bin=vllm_bin,
         log_dir=log_dir,
+        policy_state_path=policy_state_path,
+        route_log_path=route_log_path,
         replica_ports=tuple(int(value) for value in serve_data.pop("replica_ports", ())),
         cuda_devices=tuple(int(value) for value in serve_data.pop("cuda_devices", (0,))),
         **serve_data,
@@ -160,6 +189,18 @@ def validate_runtime_config(config: RuntimeConfig) -> None:
             raise ValueError("dp mode requires one replica port per replica")
         if config.serve.port in config.serve.replica_ports:
             raise ValueError("public DP port must differ from replica ports")
+        if config.serve.router_policy not in {
+            "round_robin",
+            "least_queue",
+            "prefix_affinity",
+        }:
+            raise ValueError("unsupported DP router_policy")
+    if config.serve.stable_prefix_tokens <= 0:
+        raise ValueError("stable_prefix_tokens must be positive")
+    if config.serve.backend_metrics_interval_sec <= 0:
+        raise ValueError("backend_metrics_interval_sec must be positive")
+    if not 0 < config.serve.kv_cache_metrics_sample <= 1:
+        raise ValueError("kv_cache_metrics_sample must be in (0, 1]")
     for value in (
         config.benchmark.input_len,
         config.benchmark.output_len,
@@ -168,3 +209,12 @@ def validate_runtime_config(config: RuntimeConfig) -> None:
     ):
         if value <= 0:
             raise ValueError("benchmark lengths, concurrency, and requests must be positive")
+    if config.benchmark.warmup_requests < 0:
+        raise ValueError("warmup_requests must be non-negative")
+    if config.benchmark.prompt_pattern not in {"exact", "shared_prefix"}:
+        raise ValueError("prompt_pattern must be exact or shared_prefix")
+    if config.benchmark.prefix_groups <= 0:
+        raise ValueError("prefix_groups must be positive")
+    if config.benchmark.prompt_pattern == "shared_prefix":
+        if not 0 < config.benchmark.shared_prefix_len < config.benchmark.input_len:
+            raise ValueError("shared_prefix_len must be between 0 and input_len")

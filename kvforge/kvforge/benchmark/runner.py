@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from kvforge.benchmark.metrics import RequestRecord, summarize_requests
-from kvforge.benchmark.workloads import exact_token_prompt, prompt_token_id
+from kvforge.benchmark.workloads import build_prompt_tokens
 from kvforge.observability.nvml_monitor import NvmlMonitor
 from kvforge.runtime.config import BenchmarkConfig, RuntimeConfig
 
@@ -23,15 +23,14 @@ async def _one_request(
     *,
     endpoint: str,
     model: str,
-    input_len: int,
+    prompt_tokens_payload: list[int],
     output_len: int,
-    token_id: int,
     request_id: str,
     suite_started: float,
 ) -> RequestRecord:
     payload = {
         "model": model,
-        "prompt": exact_token_prompt(input_len, token_id),
+        "prompt": prompt_tokens_payload,
         "max_tokens": output_len,
         "min_tokens": output_len,
         "temperature": 0.0,
@@ -45,10 +44,21 @@ async def _one_request(
         arrivals: list[float] = []
         prompt_tokens = 0
         completion_tokens = 0
+        cached_prompt_tokens = 0
+        replica_id = ""
+        policy_version = ""
+        route_key = ""
+        prefix_owner_hit = False
         try:
             async with session.post(f"{endpoint.rstrip('/')}/v1/completions", json=payload) as response:
                 if response.status != 200:
                     raise RuntimeError(f"HTTP {response.status}: {(await response.text())[:1000]}")
+                replica_id = response.headers.get("X-KVForge-Replica", "")
+                policy_version = response.headers.get("X-KVForge-Policy-Version", "")
+                route_key = response.headers.get("X-KVForge-Route-Key", "")
+                prefix_owner_hit = response.headers.get(
+                    "X-KVForge-Prefix-Owner-Hit", "false"
+                ).lower() == "true"
                 buffer = b""
                 async for raw in response.content.iter_any():
                     buffer += raw
@@ -64,6 +74,11 @@ async def _one_request(
                             now = time.perf_counter()
                             usage = obj.get("usage") or {}
                             prompt_tokens = max(prompt_tokens, int(usage.get("prompt_tokens") or 0))
+                            details = usage.get("prompt_tokens_details") or {}
+                            cached_prompt_tokens = max(
+                                cached_prompt_tokens,
+                                int(details.get("cached_tokens") or 0),
+                            )
                             new_total = int(usage.get("completion_tokens") or completion_tokens)
                             delta = max(0, new_total - completion_tokens)
                             choices = obj.get("choices") or []
@@ -83,9 +98,14 @@ async def _one_request(
                 e2e_s=ended - started,
                 ttft_s=first_token - started,
                 token_arrival_offsets_s=tuple(arrivals),
-                prompt_tokens=prompt_tokens or input_len,
+                prompt_tokens=prompt_tokens or len(prompt_tokens_payload),
                 completion_tokens=completion_tokens,
                 status="ok",
+                cached_prompt_tokens=cached_prompt_tokens,
+                replica_id=replica_id,
+                policy_version=policy_version,
+                route_key=route_key,
+                prefix_owner_hit=prefix_owner_hit,
             )
         except Exception as exc:
             ended = time.perf_counter()
@@ -129,9 +149,16 @@ async def run_benchmark(
                 semaphore,
                 endpoint=endpoint,
                 model=config.model.served_name,
-                input_len=benchmark.input_len,
+                prompt_tokens_payload=build_prompt_tokens(
+                    input_len=benchmark.input_len,
+                    base_token_id=benchmark.prompt_token_id,
+                    request_index=benchmark.requests + index,
+                    unique=benchmark.unique_prompts,
+                    pattern=benchmark.prompt_pattern,
+                    shared_prefix_len=benchmark.shared_prefix_len,
+                    prefix_groups=benchmark.prefix_groups,
+                ),
                 output_len=benchmark.output_len,
-                token_id=benchmark.prompt_token_id + benchmark.requests + index,
                 request_id=f"warmup-{index}",
                 suite_started=suite_started,
             )
@@ -153,13 +180,16 @@ async def run_benchmark(
                     semaphore,
                     endpoint=endpoint,
                     model=config.model.served_name,
-                    input_len=benchmark.input_len,
-                    output_len=benchmark.output_len,
-                    token_id=prompt_token_id(
-                        benchmark.prompt_token_id,
-                        index,
-                        benchmark.unique_prompts,
+                    prompt_tokens_payload=build_prompt_tokens(
+                        input_len=benchmark.input_len,
+                        base_token_id=benchmark.prompt_token_id,
+                        request_index=index,
+                        unique=benchmark.unique_prompts,
+                        pattern=benchmark.prompt_pattern,
+                        shared_prefix_len=benchmark.shared_prefix_len,
+                        prefix_groups=benchmark.prefix_groups,
                     ),
+                    output_len=benchmark.output_len,
                     request_id=f"request-{index:05d}",
                     suite_started=measured_started,
                 )
@@ -240,4 +270,3 @@ def with_benchmark_overrides(
         concurrency=concurrency if concurrency is not None else benchmark.concurrency,
         requests=requests if requests is not None else benchmark.requests,
     )
-

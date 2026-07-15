@@ -3,68 +3,132 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import signal
 import time
 from collections.abc import Sequence
 
 from kvforge.runtime.config import RuntimeConfig
 from kvforge.runtime.process_manager import ManagedProcess, wait_for_http
+from kvforge.serve.router import HOP_BY_HOP, KVRouterService
 from kvforge.serve.vllm_engine import build_engine_spec
-
-
-HOP_BY_HOP = {
-    "connection",
-    "keep-alive",
-    "proxy-authenticate",
-    "proxy-authorization",
-    "te",
-    "trailers",
-    "transfer-encoding",
-    "upgrade",
-    "content-length",
-}
 
 
 async def _run_proxy(config: RuntimeConfig, backends: Sequence[str]) -> None:
     from aiohttp import ClientSession, ClientTimeout, web
 
     app = web.Application(client_max_size=128 * 1024**2)
-    app["backend_index"] = 0
     app["backends"] = list(backends)
     app["session"] = ClientSession(timeout=ClientTimeout(total=None))
+    service = KVRouterService(config, list(backends), app["session"])
+    app["router_service"] = service
+    stop_monitor = asyncio.Event()
+    monitor_task = asyncio.create_task(service.monitor_backends(stop_monitor))
 
     async def health(_: web.Request) -> web.Response:
-        return web.json_response({"status": "ok", "backends": app["backends"]})
+        return web.json_response(service.status())
+
+    async def status(_: web.Request) -> web.Response:
+        await service.scrape_backends()
+        return web.json_response(service.status())
+
+    async def metrics(_: web.Request) -> web.Response:
+        await service.scrape_backends()
+        return web.Response(
+            text=service.metrics.render(
+                router=service.router,
+                policy_version=service.policy_manager.state.policy_version,
+                backend_metrics=service.backend_metrics,
+            ),
+            content_type="text/plain",
+        )
+
+    async def reset_prefix_cache(_: web.Request) -> web.Response:
+        if any(replica.queue_depth for replica in service.router.replicas):
+            return web.json_response(
+                {"error": "cannot reset prefix cache while requests are in flight"},
+                status=409,
+            )
+        try:
+            statuses = await service.reset_prefix_cache()
+            return web.json_response({"status": "ok", "backends": statuses})
+        except Exception as exc:
+            return web.json_response({"error": str(exc)}, status=502)
+
+    async def update_policy(request: web.Request) -> web.Response:
+        try:
+            payload = await request.json()
+            result = await service.update_policy(
+                weight_hash=str(payload["weight_hash"]),
+                last_sync_step=int(payload["last_sync_step"]),
+                reset_cache=bool(payload.get("reset_cache", True)),
+            )
+            return web.json_response(result)
+        except KeyError as exc:
+            return web.json_response({"error": f"missing field: {exc.args[0]}"}, status=400)
+        except RuntimeError as exc:
+            return web.json_response({"error": str(exc)}, status=409)
+        except (TypeError, ValueError) as exc:
+            return web.json_response({"error": str(exc)}, status=400)
 
     async def proxy(request: web.Request) -> web.StreamResponse:
-        index = int(app["backend_index"])
-        app["backend_index"] = (index + 1) % len(app["backends"])
-        backend = app["backends"][index]
-        target = f"{backend}{request.rel_url}"
         body = await request.read()
+        try:
+            payload = json.loads(body) if body else {}
+        except json.JSONDecodeError:
+            payload = {}
+        decision = service.decide(payload)
+        if isinstance(payload, dict) and body:
+            payload["cache_salt"] = service.policy_manager.state.cache_salt
+            body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        target = f"{decision.endpoint}{request.rel_url}"
         headers = {
             key: value
             for key, value in request.headers.items()
             if key.lower() not in HOP_BY_HOP and key.lower() != "host"
         }
         session: ClientSession = app["session"]
-        async with session.request(request.method, target, data=body, headers=headers) as upstream:
-            response_headers = {
-                key: value
-                for key, value in upstream.headers.items()
-                if key.lower() not in HOP_BY_HOP
-            }
-            downstream = web.StreamResponse(status=upstream.status, headers=response_headers)
-            await downstream.prepare(request)
-            async for chunk in upstream.content.iter_any():
-                await downstream.write(chunk)
-            await downstream.write_eof()
-            return downstream
+        try:
+            async with session.request(request.method, target, data=body, headers=headers) as upstream:
+                response_headers = {
+                    key: value
+                    for key, value in upstream.headers.items()
+                    if key.lower() not in HOP_BY_HOP
+                }
+                response_headers.update(
+                    {
+                        "X-KVForge-Replica": decision.replica_id,
+                        "X-KVForge-Policy-Version": str(decision.policy_version),
+                        "X-KVForge-Route-Key": decision.route_key,
+                        "X-KVForge-Prefix-Owner-Hit": str(decision.prefix_owner_hit).lower(),
+                    }
+                )
+                downstream = web.StreamResponse(status=upstream.status, headers=response_headers)
+                await downstream.prepare(request)
+                async for chunk in upstream.content.iter_any():
+                    await downstream.write(chunk)
+                await downstream.write_eof()
+                service.log_decision(decision, upstream.status)
+                if upstream.status >= 400:
+                    service.metrics.errors[(decision.policy, decision.replica_id)] += 1
+                return downstream
+        except Exception as exc:
+            service.metrics.errors[(decision.policy, decision.replica_id)] += 1
+            service.log_decision(decision, 502, str(exc))
+            raise
+        finally:
+            service.router.complete(decision.replica_id)
 
     async def cleanup(_: web.Application) -> None:
+        stop_monitor.set()
+        await monitor_task
         await app["session"].close()
 
     app.router.add_get("/health", health)
+    app.router.add_get("/kvforge/status", status)
+    app.router.add_post("/kvforge/policy/update", update_policy)
+    app.router.add_post("/kvforge/cache/reset", reset_prefix_cache)
+    app.router.add_get("/metrics", metrics)
     app.router.add_route("*", "/{tail:.*}", proxy)
     app.on_cleanup.append(cleanup)
     runner = web.AppRunner(app)

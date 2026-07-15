@@ -62,6 +62,12 @@ def build_engine_spec(
         serve.kv_cache_dtype,
         "--no-enable-log-requests",
     ]
+    if serve.enable_prompt_tokens_details:
+        command.append("--enable-prompt-tokens-details")
+    if serve.enable_kv_cache_metrics:
+        command.extend(
+            ["--kv-cache-metrics", "--kv-cache-metrics-sample", str(serve.kv_cache_metrics_sample)]
+        )
     command.append("--enable-prefix-caching" if serve.enable_prefix_caching else "--no-enable-prefix-caching")
     command.append("--enable-chunked-prefill" if serve.enable_chunked_prefill else "--no-enable-chunked-prefill")
     if serve.enforce_eager:
@@ -78,6 +84,12 @@ def build_engine_spec(
     environment["CUDA_VISIBLE_DEVICES"] = ",".join(str(device) for device in selected_devices)
     environment["VLLM_WORKER_MULTIPROC_METHOD"] = "spawn"
     environment["VLLM_USE_FLASHINFER_SAMPLER"] = "0"
+    if serve.enable_dev_endpoints:
+        # vLLM deliberately gates reset/sleep/weight-update APIs behind this
+        # local-development switch because they must not be publicly exposed.
+        environment["VLLM_SERVER_DEV_MODE"] = "1"
+    else:
+        environment.pop("VLLM_SERVER_DEV_MODE", None)
     if tp_size > 1 and serve.nccl_p2p_disable:
         environment["NCCL_P2P_DISABLE"] = "1"
     else:
@@ -92,4 +104,3 @@ def build_engine_spec(
         port=selected_port,
         log_path=serve.log_dir / f"{engine_name}.log",
     )
-

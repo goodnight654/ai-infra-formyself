@@ -1,0 +1,52 @@
+name: qwen-dp2-m2-prefix-affinity
+
+model:
+  path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  tokenizer_path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  served_name: kvforge-qwen
+  dtype: bfloat16
+  max_model_len: 4096
+
+serve:
+  parallel_mode: dp
+  host: 127.0.0.1
+  port: 8200
+  tensor_parallel_size: 1
+  data_parallel_size: 2
+  replica_ports: [8211, 8212]
+  cuda_devices: [0, 1]
+  gpu_memory_utilization: 0.25
+  enable_prefix_caching: true
+  enable_chunked_prefill: true
+  enforce_eager: true
+  max_num_seqs: 128
+  max_num_batched_tokens: 8192
+  kv_cache_dtype: auto
+  vllm_bin: ../../../.venv-vllm/bin/vllm
+  log_dir: ../../benchmarks/raw/server_logs
+  router_policy: prefix_affinity
+  stable_prefix_tokens: 1792
+  prefix_affinity_weight: 2.0
+  queue_weight: 0.2
+  kv_watermark_weight: 0.4
+  request_cost_weight: 0.1
+  policy_state_path: ../../artifacts/m2_policy_prefix_affinity.json
+  route_log_path: ../../benchmarks/raw/m2/prefix_affinity/routing_decisions.jsonl
+  enable_dev_endpoints: true
+
+benchmark:
+  input_len: 2048
+  output_len: 32
+  concurrency: 8
+  requests: 48
+  warmup_requests: 0
+  prompt_token_id: 100
+  unique_prompts: true
+  prompt_pattern: shared_prefix
+  shared_prefix_len: 1792
+  prefix_groups: 3
+  request_timeout_sec: 300
+  monitor_interval_sec: 0.1
+  slo_ttft_ms: 500
+  slo_itl_ms: 10
+  slo_e2e_ms: 5000
