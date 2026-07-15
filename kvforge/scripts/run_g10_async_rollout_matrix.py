@@ -414,6 +414,8 @@ async def async_main() -> int:
     print(json.dumps(result["comparison"], indent=2, ensure_ascii=False))
     if result["validation_failures"]:
         print(json.dumps(result["validation_failures"], indent=2, ensure_ascii=False))
+    if result["quality_gate_failures"]:
+        print(json.dumps(result["quality_gate_failures"], indent=2, ensure_ascii=False))
     return 0 if result["pass"] else 2
 
 

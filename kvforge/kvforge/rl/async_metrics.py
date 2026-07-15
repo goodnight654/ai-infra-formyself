@@ -26,6 +26,7 @@ def summarize_g10_records(
     steps: int,
 ) -> dict[str, Any]:
     failures: list[str] = []
+    quality_gate_failures: list[str] = []
     by_mode: dict[str, list[dict[str, Any]]] = {"synchronous": [], "asynchronous_prefetch": []}
     expected_lags = {
         "synchronous": [0] * steps,
@@ -132,17 +133,30 @@ def summarize_g10_records(
                 ),
             }
         if comparison["exact_answer_rate"]["absolute_delta"] < -0.10:
-            failures.append("asynchronous exact-answer rate regressed by more than 10 points")
+            quality_gate_failures.append(
+                "asynchronous exact-answer rate regressed by more than 10 points"
+            )
         if comparison["reward_mean"]["absolute_delta"] < -0.25:
-            failures.append("asynchronous mean reward regressed by more than 0.25")
+            quality_gate_failures.append(
+                "asynchronous mean reward regressed by more than 0.25"
+            )
 
+    matrix_complete = len(records) == 2 * repeats and all(
+        len(items) == repeats for items in by_mode.values()
+    )
+    experiment_complete = matrix_complete and not failures
     return {
-        "matrix_complete": len(records) == 2 * repeats
-        and all(len(items) == repeats for items in by_mode.values()),
+        "matrix_complete": matrix_complete,
+        "experiment_complete": experiment_complete,
         "aggregate": aggregate,
         "comparison": comparison,
         "validation_failures": failures,
-        "pass": not failures,
+        "quality_gate_failures": quality_gate_failures,
+        "deployment_gate_pass": not quality_gate_failures,
+        # `pass` means the experiment is structurally valid and complete. A
+        # scientifically valid negative deployment result is represented by
+        # deployment_gate_pass=false, not by pretending the run itself failed.
+        "pass": experiment_complete,
     }
 
 

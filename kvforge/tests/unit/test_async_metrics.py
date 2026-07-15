@@ -67,3 +67,17 @@ def test_g10_summary_rejects_missing_overlap_and_wrong_lag() -> None:
     assert summary["pass"] is False
     assert any("lag sequence" in failure for failure in summary["validation_failures"])
     assert any("no measured" in failure for failure in summary["validation_failures"])
+
+
+def test_g10_summary_preserves_valid_negative_quality_result() -> None:
+    records = [record("synchronous", 1), record("asynchronous_prefetch", 1)]
+    records[1]["result"]["exact_answer_rate"] = 0.25
+    records[1]["result"]["reward_mean"] = 0.5
+
+    summary = summarize_g10_records(records, repeats=1, steps=2)
+
+    assert summary["experiment_complete"] is True
+    assert summary["pass"] is True
+    assert summary["deployment_gate_pass"] is False
+    assert len(summary["quality_gate_failures"]) == 2
+    assert summary["validation_failures"] == []
