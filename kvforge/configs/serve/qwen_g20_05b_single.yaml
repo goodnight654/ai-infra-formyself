@@ -1,0 +1,32 @@
+name: qwen-g20-05b-single
+
+model:
+  path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  tokenizer_path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  served_name: kvforge-g20-qwen-05b
+  dtype: bfloat16
+  max_model_len: 128
+
+serve:
+  parallel_mode: single
+  host: 127.0.0.1
+  port: 8271
+  tensor_parallel_size: 1
+  data_parallel_size: 1
+  cuda_devices: [0]
+  gpu_memory_utilization: 0.10
+  enable_prefix_caching: true
+  enable_chunked_prefill: true
+  enforce_eager: true
+  max_num_seqs: 8
+  max_num_batched_tokens: 256
+  vllm_bin: ../../../.venv-vllm/bin/vllm
+  log_dir: ../../benchmarks/raw/server_logs
+
+benchmark:
+  input_len: 32
+  output_len: 8
+  concurrency: 1
+  requests: 1
+  warmup_requests: 0
+  seed: 20260716
