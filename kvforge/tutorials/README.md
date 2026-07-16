@@ -27,6 +27,7 @@ LLM Infra、分布式训练、vLLM 或强化学习经验，但需要愿意运行
 | 16 | [16_async_rollout_from_zero.md](16_async_rollout_from_zero.md) | 从 behavior policy、policy lag 到真实 rollout/trainer 流水线、双 GPU 验收和负部署门 |
 | 17 | [17_lmcache_cpu_offload_from_zero.md](17_lmcache_cpu_offload_from_zero.md) | 从 KV 字节公式到 GPU 逐出、LMCache CPU 回取、带宽/RSS/延迟与失败实验审计 |
 | 18 | [18_triton_grpo_loss_from_zero.md](18_triton_grpo_loss_from_zero.md) | 从概率比、clip 和 KL 推导到 Triton forward/backward、8-shape 微基准与真实 Qwen 参数对齐 |
+| 19 | [19_lora_adapter_sync_from_zero.md](19_lora_adapter_sync_from_zero.md) | 从线性层和 PEFT A/B 到 vLLM 原生原地更新、完整 NCCL 对照、接收 hash、BF16 数值边界与失败审计 |
 | 附录 | [troubleshooting.md](troubleshooting.md) | 持续维护所有真实故障、定位过程和回退方案 |
 
 M0–M5 的前十章主线已经完成；全文扩展会随着 G01–G22 实现持续增加章节。每章命令都对应

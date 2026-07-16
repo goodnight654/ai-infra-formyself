@@ -17,8 +17,8 @@
 | E7 | Split | Colocate Sleep / No-Sleep | Split 更快；Sleep 用 81.8 ms 多换 12,056 MiB |
 | E8 | Restart/Reload | NCCL/IPC + versioned cache | Live sync 比 restart 快 279.5× / 13.0× |
 
-所有主组都有真实运行 artifact。本报告冻结于 M5 E1–E8；后续 E9、E10、E11、E12 已分别在
-G10、G11、G08、G12 的独立报告中完成，E13 仍是扩展待办，不反写或混入这份历史主矩阵。
+所有主组都有真实运行 artifact。本报告冻结于 M5 E1–E8；后续 E9、E10、E11、E12、E13 已分别
+在 G10、G11、G08、G12、G13 的独立报告中完成，不反写或混入这份历史主矩阵。
 
 ## 2. 最终九个问题
 

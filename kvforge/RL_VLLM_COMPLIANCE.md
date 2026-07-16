@@ -39,7 +39,7 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 | G10 | 异步 Rollout / E9 | 已完成 | `artifacts/g10_sync_async_matrix.json`、24 个真实 optimizer step、lag/hash/双 GPU NVML、负质量部署门与 `reports/g10_async_rollout_report.md` |
 | G11 | LMCache CPU Offload / E10 | 已完成 | `artifacts/g11_lmcache_cpu_offload_matrix.json`、6 次独立冷启动、GPU 逐出/CPU 回取、store/retrieve 带宽、RSS 与 `reports/g11_lmcache_cpu_offload_report.md` |
 | G12 | Triton Fused GRPO Loss / E12 | 已完成 | `artifacts/g12_triton_grpo_loss_matrix.json`、8-shape/80 条 raw timing、loss/gradient/显存/速度门、真实 Qwen 单步 96 个 LoRA tensor 对齐与 `reports/g12_triton_grpo_loss_report.md` |
-| G13 | LoRA Adapter Sync / E13 | 待实现 | adapter/full payload、接收 hash、merge 正确性与同步时间 |
+| G13 | LoRA Adapter Sync / E13 | 已完成 | `artifacts/g13_lora_sync_matrix.json`、6 次 fresh server、adapter/full payload、接收 hash、48 层 merge、同步时间与 `reports/g13_lora_adapter_sync_report.md` |
 | G14 | W1 完整矩阵 | 待实现 | input 128/512、output 128、无共享、并发扫描和多轮数据 |
 | G15 | W3 完整矩阵 | 待实现 | prefix 2K/8K/16K、suffix 128/512、sharing 25/50/75/100% |
 | G16 | W4 完整矩阵 | 待实现 | `num_generations=2/4/8/16`、Prefix Cache 与 rollout 指标 |
@@ -55,7 +55,7 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 1. G01–G03：先建立自动决策与搜索基础；
 2. G04–G06、G21：已补齐训练后端与数值参考；
 3. G07–G08、G10：已完成推理与第一项 RL Stretch 消融；
-4. G11–G12 已完成；继续补齐 G13、G14–G19 的其余 Stretch 与完整 benchmark/observability 证据面；
+4. G11–G13 已完成；继续补齐 G14–G19 的完整 benchmark/quality/observability 证据面；
 5. G09、G20：进行双卡 Colocate 与多模型容量边界实验；
 6. G22：最后做破坏性 fault injection 与长期一致性验收。
 

@@ -2435,7 +2435,7 @@ runner：
 
 掌握本章后，可以继续：
 
-1. G13：比较 LoRA adapter-only sync 与 full merged-weight sync；
+1. G13：LoRA adapter-only sync 与 full merged-weight sync 已完成，见第 19 章；
 2. 多 step 固定 replay 的 end-to-end loss backend 性能；
 3. Triton autotune 不同 tile/warp 配置；
 4. BF16/FP16 log-prob 的独立数值域；

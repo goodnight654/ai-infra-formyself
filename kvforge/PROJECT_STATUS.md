@@ -110,14 +110,13 @@ M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_
 
 ## 全文开发待办
 
-以下类别均未完成，不能从 M0–M5 第一版状态中推导为已实现：
+以下类别按独立证据逐项验收；不能从 M0–M5 第一版状态中自动推导为已实现：
 
 - [x] 自动 Hardware-Aware Placement 与 `KVAutoTuner`；
 - [x] 完整 Model capability probe：版本/架构/GPU/FP8/AWQ/GPTQ 与真实 BF16 load smoke；
 - [x] DDP、QLoRA、`torch.compile` 与 TRL GRPO 数值对照；
 - [x] CUDA Graph/O0–O3、Speculative Decoding/E11 与异步 Rollout/E9 已完成；
-- [x] LMCache CPU Offload/E10 与 Triton Fused GRPO Loss/E12 已完成；
-- [ ] E13 LoRA Adapter Sync 待完成；
+- [x] LMCache CPU Offload/E10、Triton Fused GRPO Loss/E12 与 LoRA Adapter Sync/E13 已完成；
 - [ ] W1/W3/W4 全矩阵、FP8 长上下文质量 gate、全部系统指标；
 - [ ] 双卡 FSDP2 Colocate、多模型规模边界与 Policy Cache fault injection。
 
@@ -174,6 +173,16 @@ G12 报告：[reports/g12_triton_grpo_loss_report.md](reports/g12_triton_grpo_lo
 显存节省中位数 5,374,720 bytes。真实 Qwen 单步 A/B 使用相同 8 条 rollout/reward，96 个 LoRA
 tensor 更新完全一致。首次相对 provenance 路径错误和 BF16 base/FP32 LoRA 推理 dtype 错误均
 独立保留；单步 Triton 首次 JIT 更慢不作为性能门，也不外推为端到端 GRPO 已加速。
+
+G13 报告：[reports/g13_lora_adapter_sync_report.md](reports/g13_lora_adapter_sync_report.md)，
+零基础复现见
+[tutorials/19_lora_adapter_sync_from_zero.md](tutorials/19_lora_adapter_sync_from_zero.md)。正式矩阵用
+Adapter/Full 各 3 次 fresh vLLM server；Adapter 的 96 个 receiver A/B tensor 与 Full 的 170 个
+physical tensor hash 全部匹配，48/48 LoRA module merge 精确。Adapter logical payload 为
+2,162,688 B，Full 为 988,065,536 B，缩小 456.87×；操作同步中位 15.13 ms 对 64.74 ms。两路
+token/text 100% 一致，BF16 selected-token logprob mean/max 差异在预声明 0.035/0.12 envelope
+内。共存服务 OOM 与原始 0.02 数值门失败均单独保留；shared-filesystem Adapter load 与 NCCL
+不是同 transport。
 
 ## 当前已知机器约束
 

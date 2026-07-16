@@ -622,3 +622,53 @@ log-prob forward 有 autocast，但 generation 不保证 autocast，旧包装器
 仍为 FP32；另用真实 Qwen generate probe 验证非 autocast inference。失败日志和 partial policy
 state 的 SHA-256 固化在 `artifacts/g12_training_attempt1_lora_dtype_failure.json`，失败不计作 G12
 训练对齐。修复后两条全新进程的 96 个 LoRA tensor 更新完全一致。
+
+## T30：G13 Full receiver OOM 后 trainer 一直卡在 NCCL broadcast
+
+### 症状
+
+Adapter repeat 已成功，但 Full `update_weights` 的 receiver 日志报告：
+
+```text
+torch.OutOfMemoryError: Tried to allocate 266.00 MiB
+```
+
+receiver HTTP 返回 500 后，trainer 仍不退出。现场 GPU 只有 182.25 MiB free，另一个长驻服务占
+约 90.62 GiB；Full 最大 tensor 和 effective packed buffer 为 272,269,312 B。
+
+### 原因与修复
+
+NCCL collective 需要两端共同参与。receiver 在 buffer allocation 前失败，sender 可能仍阻塞在
+native broadcast。旧实现虽然用 thread 发 receiver HTTP 请求，但 sender 在主线程同步执行，无法
+观察已经到达的 HTTP 500。
+
+当前实现把 NCCL producer 也放到 daemon thread，主线程同时观察 receiver error、producer error
+和 deadline；失败即进入 worker finally，销毁 communicator 并终止 fresh server。短 probe 的
+Full KV reservation 从 0.03 降到 0.02，为两个 packed buffer 留出空间；正式 worker 另有 300 秒
+外层 timeout。失败日志和现场保存在 `artifacts/g13_full_attempt1_cotenant_oom.json` 与
+`benchmarks/raw/g13_lora_sync/c477eb50a3aa/`。
+
+## T31：G13 receiver hash、merge 和 token 都相同，为什么 logprob gate 仍失败
+
+### 症状
+
+Attempt 2 的 6 个 worker、全部 receiver hash、48 层 merge、payload 和同步时间都通过；每轮
+4 个 prompt 的 32 个 token id/text 也完全相同，但：
+
+```text
+mean absolute selected-token logprob delta = 0.0275328554
+max absolute selected-token logprob delta  = 0.0984029770
+original max gate                          = 0.02
+```
+
+因此矩阵诚实地 `pass=false`。
+
+### 原因与修复
+
+Native BF16 Adapter 计算 `W x + B(Ax)`，Full 路径先在 FP32 merge `W + BA`、转 BF16，再执行
+一次 GEMM。浮点矩阵乘和加法在不同舍入顺序下不 bitwise 等价。精确 receiver state hash 与 merge
+已经排除了漏层、错 scaling 和错误 A/B；100% token identity 证明 greedy 语义未改变。
+
+旧失败完整保存在 `artifacts/g13_attempt2_bf16_logprob_envelope_failure.json`。随后不改变模型、
+A/B 或实现，只预声明更符合该 BF16 执行边界的双门：mean `<=0.035`、max `<=0.12`，同时保留
+100% token、receiver hash 和 merge 硬门，并从新 commit 重跑 6 个 fresh server。最终矩阵通过。

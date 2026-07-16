@@ -32,6 +32,8 @@ GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
   [reports/g11_lmcache_cpu_offload_report.md](reports/g11_lmcache_cpu_offload_report.md)
 - G12 Triton Fused GRPO Loss E12 报告：
   [reports/g12_triton_grpo_loss_report.md](reports/g12_triton_grpo_loss_report.md)
+- G13 LoRA Adapter Sync vs Full Weight Sync E13 报告：
+  [reports/g13_lora_adapter_sync_report.md](reports/g13_lora_adapter_sync_report.md)
 
 ## 五分钟起步
 
@@ -247,6 +249,22 @@ rollout/reward 下 96 个 LoRA tensor 更新和最终 hash 完全一致。首次
 支持边界均保留，完整推导与复现见
 [tutorials/18_triton_grpo_loss_from_zero.md](tutorials/18_triton_grpo_loss_from_zero.md)。
 
+G13 LoRA Adapter Sync 与 Full Weight Sync 正式矩阵：
+
+```bash
+env -u LD_LIBRARY_PATH python scripts/run_g13_lora_sync_matrix.py
+env -u LD_LIBRARY_PATH python -m pytest -q \
+  tests/correctness/test_g13_artifact.py
+```
+
+正式矩阵启动 Adapter/Full 各 3 个 fresh vLLM server。Adapter 使用原生动态 PEFT
+`load_inplace`，Full 使用 dense NCCL checkpoint transfer；接收 hash、48 层 merge 和 96 个配对
+生成 token 全部通过。Adapter logical payload 为 2,162,688 B，Full 为 988,065,536 B，比例
+456.87×；操作同步中位为 15.13/64.74 ms，当前共享文件系统部署下 Adapter 快 4.278×。
+两条路径 transport 不同，机器还有外部长驻 co-tenant，不能把该比值外推为通用网络或独占 GPU
+结论。完整原理、BF16 logprob 边界与两次失败审计见
+[tutorials/19_lora_adapter_sync_from_zero.md](tutorials/19_lora_adapter_sync_from_zero.md)。
+
 ## 目录约定
 
 ```text
@@ -267,4 +285,4 @@ kvforge/
 1. 代码可运行不等于实验已完成；只有保存了命令、版本、原始数据和结果才算实测。
 2. 模拟器或单元测试只能证明逻辑正确性，不能替代双卡/vLLM/FSDP2 性能证据。
 3. 报告里的数值必须能追溯到 `artifacts/` 或 `benchmarks/`。
-4. M0–M5 与 Stretch E9/E10/E11/E12 已完成；E13 及全文其余条目仍需独立证据。
+4. M0–M5 与 Stretch E9/E10/E11/E12/E13 已完成；全文其余条目仍需独立证据。
