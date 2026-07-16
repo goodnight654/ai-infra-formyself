@@ -25,6 +25,7 @@ LLM Infra、分布式训练、vLLM 或强化学习经验，但需要愿意运行
 | 14 | [14_vllm_cuda_graph_and_optimization_levels.md](14_vllm_cuda_graph_and_optimization_levels.md) | 公平比较 eager、CUDA Graph、O0/O2/O3 与编译缓存启动成本 |
 | 15 | [15_speculative_decoding_from_zero.md](15_speculative_decoding_from_zero.md) | 从 draft/target 原理到接受率、低/高并发、质量门槛和失败实验审计 |
 | 16 | [16_async_rollout_from_zero.md](16_async_rollout_from_zero.md) | 从 behavior policy、policy lag 到真实 rollout/trainer 流水线、双 GPU 验收和负部署门 |
+| 17 | [17_lmcache_cpu_offload_from_zero.md](17_lmcache_cpu_offload_from_zero.md) | 从 KV 字节公式到 GPU 逐出、LMCache CPU 回取、带宽/RSS/延迟与失败实验审计 |
 | 附录 | [troubleshooting.md](troubleshooting.md) | 持续维护所有真实故障、定位过程和回退方案 |
 
 M0–M5 的前十章主线已经完成；全文扩展会随着 G01–G22 实现持续增加章节。每章命令都对应

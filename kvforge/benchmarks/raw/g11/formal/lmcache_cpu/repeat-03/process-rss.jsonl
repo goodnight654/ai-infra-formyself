@@ -1,0 +1,181 @@
+{"monotonic_offset_s": 0.009740706067532301, "summed_process_rss_bytes": 8650752, "process_count": 1, "pids": [2784066]}
+{"monotonic_offset_s": 0.121399010065943, "summed_process_rss_bytes": 183787520, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 0.23233957635238767, "summed_process_rss_bytes": 397066240, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 0.3431079969741404, "summed_process_rss_bytes": 496173056, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 0.45346021512523293, "summed_process_rss_bytes": 542920704, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 0.5632517579942942, "summed_process_rss_bytes": 567209984, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 0.6727519603446126, "summed_process_rss_bytes": 580186112, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 0.7819424350745976, "summed_process_rss_bytes": 594341888, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 0.891237452160567, "summed_process_rss_bytes": 622489600, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 1.0028289631009102, "summed_process_rss_bytes": 633892864, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 1.114349284209311, "summed_process_rss_bytes": 714399744, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 1.2256324090994895, "summed_process_rss_bytes": 726196224, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 1.336795679293573, "summed_process_rss_bytes": 743104512, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 1.4479560740292072, "summed_process_rss_bytes": 750575616, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 1.5594120062887669, "summed_process_rss_bytes": 767090688, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 1.6710584121756256, "summed_process_rss_bytes": 778100736, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 1.7823895812034607, "summed_process_rss_bytes": 789504000, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 1.8933222852647305, "summed_process_rss_bytes": 801693696, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 2.004405972082168, "summed_process_rss_bytes": 822874112, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 2.115241937339306, "summed_process_rss_bytes": 831918080, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 2.2260958193801343, "summed_process_rss_bytes": 830566400, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 2.3364186622202396, "summed_process_rss_bytes": 831119360, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 2.4467398622073233, "summed_process_rss_bytes": 833478656, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 2.5573166674003005, "summed_process_rss_bytes": 840949760, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 2.6677480470389128, "summed_process_rss_bytes": 842915840, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 2.7796484353020787, "summed_process_rss_bytes": 849600512, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 2.8903886419720948, "summed_process_rss_bytes": 857071616, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 3.000425413250923, "summed_process_rss_bytes": 877518848, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 3.1102109272032976, "summed_process_rss_bytes": 889315328, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 3.2196597303263843, "summed_process_rss_bytes": 898752512, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 3.3313766652718186, "summed_process_rss_bytes": 930103296, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 3.4408377669751644, "summed_process_rss_bytes": 952909824, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 3.549816365353763, "summed_process_rss_bytes": 965492736, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 3.6588017833419144, "summed_process_rss_bytes": 967852032, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 3.767538908403367, "summed_process_rss_bytes": 967852032, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 3.876422530040145, "summed_process_rss_bytes": 983973888, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 3.985340484417975, "summed_process_rss_bytes": 1007173632, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 4.094125893432647, "summed_process_rss_bytes": 1019756544, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 4.203060864005238, "summed_process_rss_bytes": 1024851968, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 4.311960990075022, "summed_process_rss_bytes": 1107697664, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 4.420740120112896, "summed_process_rss_bytes": 1113202688, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 4.531127583235502, "summed_process_rss_bytes": 1176281088, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 4.6405183472670615, "summed_process_rss_bytes": 1238908928, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 4.749447338283062, "summed_process_rss_bytes": 1267220480, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 4.858871563337743, "summed_process_rss_bytes": 1286840320, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 4.9678042102605104, "summed_process_rss_bytes": 1286840320, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 5.077324224170297, "summed_process_rss_bytes": 1355972608, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 5.186272625345737, "summed_process_rss_bytes": 1390411776, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 5.295263512060046, "summed_process_rss_bytes": 1406140416, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 5.404237722977996, "summed_process_rss_bytes": 1406140416, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 5.51352967415005, "summed_process_rss_bytes": 1440542720, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 5.622477504424751, "summed_process_rss_bytes": 1473490944, "process_count": 2, "pids": [2784066, 2784068]}
+{"monotonic_offset_s": 5.733896129298955, "summed_process_rss_bytes": 1520283648, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 5.846081426367164, "summed_process_rss_bytes": 1850998784, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 5.957775776274502, "summed_process_rss_bytes": 1970974720, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 6.069139255210757, "summed_process_rss_bytes": 2018095104, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 6.180829829070717, "summed_process_rss_bytes": 2043252736, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 6.2924173143692315, "summed_process_rss_bytes": 2056228864, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 6.403894749004394, "summed_process_rss_bytes": 2070777856, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 6.515831062104553, "summed_process_rss_bytes": 2097176576, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 6.6266068844124675, "summed_process_rss_bytes": 2110152704, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 6.736861872021109, "summed_process_rss_bytes": 2188742656, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 6.846362786367536, "summed_process_rss_bytes": 2200932352, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 6.95530514838174, "summed_process_rss_bytes": 2217447424, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 7.064620796125382, "summed_process_rss_bytes": 2224918528, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 7.17355040833354, "summed_process_rss_bytes": 2240647168, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 7.282526041381061, "summed_process_rss_bytes": 2252050432, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 7.392008296214044, "summed_process_rss_bytes": 2263846912, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 7.503121359273791, "summed_process_rss_bytes": 2301415424, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 7.612390245310962, "summed_process_rss_bytes": 2312032256, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 7.721536341123283, "summed_process_rss_bytes": 2323828736, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 7.831159424036741, "summed_process_rss_bytes": 2319003648, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 7.940325681120157, "summed_process_rss_bytes": 2319396864, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 8.050473263021559, "summed_process_rss_bytes": 2320576512, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 8.159624287392944, "summed_process_rss_bytes": 2321362944, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 8.26872515399009, "summed_process_rss_bytes": 2335911936, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 8.378714862279594, "summed_process_rss_bytes": 2344169472, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 8.488167412113398, "summed_process_rss_bytes": 2355179520, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 8.597853992134333, "summed_process_rss_bytes": 2372481024, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 8.706917751114815, "summed_process_rss_bytes": 2382704640, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 8.816383371129632, "summed_process_rss_bytes": 2392535040, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 8.925403513014317, "summed_process_rss_bytes": 2412589056, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 9.034831925295293, "summed_process_rss_bytes": 2441687040, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 9.143925971351564, "summed_process_rss_bytes": 2466471936, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 9.25303943734616, "summed_process_rss_bytes": 2468831232, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 9.362412023358047, "summed_process_rss_bytes": 2469224448, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 9.471579051110893, "summed_process_rss_bytes": 2480234496, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 9.583567215129733, "summed_process_rss_bytes": 3113091072, "process_count": 6, "pids": [2784066, 2784068, 2784178, 2784179, 2784281, 2784283]}
+{"monotonic_offset_s": 9.69476762227714, "summed_process_rss_bytes": 3341012992, "process_count": 6, "pids": [2784066, 2784068, 2784178, 2784179, 2784281, 2784283]}
+{"monotonic_offset_s": 9.807343132328242, "summed_process_rss_bytes": 3507462144, "process_count": 6, "pids": [2784066, 2784068, 2784178, 2784179, 2784281, 2784283]}
+{"monotonic_offset_s": 9.918227732181549, "summed_process_rss_bytes": 3569479680, "process_count": 6, "pids": [2784066, 2784068, 2784178, 2784179, 2784281, 2784283]}
+{"monotonic_offset_s": 10.029319842346013, "summed_process_rss_bytes": 3723821056, "process_count": 6, "pids": [2784066, 2784068, 2784178, 2784179, 2784281, 2784283]}
+{"monotonic_offset_s": 10.139109411276877, "summed_process_rss_bytes": 3767644160, "process_count": 6, "pids": [2784066, 2784068, 2784178, 2784179, 2784281, 2784283]}
+{"monotonic_offset_s": 10.250027653295547, "summed_process_rss_bytes": 3805786112, "process_count": 6, "pids": [2784066, 2784068, 2784178, 2784179, 2784281, 2784283]}
+{"monotonic_offset_s": 10.361752029042691, "summed_process_rss_bytes": 4187881472, "process_count": 7, "pids": [2784066, 2784068, 2784178, 2784179, 2784281, 2784283, 2784440]}
+{"monotonic_offset_s": 10.473161519039422, "summed_process_rss_bytes": 4211642368, "process_count": 6, "pids": [2784066, 2784068, 2784178, 2784179, 2784281, 2784283]}
+{"monotonic_offset_s": 10.585707794409245, "summed_process_rss_bytes": 3728891904, "process_count": 6, "pids": [2784066, 2784068, 2784178, 2784179, 2784281, 2784283]}
+{"monotonic_offset_s": 10.69739470211789, "summed_process_rss_bytes": 3496701952, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 10.809402797371149, "summed_process_rss_bytes": 2915790848, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 10.921211483422667, "summed_process_rss_bytes": 2915790848, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 11.032186763361096, "summed_process_rss_bytes": 2915790848, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 11.141933666076511, "summed_process_rss_bytes": 2915790848, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 11.251504759304225, "summed_process_rss_bytes": 2975952896, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 11.36131217610091, "summed_process_rss_bytes": 2994040832, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 11.47112684417516, "summed_process_rss_bytes": 3002691584, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 11.581423516385257, "summed_process_rss_bytes": 3002691584, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 11.690686233341694, "summed_process_rss_bytes": 3002691584, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 11.799995882436633, "summed_process_rss_bytes": 3278004224, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 11.909284428227693, "summed_process_rss_bytes": 3322212352, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 12.019010279327631, "summed_process_rss_bytes": 3322212352, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 12.12825997499749, "summed_process_rss_bytes": 3364372480, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 12.237761019263417, "summed_process_rss_bytes": 3364372480, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 12.34691898431629, "summed_process_rss_bytes": 3364372480, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 12.456013991031796, "summed_process_rss_bytes": 3364372480, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 12.565142601262778, "summed_process_rss_bytes": 3364372480, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 12.675016891211271, "summed_process_rss_bytes": 3385606144, "process_count": 5, "pids": [2784066, 2784068, 2784178, 2784179, 2784464]}
+{"monotonic_offset_s": 12.785104150418192, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 12.895163416396827, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 13.005262644030154, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 13.115296801086515, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 13.225063384976238, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 13.334395298268646, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 13.443615549243987, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 13.553611958399415, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 13.663037135265768, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 13.772713770158589, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 13.881845093332231, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 13.99097700836137, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 14.099983509164304, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 14.2090212283656, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 14.317982668988407, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 14.428804692346603, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 14.540500284172595, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 14.65212933300063, "summed_process_rss_bytes": 3364765696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 14.76361492043361, "summed_process_rss_bytes": 3692011520, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 14.875583864282817, "summed_process_rss_bytes": 4077363200, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 14.98758837301284, "summed_process_rss_bytes": 4466647040, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 15.100345062091947, "summed_process_rss_bytes": 4855537664, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 15.212550150230527, "summed_process_rss_bytes": 5242462208, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 15.32451338507235, "summed_process_rss_bytes": 5514567680, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 15.436183317098767, "summed_process_rss_bytes": 5572657152, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 15.548635907005519, "summed_process_rss_bytes": 5667700736, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 15.66027503227815, "summed_process_rss_bytes": 5826072576, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 15.772497056052089, "summed_process_rss_bytes": 5826072576, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 15.884226310066879, "summed_process_rss_bytes": 5826072576, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 15.995889752171934, "summed_process_rss_bytes": 5899595776, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 16.107717998325825, "summed_process_rss_bytes": 5941563392, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 16.21920639043674, "summed_process_rss_bytes": 5964992512, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 16.33011666033417, "summed_process_rss_bytes": 6014537728, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 16.440556353423744, "summed_process_rss_bytes": 6011379712, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 16.550546342041343, "summed_process_rss_bytes": 6029029376, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 16.660842002369463, "summed_process_rss_bytes": 6029029376, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 16.770764467306435, "summed_process_rss_bytes": 6029029376, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 16.880297291092575, "summed_process_rss_bytes": 6029029376, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 16.990245955996215, "summed_process_rss_bytes": 6029029376, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 17.105383360292763, "summed_process_rss_bytes": 6034141184, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 17.217828879132867, "summed_process_rss_bytes": 6034534400, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 17.328866916242987, "summed_process_rss_bytes": 6034927616, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 17.439656739123166, "summed_process_rss_bytes": 6034927616, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 17.54973187018186, "summed_process_rss_bytes": 6035320832, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 17.659675137139857, "summed_process_rss_bytes": 6035714048, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 17.77034798031673, "summed_process_rss_bytes": 6036107264, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 17.880630660336465, "summed_process_rss_bytes": 6036500480, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 17.992001671344042, "summed_process_rss_bytes": 6036500480, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 18.102554469369352, "summed_process_rss_bytes": 6036893696, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 18.21281054802239, "summed_process_rss_bytes": 6037286912, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 18.322463737335056, "summed_process_rss_bytes": 6037680128, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 18.432220787275583, "summed_process_rss_bytes": 6037680128, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 18.544468821026385, "summed_process_rss_bytes": 6038466560, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 18.655581643339247, "summed_process_rss_bytes": 6038859776, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 18.765775016043335, "summed_process_rss_bytes": 6038859776, "process_count": 4, "pids": [2784066, 2784068, 2784178, 2784179]}
+{"monotonic_offset_s": 19.867244819179177, "summed_process_rss_bytes": 0, "process_count": 0, "pids": []}
+{"monotonic_offset_s": 19.978683084249496, "summed_process_rss_bytes": 0, "process_count": 0, "pids": []}
+{"monotonic_offset_s": 20.089219025336206, "summed_process_rss_bytes": 0, "process_count": 0, "pids": []}
+{"monotonic_offset_s": 20.19969154940918, "summed_process_rss_bytes": 0, "process_count": 0, "pids": []}
+{"monotonic_offset_s": 20.310183212161064, "summed_process_rss_bytes": 0, "process_count": 0, "pids": []}
+{"monotonic_offset_s": 20.42037023510784, "summed_process_rss_bytes": 0, "process_count": 0, "pids": []}
+{"monotonic_offset_s": 20.53043856518343, "summed_process_rss_bytes": 0, "process_count": 0, "pids": []}
+{"monotonic_offset_s": 20.64076261036098, "summed_process_rss_bytes": 0, "process_count": 0, "pids": []}
+{"monotonic_offset_s": 20.749785276129842, "summed_process_rss_bytes": 0, "process_count": 0, "pids": []}
+{"monotonic_offset_s": 20.85886918613687, "summed_process_rss_bytes": 0, "process_count": 0, "pids": []}

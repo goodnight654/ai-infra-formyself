@@ -527,3 +527,50 @@ exact-answer 从 72.92% 降到 45.83%，reward 从 2.130 降到 1.385。
 这是有效负结果，不是运行器故障：正式 artifact 为 `experiment_complete=true`、
 `deployment_gate_pass=false`。当前默认保持同步 GRPO；不能因为 token/wall 指标受更长 completion
 影响而上涨 14.40%，就宣称异步更快。完整边界见 `reports/g10_async_rollout_report.md`。
+
+## T26：LMCache connector 已启动，但相同 prompt 不能稳定命中
+
+### 症状
+
+LMCache 0.5.1 与 vLLM 0.25.1 可以启动 LocalCPUBackend，日志也有 store；但 engine 同时警告：
+
+```text
+Using builtin hash without PYTHONHASHSEED set
+```
+
+### 原因与修复
+
+当前组合无法从 vLLM 取得预期 builtin hash 实现时，会使用 Python builtin hash。Python 默认会
+为不同进程随机化 hash seed；跨进程或重启后，相同 token chunk 可能产生不同 key。KVForge 在
+配置 LMCache 时对子进程固定 `PYTHONHASHSEED=0`，并由 `test_vllm_engine.py` 验证。正式 3 轮
+LMCache engine log 均不再出现 seed 警告。
+
+仅发送两个相同 prompt 仍不是 CPU offload 验收：第二次可能留在 GPU。G11 用 150,528-token
+互异工作集超过 128,192-token GPU KV 容量，再回访最旧前缀；Prefix-only 三轮均缓存 0，
+LMCache 三轮均 external hit 7,167/7,168，并有完整 7,168-token retrieve log。完整说明见
+`reports/g11_lmcache_cpu_offload_report.md`。
+
+## T27：LMCache 功能通过，但正式矩阵被 RSS gate 拒绝
+
+### 症状
+
+第一次 G11 正式矩阵的 store/retrieve、external hit、TTFT 和带宽全部完整，但 RSS 样本始终：
+
+```text
+max_process_count = 1
+peak RSS ≈ 30 MB
+```
+
+聚合器因此报告 `cpu_rss_growth_too_small_for_observed_store`。
+
+### 原因与修复
+
+初版只监控外层 CLI wrapper 的 process group。KVForge 用 `start_new_session=True` 启动 vLLM，
+vLLM 再启动 EngineCore，因此真正持有模型和 2 GiB CPU pool 的进程不在 wrapper process group。
+修复改为从 wrapper PID 递归追踪所有 descendants，即使 child 创建新 session 也会被采到，并
+增加专门 regression test。
+
+修复后每轮 `max_process_count=7`；Prefix-only 进程树峰值约 4.06–4.12 GB，LMCache 约
+6.04–6.06 GB。首次失败的原始矩阵、环境和原因保存在
+`artifacts/g11_process_group_rss_failure*.json` 与
+`benchmarks/raw/g11/failures/process_group_rss/`，没有被正式重跑覆盖。
