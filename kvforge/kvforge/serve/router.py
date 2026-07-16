@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from kvforge.kv.policy_transaction import InFlightRequestRegistry
 from kvforge.kv.policy_version import PolicyVersionManager, hash_weight_files
 from kvforge.kv.prefix_router import (
     PrefixRouter,
@@ -115,6 +116,8 @@ class KVRouterService:
             config.serve.policy_state_path,
             initial_weight_hash=initial_weight_hash,
         )
+        self.inflight = InFlightRequestRegistry()
+        self._policy_update_lock = asyncio.Lock()
         self.metrics = RouterMetrics()
         self.backend_metrics: dict[str, dict[str, float]] = {
             replica.replica_id: {} for replica in replicas
@@ -220,17 +223,45 @@ class KVRouterService:
         weight_hash: str,
         last_sync_step: int,
         reset_cache: bool,
+        receiver_weight_hash: str | None = None,
+        inflight_mode: str = "reject",
+        inflight_timeout_s: float = 30.0,
     ) -> dict[str, Any]:
-        if any(replica.queue_depth for replica in self.router.replicas):
-            raise RuntimeError("cannot update policy while requests are in flight")
-        reset_status = await self.reset_prefix_cache() if reset_cache else None
-        state = self.policy_manager.update(
-            weight_hash=weight_hash,
-            last_sync_step=last_sync_step,
-        )
-        self.router.clear_prefix_owners()
-        self.metrics.policy_updates += 1
-        return {"policy": state.to_dict(), "prefix_reset_status": reset_status}
+        async with self._policy_update_lock:
+            quiesce = None
+            try:
+                quiesce = await self.inflight.quiesce(
+                    inflight_mode,
+                    timeout_s=inflight_timeout_s,
+                )
+                if any(replica.queue_depth for replica in self.router.replicas):
+                    raise RuntimeError(
+                        "router queue accounting remained non-zero after in-flight quiesce"
+                    )
+                reset_status = await self.reset_prefix_cache() if reset_cache else None
+                candidate = self.policy_manager.preview(
+                    weight_hash=weight_hash,
+                    last_sync_step=last_sync_step,
+                )
+                observed_hash = (
+                    receiver_weight_hash
+                    if receiver_weight_hash is not None
+                    else weight_hash
+                )
+                state = self.policy_manager.commit(
+                    candidate,
+                    observed_weight_hash=observed_hash,
+                )
+                self.router.clear_prefix_owners()
+                self.metrics.policy_updates += 1
+                return {
+                    "policy": state.to_dict(),
+                    "prefix_reset_status": reset_status,
+                    "inflight": quiesce.to_dict(),
+                    "receiver_hash_verified": observed_hash == weight_hash,
+                }
+            finally:
+                self.inflight.resume()
 
     def status(self) -> dict[str, Any]:
         totals = {
@@ -248,6 +279,10 @@ class KVRouterService:
             "policy": self.policy_manager.state.to_dict(),
             "replicas": self.router.snapshot(),
             "prefix_owner_entries": self.router.prefix_owner_count,
+            "inflight": {
+                "accepting": self.inflight.accepting,
+                "active": self.inflight.active_count,
+            },
             "backend_metrics": self.backend_metrics,
             "totals": totals,
         }

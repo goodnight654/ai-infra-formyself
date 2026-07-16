@@ -488,14 +488,20 @@ def run_grpo(
                     )
                 # Publish the logical version only after physical receiver
                 # weights and cache reset have both been verified.
-                new_policy = policy_manager.commit(candidate_policy)
+                new_policy = policy_manager.commit(
+                    candidate_policy,
+                    observed_weight_hash=receiver_hash["sha256"],
+                )
                 if config.sleep_level:
                     tags = ("kv_cache",) if config.partial_wake else ()
                     lifecycle_metrics["wake_kv_s"] = control.wake(tags)
                 lifecycle.transition(EngineLifecycle.READY)
                 lifecycle_metrics["resume_s"] = control.resume()
             else:
-                new_policy = policy_manager.commit(candidate_policy)
+                new_policy = policy_manager.commit(
+                    candidate_policy,
+                    observed_weight_hash=expected_receiver["sha256"],
+                )
         except BaseException:
             if policy_manager.state != previous_policy:
                 policy_manager.restore(previous_policy)

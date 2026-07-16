@@ -11,6 +11,7 @@ from collections.abc import Sequence
 from kvforge.runtime.config import RuntimeConfig
 from kvforge.runtime.placement import resolve_auto_placement
 from kvforge.runtime.process_manager import ManagedProcess, wait_for_http
+from kvforge.kv.policy_transaction import InFlightUpdateError
 from kvforge.serve.router import HOP_BY_HOP, KVRouterService
 from kvforge.serve.vllm_engine import build_engine_spec
 
@@ -45,7 +46,9 @@ async def _run_proxy(config: RuntimeConfig, backends: Sequence[str]) -> None:
         )
 
     async def reset_prefix_cache(_: web.Request) -> web.Response:
-        if any(replica.queue_depth for replica in service.router.replicas):
+        if service.inflight.active_count or any(
+            replica.queue_depth for replica in service.router.replicas
+        ):
             return web.json_response(
                 {"error": "cannot reset prefix cache while requests are in flight"},
                 status=409,
@@ -63,11 +66,18 @@ async def _run_proxy(config: RuntimeConfig, backends: Sequence[str]) -> None:
                 weight_hash=str(payload["weight_hash"]),
                 last_sync_step=int(payload["last_sync_step"]),
                 reset_cache=bool(payload.get("reset_cache", True)),
+                receiver_weight_hash=(
+                    str(payload["receiver_weight_hash"])
+                    if payload.get("receiver_weight_hash") is not None
+                    else None
+                ),
+                inflight_mode=str(payload.get("inflight_mode", "reject")),
+                inflight_timeout_s=float(payload.get("inflight_timeout_s", 30.0)),
             )
             return web.json_response(result)
         except KeyError as exc:
             return web.json_response({"error": f"missing field: {exc.args[0]}"}, status=400)
-        except RuntimeError as exc:
+        except (RuntimeError, InFlightUpdateError) as exc:
             return web.json_response({"error": str(exc)}, status=409)
         except (TypeError, ValueError) as exc:
             return web.json_response({"error": str(exc)}, status=400)
@@ -78,18 +88,23 @@ async def _run_proxy(config: RuntimeConfig, backends: Sequence[str]) -> None:
             payload = json.loads(body) if body else {}
         except json.JSONDecodeError:
             payload = {}
-        decision = service.decide(payload)
-        if isinstance(payload, dict) and body:
-            payload["cache_salt"] = service.policy_manager.state.cache_salt
-            body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-        target = f"{decision.endpoint}{request.rel_url}"
-        headers = {
-            key: value
-            for key, value in request.headers.items()
-            if key.lower() not in HOP_BY_HOP and key.lower() != "host"
-        }
-        session: ClientSession = app["session"]
         try:
+            service.inflight.register_current()
+        except InFlightUpdateError as exc:
+            return web.json_response({"error": str(exc)}, status=503)
+        decision = None
+        try:
+            decision = service.decide(payload)
+            if isinstance(payload, dict) and body:
+                payload["cache_salt"] = service.policy_manager.state.cache_salt
+                body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            target = f"{decision.endpoint}{request.rel_url}"
+            headers = {
+                key: value
+                for key, value in request.headers.items()
+                if key.lower() not in HOP_BY_HOP and key.lower() != "host"
+            }
+            session: ClientSession = app["session"]
             async with session.request(request.method, target, data=body, headers=headers) as upstream:
                 response_headers = {
                     key: value
@@ -113,12 +128,20 @@ async def _run_proxy(config: RuntimeConfig, backends: Sequence[str]) -> None:
                 if upstream.status >= 400:
                     service.metrics.errors[(decision.policy, decision.replica_id)] += 1
                 return downstream
+        except asyncio.CancelledError:
+            if decision is not None:
+                service.metrics.errors[(decision.policy, decision.replica_id)] += 1
+                service.log_decision(decision, 499, "aborted for policy/cache update")
+            raise
         except Exception as exc:
-            service.metrics.errors[(decision.policy, decision.replica_id)] += 1
-            service.log_decision(decision, 502, str(exc))
+            if decision is not None:
+                service.metrics.errors[(decision.policy, decision.replica_id)] += 1
+                service.log_decision(decision, 502, str(exc))
             raise
         finally:
-            service.router.complete(decision.replica_id)
+            if decision is not None:
+                service.router.complete(decision.replica_id)
+            service.inflight.complete_current()
 
     async def cleanup(_: web.Application) -> None:
         stop_monitor.set()

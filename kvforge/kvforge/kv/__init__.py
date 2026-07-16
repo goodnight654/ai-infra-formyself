@@ -7,7 +7,18 @@ from kvforge.kv.autotuner import (
     KVAutoTuner,
 )
 from kvforge.kv.budget import KVBudgetEstimate, KVBudgetEstimator
-from kvforge.kv.policy_version import PolicyState, PolicyVersionManager
+from kvforge.kv.policy_transaction import (
+    InFlightMode,
+    InFlightRequestRegistry,
+    InFlightUpdateError,
+    QuiesceResult,
+)
+from kvforge.kv.policy_version import (
+    PolicyConflictError,
+    PolicyState,
+    PolicyVersionManager,
+    WeightHashMismatchError,
+)
 
 __all__ = [
     "KVBudgetEstimate",
@@ -16,6 +27,12 @@ __all__ = [
     "KVAutoTuneConstraints",
     "KVAutoTuneResult",
     "KVAutoTuner",
+    "InFlightMode",
+    "InFlightRequestRegistry",
+    "InFlightUpdateError",
+    "QuiesceResult",
+    "PolicyConflictError",
     "PolicyState",
     "PolicyVersionManager",
+    "WeightHashMismatchError",
 ]

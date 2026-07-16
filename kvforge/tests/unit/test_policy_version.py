@@ -5,7 +5,12 @@ from pathlib import Path
 
 import pytest
 
-from kvforge.kv.policy_version import PolicyVersionManager, hash_weight_files
+from kvforge.kv.policy_version import (
+    PolicyConflictError,
+    PolicyVersionManager,
+    WeightHashMismatchError,
+    hash_weight_files,
+)
 
 
 def test_policy_state_persists_and_salts_route_keys(tmp_path: Path) -> None:
@@ -53,3 +58,43 @@ def test_preview_is_not_visible_or_durable_until_commit(tmp_path: Path) -> None:
     committed = manager.commit(candidate)
     assert committed.policy_version == 1
     assert json.loads(path.read_text(encoding="utf-8"))["weight_hash"] == "v1"
+
+
+def test_stale_concurrent_writer_loses_compare_and_swap(tmp_path: Path) -> None:
+    path = tmp_path / "policy.json"
+    first = PolicyVersionManager(path, initial_weight_hash="v0")
+    second = PolicyVersionManager(path)
+    first_candidate = first.preview(weight_hash="first", last_sync_step=1)
+    second_candidate = second.preview(weight_hash="second", last_sync_step=1)
+
+    winner = first.commit(first_candidate, observed_weight_hash="first")
+    with pytest.raises(PolicyConflictError, match="durable=1"):
+        second.commit(second_candidate, observed_weight_hash="second")
+
+    assert second.state == winner
+    assert PolicyVersionManager(path).state == winner
+
+
+def test_receiver_hash_mismatch_never_becomes_visible(tmp_path: Path) -> None:
+    path = tmp_path / "policy.json"
+    manager = PolicyVersionManager(path, initial_weight_hash="v0")
+    before = path.read_bytes()
+    candidate = manager.preview(weight_hash="expected", last_sync_step=1)
+
+    with pytest.raises(WeightHashMismatchError, match="got observed"):
+        manager.commit(candidate, observed_weight_hash="observed")
+
+    assert manager.refresh().policy_version == 0
+    assert path.read_bytes() == before
+
+
+def test_recovery_removes_crash_left_temporary_file(tmp_path: Path) -> None:
+    path = tmp_path / "policy.json"
+    manager = PolicyVersionManager(path, initial_weight_hash="v0")
+    orphan = tmp_path / ".policy.json.1234.deadbeef.tmp"
+    orphan.write_text('{"torn":', encoding="utf-8")
+
+    recovered = PolicyVersionManager(path).recover()
+
+    assert recovered == manager.state
+    assert not orphan.exists()
