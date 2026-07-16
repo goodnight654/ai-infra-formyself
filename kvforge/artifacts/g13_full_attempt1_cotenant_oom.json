@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "goal": "G13 LoRA Adapter Sync vs Full Weight Sync",
+  "attempt": 1,
+  "status": "failed_preserved",
+  "git_commit": "c477eb50a3aa41cc392fd76c495f96898adf536e",
+  "variant": "full",
+  "repeat": 1,
+  "failure": {
+    "type": "torch.OutOfMemoryError",
+    "requested_allocation_mib": 266.0,
+    "receiver_free_memory_mib": 182.25,
+    "receiver_process_memory_gib": 4.15,
+    "external_process_pid": 2910291,
+    "external_process_memory_gib": 90.62,
+    "external_process_command": "/mnt1/llm/huihui-deepseek-v4/ds4-server --cuda --model /mnt1/llm/huihui-deepseek-v4/gguf/Huihui-DeepSeek-V4-Flash-BF16-abliterated-ds4-Q4_K.gguf --tensor-parallel 2 --ctx 524288 --kv-disk-dir /mnt1/llm/huihui-deepseek-v4/kv-cache --kv-disk-space-mb 32768 --power 100 --host 127.0.0.1 --port 8000",
+    "root_cause": "The unrelated long-lived service occupied about 90.62 GiB on the receiver GPU. The first dense packed NCCL update needed another 266 MiB receiver buffer after vLLM startup and only 182.25 MiB remained.",
+    "sender_symptom": "The NCCL producer stayed blocked after the receiver returned HTTP 500, exposing a missing sender-unblock boundary in WeightSynchronizer.send."
+  },
+  "successful_control": {
+    "adapter_repeat_1_passed": true,
+    "adapter_operational_total_s": 0.014886398334056139,
+    "adapter_receiver_hash_match": true
+  },
+  "corrective_actions": [
+    "Reduce only the short-probe full-server KV reservation from 0.03 to 0.02.",
+    "Run the native NCCL producer in a daemon thread and abort on receiver error or timeout.",
+    "Persist a running record before model load and before synchronization.",
+    "Bound every formal worker to 300 seconds."
+  ],
+  "evidence": {
+    "engine_log": "benchmarks/raw/g13_lora_sync/c477eb50a3aa/full/repeat-01/engine.log",
+    "engine_log_sha256": "abc5042cf63d5ab967eac7233afa99cac1f1d02e7735bd60fe25dba592b548ab",
+    "oom_log_lines": [153, 242],
+    "adapter_record": "benchmarks/raw/g13_lora_sync/c477eb50a3aa/adapter/repeat-01/record.json"
+  }
+}

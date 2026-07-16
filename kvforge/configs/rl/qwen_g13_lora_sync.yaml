@@ -16,6 +16,7 @@ experiment:
   adapter_server_config: ../serve/qwen_g13_adapter_server.yaml
   full_server_config: ../serve/qwen_g13_full_server.yaml
   server_timeout_sec: 180
+  worker_timeout_sec: 300
   request_timeout_sec: 300
   full_nccl_master_port_base: 29830
   max_tokens: 8

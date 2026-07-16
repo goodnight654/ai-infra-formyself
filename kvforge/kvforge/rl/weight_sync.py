@@ -292,17 +292,45 @@ class WeightSynchronizer:
                 except BaseException as exc:
                     error.append(exc)
 
-            thread = threading.Thread(target=receive, daemon=True)
-            thread.start()
+            receiver_thread = threading.Thread(target=receive, daemon=True)
+            receiver_thread.start()
             args = NCCLTrainerSendWeightsArgs(
                 group=self._nccl_group,
                 packed=self.packed,
                 packed_buffer_size_bytes=effective_buffer_bytes,
                 packed_num_buffers=2,
             )
-            NCCLWeightTransferEngine.trainer_send_weights(iter(weights.items()), args)
-            thread.join(timeout=self.client.timeout)
-            if thread.is_alive():
+            producer_error: list[BaseException] = []
+
+            def produce() -> None:
+                try:
+                    NCCLWeightTransferEngine.trainer_send_weights(
+                        iter(weights.items()), args
+                    )
+                except BaseException as exc:
+                    producer_error.append(exc)
+
+            # A failed receiver (for example an allocation failure) can stop
+            # participating in NCCL while the sender is blocked in broadcast.
+            # Keep the native producer in a daemon thread so the control-plane
+            # HTTP error or the explicit timeout can unwind the worker and
+            # preserve evidence instead of hanging the experiment forever.
+            producer_thread = threading.Thread(target=produce, daemon=True)
+            producer_thread.start()
+            deadline = time.monotonic() + self.client.timeout
+            while producer_thread.is_alive():
+                producer_thread.join(timeout=0.05)
+                if error:
+                    raise RuntimeError(
+                        "vLLM NCCL update receiver failed while sender was active"
+                    ) from error[0]
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("vLLM NCCL update sender timed out")
+            if producer_error:
+                raise RuntimeError("vLLM NCCL update sender failed") from producer_error[0]
+            remaining = max(0.0, deadline - time.monotonic())
+            receiver_thread.join(timeout=remaining)
+            if receiver_thread.is_alive():
                 raise TimeoutError("vLLM NCCL update receiver timed out")
             if error:
                 raise RuntimeError("vLLM NCCL update receiver failed") from error[0]

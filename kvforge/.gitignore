@@ -6,6 +6,11 @@ build/
 dist/
 outputs/
 
+# G13 exports deterministic PEFT directories for each fresh-server repeat.
+# The compact records/logs are evidence; multi-megabyte adapter binaries are
+# regenerated from the committed seed, model snapshot, and runner.
+benchmarks/raw/g13_lora_sync/**/adapters/
+
 # Third-party sources and compiled binaries are reproduced from the recorded
 # upstream commit; only KVForge scripts and result artifacts belong in Git.
 third_party/

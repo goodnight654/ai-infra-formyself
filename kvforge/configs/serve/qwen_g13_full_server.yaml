@@ -16,7 +16,7 @@ serve:
   data_parallel_size: 1
   cuda_devices: [1]
   # Match the adapter variant's deliberately small short-probe reservation.
-  gpu_memory_utilization: 0.03
+  gpu_memory_utilization: 0.02
   enable_prefix_caching: true
   enable_chunked_prefill: true
   enforce_eager: true

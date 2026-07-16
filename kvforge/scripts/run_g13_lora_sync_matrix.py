@@ -338,6 +338,7 @@ def _worker(
         "implementation_sources": _source_provenance(),
         "gpu_before": _gpu_snapshot(),
     }
+    _persist(record_path, record)
     failures: list[str] = []
     try:
         startup = time.perf_counter()
@@ -349,6 +350,7 @@ def _worker(
         )
         record["server_startup_s"] = time.perf_counter() - startup
         model, record["trainer_model"] = _prepare_model(config)
+        _persist(record_path, record)
 
         initial_expected_full = parameter_hash(vllm_canonical_state(model).items())
         adapter_root = run_dir / "adapters"
@@ -397,6 +399,7 @@ def _worker(
             failures.append("offline_merge_error_above_tolerance")
         if record["offline_merge"]["nonzero_update_modules"] != record["offline_merge"]["modules"]:
             failures.append("one_or_more_adapter_updates_are_zero")
+        _persist(record_path, record)
 
         if variant == "adapter":
             export_started = time.perf_counter()
@@ -709,14 +712,39 @@ def _orchestrate(args: argparse.Namespace) -> int:
             environment["PYTHONPATH"] = str(ROOT)
             environment["CUDA_VISIBLE_DEVICES"] = "0"
             environment["NCCL_P2P_DISABLE"] = "1"
-            completed = subprocess.run(
-                command,
-                cwd=ROOT,
-                env=environment,
-                capture_output=True,
-                text=True,
-                check=False,
-            )
+            try:
+                completed = subprocess.run(
+                    command,
+                    cwd=ROOT,
+                    env=environment,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                    timeout=float(config["experiment"]["worker_timeout_sec"]),
+                )
+            except subprocess.TimeoutExpired as exc:
+                worker_runs.append(
+                    {
+                        "variant": variant,
+                        "repeat": repeat,
+                        "command": command,
+                        "returncode": None,
+                        "timed_out": True,
+                        "stdout": (exc.stdout or "") if isinstance(exc.stdout, str) else "",
+                        "stderr": (exc.stderr or "") if isinstance(exc.stderr, str) else "",
+                    }
+                )
+                record_path = run_dir / "record.json"
+                records.append(
+                    {
+                        "variant": variant,
+                        "repeat": repeat,
+                        "status": "worker_timeout",
+                        "pass": False,
+                        "record_path": str(record_path),
+                    }
+                )
+                continue
             worker_runs.append(
                 {
                     "variant": variant,
