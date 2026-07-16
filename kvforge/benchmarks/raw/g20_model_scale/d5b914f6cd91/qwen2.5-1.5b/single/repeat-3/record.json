@@ -1,0 +1,140 @@
+{
+  "model_key": "qwen2.5-1.5b",
+  "mode": "single",
+  "repetition": 3,
+  "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+  "config_path": "configs/serve/qwen_g20_15b_single.yaml",
+  "config_sha256": "782c530461f9f2f332b2ce34a1b412f562809be95e004ee85f07c976796b5115",
+  "model_path": "/home/wenlong/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "parallel_mode": "single",
+  "tensor_parallel_size": 1,
+  "cuda_devices": [
+    0
+  ],
+  "startup_s": 14.517362219747156,
+  "probe": {
+    "text": " balancing the need for flexibility with the need",
+    "token_ids": [
+      43363,
+      279,
+      1184,
+      369,
+      24177,
+      448,
+      279,
+      1184
+    ],
+    "finish_reason": "length",
+    "usage": {
+      "prompt_tokens": 10,
+      "total_tokens": 18,
+      "completion_tokens": 8,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "multimodal_tokens": null
+      }
+    },
+    "elapsed_s": 0.0699557438492775
+  },
+  "nvml": {
+    "baseline": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      }
+    ],
+    "ready": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 11558846464,
+        "memory_free_bytes": 91083112448,
+        "compute_processes": [
+          {
+            "pid": 3193481,
+            "used_gpu_memory_bytes": 10880024576
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      }
+    ],
+    "after_shutdown": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      }
+    ]
+  },
+  "runtime_failure": null,
+  "engine_logs": [
+    {
+      "path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-1.5b/single/repeat-3/qwen-g20-15b-single-single.log",
+      "bytes": 17762,
+      "sha256": "6bb93d73d9fe916ab56663309d1077d394d70d8b039707ff70f8f5e746d78aef"
+    }
+  ],
+  "validation_failures": [],
+  "pass": true
+}

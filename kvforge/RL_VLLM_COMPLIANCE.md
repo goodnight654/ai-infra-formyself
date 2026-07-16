@@ -1,6 +1,6 @@
 # RL_VLLM 全文实施与证据矩阵
 
-最后更新：2026-07-16
+最后更新：2026-07-17
 
 本文件逐条跟踪根目录 `RL_VLLM.md`，用于区分：
 
@@ -46,7 +46,7 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 | G17 | FP8 完整质量门槛 | 已完成 | `artifacts/g17_fp8_quality_gate.json`、PPL/生成/logprob/数学/2K–16K retrieval；default 通过、dynamic 失败 |
 | G18 | 全部系统指标 | 已完成 | `artifacts/g18_system_observability.json`、精确 recompute plugin、三轮抢占/重算/KV 淘汰与 NVML/Prometheus |
 | G19 | 全配置实验方法学 | 已完成 | `artifacts/g19_experiment_methodology.json`、warmup/三轮/mean/std/CI95/commit/依赖/bare-metal/raw |
-| G20 | 多模型规模策略 | 待实现 | 至少覆盖单卡可放与单卡不可放边界；7B–70B 未跑项必须逐档实测或明确环境阻塞 |
+| G20 | 多模型规模策略 | 已完成 | `artifacts/g20_model_scale_strategy.json`、0.5B/1.5B Single 与 TP2 共 12 次 fresh load、7B–70B 六档逐项 checkpoint 阻塞与 BF16/量化容量下界、`reports/g20_model_scale_strategy_report.md` |
 | G21 | GRPO 的 TRL 数值对照 | 已完成 | `artifacts/g21_trl_grpo_reference.json`、TRL 版本/源码 hash、三组 loss/gradient 零误差 |
 | G22 | Policy Cache 并发/崩溃压力验证 | 待实现 | in-flight abort、reader 线性化、hash mismatch、crash recovery fault injection |
 
@@ -56,7 +56,7 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 2. G04–G06、G21：已补齐训练后端与数值参考；
 3. G07–G08、G10：已完成推理与第一项 RL Stretch 消融；
 4. G11–G19 已完成，包括完整 workload、quality、observability 和方法学证据面；
-5. G09 已完成双卡 Colocate；继续进行 G20 多模型容量边界实验；
+5. G09 已完成双卡 Colocate，G20 已完成可获得模型实测与 7B–70B 容量/阻塞边界；
 6. G22：最后做破坏性 fault injection 与长期一致性验收。
 
 ## 完成门槛

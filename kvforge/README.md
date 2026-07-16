@@ -38,6 +38,8 @@ GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
   [reports/g14_g19_formal_workloads_quality_observability_report.md](reports/g14_g19_formal_workloads_quality_observability_report.md)
 - G09 双卡 FSDP2 + TP2 vLLM Colocate 报告：
   [reports/g09_dual_gpu_colocate_report.md](reports/g09_dual_gpu_colocate_report.md)
+- G20 多模型规模策略报告：
+  [reports/g20_model_scale_strategy_report.md](reports/g20_model_scale_strategy_report.md)
 
 ## 五分钟起步
 
@@ -289,5 +291,5 @@ kvforge/
 1. 代码可运行不等于实验已完成；只有保存了命令、版本、原始数据和结果才算实测。
 2. 模拟器或单元测试只能证明逻辑正确性，不能替代双卡/vLLM/FSDP2 性能证据。
 3. 报告里的数值必须能追溯到 `artifacts/` 或 `benchmarks/`。
-4. M0–M5、G01–G19（含 Stretch E9/E10/E11/E12/E13，G09 已单独补齐）与 G21 已完成；
-   G20、G22 仍需独立证据。
+4. M0–M5、G01–G21（含 Stretch E9/E10/E11/E12/E13）均已有独立证据；
+   G22 Policy Cache 并发/崩溃压力验证仍待完成。

@@ -1,0 +1,175 @@
+{
+  "cache_roots": [
+    "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub",
+    "/home/wenlong/.cache/huggingface/hub"
+  ],
+  "network_access_used": false,
+  "records": [
+    {
+      "cache_root": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub",
+      "repo_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "snapshot": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "snapshot_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "config_present": true,
+      "weight_files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 988097824,
+          "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+        }
+      ],
+      "weight_bytes_on_disk": 988097824,
+      "status": "complete_local_checkpoint",
+      "model_type": "qwen2",
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "parameter_count": 494032768,
+      "tensor_count": 290,
+      "stored_dtypes": {
+        "BF16": 494032768
+      },
+      "declared_dtype": "bfloat16",
+      "checkpoint_quantization_method": null,
+      "structure": {
+        "num_hidden_layers": 24,
+        "hidden_size": 896,
+        "num_attention_heads": 14,
+        "num_key_value_heads": 2,
+        "head_dim": 64,
+        "vocab_size": 151936,
+        "context_length": 32768,
+        "attention_type": "GQA"
+      },
+      "kv_bf16_bytes_per_token": 12288,
+      "is_causal_lm": true
+    },
+    {
+      "cache_root": "/home/wenlong/.cache/huggingface/hub",
+      "repo_id": "BAAI/bge-small-en-v1.5",
+      "snapshot": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "snapshot_path": "/home/wenlong/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5/snapshots/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "config_present": true,
+      "weight_files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 133466304,
+          "sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad"
+        }
+      ],
+      "weight_bytes_on_disk": 133466304,
+      "status": "complete_local_checkpoint",
+      "model_type": "bert",
+      "architectures": [
+        "BertModel"
+      ],
+      "parameter_count": 33360512,
+      "tensor_count": 200,
+      "stored_dtypes": {
+        "I64": 512,
+        "F32": 33360000
+      },
+      "declared_dtype": "float32",
+      "checkpoint_quantization_method": null,
+      "structure": {
+        "num_hidden_layers": 12,
+        "hidden_size": 384,
+        "num_attention_heads": 12,
+        "num_key_value_heads": 12,
+        "head_dim": 32,
+        "vocab_size": 30522,
+        "context_length": 512,
+        "attention_type": "MHA"
+      },
+      "kv_bf16_bytes_per_token": 18432,
+      "is_causal_lm": false
+    },
+    {
+      "cache_root": "/home/wenlong/.cache/huggingface/hub",
+      "repo_id": "BAAI/bge-small-zh-v1.5",
+      "snapshot": "7999e1d3359715c523056ef9478215996d62a620",
+      "snapshot_path": "/home/wenlong/.cache/huggingface/hub/models--BAAI--bge-small-zh-v1.5/snapshots/7999e1d3359715c523056ef9478215996d62a620",
+      "config_present": true,
+      "weight_files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 95827648,
+          "sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026"
+        }
+      ],
+      "weight_bytes_on_disk": 95827648,
+      "status": "complete_local_checkpoint",
+      "model_type": "bert",
+      "architectures": [
+        "BertModel"
+      ],
+      "parameter_count": 23954432,
+      "tensor_count": 72,
+      "stored_dtypes": {
+        "I64": 512,
+        "F32": 23953920
+      },
+      "declared_dtype": "float32",
+      "checkpoint_quantization_method": null,
+      "structure": {
+        "num_hidden_layers": 4,
+        "hidden_size": 512,
+        "num_attention_heads": 8,
+        "num_key_value_heads": 8,
+        "head_dim": 64,
+        "vocab_size": 21128,
+        "context_length": 512,
+        "attention_type": "MHA"
+      },
+      "kv_bf16_bytes_per_token": 8192,
+      "is_causal_lm": false
+    },
+    {
+      "cache_root": "/home/wenlong/.cache/huggingface/hub",
+      "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "snapshot": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "snapshot_path": "/home/wenlong/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "config_present": true,
+      "weight_files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 3087467144,
+          "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+        }
+      ],
+      "weight_bytes_on_disk": 3087467144,
+      "status": "complete_local_checkpoint",
+      "model_type": "qwen2",
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "parameter_count": 1543714304,
+      "tensor_count": 338,
+      "stored_dtypes": {
+        "BF16": 1543714304
+      },
+      "declared_dtype": "bfloat16",
+      "checkpoint_quantization_method": null,
+      "structure": {
+        "num_hidden_layers": 28,
+        "hidden_size": 1536,
+        "num_attention_heads": 12,
+        "num_key_value_heads": 2,
+        "head_dim": 128,
+        "vocab_size": 151936,
+        "context_length": 32768,
+        "attention_type": "GQA"
+      },
+      "kv_bf16_bytes_per_token": 28672,
+      "is_causal_lm": true
+    }
+  ],
+  "complete_checkpoint_count": 4,
+  "complete_causal_lm_count": 2,
+  "discovered_repo_ids": [
+    "BAAI/bge-small-en-v1.5",
+    "BAAI/bge-small-zh-v1.5",
+    "Qwen/Qwen2.5-0.5B-Instruct",
+    "Qwen/Qwen2.5-1.5B-Instruct"
+  ]
+}

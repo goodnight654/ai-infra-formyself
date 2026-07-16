@@ -1,0 +1,3197 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-16T14:20:18.504362+00:00",
+  "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+  "experiment": "G20 measured local models plus explicit 7B-70B scale boundaries",
+  "provenance": {
+    "captured_at_utc": "2026-07-16T14:16:36.675647+00:00",
+    "git": {
+      "commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+      "branch": "codex/kvforge-rl-vllm",
+      "dirty": false,
+      "status_porcelain": []
+    },
+    "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]",
+    "platform": "Linux-5.14.0-570.17.1.el9_6.x86_64-x86_64-with-glibc2.34",
+    "hostname": "pisces4",
+    "dependencies": {
+      "aiohttp": "3.13.5",
+      "numpy": "2.4.4",
+      "pandas": "3.0.3",
+      "pyarrow": "25.0.0",
+      "pynvml": null,
+      "safetensors": "0.7.0",
+      "torch": "2.11.0",
+      "transformers": "5.8.0",
+      "vllm": null
+    },
+    "vllm_runtime": {
+      "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]",
+      "packages": {
+        "vllm": "0.25.1+cu129",
+        "torch": "2.11.0+cu129",
+        "transformers": "5.13.1",
+        "aiohttp": "3.14.1",
+        "pynvml": null
+      }
+    },
+    "cuda_runtime": "13.0",
+    "container": {
+      "detected": false,
+      "docker_image": null,
+      "recorded_value": "NONE_BARE_METAL_HOST",
+      "semantics": "no container runtime/image detected; bare-metal run recorded explicitly"
+    },
+    "environment_lock": {
+      "path": "artifacts/environment.lock",
+      "sha256": "5e34a5787e8d670d026c09c99e8a6bf3ce553aefd0a25f9f815bb0a2f6c1cf55"
+    },
+    "inputs": [
+      {
+        "kind": "config",
+        "path": "configs/serve/qwen_g20_05b_single.yaml",
+        "bytes": 866,
+        "sha256": "5511188d9a86d3200af9b4cae35e965f8182e97e41d13a92cf7787ffcbb21e96"
+      },
+      {
+        "kind": "config",
+        "path": "configs/serve/qwen_g20_05b_tp2.yaml",
+        "bytes": 921,
+        "sha256": "985dd282ab44354ff1af5039feb7c607caa3319ed45c6f55f76ce2f060af6c0e"
+      },
+      {
+        "kind": "config",
+        "path": "configs/serve/qwen_g20_15b_single.yaml",
+        "bytes": 852,
+        "sha256": "782c530461f9f2f332b2ce34a1b412f562809be95e004ee85f07c976796b5115"
+      },
+      {
+        "kind": "config",
+        "path": "configs/serve/qwen_g20_15b_tp2.yaml",
+        "bytes": 907,
+        "sha256": "fb47c9de92f66d461bc4b115f017865531df84dc89c9078eaa60f8f0c5f91092"
+      }
+    ]
+  },
+  "hardware": {
+    "gpu_count": 2,
+    "per_gpu_total_bytes": 102641958912,
+    "devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      }
+    ]
+  },
+  "methodology": {
+    "repeats": 3,
+    "fresh_server_each_cell": true,
+    "local_models": [
+      "qwen2.5-0.5b",
+      "qwen2.5-1.5b"
+    ],
+    "runtime_modes": [
+      "single",
+      "tp2"
+    ],
+    "nominal_tiers": [
+      "small_7b",
+      "small_14b",
+      "medium_20b",
+      "medium_40b",
+      "large_60b",
+      "large_70b"
+    ],
+    "network_access_used": false,
+    "capacity_proof_rule": "weight floor above physical memory proves non-fit; weight floor below memory never proves fit without a real checkpoint load"
+  },
+  "local_checkpoint_inventory": {
+    "cache_roots": [
+      "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub",
+      "/home/wenlong/.cache/huggingface/hub"
+    ],
+    "network_access_used": false,
+    "records": [
+      {
+        "cache_root": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub",
+        "repo_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "snapshot": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "snapshot_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+        "config_present": true,
+        "weight_files": [
+          {
+            "name": "model.safetensors",
+            "bytes": 988097824,
+            "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+          }
+        ],
+        "weight_bytes_on_disk": 988097824,
+        "status": "complete_local_checkpoint",
+        "model_type": "qwen2",
+        "architectures": [
+          "Qwen2ForCausalLM"
+        ],
+        "parameter_count": 494032768,
+        "tensor_count": 290,
+        "stored_dtypes": {
+          "BF16": 494032768
+        },
+        "declared_dtype": "bfloat16",
+        "checkpoint_quantization_method": null,
+        "structure": {
+          "num_hidden_layers": 24,
+          "hidden_size": 896,
+          "num_attention_heads": 14,
+          "num_key_value_heads": 2,
+          "head_dim": 64,
+          "vocab_size": 151936,
+          "context_length": 32768,
+          "attention_type": "GQA"
+        },
+        "kv_bf16_bytes_per_token": 12288,
+        "is_causal_lm": true
+      },
+      {
+        "cache_root": "/home/wenlong/.cache/huggingface/hub",
+        "repo_id": "BAAI/bge-small-en-v1.5",
+        "snapshot": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+        "snapshot_path": "/home/wenlong/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5/snapshots/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+        "config_present": true,
+        "weight_files": [
+          {
+            "name": "model.safetensors",
+            "bytes": 133466304,
+            "sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad"
+          }
+        ],
+        "weight_bytes_on_disk": 133466304,
+        "status": "complete_local_checkpoint",
+        "model_type": "bert",
+        "architectures": [
+          "BertModel"
+        ],
+        "parameter_count": 33360512,
+        "tensor_count": 200,
+        "stored_dtypes": {
+          "I64": 512,
+          "F32": 33360000
+        },
+        "declared_dtype": "float32",
+        "checkpoint_quantization_method": null,
+        "structure": {
+          "num_hidden_layers": 12,
+          "hidden_size": 384,
+          "num_attention_heads": 12,
+          "num_key_value_heads": 12,
+          "head_dim": 32,
+          "vocab_size": 30522,
+          "context_length": 512,
+          "attention_type": "MHA"
+        },
+        "kv_bf16_bytes_per_token": 18432,
+        "is_causal_lm": false
+      },
+      {
+        "cache_root": "/home/wenlong/.cache/huggingface/hub",
+        "repo_id": "BAAI/bge-small-zh-v1.5",
+        "snapshot": "7999e1d3359715c523056ef9478215996d62a620",
+        "snapshot_path": "/home/wenlong/.cache/huggingface/hub/models--BAAI--bge-small-zh-v1.5/snapshots/7999e1d3359715c523056ef9478215996d62a620",
+        "config_present": true,
+        "weight_files": [
+          {
+            "name": "model.safetensors",
+            "bytes": 95827648,
+            "sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026"
+          }
+        ],
+        "weight_bytes_on_disk": 95827648,
+        "status": "complete_local_checkpoint",
+        "model_type": "bert",
+        "architectures": [
+          "BertModel"
+        ],
+        "parameter_count": 23954432,
+        "tensor_count": 72,
+        "stored_dtypes": {
+          "I64": 512,
+          "F32": 23953920
+        },
+        "declared_dtype": "float32",
+        "checkpoint_quantization_method": null,
+        "structure": {
+          "num_hidden_layers": 4,
+          "hidden_size": 512,
+          "num_attention_heads": 8,
+          "num_key_value_heads": 8,
+          "head_dim": 64,
+          "vocab_size": 21128,
+          "context_length": 512,
+          "attention_type": "MHA"
+        },
+        "kv_bf16_bytes_per_token": 8192,
+        "is_causal_lm": false
+      },
+      {
+        "cache_root": "/home/wenlong/.cache/huggingface/hub",
+        "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "snapshot": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "snapshot_path": "/home/wenlong/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "config_present": true,
+        "weight_files": [
+          {
+            "name": "model.safetensors",
+            "bytes": 3087467144,
+            "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+          }
+        ],
+        "weight_bytes_on_disk": 3087467144,
+        "status": "complete_local_checkpoint",
+        "model_type": "qwen2",
+        "architectures": [
+          "Qwen2ForCausalLM"
+        ],
+        "parameter_count": 1543714304,
+        "tensor_count": 338,
+        "stored_dtypes": {
+          "BF16": 1543714304
+        },
+        "declared_dtype": "bfloat16",
+        "checkpoint_quantization_method": null,
+        "structure": {
+          "num_hidden_layers": 28,
+          "hidden_size": 1536,
+          "num_attention_heads": 12,
+          "num_key_value_heads": 2,
+          "head_dim": 128,
+          "vocab_size": 151936,
+          "context_length": 32768,
+          "attention_type": "GQA"
+        },
+        "kv_bf16_bytes_per_token": 28672,
+        "is_causal_lm": true
+      }
+    ],
+    "complete_checkpoint_count": 4,
+    "complete_causal_lm_count": 2,
+    "discovered_repo_ids": [
+      "BAAI/bge-small-en-v1.5",
+      "BAAI/bge-small-zh-v1.5",
+      "Qwen/Qwen2.5-0.5B-Instruct",
+      "Qwen/Qwen2.5-1.5B-Instruct"
+    ]
+  },
+  "local_runtime_records": [
+    {
+      "model_key": "qwen2.5-0.5b",
+      "mode": "single",
+      "repetition": 1,
+      "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+      "config_path": "configs/serve/qwen_g20_05b_single.yaml",
+      "config_sha256": "5511188d9a86d3200af9b4cae35e965f8182e97e41d13a92cf7787ffcbb21e96",
+      "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "parallel_mode": "single",
+      "tensor_parallel_size": 1,
+      "cuda_devices": [
+        0
+      ],
+      "startup_s": 14.51647486910224,
+      "probe": {
+        "text": " a comprehensive understanding of the market, customer",
+        "token_ids": [
+          264,
+          15817,
+          8660,
+          315,
+          279,
+          3081,
+          11,
+          6002
+        ],
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 10,
+          "total_tokens": 18,
+          "completion_tokens": 8,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "multimodal_tokens": null
+          }
+        },
+        "elapsed_s": 0.06420946028083563
+      },
+      "nvml": {
+        "baseline": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "ready": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11573526528,
+            "memory_free_bytes": 91068432384,
+            "compute_processes": [
+              {
+                "pid": 3189455,
+                "used_gpu_memory_bytes": 10894704640
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "after_shutdown": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ]
+      },
+      "runtime_failure": null,
+      "engine_logs": [
+        {
+          "path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-0.5b/single/repeat-1/qwen-g20-05b-single-single.log",
+          "bytes": 17829,
+          "sha256": "2d1e5045064b812978fa0374d3ca8ad7728bbf229f1aaa9395d0b8a234ada60a"
+        }
+      ],
+      "validation_failures": [],
+      "pass": true,
+      "record_path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-0.5b/single/repeat-1/record.json",
+      "record_sha256": "33eed7763bad8b7940a5b0dd0c740298448cf98cf6132f6a15a410dc0117a56b"
+    },
+    {
+      "model_key": "qwen2.5-0.5b",
+      "mode": "single",
+      "repetition": 2,
+      "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+      "config_path": "configs/serve/qwen_g20_05b_single.yaml",
+      "config_sha256": "5511188d9a86d3200af9b4cae35e965f8182e97e41d13a92cf7787ffcbb21e96",
+      "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "parallel_mode": "single",
+      "tensor_parallel_size": 1,
+      "cuda_devices": [
+        0
+      ],
+      "startup_s": 14.517361337784678,
+      "probe": {
+        "text": " a comprehensive understanding of the market, customer",
+        "token_ids": [
+          264,
+          15817,
+          8660,
+          315,
+          279,
+          3081,
+          11,
+          6002
+        ],
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 10,
+          "total_tokens": 18,
+          "completion_tokens": 8,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "multimodal_tokens": null
+          }
+        },
+        "elapsed_s": 0.06817892007529736
+      },
+      "nvml": {
+        "baseline": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "ready": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11573526528,
+            "memory_free_bytes": 91068432384,
+            "compute_processes": [
+              {
+                "pid": 3189959,
+                "used_gpu_memory_bytes": 10894704640
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "after_shutdown": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ]
+      },
+      "runtime_failure": null,
+      "engine_logs": [
+        {
+          "path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-0.5b/single/repeat-2/qwen-g20-05b-single-single.log",
+          "bytes": 17829,
+          "sha256": "488c26731261edfa1d1e81e84a797a3e95b6b5d97f250c36cccea88aa0a432aa"
+        }
+      ],
+      "validation_failures": [],
+      "pass": true,
+      "record_path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-0.5b/single/repeat-2/record.json",
+      "record_sha256": "6a1ac6513d84d7461f962db15eca6a69f51899f0f268a7d6276bfebb673ed6e0"
+    },
+    {
+      "model_key": "qwen2.5-0.5b",
+      "mode": "single",
+      "repetition": 3,
+      "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+      "config_path": "configs/serve/qwen_g20_05b_single.yaml",
+      "config_sha256": "5511188d9a86d3200af9b4cae35e965f8182e97e41d13a92cf7787ffcbb21e96",
+      "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "parallel_mode": "single",
+      "tensor_parallel_size": 1,
+      "cuda_devices": [
+        0
+      ],
+      "startup_s": 14.015840027946979,
+      "probe": {
+        "text": " a comprehensive understanding of the market, customer",
+        "token_ids": [
+          264,
+          15817,
+          8660,
+          315,
+          279,
+          3081,
+          11,
+          6002
+        ],
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 10,
+          "total_tokens": 18,
+          "completion_tokens": 8,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "multimodal_tokens": null
+          }
+        },
+        "elapsed_s": 0.06615478359162807
+      },
+      "nvml": {
+        "baseline": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "ready": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11573526528,
+            "memory_free_bytes": 91068432384,
+            "compute_processes": [
+              {
+                "pid": 3190458,
+                "used_gpu_memory_bytes": 10894704640
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "after_shutdown": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ]
+      },
+      "runtime_failure": null,
+      "engine_logs": [
+        {
+          "path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-0.5b/single/repeat-3/qwen-g20-05b-single-single.log",
+          "bytes": 17829,
+          "sha256": "b0c422dce80480bc2a1c1013fa2eba323ca86e0bffcbaf04c4e390d89d265244"
+        }
+      ],
+      "validation_failures": [],
+      "pass": true,
+      "record_path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-0.5b/single/repeat-3/record.json",
+      "record_sha256": "a4e243c86eb003d178fc2fb05fe1c6f6b313df4ab0b9932aeb6b619bd199c73f"
+    },
+    {
+      "model_key": "qwen2.5-0.5b",
+      "mode": "tp2",
+      "repetition": 1,
+      "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+      "config_path": "configs/serve/qwen_g20_05b_tp2.yaml",
+      "config_sha256": "985dd282ab44354ff1af5039feb7c607caa3319ed45c6f55f76ce2f060af6c0e",
+      "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "parallel_mode": "tp",
+      "tensor_parallel_size": 2,
+      "cuda_devices": [
+        0,
+        1
+      ],
+      "startup_s": 19.022278456017375,
+      "probe": {
+        "text": " a comprehensive understanding of the market, customer",
+        "token_ids": [
+          264,
+          15817,
+          8660,
+          315,
+          279,
+          3081,
+          11,
+          6002
+        ],
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 10,
+          "total_tokens": 18,
+          "completion_tokens": 8,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "multimodal_tokens": null
+          }
+        },
+        "elapsed_s": 0.11973179504275322
+      },
+      "nvml": {
+        "baseline": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "ready": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11900747776,
+            "memory_free_bytes": 90741211136,
+            "compute_processes": [
+              {
+                "pid": 3191062,
+                "used_gpu_memory_bytes": 11221860352
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11900747776,
+            "memory_free_bytes": 90741211136,
+            "compute_processes": [
+              {
+                "pid": 3191063,
+                "used_gpu_memory_bytes": 11221860352
+              }
+            ]
+          }
+        ],
+        "after_shutdown": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ]
+      },
+      "runtime_failure": null,
+      "engine_logs": [
+        {
+          "path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-0.5b/tp2/repeat-1/qwen-g20-05b-tp2-tp.log",
+          "bytes": 20088,
+          "sha256": "c4559bc09c968b24e8108acdcb4f6a49667179676a8a3699e88529bbbf0c17f8"
+        }
+      ],
+      "validation_failures": [],
+      "pass": true,
+      "record_path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-0.5b/tp2/repeat-1/record.json",
+      "record_sha256": "7af730ab30d0fd4574a3edb2c21f562a9e2f429baed6e6d6625730464facfb16"
+    },
+    {
+      "model_key": "qwen2.5-0.5b",
+      "mode": "tp2",
+      "repetition": 2,
+      "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+      "config_path": "configs/serve/qwen_g20_05b_tp2.yaml",
+      "config_sha256": "985dd282ab44354ff1af5039feb7c607caa3319ed45c6f55f76ce2f060af6c0e",
+      "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "parallel_mode": "tp",
+      "tensor_parallel_size": 2,
+      "cuda_devices": [
+        0,
+        1
+      ],
+      "startup_s": 18.52014314988628,
+      "probe": {
+        "text": " a comprehensive understanding of the market, customer",
+        "token_ids": [
+          264,
+          15817,
+          8660,
+          315,
+          279,
+          3081,
+          11,
+          6002
+        ],
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 10,
+          "total_tokens": 18,
+          "completion_tokens": 8,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "multimodal_tokens": null
+          }
+        },
+        "elapsed_s": 0.11802880419418216
+      },
+      "nvml": {
+        "baseline": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "ready": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11900747776,
+            "memory_free_bytes": 90741211136,
+            "compute_processes": [
+              {
+                "pid": 3191571,
+                "used_gpu_memory_bytes": 11221860352
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11900747776,
+            "memory_free_bytes": 90741211136,
+            "compute_processes": [
+              {
+                "pid": 3191572,
+                "used_gpu_memory_bytes": 11221860352
+              }
+            ]
+          }
+        ],
+        "after_shutdown": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ]
+      },
+      "runtime_failure": null,
+      "engine_logs": [
+        {
+          "path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-0.5b/tp2/repeat-2/qwen-g20-05b-tp2-tp.log",
+          "bytes": 20236,
+          "sha256": "d7b513e896abfea901dfb55584acca3bf4d6bc9aacb01c36ce8d0a612142d1d5"
+        }
+      ],
+      "validation_failures": [],
+      "pass": true,
+      "record_path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-0.5b/tp2/repeat-2/record.json",
+      "record_sha256": "80fe342fb7439fc2292511492266f35f68dd58ba9276a1ec160552c73e4881f8"
+    },
+    {
+      "model_key": "qwen2.5-0.5b",
+      "mode": "tp2",
+      "repetition": 3,
+      "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+      "config_path": "configs/serve/qwen_g20_05b_tp2.yaml",
+      "config_sha256": "985dd282ab44354ff1af5039feb7c607caa3319ed45c6f55f76ce2f060af6c0e",
+      "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "parallel_mode": "tp",
+      "tensor_parallel_size": 2,
+      "cuda_devices": [
+        0,
+        1
+      ],
+      "startup_s": 18.52150775678456,
+      "probe": {
+        "text": " a comprehensive understanding of the market, customer",
+        "token_ids": [
+          264,
+          15817,
+          8660,
+          315,
+          279,
+          3081,
+          11,
+          6002
+        ],
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 10,
+          "total_tokens": 18,
+          "completion_tokens": 8,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "multimodal_tokens": null
+          }
+        },
+        "elapsed_s": 0.11808018432930112
+      },
+      "nvml": {
+        "baseline": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "ready": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11900747776,
+            "memory_free_bytes": 90741211136,
+            "compute_processes": [
+              {
+                "pid": 3192070,
+                "used_gpu_memory_bytes": 11221860352
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11900747776,
+            "memory_free_bytes": 90741211136,
+            "compute_processes": [
+              {
+                "pid": 3192071,
+                "used_gpu_memory_bytes": 11221860352
+              }
+            ]
+          }
+        ],
+        "after_shutdown": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ]
+      },
+      "runtime_failure": null,
+      "engine_logs": [
+        {
+          "path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-0.5b/tp2/repeat-3/qwen-g20-05b-tp2-tp.log",
+          "bytes": 20088,
+          "sha256": "03f43e90cf1965e6800f77eec7389c04a9c189b70e5aa5430b7dd901d8614b5e"
+        }
+      ],
+      "validation_failures": [],
+      "pass": true,
+      "record_path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-0.5b/tp2/repeat-3/record.json",
+      "record_sha256": "9c736f9b9401e40d32e8737b90c8ba1547a71723cfc48d4eb188c8dee9644838"
+    },
+    {
+      "model_key": "qwen2.5-1.5b",
+      "mode": "single",
+      "repetition": 1,
+      "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+      "config_path": "configs/serve/qwen_g20_15b_single.yaml",
+      "config_sha256": "782c530461f9f2f332b2ce34a1b412f562809be95e004ee85f07c976796b5115",
+      "model_path": "/home/wenlong/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "parallel_mode": "single",
+      "tensor_parallel_size": 1,
+      "cuda_devices": [
+        0
+      ],
+      "startup_s": 14.51667603990063,
+      "probe": {
+        "text": " balancing the need for flexibility with the need",
+        "token_ids": [
+          43363,
+          279,
+          1184,
+          369,
+          24177,
+          448,
+          279,
+          1184
+        ],
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 10,
+          "total_tokens": 18,
+          "completion_tokens": 8,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "multimodal_tokens": null
+          }
+        },
+        "elapsed_s": 0.07101605227217078
+      },
+      "nvml": {
+        "baseline": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "ready": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11558846464,
+            "memory_free_bytes": 91083112448,
+            "compute_processes": [
+              {
+                "pid": 3192458,
+                "used_gpu_memory_bytes": 10880024576
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "after_shutdown": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ]
+      },
+      "runtime_failure": null,
+      "engine_logs": [
+        {
+          "path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-1.5b/single/repeat-1/qwen-g20-15b-single-single.log",
+          "bytes": 17714,
+          "sha256": "4e0011c6d9b06054e4c0a1c449075951b9725c678d84aa960e04fed401102651"
+        }
+      ],
+      "validation_failures": [],
+      "pass": true,
+      "record_path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-1.5b/single/repeat-1/record.json",
+      "record_sha256": "86d5cd3ac5b323d7a86c9cab4088fe037511388fc0863907a18f6b7ca2b85a81"
+    },
+    {
+      "model_key": "qwen2.5-1.5b",
+      "mode": "single",
+      "repetition": 2,
+      "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+      "config_path": "configs/serve/qwen_g20_15b_single.yaml",
+      "config_sha256": "782c530461f9f2f332b2ce34a1b412f562809be95e004ee85f07c976796b5115",
+      "model_path": "/home/wenlong/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "parallel_mode": "single",
+      "tensor_parallel_size": 1,
+      "cuda_devices": [
+        0
+      ],
+      "startup_s": 14.516003130935133,
+      "probe": {
+        "text": " balancing the need for flexibility with the need",
+        "token_ids": [
+          43363,
+          279,
+          1184,
+          369,
+          24177,
+          448,
+          279,
+          1184
+        ],
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 10,
+          "total_tokens": 18,
+          "completion_tokens": 8,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "multimodal_tokens": null
+          }
+        },
+        "elapsed_s": 0.07217227714136243
+      },
+      "nvml": {
+        "baseline": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "ready": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11558846464,
+            "memory_free_bytes": 91083112448,
+            "compute_processes": [
+              {
+                "pid": 3192971,
+                "used_gpu_memory_bytes": 10880024576
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "after_shutdown": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ]
+      },
+      "runtime_failure": null,
+      "engine_logs": [
+        {
+          "path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-1.5b/single/repeat-2/qwen-g20-15b-single-single.log",
+          "bytes": 18865,
+          "sha256": "5f7a76f97f6e0d523c0b70198d59757d5b2318f60dafd94aa14915c9bd2efddd"
+        }
+      ],
+      "validation_failures": [],
+      "pass": true,
+      "record_path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-1.5b/single/repeat-2/record.json",
+      "record_sha256": "deeee22835869238437b950bd29d749175bd868ef218b00d873594dd711232cf"
+    },
+    {
+      "model_key": "qwen2.5-1.5b",
+      "mode": "single",
+      "repetition": 3,
+      "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+      "config_path": "configs/serve/qwen_g20_15b_single.yaml",
+      "config_sha256": "782c530461f9f2f332b2ce34a1b412f562809be95e004ee85f07c976796b5115",
+      "model_path": "/home/wenlong/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "parallel_mode": "single",
+      "tensor_parallel_size": 1,
+      "cuda_devices": [
+        0
+      ],
+      "startup_s": 14.517362219747156,
+      "probe": {
+        "text": " balancing the need for flexibility with the need",
+        "token_ids": [
+          43363,
+          279,
+          1184,
+          369,
+          24177,
+          448,
+          279,
+          1184
+        ],
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 10,
+          "total_tokens": 18,
+          "completion_tokens": 8,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "multimodal_tokens": null
+          }
+        },
+        "elapsed_s": 0.0699557438492775
+      },
+      "nvml": {
+        "baseline": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "ready": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11558846464,
+            "memory_free_bytes": 91083112448,
+            "compute_processes": [
+              {
+                "pid": 3193481,
+                "used_gpu_memory_bytes": 10880024576
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "after_shutdown": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ]
+      },
+      "runtime_failure": null,
+      "engine_logs": [
+        {
+          "path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-1.5b/single/repeat-3/qwen-g20-15b-single-single.log",
+          "bytes": 17762,
+          "sha256": "6bb93d73d9fe916ab56663309d1077d394d70d8b039707ff70f8f5e746d78aef"
+        }
+      ],
+      "validation_failures": [],
+      "pass": true,
+      "record_path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-1.5b/single/repeat-3/record.json",
+      "record_sha256": "e44b0b4efed0faf23fc5a412bc7de5bddf857b50621c67ad77b1d91c87aeac17"
+    },
+    {
+      "model_key": "qwen2.5-1.5b",
+      "mode": "tp2",
+      "repetition": 1,
+      "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+      "config_path": "configs/serve/qwen_g20_15b_tp2.yaml",
+      "config_sha256": "fb47c9de92f66d461bc4b115f017865531df84dc89c9078eaa60f8f0c5f91092",
+      "model_path": "/home/wenlong/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "parallel_mode": "tp",
+      "tensor_parallel_size": 2,
+      "cuda_devices": [
+        0,
+        1
+      ],
+      "startup_s": 19.021061988081783,
+      "probe": {
+        "text": " balancing the need for flexibility with the need",
+        "token_ids": [
+          43363,
+          279,
+          1184,
+          369,
+          24177,
+          448,
+          279,
+          1184
+        ],
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 10,
+          "total_tokens": 18,
+          "completion_tokens": 8,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "multimodal_tokens": null
+          }
+        },
+        "elapsed_s": 0.12886759312823415
+      },
+      "nvml": {
+        "baseline": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "ready": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11904942080,
+            "memory_free_bytes": 90737016832,
+            "compute_processes": [
+              {
+                "pid": 3194083,
+                "used_gpu_memory_bytes": 11226054656
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11904942080,
+            "memory_free_bytes": 90737016832,
+            "compute_processes": [
+              {
+                "pid": 3194084,
+                "used_gpu_memory_bytes": 11226054656
+              }
+            ]
+          }
+        ],
+        "after_shutdown": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ]
+      },
+      "runtime_failure": null,
+      "engine_logs": [
+        {
+          "path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-1.5b/tp2/repeat-1/qwen-g20-15b-tp2-tp.log",
+          "bytes": 20079,
+          "sha256": "a22eb800f2b09e2e5219d0724adf2667dfa854977537f3ef4b5cfa70453fefca"
+        }
+      ],
+      "validation_failures": [],
+      "pass": true,
+      "record_path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-1.5b/tp2/repeat-1/record.json",
+      "record_sha256": "3f09020f2648681bce41327391769938a149a601c9224b19c8884c86ac7793ed"
+    },
+    {
+      "model_key": "qwen2.5-1.5b",
+      "mode": "tp2",
+      "repetition": 2,
+      "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+      "config_path": "configs/serve/qwen_g20_15b_tp2.yaml",
+      "config_sha256": "fb47c9de92f66d461bc4b115f017865531df84dc89c9078eaa60f8f0c5f91092",
+      "model_path": "/home/wenlong/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "parallel_mode": "tp",
+      "tensor_parallel_size": 2,
+      "cuda_devices": [
+        0,
+        1
+      ],
+      "startup_s": 18.520029154140502,
+      "probe": {
+        "text": " balancing the need for flexibility with the need",
+        "token_ids": [
+          43363,
+          279,
+          1184,
+          369,
+          24177,
+          448,
+          279,
+          1184
+        ],
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 10,
+          "total_tokens": 18,
+          "completion_tokens": 8,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "multimodal_tokens": null
+          }
+        },
+        "elapsed_s": 0.12972378497943282
+      },
+      "nvml": {
+        "baseline": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "ready": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11904942080,
+            "memory_free_bytes": 90737016832,
+            "compute_processes": [
+              {
+                "pid": 3194596,
+                "used_gpu_memory_bytes": 11226054656
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11904942080,
+            "memory_free_bytes": 90737016832,
+            "compute_processes": [
+              {
+                "pid": 3194597,
+                "used_gpu_memory_bytes": 11226054656
+              }
+            ]
+          }
+        ],
+        "after_shutdown": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ]
+      },
+      "runtime_failure": null,
+      "engine_logs": [
+        {
+          "path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-1.5b/tp2/repeat-2/qwen-g20-15b-tp2-tp.log",
+          "bytes": 20079,
+          "sha256": "39bcae7933d4f2c47a8a64e7e0f3c52e74071925451179207969c2e7cdb5914e"
+        }
+      ],
+      "validation_failures": [],
+      "pass": true,
+      "record_path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-1.5b/tp2/repeat-2/record.json",
+      "record_sha256": "96816ce52052aa4ba0b739d988eaf87e1b4203fc58d92acd686d48279819cc63"
+    },
+    {
+      "model_key": "qwen2.5-1.5b",
+      "mode": "tp2",
+      "repetition": 3,
+      "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+      "config_path": "configs/serve/qwen_g20_15b_tp2.yaml",
+      "config_sha256": "fb47c9de92f66d461bc4b115f017865531df84dc89c9078eaa60f8f0c5f91092",
+      "model_path": "/home/wenlong/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "parallel_mode": "tp",
+      "tensor_parallel_size": 2,
+      "cuda_devices": [
+        0,
+        1
+      ],
+      "startup_s": 18.52042608568445,
+      "probe": {
+        "text": " balancing the need for flexibility with the need",
+        "token_ids": [
+          43363,
+          279,
+          1184,
+          369,
+          24177,
+          448,
+          279,
+          1184
+        ],
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 10,
+          "total_tokens": 18,
+          "completion_tokens": 8,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "multimodal_tokens": null
+          }
+        },
+        "elapsed_s": 0.12896432308480144
+      },
+      "nvml": {
+        "baseline": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ],
+        "ready": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11904942080,
+            "memory_free_bytes": 90737016832,
+            "compute_processes": [
+              {
+                "pid": 3195105,
+                "used_gpu_memory_bytes": 11226054656
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 11904942080,
+            "memory_free_bytes": 90737016832,
+            "compute_processes": [
+              {
+                "pid": 3195106,
+                "used_gpu_memory_bytes": 11226054656
+              }
+            ]
+          }
+        ],
+        "after_shutdown": [
+          {
+            "index": 0,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+            "compute_capability": [
+              12,
+              0
+            ],
+            "memory_total_bytes": 102641958912,
+            "memory_used_bytes": 670236672,
+            "memory_free_bytes": 101971722240,
+            "compute_processes": []
+          }
+        ]
+      },
+      "runtime_failure": null,
+      "engine_logs": [
+        {
+          "path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-1.5b/tp2/repeat-3/qwen-g20-15b-tp2-tp.log",
+          "bytes": 21230,
+          "sha256": "ecc03b0b6c222d459e0c4b419c6b7d03cb653862b51a4ba6d1ca344bbc45422f"
+        }
+      ],
+      "validation_failures": [],
+      "pass": true,
+      "record_path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-1.5b/tp2/repeat-3/record.json",
+      "record_sha256": "deee0afe0130d3f4f386166b72008618a4dda0c6dc2367f2bc5223703e3ca444"
+    }
+  ],
+  "local_runtime_aggregate": [
+    {
+      "model_key": "qwen2.5-0.5b",
+      "mode": "single",
+      "repeats": 3,
+      "passes": 3,
+      "startup_s": {
+        "n": 3,
+        "mean": 14.349892078277966,
+        "std_population": 0.23621074729209257,
+        "ci95_half_width": 0.26729762352776176,
+        "min": 14.015840027946979,
+        "max": 14.517361337784678
+      },
+      "probe_latency_s": {
+        "n": 3,
+        "mean": 0.06618105464925368,
+        "std_population": 0.0016206316446195931,
+        "ci95_half_width": 0.0018339173479055622,
+        "min": 0.06420946028083563,
+        "max": 0.06817892007529736
+      },
+      "text_exact_across_repeats": true,
+      "token_ids_exact_across_repeats": true
+    },
+    {
+      "model_key": "qwen2.5-0.5b",
+      "mode": "tp2",
+      "repeats": 3,
+      "passes": 3,
+      "startup_s": {
+        "n": 3,
+        "mean": 18.687976454229403,
+        "std_population": 0.23638786889006502,
+        "ci95_half_width": 0.26749805548420835,
+        "min": 18.52014314988628,
+        "max": 19.022278456017375
+      },
+      "probe_latency_s": {
+        "n": 3,
+        "mean": 0.11861359452207883,
+        "std_population": 0.0007909653523379156,
+        "ci95_half_width": 0.0008950615558202471,
+        "min": 0.11802880419418216,
+        "max": 0.11973179504275322
+      },
+      "text_exact_across_repeats": true,
+      "token_ids_exact_across_repeats": true
+    },
+    {
+      "model_key": "qwen2.5-1.5b",
+      "mode": "single",
+      "repeats": 3,
+      "passes": 3,
+      "startup_s": {
+        "n": 3,
+        "mean": 14.51668046352764,
+        "std_population": 0.0005548545011074111,
+        "ci95_half_width": 0.0006278769753278611,
+        "min": 14.516003130935133,
+        "max": 14.517362219747156
+      },
+      "probe_latency_s": {
+        "n": 3,
+        "mean": 0.0710480244209369,
+        "std_population": 0.0009051782964155954,
+        "ci95_half_width": 0.0010243056688762958,
+        "min": 0.0699557438492775,
+        "max": 0.07217227714136243
+      },
+      "text_exact_across_repeats": true,
+      "token_ids_exact_across_repeats": true
+    },
+    {
+      "model_key": "qwen2.5-1.5b",
+      "mode": "tp2",
+      "repeats": 3,
+      "passes": 3,
+      "startup_s": {
+        "n": 3,
+        "mean": 18.687172409302246,
+        "std_population": 0.2360956409337056,
+        "ci95_half_width": 0.26716736842124145,
+        "min": 18.520029154140502,
+        "max": 19.021061988081783
+      },
+      "probe_latency_s": {
+        "n": 3,
+        "mean": 0.1291852337308228,
+        "std_population": 0.0003828552874206613,
+        "ci95_half_width": 0.0004332415423758611,
+        "min": 0.12886759312823415,
+        "max": 0.12972378497943282
+      },
+      "text_exact_across_repeats": true,
+      "token_ids_exact_across_repeats": true
+    }
+  ],
+  "local_model_strategy": [
+    {
+      "model_key": "qwen2.5-0.5b",
+      "repo_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "status": "runtime_single_and_tp2_verified",
+      "snapshot_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "parameter_count": 494032768,
+      "weight_bytes_on_disk": 988097824,
+      "stored_dtypes": {
+        "BF16": 494032768
+      },
+      "kv_bf16_bytes_per_token": 12288,
+      "structure": {
+        "num_hidden_layers": 24,
+        "hidden_size": 896,
+        "num_attention_heads": 14,
+        "num_key_value_heads": 2,
+        "head_dim": 64,
+        "vocab_size": 151936,
+        "context_length": 32768,
+        "attention_type": "GQA"
+      },
+      "single": {
+        "model_key": "qwen2.5-0.5b",
+        "mode": "single",
+        "repeats": 3,
+        "passes": 3,
+        "startup_s": {
+          "n": 3,
+          "mean": 14.349892078277966,
+          "std_population": 0.23621074729209257,
+          "ci95_half_width": 0.26729762352776176,
+          "min": 14.015840027946979,
+          "max": 14.517361337784678
+        },
+        "probe_latency_s": {
+          "n": 3,
+          "mean": 0.06618105464925368,
+          "std_population": 0.0016206316446195931,
+          "ci95_half_width": 0.0018339173479055622,
+          "min": 0.06420946028083563,
+          "max": 0.06817892007529736
+        },
+        "text_exact_across_repeats": true,
+        "token_ids_exact_across_repeats": true
+      },
+      "tp2": {
+        "model_key": "qwen2.5-0.5b",
+        "mode": "tp2",
+        "repeats": 3,
+        "passes": 3,
+        "startup_s": {
+          "n": 3,
+          "mean": 18.687976454229403,
+          "std_population": 0.23638786889006502,
+          "ci95_half_width": 0.26749805548420835,
+          "min": 18.52014314988628,
+          "max": 19.022278456017375
+        },
+        "probe_latency_s": {
+          "n": 3,
+          "mean": 0.11861359452207883,
+          "std_population": 0.0007909653523379156,
+          "ci95_half_width": 0.0008950615558202471,
+          "min": 0.11802880419418216,
+          "max": 0.11973179504275322
+        },
+        "text_exact_across_repeats": true,
+        "token_ids_exact_across_repeats": true
+      },
+      "placement_strategy": "single or DP2 is capacity-sufficient; use measured workload objective to choose DP2 vs single, and do not use TP2 merely because it loads"
+    },
+    {
+      "model_key": "qwen2.5-1.5b",
+      "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "status": "runtime_single_and_tp2_verified",
+      "snapshot_path": "/home/wenlong/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "parameter_count": 1543714304,
+      "weight_bytes_on_disk": 3087467144,
+      "stored_dtypes": {
+        "BF16": 1543714304
+      },
+      "kv_bf16_bytes_per_token": 28672,
+      "structure": {
+        "num_hidden_layers": 28,
+        "hidden_size": 1536,
+        "num_attention_heads": 12,
+        "num_key_value_heads": 2,
+        "head_dim": 128,
+        "vocab_size": 151936,
+        "context_length": 32768,
+        "attention_type": "GQA"
+      },
+      "single": {
+        "model_key": "qwen2.5-1.5b",
+        "mode": "single",
+        "repeats": 3,
+        "passes": 3,
+        "startup_s": {
+          "n": 3,
+          "mean": 14.51668046352764,
+          "std_population": 0.0005548545011074111,
+          "ci95_half_width": 0.0006278769753278611,
+          "min": 14.516003130935133,
+          "max": 14.517362219747156
+        },
+        "probe_latency_s": {
+          "n": 3,
+          "mean": 0.0710480244209369,
+          "std_population": 0.0009051782964155954,
+          "ci95_half_width": 0.0010243056688762958,
+          "min": 0.0699557438492775,
+          "max": 0.07217227714136243
+        },
+        "text_exact_across_repeats": true,
+        "token_ids_exact_across_repeats": true
+      },
+      "tp2": {
+        "model_key": "qwen2.5-1.5b",
+        "mode": "tp2",
+        "repeats": 3,
+        "passes": 3,
+        "startup_s": {
+          "n": 3,
+          "mean": 18.687172409302246,
+          "std_population": 0.2360956409337056,
+          "ci95_half_width": 0.26716736842124145,
+          "min": 18.520029154140502,
+          "max": 19.021061988081783
+        },
+        "probe_latency_s": {
+          "n": 3,
+          "mean": 0.1291852337308228,
+          "std_population": 0.0003828552874206613,
+          "ci95_half_width": 0.0004332415423758611,
+          "min": 0.12886759312823415,
+          "max": 0.12972378497943282
+        },
+        "text_exact_across_repeats": true,
+        "token_ids_exact_across_repeats": true
+      },
+      "placement_strategy": "single or DP2 is capacity-sufficient; use measured workload objective to choose DP2 vs single, and do not use TP2 merely because it loads"
+    }
+  ],
+  "nominal_7b_70b_strategy": [
+    {
+      "tier_id": "small_7b",
+      "range": "7B-14B",
+      "nominal_parameter_count": 7000000000,
+      "model_specific_checkpoint": null,
+      "runtime_status": "blocked_missing_checkpoint",
+      "blocker": {
+        "type": "missing_local_checkpoint",
+        "message": "No complete local checkpoint in this nominal tier was found; network download is not part of the formal run and no model-specific architecture/KV/load claim is made.",
+        "searched_cache_roots": [
+          "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub",
+          "/home/wenlong/.cache/huggingface/hub"
+        ],
+        "discovered_repo_ids": [
+          "BAAI/bge-small-en-v1.5",
+          "BAAI/bge-small-zh-v1.5",
+          "Qwen/Qwen2.5-0.5B-Instruct",
+          "Qwen/Qwen2.5-1.5B-Instruct"
+        ]
+      },
+      "capacity_floors": {
+        "bf16": {
+          "parameter_count": 7000000000,
+          "bits_per_parameter_floor": 16,
+          "weight_payload_floor_bytes": 14000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 14000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 7000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        },
+        "fp8_or_int8": {
+          "parameter_count": 7000000000,
+          "bits_per_parameter_floor": 8,
+          "weight_payload_floor_bytes": 7000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 7000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 3500000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        },
+        "int4": {
+          "parameter_count": 7000000000,
+          "bits_per_parameter_floor": 4,
+          "weight_payload_floor_bytes": 3500000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 3500000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 1750000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        }
+      },
+      "bf16_single_boundary": "not_disqualified_by_floor_runtime_measurement_required",
+      "conditional_strategy": "single/DP2 remains capacity-eligible by floor, but a real checkpoint load is required",
+      "kv_capacity_status": "unknown_without_model_architecture",
+      "performance_status": "not_run"
+    },
+    {
+      "tier_id": "small_14b",
+      "range": "7B-14B",
+      "nominal_parameter_count": 14000000000,
+      "model_specific_checkpoint": null,
+      "runtime_status": "blocked_missing_checkpoint",
+      "blocker": {
+        "type": "missing_local_checkpoint",
+        "message": "No complete local checkpoint in this nominal tier was found; network download is not part of the formal run and no model-specific architecture/KV/load claim is made.",
+        "searched_cache_roots": [
+          "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub",
+          "/home/wenlong/.cache/huggingface/hub"
+        ],
+        "discovered_repo_ids": [
+          "BAAI/bge-small-en-v1.5",
+          "BAAI/bge-small-zh-v1.5",
+          "Qwen/Qwen2.5-0.5B-Instruct",
+          "Qwen/Qwen2.5-1.5B-Instruct"
+        ]
+      },
+      "capacity_floors": {
+        "bf16": {
+          "parameter_count": 14000000000,
+          "bits_per_parameter_floor": 16,
+          "weight_payload_floor_bytes": 28000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 28000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 14000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        },
+        "fp8_or_int8": {
+          "parameter_count": 14000000000,
+          "bits_per_parameter_floor": 8,
+          "weight_payload_floor_bytes": 14000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 14000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 7000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        },
+        "int4": {
+          "parameter_count": 14000000000,
+          "bits_per_parameter_floor": 4,
+          "weight_payload_floor_bytes": 7000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 7000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 3500000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        }
+      },
+      "bf16_single_boundary": "not_disqualified_by_floor_runtime_measurement_required",
+      "conditional_strategy": "single/DP2 remains capacity-eligible by floor, but a real checkpoint load is required",
+      "kv_capacity_status": "unknown_without_model_architecture",
+      "performance_status": "not_run"
+    },
+    {
+      "tier_id": "medium_20b",
+      "range": "20B-40B",
+      "nominal_parameter_count": 20000000000,
+      "model_specific_checkpoint": null,
+      "runtime_status": "blocked_missing_checkpoint",
+      "blocker": {
+        "type": "missing_local_checkpoint",
+        "message": "No complete local checkpoint in this nominal tier was found; network download is not part of the formal run and no model-specific architecture/KV/load claim is made.",
+        "searched_cache_roots": [
+          "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub",
+          "/home/wenlong/.cache/huggingface/hub"
+        ],
+        "discovered_repo_ids": [
+          "BAAI/bge-small-en-v1.5",
+          "BAAI/bge-small-zh-v1.5",
+          "Qwen/Qwen2.5-0.5B-Instruct",
+          "Qwen/Qwen2.5-1.5B-Instruct"
+        ]
+      },
+      "capacity_floors": {
+        "bf16": {
+          "parameter_count": 20000000000,
+          "bits_per_parameter_floor": 16,
+          "weight_payload_floor_bytes": 40000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 40000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 20000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        },
+        "fp8_or_int8": {
+          "parameter_count": 20000000000,
+          "bits_per_parameter_floor": 8,
+          "weight_payload_floor_bytes": 20000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 20000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 10000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        },
+        "int4": {
+          "parameter_count": 20000000000,
+          "bits_per_parameter_floor": 4,
+          "weight_payload_floor_bytes": 10000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 10000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 5000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        }
+      },
+      "bf16_single_boundary": "not_disqualified_by_floor_runtime_measurement_required",
+      "conditional_strategy": "single/DP2 remains capacity-eligible by floor, but a real checkpoint load is required",
+      "kv_capacity_status": "unknown_without_model_architecture",
+      "performance_status": "not_run"
+    },
+    {
+      "tier_id": "medium_40b",
+      "range": "20B-40B",
+      "nominal_parameter_count": 40000000000,
+      "model_specific_checkpoint": null,
+      "runtime_status": "blocked_missing_checkpoint",
+      "blocker": {
+        "type": "missing_local_checkpoint",
+        "message": "No complete local checkpoint in this nominal tier was found; network download is not part of the formal run and no model-specific architecture/KV/load claim is made.",
+        "searched_cache_roots": [
+          "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub",
+          "/home/wenlong/.cache/huggingface/hub"
+        ],
+        "discovered_repo_ids": [
+          "BAAI/bge-small-en-v1.5",
+          "BAAI/bge-small-zh-v1.5",
+          "Qwen/Qwen2.5-0.5B-Instruct",
+          "Qwen/Qwen2.5-1.5B-Instruct"
+        ]
+      },
+      "capacity_floors": {
+        "bf16": {
+          "parameter_count": 40000000000,
+          "bits_per_parameter_floor": 16,
+          "weight_payload_floor_bytes": 80000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 80000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 40000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        },
+        "fp8_or_int8": {
+          "parameter_count": 40000000000,
+          "bits_per_parameter_floor": 8,
+          "weight_payload_floor_bytes": 40000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 40000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 20000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        },
+        "int4": {
+          "parameter_count": 40000000000,
+          "bits_per_parameter_floor": 4,
+          "weight_payload_floor_bytes": 20000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 20000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 10000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        }
+      },
+      "bf16_single_boundary": "not_disqualified_by_floor_runtime_measurement_required",
+      "conditional_strategy": "single/DP2 remains capacity-eligible by floor, but a real checkpoint load is required",
+      "kv_capacity_status": "unknown_without_model_architecture",
+      "performance_status": "not_run"
+    },
+    {
+      "tier_id": "large_60b",
+      "range": "60B-70B",
+      "nominal_parameter_count": 60000000000,
+      "model_specific_checkpoint": null,
+      "runtime_status": "blocked_missing_checkpoint",
+      "blocker": {
+        "type": "missing_local_checkpoint",
+        "message": "No complete local checkpoint in this nominal tier was found; network download is not part of the formal run and no model-specific architecture/KV/load claim is made.",
+        "searched_cache_roots": [
+          "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub",
+          "/home/wenlong/.cache/huggingface/hub"
+        ],
+        "discovered_repo_ids": [
+          "BAAI/bge-small-en-v1.5",
+          "BAAI/bge-small-zh-v1.5",
+          "Qwen/Qwen2.5-0.5B-Instruct",
+          "Qwen/Qwen2.5-1.5B-Instruct"
+        ]
+      },
+      "capacity_floors": {
+        "bf16": {
+          "parameter_count": 60000000000,
+          "bits_per_parameter_floor": 16,
+          "weight_payload_floor_bytes": 120000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 120000000000,
+            "physical_impossible_by_weight_floor": true,
+            "floor_exceeds_operational_budget": true,
+            "verdict": "proven_not_fit_by_weight_floor"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 60000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        },
+        "fp8_or_int8": {
+          "parameter_count": 60000000000,
+          "bits_per_parameter_floor": 8,
+          "weight_payload_floor_bytes": 60000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 60000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 30000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        },
+        "int4": {
+          "parameter_count": 60000000000,
+          "bits_per_parameter_floor": 4,
+          "weight_payload_floor_bytes": 30000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 30000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 15000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        }
+      },
+      "bf16_single_boundary": "proven_not_fit_by_weight_floor",
+      "conditional_strategy": "BF16 requires TP2 or weight quantization before runtime validation",
+      "kv_capacity_status": "unknown_without_model_architecture",
+      "performance_status": "not_run"
+    },
+    {
+      "tier_id": "large_70b",
+      "range": "60B-70B",
+      "nominal_parameter_count": 70000000000,
+      "model_specific_checkpoint": null,
+      "runtime_status": "blocked_missing_checkpoint",
+      "blocker": {
+        "type": "missing_local_checkpoint",
+        "message": "No complete local checkpoint in this nominal tier was found; network download is not part of the formal run and no model-specific architecture/KV/load claim is made.",
+        "searched_cache_roots": [
+          "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub",
+          "/home/wenlong/.cache/huggingface/hub"
+        ],
+        "discovered_repo_ids": [
+          "BAAI/bge-small-en-v1.5",
+          "BAAI/bge-small-zh-v1.5",
+          "Qwen/Qwen2.5-0.5B-Instruct",
+          "Qwen/Qwen2.5-1.5B-Instruct"
+        ]
+      },
+      "capacity_floors": {
+        "bf16": {
+          "parameter_count": 70000000000,
+          "bits_per_parameter_floor": 16,
+          "weight_payload_floor_bytes": 140000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 140000000000,
+            "physical_impossible_by_weight_floor": true,
+            "floor_exceeds_operational_budget": true,
+            "verdict": "proven_not_fit_by_weight_floor"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 70000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        },
+        "fp8_or_int8": {
+          "parameter_count": 70000000000,
+          "bits_per_parameter_floor": 8,
+          "weight_payload_floor_bytes": 70000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 70000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 35000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        },
+        "int4": {
+          "parameter_count": 70000000000,
+          "bits_per_parameter_floor": 4,
+          "weight_payload_floor_bytes": 35000000000,
+          "per_gpu_total_bytes": 102641958912,
+          "operational_fraction": 0.9,
+          "operational_budget_bytes": 92377763020,
+          "single": {
+            "weight_floor_bytes_per_gpu": 35000000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "tp2": {
+            "weight_floor_bytes_per_gpu": 17500000000,
+            "physical_impossible_by_weight_floor": false,
+            "floor_exceeds_operational_budget": false,
+            "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+          },
+          "excluded_from_floor": [
+            "allocator fragmentation",
+            "quantization scales and metadata",
+            "temporary load buffers",
+            "CUDA and NCCL workspaces",
+            "KV cache",
+            "activations",
+            "sampler and logits buffers"
+          ],
+          "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+        }
+      },
+      "bf16_single_boundary": "proven_not_fit_by_weight_floor",
+      "conditional_strategy": "BF16 requires TP2 or weight quantization before runtime validation",
+      "kv_capacity_status": "unknown_without_model_architecture",
+      "performance_status": "not_run"
+    }
+  ],
+  "boundaries": {
+    "single_gpu_fit_measured": {
+      "evidence_kind": "real_vllm_load_and_generate_three_fresh_repeats",
+      "model": {
+        "model_key": "qwen2.5-1.5b",
+        "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "status": "runtime_single_and_tp2_verified",
+        "snapshot_path": "/home/wenlong/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "parameter_count": 1543714304,
+        "weight_bytes_on_disk": 3087467144,
+        "stored_dtypes": {
+          "BF16": 1543714304
+        },
+        "kv_bf16_bytes_per_token": 28672,
+        "structure": {
+          "num_hidden_layers": 28,
+          "hidden_size": 1536,
+          "num_attention_heads": 12,
+          "num_key_value_heads": 2,
+          "head_dim": 128,
+          "vocab_size": 151936,
+          "context_length": 32768,
+          "attention_type": "GQA"
+        },
+        "single": {
+          "model_key": "qwen2.5-1.5b",
+          "mode": "single",
+          "repeats": 3,
+          "passes": 3,
+          "startup_s": {
+            "n": 3,
+            "mean": 14.51668046352764,
+            "std_population": 0.0005548545011074111,
+            "ci95_half_width": 0.0006278769753278611,
+            "min": 14.516003130935133,
+            "max": 14.517362219747156
+          },
+          "probe_latency_s": {
+            "n": 3,
+            "mean": 0.0710480244209369,
+            "std_population": 0.0009051782964155954,
+            "ci95_half_width": 0.0010243056688762958,
+            "min": 0.0699557438492775,
+            "max": 0.07217227714136243
+          },
+          "text_exact_across_repeats": true,
+          "token_ids_exact_across_repeats": true
+        },
+        "tp2": {
+          "model_key": "qwen2.5-1.5b",
+          "mode": "tp2",
+          "repeats": 3,
+          "passes": 3,
+          "startup_s": {
+            "n": 3,
+            "mean": 18.687172409302246,
+            "std_population": 0.2360956409337056,
+            "ci95_half_width": 0.26716736842124145,
+            "min": 18.520029154140502,
+            "max": 19.021061988081783
+          },
+          "probe_latency_s": {
+            "n": 3,
+            "mean": 0.1291852337308228,
+            "std_population": 0.0003828552874206613,
+            "ci95_half_width": 0.0004332415423758611,
+            "min": 0.12886759312823415,
+            "max": 0.12972378497943282
+          },
+          "text_exact_across_repeats": true,
+          "token_ids_exact_across_repeats": true
+        },
+        "placement_strategy": "single or DP2 is capacity-sufficient; use measured workload objective to choose DP2 vs single, and do not use TP2 merely because it loads"
+      }
+    },
+    "single_gpu_not_fit_proven": {
+      "evidence_kind": "mathematical_bf16_weight_floor_above_generous_physical_total",
+      "tier": {
+        "tier_id": "large_60b",
+        "range": "60B-70B",
+        "nominal_parameter_count": 60000000000,
+        "model_specific_checkpoint": null,
+        "runtime_status": "blocked_missing_checkpoint",
+        "blocker": {
+          "type": "missing_local_checkpoint",
+          "message": "No complete local checkpoint in this nominal tier was found; network download is not part of the formal run and no model-specific architecture/KV/load claim is made.",
+          "searched_cache_roots": [
+            "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub",
+            "/home/wenlong/.cache/huggingface/hub"
+          ],
+          "discovered_repo_ids": [
+            "BAAI/bge-small-en-v1.5",
+            "BAAI/bge-small-zh-v1.5",
+            "Qwen/Qwen2.5-0.5B-Instruct",
+            "Qwen/Qwen2.5-1.5B-Instruct"
+          ]
+        },
+        "capacity_floors": {
+          "bf16": {
+            "parameter_count": 60000000000,
+            "bits_per_parameter_floor": 16,
+            "weight_payload_floor_bytes": 120000000000,
+            "per_gpu_total_bytes": 102641958912,
+            "operational_fraction": 0.9,
+            "operational_budget_bytes": 92377763020,
+            "single": {
+              "weight_floor_bytes_per_gpu": 120000000000,
+              "physical_impossible_by_weight_floor": true,
+              "floor_exceeds_operational_budget": true,
+              "verdict": "proven_not_fit_by_weight_floor"
+            },
+            "tp2": {
+              "weight_floor_bytes_per_gpu": 60000000000,
+              "physical_impossible_by_weight_floor": false,
+              "floor_exceeds_operational_budget": false,
+              "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+            },
+            "excluded_from_floor": [
+              "allocator fragmentation",
+              "quantization scales and metadata",
+              "temporary load buffers",
+              "CUDA and NCCL workspaces",
+              "KV cache",
+              "activations",
+              "sampler and logits buffers"
+            ],
+            "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+          },
+          "fp8_or_int8": {
+            "parameter_count": 60000000000,
+            "bits_per_parameter_floor": 8,
+            "weight_payload_floor_bytes": 60000000000,
+            "per_gpu_total_bytes": 102641958912,
+            "operational_fraction": 0.9,
+            "operational_budget_bytes": 92377763020,
+            "single": {
+              "weight_floor_bytes_per_gpu": 60000000000,
+              "physical_impossible_by_weight_floor": false,
+              "floor_exceeds_operational_budget": false,
+              "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+            },
+            "tp2": {
+              "weight_floor_bytes_per_gpu": 30000000000,
+              "physical_impossible_by_weight_floor": false,
+              "floor_exceeds_operational_budget": false,
+              "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+            },
+            "excluded_from_floor": [
+              "allocator fragmentation",
+              "quantization scales and metadata",
+              "temporary load buffers",
+              "CUDA and NCCL workspaces",
+              "KV cache",
+              "activations",
+              "sampler and logits buffers"
+            ],
+            "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+          },
+          "int4": {
+            "parameter_count": 60000000000,
+            "bits_per_parameter_floor": 4,
+            "weight_payload_floor_bytes": 30000000000,
+            "per_gpu_total_bytes": 102641958912,
+            "operational_fraction": 0.9,
+            "operational_budget_bytes": 92377763020,
+            "single": {
+              "weight_floor_bytes_per_gpu": 30000000000,
+              "physical_impossible_by_weight_floor": false,
+              "floor_exceeds_operational_budget": false,
+              "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+            },
+            "tp2": {
+              "weight_floor_bytes_per_gpu": 15000000000,
+              "physical_impossible_by_weight_floor": false,
+              "floor_exceeds_operational_budget": false,
+              "verdict": "not_disqualified_by_floor_runtime_measurement_required"
+            },
+            "excluded_from_floor": [
+              "allocator fragmentation",
+              "quantization scales and metadata",
+              "temporary load buffers",
+              "CUDA and NCCL workspaces",
+              "KV cache",
+              "activations",
+              "sampler and logits buffers"
+            ],
+            "interpretation": "A floor above physical memory proves non-fit. A floor below memory does not prove fit because all runtime overheads are excluded."
+          }
+        },
+        "bf16_single_boundary": "proven_not_fit_by_weight_floor",
+        "conditional_strategy": "BF16 requires TP2 or weight quantization before runtime validation",
+        "kv_capacity_status": "unknown_without_model_architecture",
+        "performance_status": "not_run"
+      },
+      "runtime_oom_claimed": false
+    },
+    "unmeasured_7b_70b": {
+      "status": "explicit_environment_blockers_recorded",
+      "blocked_tier_count": 6,
+      "reason": "no complete local 7B-70B causal LM checkpoint"
+    }
+  },
+  "validation_failures": [],
+  "pass": true
+}

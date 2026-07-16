@@ -119,7 +119,8 @@ M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_
 - [x] LMCache CPU Offload/E10、Triton Fused GRPO Loss/E12 与 LoRA Adapter Sync/E13 已完成；
 - [x] W1/W3/W4 全矩阵、FP8 长上下文质量 gate、全部系统指标；
 - [x] 双卡 FSDP2 + TP2 vLLM Colocate 三轮真实分阶段复用、Sleep、双卡显存、step timeline 与 shard hash；
-- [ ] 多模型规模边界与 Policy Cache fault injection。
+- [x] 多模型规模边界：0.5B/1.5B Single/TP2 共 12 次 fresh load，7B–70B 逐档记录 checkpoint 阻塞与容量下界；
+- [ ] Policy Cache fault injection。
 
 每一项的 ID、验收 artifact 和顺序统一维护在
 [RL_VLLM_COMPLIANCE.md](RL_VLLM_COMPLIANCE.md)。
@@ -201,6 +202,12 @@ G09 报告：[reports/g09_dual_gpu_colocate_report.md](reports/g09_dual_gpu_colo
 均在同两张物理 GPU 上依次执行 TP=2 vLLM、Level-1 Sleep、world-size=2 composable FSDP2 和
 Wake；每张卡平均释放约 9.7 GiB，两个 TP shard 组合 hash 与固定生成 token 前后完全一致。
 Level-2 无 reload/transfer 会丢失权重的失败独立保留，不能直接 Wake 后继续推理。
+
+G20 报告：[reports/g20_model_scale_strategy_report.md](reports/g20_model_scale_strategy_report.md)，零基础复现见
+[tutorials/24_model_scale_strategy_from_zero.md](tutorials/24_model_scale_strategy_from_zero.md)。正式矩阵对
+Qwen2.5-0.5B/1.5B 的 Single 与 TP2 各执行三次 fresh load，12/12 单元固定 token/text 一致；
+7B、14B、20B、40B、60B、70B 六档均保存本机缺少完整 checkpoint 的明确阻塞，另以物理显存和
+纯权重下界严格证明 60B/70B BF16 单卡不可放。量化数值仅为容量下界，不冒充真实 load 结果。
 
 ## 当前已知机器约束
 

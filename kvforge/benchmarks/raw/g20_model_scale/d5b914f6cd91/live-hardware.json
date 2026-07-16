@@ -1,0 +1,28 @@
+[
+  {
+    "index": 0,
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "memory_total_bytes": 102641958912,
+    "memory_used_bytes": 670236672,
+    "memory_free_bytes": 101971722240,
+    "compute_processes": []
+  },
+  {
+    "index": 1,
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "memory_total_bytes": 102641958912,
+    "memory_used_bytes": 670236672,
+    "memory_free_bytes": 101971722240,
+    "compute_processes": []
+  }
+]

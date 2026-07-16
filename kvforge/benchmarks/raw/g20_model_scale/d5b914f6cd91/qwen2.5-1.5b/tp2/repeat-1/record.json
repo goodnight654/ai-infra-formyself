@@ -1,0 +1,146 @@
+{
+  "model_key": "qwen2.5-1.5b",
+  "mode": "tp2",
+  "repetition": 1,
+  "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+  "config_path": "configs/serve/qwen_g20_15b_tp2.yaml",
+  "config_sha256": "fb47c9de92f66d461bc4b115f017865531df84dc89c9078eaa60f8f0c5f91092",
+  "model_path": "/home/wenlong/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "parallel_mode": "tp",
+  "tensor_parallel_size": 2,
+  "cuda_devices": [
+    0,
+    1
+  ],
+  "startup_s": 19.021061988081783,
+  "probe": {
+    "text": " balancing the need for flexibility with the need",
+    "token_ids": [
+      43363,
+      279,
+      1184,
+      369,
+      24177,
+      448,
+      279,
+      1184
+    ],
+    "finish_reason": "length",
+    "usage": {
+      "prompt_tokens": 10,
+      "total_tokens": 18,
+      "completion_tokens": 8,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "multimodal_tokens": null
+      }
+    },
+    "elapsed_s": 0.12886759312823415
+  },
+  "nvml": {
+    "baseline": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      }
+    ],
+    "ready": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 11904942080,
+        "memory_free_bytes": 90737016832,
+        "compute_processes": [
+          {
+            "pid": 3194083,
+            "used_gpu_memory_bytes": 11226054656
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 11904942080,
+        "memory_free_bytes": 90737016832,
+        "compute_processes": [
+          {
+            "pid": 3194084,
+            "used_gpu_memory_bytes": 11226054656
+          }
+        ]
+      }
+    ],
+    "after_shutdown": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      }
+    ]
+  },
+  "runtime_failure": null,
+  "engine_logs": [
+    {
+      "path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-1.5b/tp2/repeat-1/qwen-g20-15b-tp2-tp.log",
+      "bytes": 20079,
+      "sha256": "a22eb800f2b09e2e5219d0724adf2667dfa854977537f3ef4b5cfa70453fefca"
+    }
+  ],
+  "validation_failures": [],
+  "pass": true
+}

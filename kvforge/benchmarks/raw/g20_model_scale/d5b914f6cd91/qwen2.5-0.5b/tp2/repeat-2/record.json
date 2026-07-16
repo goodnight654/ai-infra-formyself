@@ -1,0 +1,146 @@
+{
+  "model_key": "qwen2.5-0.5b",
+  "mode": "tp2",
+  "repetition": 2,
+  "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+  "config_path": "configs/serve/qwen_g20_05b_tp2.yaml",
+  "config_sha256": "985dd282ab44354ff1af5039feb7c607caa3319ed45c6f55f76ce2f060af6c0e",
+  "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+  "parallel_mode": "tp",
+  "tensor_parallel_size": 2,
+  "cuda_devices": [
+    0,
+    1
+  ],
+  "startup_s": 18.52014314988628,
+  "probe": {
+    "text": " a comprehensive understanding of the market, customer",
+    "token_ids": [
+      264,
+      15817,
+      8660,
+      315,
+      279,
+      3081,
+      11,
+      6002
+    ],
+    "finish_reason": "length",
+    "usage": {
+      "prompt_tokens": 10,
+      "total_tokens": 18,
+      "completion_tokens": 8,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "multimodal_tokens": null
+      }
+    },
+    "elapsed_s": 0.11802880419418216
+  },
+  "nvml": {
+    "baseline": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      }
+    ],
+    "ready": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 11900747776,
+        "memory_free_bytes": 90741211136,
+        "compute_processes": [
+          {
+            "pid": 3191571,
+            "used_gpu_memory_bytes": 11221860352
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 11900747776,
+        "memory_free_bytes": 90741211136,
+        "compute_processes": [
+          {
+            "pid": 3191572,
+            "used_gpu_memory_bytes": 11221860352
+          }
+        ]
+      }
+    ],
+    "after_shutdown": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      }
+    ]
+  },
+  "runtime_failure": null,
+  "engine_logs": [
+    {
+      "path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-0.5b/tp2/repeat-2/qwen-g20-05b-tp2-tp.log",
+      "bytes": 20236,
+      "sha256": "d7b513e896abfea901dfb55584acca3bf4d6bc9aacb01c36ce8d0a612142d1d5"
+    }
+  ],
+  "validation_failures": [],
+  "pass": true
+}

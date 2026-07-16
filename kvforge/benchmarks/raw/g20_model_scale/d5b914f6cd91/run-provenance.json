@@ -1,0 +1,70 @@
+{
+  "captured_at_utc": "2026-07-16T14:16:36.675647+00:00",
+  "git": {
+    "commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+    "branch": "codex/kvforge-rl-vllm",
+    "dirty": false,
+    "status_porcelain": []
+  },
+  "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]",
+  "platform": "Linux-5.14.0-570.17.1.el9_6.x86_64-x86_64-with-glibc2.34",
+  "hostname": "pisces4",
+  "dependencies": {
+    "aiohttp": "3.13.5",
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "pyarrow": "25.0.0",
+    "pynvml": null,
+    "safetensors": "0.7.0",
+    "torch": "2.11.0",
+    "transformers": "5.8.0",
+    "vllm": null
+  },
+  "vllm_runtime": {
+    "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]",
+    "packages": {
+      "vllm": "0.25.1+cu129",
+      "torch": "2.11.0+cu129",
+      "transformers": "5.13.1",
+      "aiohttp": "3.14.1",
+      "pynvml": null
+    }
+  },
+  "cuda_runtime": "13.0",
+  "container": {
+    "detected": false,
+    "docker_image": null,
+    "recorded_value": "NONE_BARE_METAL_HOST",
+    "semantics": "no container runtime/image detected; bare-metal run recorded explicitly"
+  },
+  "environment_lock": {
+    "path": "artifacts/environment.lock",
+    "sha256": "5e34a5787e8d670d026c09c99e8a6bf3ce553aefd0a25f9f815bb0a2f6c1cf55"
+  },
+  "inputs": [
+    {
+      "kind": "config",
+      "path": "configs/serve/qwen_g20_05b_single.yaml",
+      "bytes": 866,
+      "sha256": "5511188d9a86d3200af9b4cae35e965f8182e97e41d13a92cf7787ffcbb21e96"
+    },
+    {
+      "kind": "config",
+      "path": "configs/serve/qwen_g20_05b_tp2.yaml",
+      "bytes": 921,
+      "sha256": "985dd282ab44354ff1af5039feb7c607caa3319ed45c6f55f76ce2f060af6c0e"
+    },
+    {
+      "kind": "config",
+      "path": "configs/serve/qwen_g20_15b_single.yaml",
+      "bytes": 852,
+      "sha256": "782c530461f9f2f332b2ce34a1b412f562809be95e004ee85f07c976796b5115"
+    },
+    {
+      "kind": "config",
+      "path": "configs/serve/qwen_g20_15b_tp2.yaml",
+      "bytes": 907,
+      "sha256": "fb47c9de92f66d461bc4b115f017865531df84dc89c9078eaa60f8f0c5f91092"
+    }
+  ]
+}

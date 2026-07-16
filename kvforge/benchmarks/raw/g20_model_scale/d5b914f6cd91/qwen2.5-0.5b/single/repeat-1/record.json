@@ -1,0 +1,140 @@
+{
+  "model_key": "qwen2.5-0.5b",
+  "mode": "single",
+  "repetition": 1,
+  "implementation_commit": "d5b914f6cd9126e54ed8a65b9239781caa397a3e",
+  "config_path": "configs/serve/qwen_g20_05b_single.yaml",
+  "config_sha256": "5511188d9a86d3200af9b4cae35e965f8182e97e41d13a92cf7787ffcbb21e96",
+  "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+  "parallel_mode": "single",
+  "tensor_parallel_size": 1,
+  "cuda_devices": [
+    0
+  ],
+  "startup_s": 14.51647486910224,
+  "probe": {
+    "text": " a comprehensive understanding of the market, customer",
+    "token_ids": [
+      264,
+      15817,
+      8660,
+      315,
+      279,
+      3081,
+      11,
+      6002
+    ],
+    "finish_reason": "length",
+    "usage": {
+      "prompt_tokens": 10,
+      "total_tokens": 18,
+      "completion_tokens": 8,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "multimodal_tokens": null
+      }
+    },
+    "elapsed_s": 0.06420946028083563
+  },
+  "nvml": {
+    "baseline": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      }
+    ],
+    "ready": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 11573526528,
+        "memory_free_bytes": 91068432384,
+        "compute_processes": [
+          {
+            "pid": 3189455,
+            "used_gpu_memory_bytes": 10894704640
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      }
+    ],
+    "after_shutdown": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-cc5564c8-2d9b-ede3-9645-bdd7b7a7dafa",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "uuid": "GPU-caf12728-204a-ca9d-a5cb-95de72679211",
+        "compute_capability": [
+          12,
+          0
+        ],
+        "memory_total_bytes": 102641958912,
+        "memory_used_bytes": 670236672,
+        "memory_free_bytes": 101971722240,
+        "compute_processes": []
+      }
+    ]
+  },
+  "runtime_failure": null,
+  "engine_logs": [
+    {
+      "path": "benchmarks/raw/g20_model_scale/d5b914f6cd91/qwen2.5-0.5b/single/repeat-1/qwen-g20-05b-single-single.log",
+      "bytes": 17829,
+      "sha256": "2d1e5045064b812978fa0374d3ca8ad7728bbf229f1aaa9395d0b8a234ada60a"
+    }
+  ],
+  "validation_failures": [],
+  "pass": true
+}
