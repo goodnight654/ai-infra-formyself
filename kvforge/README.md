@@ -34,6 +34,10 @@ GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
   [reports/g12_triton_grpo_loss_report.md](reports/g12_triton_grpo_loss_report.md)
 - G13 LoRA Adapter Sync vs Full Weight Sync E13 报告：
   [reports/g13_lora_adapter_sync_report.md](reports/g13_lora_adapter_sync_report.md)
+- G14–G19 完整 workload、FP8 质量门与系统观测报告：
+  [reports/g14_g19_formal_workloads_quality_observability_report.md](reports/g14_g19_formal_workloads_quality_observability_report.md)
+- G09 双卡 FSDP2 + TP2 vLLM Colocate 报告：
+  [reports/g09_dual_gpu_colocate_report.md](reports/g09_dual_gpu_colocate_report.md)
 
 ## 五分钟起步
 
@@ -285,4 +289,5 @@ kvforge/
 1. 代码可运行不等于实验已完成；只有保存了命令、版本、原始数据和结果才算实测。
 2. 模拟器或单元测试只能证明逻辑正确性，不能替代双卡/vLLM/FSDP2 性能证据。
 3. 报告里的数值必须能追溯到 `artifacts/` 或 `benchmarks/`。
-4. M0–M5 与 Stretch E9/E10/E11/E12/E13 已完成；全文其余条目仍需独立证据。
+4. M0–M5、G01–G19（含 Stretch E9/E10/E11/E12/E13，G09 已单独补齐）与 G21 已完成；
+   G20、G22 仍需独立证据。

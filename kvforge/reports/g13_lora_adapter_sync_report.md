@@ -559,4 +559,5 @@ benchmarks/raw/g13_lora_sync/f53a20a24ae6/
 | 报告和零基础教程 | 通过 |
 
 G13 / E13 可以标记为已完成。该状态只关闭 LoRA Adapter Sync 条目，不代表 `RL_VLLM.md`
-全文完成；G14–G20、G09 和 G22 仍需独立实现、实测与验收。
+全文完成；此处列出的后续缺口是 G13 报告生成时的历史快照，当前状态以根目录
+`RL_VLLM_COMPLIANCE.md` 为准。

@@ -31,6 +31,7 @@ LLM Infra、分布式训练、vLLM 或强化学习经验，但需要愿意运行
 | 20 | [20_formal_w1_w3_w4_workloads_from_zero.md](20_formal_w1_w3_w4_workloads_from_zero.md) | 从 TTFT/ITL 基础到 W1 并发、W3 精确共享与 Prefix-Affinity、W4 原生多生成和 raw 追溯 |
 | 21 | [21_fp8_kv_quality_gate_from_zero.md](21_fp8_kv_quality_gate_from_zero.md) | 从 BF16/FP8、scale 和 PPL 推导到固定生成、logprob、数学、16K 检索与失败候选门禁 |
 | 22 | [22_system_observability_and_methodology_from_zero.md](22_system_observability_and_methodology_from_zero.md) | 从 Prometheus/NVML 到精确抢占重算插件、KV 淘汰、NCCL 边界和 clean-commit 方法学 |
+| 23 | [23_dual_gpu_colocate_from_zero.md](23_dual_gpu_colocate_from_zero.md) | 从 TP/FSDP/Sleep 基础到双卡分阶段复用、NVML/step timeline、物理 shard hash、Level-2 失败与正式验收 |
 | 附录 | [troubleshooting.md](troubleshooting.md) | 持续维护所有真实故障、定位过程和回退方案 |
 
 M0–M5 的前十章主线已经完成；全文扩展会随着 G01–G22 实现持续增加章节。每章命令都对应

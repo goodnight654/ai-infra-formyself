@@ -1,0 +1,35 @@
+[
+  {
+    "phase": "server_starting",
+    "monotonic_offset_s": 0.028530837036669254
+  },
+  {
+    "phase": "vllm_ready_before",
+    "monotonic_offset_s": 19.05080660386011
+  },
+  {
+    "phase": "vllm_sleeping",
+    "monotonic_offset_s": 20.043233559001237
+  },
+  {
+    "phase": "fsdp2_active",
+    "monotonic_offset_s": 20.843321694992483
+  },
+  {
+    "phase": "fsdp2_complete",
+    "monotonic_offset_s": 37.091822570655495,
+    "returncode": 0
+  },
+  {
+    "phase": "vllm_waking",
+    "monotonic_offset_s": 37.614004235714674
+  },
+  {
+    "phase": "vllm_ready_after",
+    "monotonic_offset_s": 38.1879523396492
+  },
+  {
+    "phase": "complete",
+    "monotonic_offset_s": 39.08715336304158
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "step": 2,
+  "world_size": 2,
+  "mode": "fsdp2",
+  "trainable_parameter_hash": "3ec048a0cd8d36292ce108df4c4bc8342f2fe7d5352dc5fc9c3d36dd94383054",
+  "save_time_s": 0.14615594083443284,
+  "checkpoint_bytes": 7766141,
+  "state_scope": "trainable parameters plus optimizer; frozen base weights come from model_path",
+  "storage_backend": "torch.distributed.checkpoint",
+  "config_name": "qwen-g09-fsdp2-colocate"
+}

@@ -118,7 +118,8 @@ M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_
 - [x] CUDA Graph/O0–O3、Speculative Decoding/E11 与异步 Rollout/E9 已完成；
 - [x] LMCache CPU Offload/E10、Triton Fused GRPO Loss/E12 与 LoRA Adapter Sync/E13 已完成；
 - [x] W1/W3/W4 全矩阵、FP8 长上下文质量 gate、全部系统指标；
-- [ ] 双卡 FSDP2 Colocate、多模型规模边界与 Policy Cache fault injection。
+- [x] 双卡 FSDP2 + TP2 vLLM Colocate 三轮真实分阶段复用、Sleep、双卡显存、step timeline 与 shard hash；
+- [ ] 多模型规模边界与 Policy Cache fault injection。
 
 每一项的 ID、验收 artifact 和顺序统一维护在
 [RL_VLLM_COMPLIANCE.md](RL_VLLM_COMPLIANCE.md)。
@@ -194,6 +195,12 @@ G18 通过 vLLM 官方 stat-logger plugin 精确导出 `preempted_queries-preemp
 [tutorials/20_formal_w1_w3_w4_workloads_from_zero.md](tutorials/20_formal_w1_w3_w4_workloads_from_zero.md)、
 [tutorials/21_fp8_kv_quality_gate_from_zero.md](tutorials/21_fp8_kv_quality_gate_from_zero.md) 和
 [tutorials/22_system_observability_and_methodology_from_zero.md](tutorials/22_system_observability_and_methodology_from_zero.md)。
+
+G09 报告：[reports/g09_dual_gpu_colocate_report.md](reports/g09_dual_gpu_colocate_report.md)，零基础复现见
+[tutorials/23_dual_gpu_colocate_from_zero.md](tutorials/23_dual_gpu_colocate_from_zero.md)。正式实验三轮
+均在同两张物理 GPU 上依次执行 TP=2 vLLM、Level-1 Sleep、world-size=2 composable FSDP2 和
+Wake；每张卡平均释放约 9.7 GiB，两个 TP shard 组合 hash 与固定生成 token 前后完全一致。
+Level-2 无 reload/transfer 会丢失权重的失败独立保留，不能直接 Wake 后继续推理。
 
 ## 当前已知机器约束
 

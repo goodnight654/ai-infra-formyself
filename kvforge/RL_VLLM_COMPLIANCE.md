@@ -35,7 +35,7 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 | G06 | SFT `torch.compile` | 已完成 | `artifacts/g06_torch_compile_training.json`；FP32 数值门槛通过，BF16 失败边界独立保留 |
 | G07 | vLLM CUDA Graph 与 O0/O2/O3 | 已完成 | `artifacts/g07_vllm_optimization_matrix.json`、15 次隔离启动、255 个计量请求（另有 60 warmup）、`reports/g07_vllm_optimization_report.md` |
 | G08 | Speculative Decoding / E11 | 已完成 | `artifacts/g08_speculative_decoding_matrix.json`、24 个单元/480 个计量请求、接受率、标准答案质量门槛与失败混杂审计、`reports/g08_speculative_decoding_report.md` |
-| G09 | 双卡 FSDP2 Trainer + 双卡 vLLM 的 Colocate | 待实现 | 真正双卡分阶段复用、Sleep、峰值显存、step timeline、hash |
+| G09 | 双卡 FSDP2 Trainer + 双卡 vLLM 的 Colocate | 已完成 | `artifacts/g09_fsdp2_tp2_colocate.json`、三轮真实 TP2↔FSDP2 分阶段复用、双卡 NVML/step timeline/物理 shard hash、`reports/g09_dual_gpu_colocate_report.md` |
 | G10 | 异步 Rollout / E9 | 已完成 | `artifacts/g10_sync_async_matrix.json`、24 个真实 optimizer step、lag/hash/双 GPU NVML、负质量部署门与 `reports/g10_async_rollout_report.md` |
 | G11 | LMCache CPU Offload / E10 | 已完成 | `artifacts/g11_lmcache_cpu_offload_matrix.json`、6 次独立冷启动、GPU 逐出/CPU 回取、store/retrieve 带宽、RSS 与 `reports/g11_lmcache_cpu_offload_report.md` |
 | G12 | Triton Fused GRPO Loss / E12 | 已完成 | `artifacts/g12_triton_grpo_loss_matrix.json`、8-shape/80 条 raw timing、loss/gradient/显存/速度门、真实 Qwen 单步 96 个 LoRA tensor 对齐与 `reports/g12_triton_grpo_loss_report.md` |
@@ -56,7 +56,7 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 2. G04–G06、G21：已补齐训练后端与数值参考；
 3. G07–G08、G10：已完成推理与第一项 RL Stretch 消融；
 4. G11–G19 已完成，包括完整 workload、quality、observability 和方法学证据面；
-5. G09、G20：进行双卡 Colocate 与多模型容量边界实验；
+5. G09 已完成双卡 Colocate；继续进行 G20 多模型容量边界实验；
 6. G22：最后做破坏性 fault injection 与长期一致性验收。
 
 ## 完成门槛

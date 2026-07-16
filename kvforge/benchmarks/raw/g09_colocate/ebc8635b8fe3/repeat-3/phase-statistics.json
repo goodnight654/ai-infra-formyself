@@ -1,0 +1,129 @@
+{
+  "server_starting": {
+    "0": {
+      "sample_count": 183,
+      "memory_used_min_bytes": 670236672,
+      "memory_used_mean_bytes": 2415575308.5901637,
+      "memory_used_max_bytes": 11944787968,
+      "gpu_utilization_max_percent": 2,
+      "power_max_watts": 82.111
+    },
+    "1": {
+      "sample_count": 183,
+      "memory_used_min_bytes": 670236672,
+      "memory_used_mean_bytes": 2433427959.6065574,
+      "memory_used_max_bytes": 11944787968,
+      "gpu_utilization_max_percent": 0,
+      "power_max_watts": 83.552
+    }
+  },
+  "vllm_ready_before": {
+    "0": {
+      "sample_count": 10,
+      "memory_used_min_bytes": 11430985728,
+      "memory_used_mean_bytes": 11848738406.4,
+      "memory_used_max_bytes": 11946885120,
+      "gpu_utilization_max_percent": 0,
+      "power_max_watts": 81.43
+    },
+    "1": {
+      "sample_count": 10,
+      "memory_used_min_bytes": 11456151552,
+      "memory_used_mean_bytes": 11867403059.2,
+      "memory_used_max_bytes": 11946885120,
+      "gpu_utilization_max_percent": 22,
+      "power_max_watts": 84.463
+    }
+  },
+  "vllm_sleeping": {
+    "0": {
+      "sample_count": 8,
+      "memory_used_min_bytes": 1672937472,
+      "memory_used_mean_bytes": 1672937472.0,
+      "memory_used_max_bytes": 1672937472,
+      "gpu_utilization_max_percent": 19,
+      "power_max_watts": 85.387
+    },
+    "1": {
+      "sample_count": 8,
+      "memory_used_min_bytes": 1672937472,
+      "memory_used_mean_bytes": 1672937472.0,
+      "memory_used_max_bytes": 1672937472,
+      "gpu_utilization_max_percent": 22,
+      "power_max_watts": 99.582
+    }
+  },
+  "fsdp2_active": {
+    "0": {
+      "sample_count": 162,
+      "memory_used_min_bytes": 1672937472,
+      "memory_used_mean_bytes": 3549322556.0493827,
+      "memory_used_max_bytes": 4408999936,
+      "gpu_utilization_max_percent": 27,
+      "power_max_watts": 100.03
+    },
+    "1": {
+      "sample_count": 162,
+      "memory_used_min_bytes": 1672937472,
+      "memory_used_mean_bytes": 3535042180.740741,
+      "memory_used_max_bytes": 4408999936,
+      "gpu_utilization_max_percent": 19,
+      "power_max_watts": 96.397
+    }
+  },
+  "fsdp2_complete": {
+    "0": {
+      "sample_count": 5,
+      "memory_used_min_bytes": 1672937472,
+      "memory_used_mean_bytes": 1672937472.0,
+      "memory_used_max_bytes": 1672937472,
+      "gpu_utilization_max_percent": 0,
+      "power_max_watts": 77.511
+    },
+    "1": {
+      "sample_count": 5,
+      "memory_used_min_bytes": 1672937472,
+      "memory_used_mean_bytes": 1672937472.0,
+      "memory_used_max_bytes": 1672937472,
+      "gpu_utilization_max_percent": 0,
+      "power_max_watts": 85.554
+    }
+  },
+  "vllm_waking": {
+    "0": {
+      "sample_count": 5,
+      "memory_used_min_bytes": 11925913600,
+      "memory_used_mean_bytes": 11925913600.0,
+      "memory_used_max_bytes": 11925913600,
+      "gpu_utilization_max_percent": 0,
+      "power_max_watts": 77.617
+    },
+    "1": {
+      "sample_count": 5,
+      "memory_used_min_bytes": 11925913600,
+      "memory_used_mean_bytes": 11925913600.0,
+      "memory_used_max_bytes": 11925913600,
+      "gpu_utilization_max_percent": 0,
+      "power_max_watts": 78.977
+    }
+  },
+  "vllm_ready_after": {
+    "0": {
+      "sample_count": 10,
+      "memory_used_min_bytes": 11925913600,
+      "memory_used_mean_bytes": 11927801036.8,
+      "memory_used_max_bytes": 11928010752,
+      "gpu_utilization_max_percent": 0,
+      "power_max_watts": 83.033
+    },
+    "1": {
+      "sample_count": 10,
+      "memory_used_min_bytes": 11925913600,
+      "memory_used_mean_bytes": 11927801036.8,
+      "memory_used_max_bytes": 11928010752,
+      "gpu_utilization_max_percent": 0,
+      "power_max_watts": 87.191
+    }
+  },
+  "complete": {}
+}

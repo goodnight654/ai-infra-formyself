@@ -1,0 +1,64 @@
+{
+  "captured_at_utc": "2026-07-16T14:00:38.988965+00:00",
+  "git": {
+    "commit": "ebc8635b8fe3536272b2aeba2eea956471800925",
+    "branch": "codex/kvforge-rl-vllm",
+    "dirty": false,
+    "status_porcelain": []
+  },
+  "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]",
+  "platform": "Linux-5.14.0-570.17.1.el9_6.x86_64-x86_64-with-glibc2.34",
+  "hostname": "pisces4",
+  "dependencies": {
+    "aiohttp": "3.13.5",
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "pyarrow": "25.0.0",
+    "pynvml": null,
+    "safetensors": "0.7.0",
+    "torch": "2.11.0",
+    "transformers": "5.8.0",
+    "vllm": null
+  },
+  "vllm_runtime": {
+    "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]",
+    "packages": {
+      "vllm": "0.25.1+cu129",
+      "torch": "2.11.0+cu129",
+      "transformers": "5.13.1",
+      "aiohttp": "3.14.1",
+      "pynvml": null
+    }
+  },
+  "cuda_runtime": "13.0",
+  "container": {
+    "detected": false,
+    "docker_image": null,
+    "recorded_value": "NONE_BARE_METAL_HOST",
+    "semantics": "no container runtime/image detected; bare-metal run recorded explicitly"
+  },
+  "environment_lock": {
+    "path": "artifacts/environment.lock",
+    "sha256": "5e34a5787e8d670d026c09c99e8a6bf3ce553aefd0a25f9f815bb0a2f6c1cf55"
+  },
+  "inputs": [
+    {
+      "kind": "config",
+      "path": "configs/serve/qwen_g09_tp2_colocate.yaml",
+      "bytes": 1110,
+      "sha256": "4e8e1fb8c34e92b1e4ed513c0a71bda8355cdf679c557ab10ac081c8c20ab6cd"
+    },
+    {
+      "kind": "config",
+      "path": "configs/train/qwen_g09_fsdp2_colocate.yaml",
+      "bytes": 920,
+      "sha256": "d85868f439ed020f4ea09f5ddc95d87c919d98220db71b23ea3c93d1653ce2ca"
+    },
+    {
+      "kind": "data",
+      "path": "data/sft/math_train.jsonl",
+      "bytes": 28821,
+      "sha256": "c3451786910cb76be90e3826e39258ca05fb9422678c23f37ed1bd91020d6107"
+    }
+  ]
+}
