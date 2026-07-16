@@ -574,3 +574,51 @@ vLLM 再启动 EngineCore，因此真正持有模型和 2 GiB CPU pool 的进程
 6.04–6.06 GB。首次失败的原始矩阵、环境和原因保存在
 `artifacts/g11_process_group_rss_failure*.json` 与
 `benchmarks/raw/g11/failures/process_group_rss/`，没有被正式重跑覆盖。
+
+## T28：G12 的 8 个 Triton case 已跑完，但 provenance 阶段没有写出 artifact
+
+### 症状
+
+第一次 G12 正式微基准在进程内完成 8 个 case 的数值、计时和显存采样，随后报错：
+
+```text
+'configs/rl/g12_triton_loss.yaml' is not in the subpath of
+'/home/wenlong/llmads/infra-formyself/kvforge'
+```
+
+失败发生在写 raw/aggregate 前，因此内存中的结果不能作为正式证据。
+
+### 原因与修复
+
+默认 config 是相对 `Path`，旧 provenance 却直接对绝对仓库根调用 `relative_to(ROOT)`。修复新增
+统一 source-record 逻辑：相对路径先按仓库根 resolve，再计算 SHA-256 和展示用相对路径；回归
+测试还会先切换到无关临时 cwd，确保结果不依赖调用目录。
+
+失败摘要保存在 `artifacts/g12_relative_config_provenance_failure.json`，并明确
+`formal_result=false`。修复后从干净 commit 重跑全部 8 个 case，当前权威 raw 有 80 行，不能
+引用第一次进程内但未落盘的数字。
+
+## T29：真实 G12 训练在 optimizer step 前出现 BF16/FP32 LoRA dtype mismatch
+
+### 症状
+
+PyTorch baseline 加载 Qwen 并注入 LoRA 后，在 pre-training Transformers generation probe 报错：
+
+```text
+expected mat1 and mat2 to have the same dtype,
+but got: c10::BFloat16 != float
+```
+
+stack trace 落在 `LoRALinear.forward()` 的 adapter `F.linear`，Triton variant 尚未启动。
+
+### 原因与修复
+
+冻结 Qwen base 与 generation activation 是 BF16，LoRA A/B 为 optimizer 稳定保留 FP32。训练
+log-prob forward 有 autocast，但 generation 不保证 autocast，旧包装器把 BF16 activation 直接
+送给 FP32 adapter weight。
+
+当前实现先把 adapter input 转为 LoRA 参数 dtype，在 FP32 中计算 low-rank update，再将 update
+转回 base output dtype 后相加。单测验证初始化输出与 BF16 base 完全相同、更新后 A/B gradient
+仍为 FP32；另用真实 Qwen generate probe 验证非 autocast inference。失败日志和 partial policy
+state 的 SHA-256 固化在 `artifacts/g12_training_attempt1_lora_dtype_failure.json`，失败不计作 G12
+训练对齐。修复后两条全新进程的 96 个 LoRA tensor 更新完全一致。

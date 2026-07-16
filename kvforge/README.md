@@ -30,6 +30,8 @@ GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
   [reports/g10_async_rollout_report.md](reports/g10_async_rollout_report.md)
 - G11 Prefix Cache/LMCache CPU Offload E10 报告：
   [reports/g11_lmcache_cpu_offload_report.md](reports/g11_lmcache_cpu_offload_report.md)
+- G12 Triton Fused GRPO Loss E12 报告：
+  [reports/g12_triton_grpo_loss_report.md](reports/g12_triton_grpo_loss_report.md)
 
 ## 五分钟起步
 
@@ -229,6 +231,22 @@ jq -e '.pass == true and (.validation_failures | length) == 0' \
 和约 1.946 GB 额外进程树 RSS 的代价。完整复现、字段解释和首次 RSS 方法学失败见
 [tutorials/17_lmcache_cpu_offload_from_zero.md](tutorials/17_lmcache_cpu_offload_from_zero.md)。
 
+G12 PyTorch GRPO Loss 与 Triton Fused Loss 正式矩阵：
+
+```bash
+env -u LD_LIBRARY_PATH ../.venv-vllm/bin/python \
+  scripts/run_g12_triton_loss_matrix.py
+env -u LD_LIBRARY_PATH ../.venv-vllm/bin/python -m pytest -q \
+  tests/correctness/test_g12_artifact.py
+```
+
+正式微基准覆盖 8 种 FP32 log-prob shape、每个 backend/case 5 个 timing repeat，共 80 条 raw
+记录。loss/metrics/current-log-prob gradient 全部通过；预热 forward+backward 加速 1.61×–2.17×，
+stress case 增量 peak allocated 显存减少 21,493,760 bytes。两条全新真实 Qwen 进程还验证同一
+rollout/reward 下 96 个 LoRA tensor 更新和最终 hash 完全一致。首次 JIT、两次失败尝试和 FP32
+支持边界均保留，完整推导与复现见
+[tutorials/18_triton_grpo_loss_from_zero.md](tutorials/18_triton_grpo_loss_from_zero.md)。
+
 ## 目录约定
 
 ```text
@@ -249,4 +267,4 @@ kvforge/
 1. 代码可运行不等于实验已完成；只有保存了命令、版本、原始数据和结果才算实测。
 2. 模拟器或单元测试只能证明逻辑正确性，不能替代双卡/vLLM/FSDP2 性能证据。
 3. 报告里的数值必须能追溯到 `artifacts/` 或 `benchmarks/`。
-4. M0–M5 与 Stretch E9/E10 已完成；E12、E13 仍属于后续扩展，不写成已完成结果。
+4. M0–M5 与 Stretch E9/E10/E11/E12 已完成；E13 及全文其余条目仍需独立证据。

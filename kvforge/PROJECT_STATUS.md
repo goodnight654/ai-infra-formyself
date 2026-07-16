@@ -116,8 +116,8 @@ M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_
 - [x] 完整 Model capability probe：版本/架构/GPU/FP8/AWQ/GPTQ 与真实 BF16 load smoke；
 - [x] DDP、QLoRA、`torch.compile` 与 TRL GRPO 数值对照；
 - [x] CUDA Graph/O0–O3、Speculative Decoding/E11 与异步 Rollout/E9 已完成；
-- [x] LMCache CPU Offload/E10 已完成；
-- [ ] E12 Triton Fused GRPO Loss 与 E13 LoRA Adapter Sync 待完成；
+- [x] LMCache CPU Offload/E10 与 Triton Fused GRPO Loss/E12 已完成；
+- [ ] E13 LoRA Adapter Sync 待完成；
 - [ ] W1/W3/W4 全矩阵、FP8 长上下文质量 gate、全部系统指标；
 - [ ] 双卡 FSDP2 Colocate、多模型规模边界与 Policy Cache fault injection。
 
@@ -165,6 +165,15 @@ G11 报告：[reports/g11_lmcache_cpu_offload_report.md](reports/g11_lmcache_cpu
 7,167/7,168 external cached token，并从 CPU 完整取回 7,168 token。回访 TTFT 提升 1.57×，但
 冷启动、CPU RSS 和整段一次性写入工作负载均有代价。首次 process-group RSS 采样方法失败被
 单独保留，不作为正式证据。
+
+G12 报告：[reports/g12_triton_grpo_loss_report.md](reports/g12_triton_grpo_loss_report.md)，
+零基础复现见
+[tutorials/18_triton_grpo_loss_from_zero.md](tutorials/18_triton_grpo_loss_from_zero.md)。正式 CUDA
+矩阵覆盖 8 种 FP32 log-prob shape、80 条原始 timing；loss/metric/gradient 全部通过严格数值门，
+预热 forward+backward 加速为 1.61×–2.17×，四个大 shape 中位加速 2.13×，增量 allocated
+显存节省中位数 5,374,720 bytes。真实 Qwen 单步 A/B 使用相同 8 条 rollout/reward，96 个 LoRA
+tensor 更新完全一致。首次相对 provenance 路径错误和 BF16 base/FP32 LoRA 推理 dtype 错误均
+独立保留；单步 Triton 首次 JIT 更慢不作为性能门，也不外推为端到端 GRPO 已加速。
 
 ## 当前已知机器约束
 
