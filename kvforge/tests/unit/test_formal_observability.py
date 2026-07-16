@@ -8,6 +8,21 @@ from kvforge.benchmark.grpo_workload import (
 )
 from kvforge.benchmark.provenance import repeated_statistics
 from kvforge.observability.system_metrics import summarize_system_metrics
+from kvforge.observability.recompute import preemption_recompute_counts
+
+
+def test_exact_preemption_recompute_counts() -> None:
+    class Stats:
+        preempted_requests = 2
+        preempted_queries = 900
+        preempted_hits = 640
+
+    assert preemption_recompute_counts(Stats()) == {
+        "preempted_requests": 2,
+        "preempted_query_tokens": 900,
+        "preempted_hit_tokens": 640,
+        "recomputed_tokens": 260,
+    }
 
 
 def test_system_summary_exposes_every_g18_signal_and_recompute() -> None:
@@ -40,6 +55,14 @@ def test_system_summary_exposes_every_g18_signal_and_recompute() -> None:
         "prompt_tokens_cached_source": "synthetic",
         "preemptions": 0.0,
         "preemptions_source": "synthetic",
+        "preempted_requests": 0.0,
+        "preempted_requests_source": "synthetic",
+        "preempted_query_tokens": 0.0,
+        "preempted_query_tokens_source": "synthetic",
+        "preempted_hit_tokens": 0.0,
+        "preempted_hit_tokens_source": "synthetic",
+        "recomputed_tokens": 0.0,
+        "recomputed_tokens_source": "synthetic",
         "estimated_read_bytes": 0.0,
         "estimated_read_bytes_source": "synthetic",
         "estimated_write_bytes": 0.0,
@@ -62,6 +85,10 @@ def test_system_summary_exposes_every_g18_signal_and_recompute() -> None:
         "prompt_tokens": 300.0,
         "prompt_tokens_local_compute": 280.0,
         "preemptions": 2.0,
+        "preempted_requests": 2.0,
+        "preempted_query_tokens": 250.0,
+        "preempted_hit_tokens": 200.0,
+        "recomputed_tokens": 50.0,
         "estimated_read_bytes": 2e9,
         "estimated_write_bytes": 1e9,
         "kv_block_idle_before_evict_count": 4.0,
@@ -84,6 +111,8 @@ def test_system_summary_exposes_every_g18_signal_and_recompute() -> None:
     assert result["memory_bandwidth"]["modeled_total_gb_per_s"] == 1.5
     assert result["preemption_count"] == 2
     assert result["recomputed_tokens"] == 50
+    assert result["preempted_query_tokens"] == 250
+    assert result["preempted_hit_tokens"] == 200
     assert result["kv_block_idle_before_eviction"]["mean_seconds"] == 0.5
     assert result["prefix_cache"]["hit_ratio"] == 0.5
     assert result["kv_cache_usage_ratio"]["peak"] == 0.9

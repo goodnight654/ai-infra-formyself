@@ -23,6 +23,9 @@ trl-reference = ["trl>=0.22"]
 [project.scripts]
 kvforge = "kvforge.cli.main:main"
 
+[project.entry-points."vllm.stat_logger_plugins"]
+kvforge_preemption_recompute = "kvforge.integrations.vllm_recompute_metrics:PreemptionRecomputeStatLogger"
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["kvforge*"]

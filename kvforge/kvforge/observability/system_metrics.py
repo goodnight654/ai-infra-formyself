@@ -72,11 +72,16 @@ def summarize_system_metrics(
         (counter_delta or {}).get("prompt_tokens_local_compute") or 0.0
     )
     preemptions = float((counter_delta or {}).get("preemptions") or 0.0)
-    # Every request contributes its prompt once.  Any additional prompt work is
-    # a post-preemption replay in n=1 workloads.  The pressure experiment uses
-    # only n=1 and is the authoritative G18 recomputation measurement.
-    recomputed_tokens = max(0.0, prompt_tokens - float(original_prompt_tokens))
-    recomputed_compute_tokens = max(
+    # vLLM internally records the complete token query and the surviving cache
+    # hit when a preempted request is admitted again.  KVForge's official vLLM
+    # stat-logger plugin exports their exact difference.  The public prompt
+    # counters omit that replay in vLLM 0.25.1, so their old delta is retained
+    # below only as a diagnostic and is not used for the formal G18 gate.
+    recomputed_tokens = float((counter_delta or {}).get("recomputed_tokens") or 0.0)
+    prompt_counter_replay_delta = max(
+        0.0, prompt_tokens - float(original_prompt_tokens)
+    )
+    local_compute_replay_delta = max(
         0.0,
         local_compute
         - max(
@@ -170,11 +175,24 @@ def summarize_system_metrics(
             "hit_ratio": prefix_hits / prefix_queries if prefix_queries else 0.0,
         },
         "preemption_count": int(preemptions),
+        "preempted_requests_observed": int(
+            float((counter_delta or {}).get("preempted_requests") or 0.0)
+        ),
         "recomputed_tokens": int(recomputed_tokens),
-        "recomputed_local_compute_tokens": int(recomputed_compute_tokens),
+        "recomputed_tokens_source": (counter_delta or {}).get(
+            "recomputed_tokens_source"
+        ),
+        "preempted_query_tokens": int(
+            float((counter_delta or {}).get("preempted_query_tokens") or 0.0)
+        ),
+        "preempted_hit_tokens": int(
+            float((counter_delta or {}).get("preempted_hit_tokens") or 0.0)
+        ),
+        "public_prompt_counter_replay_delta": int(prompt_counter_replay_delta),
+        "public_local_compute_replay_delta": int(local_compute_replay_delta),
         "recomputed_token_semantics": (
-            "prompt_tokens_total delta minus one original prompt per n=1 request; "
-            "authoritative only for the G18 pressure workload"
+            "exact vLLM preempted_queries minus preempted_hits, exported by the "
+            "KVForge vLLM stat-logger plugin"
         ),
         "kv_block_idle_before_eviction": {
             "sample_count": int(idle_count),

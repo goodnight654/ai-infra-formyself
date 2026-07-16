@@ -31,6 +31,10 @@ vllm:prompt_tokens_total{engine="0"} 100
 vllm:prompt_tokens_by_source_total{engine="0",source="local_compute"} 80
 vllm:prompt_tokens_by_source_total{engine="0",source="local_cache_hit"} 20
 vllm:num_preemptions_total{engine="0"} 1
+kvforge:preempted_requests_total{engine="0"} 1
+kvforge:preempted_query_tokens_total{engine="0"} 512
+kvforge:preempted_hit_tokens_total{engine="0"} 384
+kvforge:recomputed_tokens_total{engine="0"} 128
 vllm:kv_block_idle_before_evict_seconds_count{engine="0"} 2
 vllm:kv_block_idle_before_evict_seconds_sum{engine="0"} 0.5
 vllm:kv_cache_usage_perc{engine="0"} 0.25
@@ -42,6 +46,10 @@ vllm:prompt_tokens_total{engine="0"} 260
 vllm:prompt_tokens_by_source_total{engine="0",source="local_compute"} 210
 vllm:prompt_tokens_by_source_total{engine="0",source="local_cache_hit"} 50
 vllm:num_preemptions_total{engine="0"} 3
+kvforge:preempted_requests_total{engine="0"} 4
+kvforge:preempted_query_tokens_total{engine="0"} 2048
+kvforge:preempted_hit_tokens_total{engine="0"} 1536
+kvforge:recomputed_tokens_total{engine="0"} 512
 vllm:kv_block_idle_before_evict_seconds_count{engine="0"} 5
 vllm:kv_block_idle_before_evict_seconds_sum{engine="0"} 1.4
 vllm:kv_cache_usage_perc{engine="0"} 0.75
@@ -52,5 +60,10 @@ vllm:kv_cache_usage_perc{engine="0"} 0.75
     assert delta["prompt_tokens"] == 160
     assert delta["prompt_tokens_local_compute"] == 130
     assert delta["preemptions"] == 2
+    assert delta["preempted_requests"] == 3
+    assert delta["preempted_query_tokens"] == 1536
+    assert delta["preempted_hit_tokens"] == 1152
+    assert delta["recomputed_tokens"] == 384
+    assert delta["recomputed_tokens_source"] == "kvforge:recomputed_tokens_total"
     assert delta["kv_block_idle_before_evict_count"] == 3
     assert delta["kv_block_idle_before_evict_sum_seconds"] == pytest.approx(0.9)

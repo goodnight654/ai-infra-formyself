@@ -84,6 +84,34 @@ def _clean_environment() -> dict[str, str]:
     return environment
 
 
+def _verify_recompute_plugin(root: Path) -> None:
+    """Fail before a formal run if the vLLM environment lacks our entry point."""
+
+    config = load_runtime_config(root / CONFIGS["pressure"][0])
+    runtime_python = config.serve.vllm_bin.parent / "python"
+    probe = subprocess.run(
+        [
+            str(runtime_python),
+            "-c",
+            (
+                "from importlib.metadata import entry_points; "
+                "names={x.name for x in entry_points(group='vllm.stat_logger_plugins')}; "
+                "assert 'kvforge_preemption_recompute' in names, sorted(names)"
+            ),
+        ],
+        cwd=root,
+        env=_clean_environment(),
+        capture_output=True,
+        text=True,
+    )
+    if probe.returncode:
+        raise RuntimeError(
+            "the vLLM runtime does not have KVForge's recompute stat-logger "
+            "entry point; reinstall with '<vllm-python> -m pip install "
+            "--no-deps -e .' before a formal run; stderr=" + probe.stderr.strip()
+        )
+
+
 def _save(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
@@ -786,6 +814,14 @@ def run_pressure(
         failures.append("pressure workload did not induce preemption")
     if sum(s["recomputed_tokens"] for s in systems) <= 0:
         failures.append("pressure workload did not expose recomputed tokens")
+    if any(s["recomputed_tokens_source"] is None for s in systems):
+        failures.append("KVForge exact recomputation metric source is missing")
+    if any(
+        s["recomputed_tokens"]
+        != s["preempted_query_tokens"] - s["preempted_hit_tokens"]
+        for s in systems
+    ):
+        failures.append("exact recomputation counter disagrees with query-hit identity")
     if sum(s["kv_block_idle_before_eviction"]["sample_count"] for s in systems) <= 0:
         failures.append("pressure workload did not emit KV idle-before-eviction samples")
     if not nccl_rows:
@@ -818,7 +854,10 @@ def run_pressure(
             "metric_semantics": {
                 "sm_activity": "NVML kernel-active interval proxy because DCGM is not installed",
                 "memory_bandwidth": "NVML controller activity plus vLLM modeled read/write bytes per second",
-                "recomputed_tokens": "vLLM prompt_tokens_total delta minus one original prompt per n=1 request",
+                "recomputed_tokens": (
+                    "exact vLLM preempted_queries minus preempted_hits, exported through "
+                    "the official stat-logger plugin interface"
+                ),
                 "nccl": "independent formal M0 collective probe; single-process pressure serving has no NCCL traffic",
             },
             "validation_failures": failures,
@@ -922,6 +961,7 @@ def main() -> int:
             "formal G14-G19 runs require a clean implementation commit; "
             f"dirty paths={provenance['git']['status_porcelain']}"
         )
+    _verify_recompute_plugin(root)
     raw_root = root / "benchmarks/raw/g14_g19" / commit[:12]
     raw_root.mkdir(parents=True, exist_ok=True)
     _save(raw_root / "run_provenance.json", provenance)

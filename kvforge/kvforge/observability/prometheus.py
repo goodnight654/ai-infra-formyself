@@ -70,6 +70,10 @@ SYSTEM_COUNTER_ALIASES: dict[str, tuple[str, ...]] = {
         "kvforge_backend_prefix_hits",
     ),
     "preemptions": ("vllm:num_preemptions_total", "vllm:num_preemptions"),
+    "preempted_requests": ("kvforge:preempted_requests_total",),
+    "preempted_query_tokens": ("kvforge:preempted_query_tokens_total",),
+    "preempted_hit_tokens": ("kvforge:preempted_hit_tokens_total",),
+    "recomputed_tokens": ("kvforge:recomputed_tokens_total",),
     "prompt_tokens": ("vllm:prompt_tokens_total", "vllm:prompt_tokens"),
     "prompt_tokens_cached": (
         "vllm:prompt_tokens_cached_total",

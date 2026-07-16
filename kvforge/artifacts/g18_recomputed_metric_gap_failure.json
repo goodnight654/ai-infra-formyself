@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "preserved_failed_attempt",
+  "implementation_commit": "20b1b14860107fa64d03d2fd9e581a6ab1f22a7c",
+  "observed_at_utc": "2026-07-16T13:05:23.819138+00:00",
+  "experiment": "G18 pressure observability before exact recompute export",
+  "evidence": [
+    {
+      "summary": "benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r1/qwen-g18-pressure-20260716T130438Z-ce064757-summary.json",
+      "preemptions": 1,
+      "public_prompt_token_delta": 114688,
+      "reported_recomputed_tokens": 0
+    },
+    {
+      "summary": "benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r2/qwen-g18-pressure-20260716T130453Z-a9936f90-summary.json",
+      "preemptions": 1,
+      "public_prompt_token_delta": 114688,
+      "reported_recomputed_tokens": 0
+    },
+    {
+      "summary": "benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r3/qwen-g18-pressure-20260716T130508Z-014487b9-summary.json",
+      "preemptions": 1,
+      "public_prompt_token_delta": 114688,
+      "reported_recomputed_tokens": 0
+    }
+  ],
+  "diagnosis": "vLLM 0.25.1 records preempted_queries and preempted_hits internally, while its default Prometheus logger exports neither and its public prompt counters omit replayed prefill work.",
+  "resolution_required": "Export the exact preempted_queries minus preempted_hits identity through vLLM's supported stat-logger plugin interface and rerun all formal groups on one clean implementation commit.",
+  "accepted_as_pass": false
+}

@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-16T13:05:23.834954+00:00",
+  "implementation_commit": "20b1b14860107fa64d03d2fd9e581a6ab1f22a7c",
+  "experiment": "G19 formal experiment methodology manifest",
+  "provenance": {
+    "captured_at_utc": "2026-07-16T12:45:06.346141+00:00",
+    "git": {
+      "commit": "20b1b14860107fa64d03d2fd9e581a6ab1f22a7c",
+      "branch": "codex/kvforge-rl-vllm",
+      "dirty": false,
+      "status_porcelain": []
+    },
+    "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]",
+    "platform": "Linux-5.14.0-570.17.1.el9_6.x86_64-x86_64-with-glibc2.34",
+    "hostname": "pisces4",
+    "dependencies": {
+      "aiohttp": "3.13.5",
+      "numpy": "2.4.4",
+      "pandas": "3.0.3",
+      "pyarrow": "25.0.0",
+      "pynvml": null,
+      "safetensors": "0.7.0",
+      "torch": "2.11.0",
+      "transformers": "5.8.0",
+      "vllm": null
+    },
+    "vllm_runtime": {
+      "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]",
+      "packages": {
+        "vllm": "0.25.1+cu129",
+        "torch": "2.11.0+cu129",
+        "transformers": "5.13.1",
+        "aiohttp": "3.14.1",
+        "pynvml": null
+      }
+    },
+    "cuda_runtime": "13.0",
+    "container": {
+      "detected": false,
+      "docker_image": null,
+      "recorded_value": "NONE_BARE_METAL_HOST",
+      "semantics": "no container runtime/image detected; bare-metal run recorded explicitly"
+    },
+    "environment_lock": {
+      "path": "artifacts/environment.lock",
+      "sha256": "5e34a5787e8d670d026c09c99e8a6bf3ce553aefd0a25f9f815bb0a2f6c1cf55"
+    },
+    "inputs": [
+      {
+        "kind": "config",
+        "path": "configs/serve/qwen_g14_w1.yaml",
+        "bytes": 1059,
+        "sha256": "71cb59b4bb2e32b5d60baa64ec557f4b371a2e4a4290303c185607afc267c9a7"
+      },
+      {
+        "kind": "config",
+        "path": "configs/serve/qwen_g15_prefix_off.yaml",
+        "bytes": 1026,
+        "sha256": "6930aede1d58a5c00f306d9260b7e628bc4162b694ef4f1a764a76a20e90bdda"
+      },
+      {
+        "kind": "config",
+        "path": "configs/serve/qwen_g15_prefix_on.yaml",
+        "bytes": 1024,
+        "sha256": "25d695de5f58dba4870e201ef680d6a515333b80846f6cca2da1e5fb88d86f4a"
+      },
+      {
+        "kind": "config",
+        "path": "configs/serve/qwen_g15_dp_round_robin.yaml",
+        "bytes": 1344,
+        "sha256": "6c8bb8a8036c1d05c01cc30779ce9e551783ba7c4aadf9f00592e66c242e43f6"
+      },
+      {
+        "kind": "config",
+        "path": "configs/serve/qwen_g15_dp_prefix_affinity.yaml",
+        "bytes": 1464,
+        "sha256": "9270fb2328bcaabf7a11ae10082071ad6a72697dbd18a510344ed70ea335b10b"
+      },
+      {
+        "kind": "config",
+        "path": "configs/serve/qwen_g16_w4_prefix_off.yaml",
+        "bytes": 1029,
+        "sha256": "acc92f336251e222c3be05feda92bec43f8a3ab316e4541ef0faf7421354aba6"
+      },
+      {
+        "kind": "config",
+        "path": "configs/serve/qwen_g16_w4_prefix_on.yaml",
+        "bytes": 1027,
+        "sha256": "75e10e90e302a37270b21d9392b80d849072087702b5ff9f2548a79f69957f4b"
+      },
+      {
+        "kind": "config",
+        "path": "configs/serve/qwen_g17_kv_bf16.yaml",
+        "bytes": 965,
+        "sha256": "a78edcf905d5cdcf4e8dea5c49e5522b8bf2ebb70cda9ea7d351728e005697bc"
+      },
+      {
+        "kind": "config",
+        "path": "configs/serve/qwen_g17_kv_fp8_default.yaml",
+        "bytes": 971,
+        "sha256": "bc711eb348044db98b36fddc88fa70235575ea5efeed1baa0f49ea4ebee769a4"
+      },
+      {
+        "kind": "config",
+        "path": "configs/serve/qwen_g17_kv_fp8_calibrated.yaml",
+        "bytes": 973,
+        "sha256": "883b24a6c960b98bc36c5bcdfa7456b9853fc6c43fc8ed92a0a0ff20aa7de4a7"
+      },
+      {
+        "kind": "config",
+        "path": "configs/serve/qwen_g18_pressure.yaml",
+        "bytes": 1162,
+        "sha256": "3747877b97be799a413f2770cb908498f5a9a5b19a06c25b091fa099c4a5045c"
+      },
+      {
+        "kind": "data",
+        "path": "data/rl/math_grpo.jsonl",
+        "bytes": 2547,
+        "sha256": "128323ea45f529f93c33a71a9fe3ac1d1fb4570867eddef24aa100af7ece78bf"
+      },
+      {
+        "kind": "data",
+        "path": "data/quality/perplexity_corpus.jsonl",
+        "bytes": 2118,
+        "sha256": "53c3c5fe40dff765a530dd0e9350951c02e2b77d9746ae23e43a09931fb8d513"
+      }
+    ]
+  },
+  "evidence": {
+    "G14": {
+      "path": "artifacts/g14_w1_matrix.json",
+      "sha256": "81bcbcc593e4813b4e8a40a2f19c0981c32976b35f8991041208a30ffd270c75",
+      "implementation_commit": "20b1b14860107fa64d03d2fd9e581a6ab1f22a7c",
+      "pass": true,
+      "record_count": 18
+    },
+    "G15": {
+      "path": "artifacts/g15_w3_matrix.json",
+      "sha256": "35cddb1359b16871a9c392b4cf81bd2f5251473a6e55c17205d787ca9a1c0222",
+      "implementation_commit": "20b1b14860107fa64d03d2fd9e581a6ab1f22a7c",
+      "pass": true,
+      "record_count": 288
+    },
+    "G16": {
+      "path": "artifacts/g16_w4_matrix.json",
+      "sha256": "ddb95885eab378bf79bf5177f8e28028b9ed669e54ee951b49fc066744362da3",
+      "implementation_commit": "20b1b14860107fa64d03d2fd9e581a6ab1f22a7c",
+      "pass": true,
+      "record_count": 24
+    },
+    "G17": {
+      "path": "artifacts/g17_fp8_quality_gate.json",
+      "sha256": "c2b7b6eba299fbde4aa64e33eaf7f40723482f50a0d4e22b000c35dd0c7d58a8",
+      "implementation_commit": "20b1b14860107fa64d03d2fd9e581a6ab1f22a7c",
+      "pass": true,
+      "record_count": 9
+    },
+    "G18": {
+      "path": "artifacts/g18_system_observability.json",
+      "sha256": "d7ad68468020ec03b5c32949c664d14a6f63af34b46f52f738f41e918a5e73a0",
+      "implementation_commit": "20b1b14860107fa64d03d2fd9e581a6ab1f22a7c",
+      "pass": false,
+      "record_count": 3
+    }
+  },
+  "method_checks": {
+    "fixed_model_data_seed_sampling": true,
+    "warmup_before_measurement": true,
+    "at_least_three_repetitions": true,
+    "mean_std_ci95_reported": true,
+    "raw_request_level_jsonl_and_parquet": true,
+    "git_commit_recorded": true,
+    "docker_image_or_explicit_bare_metal_value_recorded": true,
+    "dependency_versions_recorded": true
+  },
+  "scope": "G19 closes the newly formalized G14-G18 configurations. Earlier G01-G13 artifacts retain their own contemporaneous methodology and are not retroactively rewritten.",
+  "validation_failures": [
+    "G18 implementation/coverage gate failed"
+  ],
+  "pass": false
+}
