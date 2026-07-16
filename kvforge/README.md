@@ -12,9 +12,11 @@ GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
 - 分支：`codex/kvforge-rl-vllm`
 - 已完成里程碑：M0–M5 全部主里程碑
 - 最终证据：E1–E8、W1–W5、GRPO Split/Colocate、Policy-Versioned Cache
-- 全文状态：继续开发中；Stretch、自动调优和完整参数矩阵见
+- 全文状态：已完成；M0–M5 与 G01–G22 的逐项证据见
   [RL_VLLM_COMPLIANCE.md](RL_VLLM_COMPLIANCE.md)
 - 完整进度与证据：[PROJECT_STATUS.md](PROJECT_STATUS.md)
+- 最终逐项合规审计：
+  [reports/rl_vllm_final_compliance_audit.md](reports/rl_vllm_final_compliance_audit.md)
 - 零基础教程入口：[tutorials/README.md](tutorials/README.md)
 - G01–G02 自动放置与 KV 调优报告：
   [reports/g01_g02_auto_placement_tuning_report.md](reports/g01_g02_auto_placement_tuning_report.md)
@@ -40,6 +42,8 @@ GPU 放置、权重同步以及 Policy-Versioned KV Cache 生命周期管理。
   [reports/g09_dual_gpu_colocate_report.md](reports/g09_dual_gpu_colocate_report.md)
 - G20 多模型规模策略报告：
   [reports/g20_model_scale_strategy_report.md](reports/g20_model_scale_strategy_report.md)
+- G22 Policy Cache 并发/崩溃故障注入报告：
+  [reports/g22_policy_cache_fault_injection_report.md](reports/g22_policy_cache_fault_injection_report.md)
 
 ## 五分钟起步
 
@@ -291,5 +295,5 @@ kvforge/
 1. 代码可运行不等于实验已完成；只有保存了命令、版本、原始数据和结果才算实测。
 2. 模拟器或单元测试只能证明逻辑正确性，不能替代双卡/vLLM/FSDP2 性能证据。
 3. 报告里的数值必须能追溯到 `artifacts/` 或 `benchmarks/`。
-4. M0–M5、G01–G21（含 Stretch E9/E10/E11/E12/E13）均已有独立证据；
-   G22 Policy Cache 并发/崩溃压力验证仍待完成。
+4. M0–M5、G01–G22（含 Stretch E9/E10/E11/E12/E13）均已有独立证据；
+   全文完成状态和不能外推的边界以 `RL_VLLM_COMPLIANCE.md` 及各专项报告为准。

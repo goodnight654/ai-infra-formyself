@@ -1,0 +1,30 @@
+{
+  "phase": "after_replace",
+  "pass": true,
+  "exit_code": 91,
+  "before": {
+    "policy_version": 0,
+    "weight_hash": "crash-v0",
+    "cache_salt": "kvforge-policy-0-45a813895b3beb0b",
+    "last_sync_step": 0,
+    "updated_at_utc": "2026-07-16T17:03:25.166010+00:00"
+  },
+  "primary_before_recovery": {
+    "policy_version": 1,
+    "weight_hash": "crash-after_replace",
+    "cache_salt": "kvforge-policy-1-d2b17f80202261f3",
+    "last_sync_step": 1,
+    "updated_at_utc": "2026-07-16T17:03:25.485836+00:00"
+  },
+  "expected_recovered_version": 1,
+  "recovered": {
+    "policy_version": 1,
+    "weight_hash": "crash-after_replace",
+    "cache_salt": "kvforge-policy-1-d2b17f80202261f3",
+    "last_sync_step": 1,
+    "updated_at_utc": "2026-07-16T17:03:25.485836+00:00"
+  },
+  "orphan_temps_before_recovery": [],
+  "orphan_temps_after_recovery": [],
+  "validation_failures": []
+}

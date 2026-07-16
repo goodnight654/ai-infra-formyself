@@ -1,0 +1,7 @@
+{
+  "policy_version": 1,
+  "weight_hash": "crash-after_directory_fsync",
+  "cache_salt": "kvforge-policy-1-d21226f281d57661",
+  "last_sync_step": 1,
+  "updated_at_utc": "2026-07-16T17:03:21.210640+00:00"
+}

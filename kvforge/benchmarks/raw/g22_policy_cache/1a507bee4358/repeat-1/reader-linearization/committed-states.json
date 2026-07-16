@@ -1,0 +1,457 @@
+[
+  {
+    "policy_version": 0,
+    "weight_hash": "linear-v0",
+    "cache_salt": "kvforge-policy-0-03a78bfba49d41be",
+    "last_sync_step": 0,
+    "updated_at_utc": "2026-07-16T17:03:19.033277+00:00"
+  },
+  {
+    "policy_version": 1,
+    "weight_hash": "linear-v1",
+    "cache_salt": "kvforge-policy-1-ab590136998b2553",
+    "last_sync_step": 1,
+    "updated_at_utc": "2026-07-16T17:03:19.364598+00:00"
+  },
+  {
+    "policy_version": 2,
+    "weight_hash": "linear-v2",
+    "cache_salt": "kvforge-policy-2-36566e4744f41013",
+    "last_sync_step": 2,
+    "updated_at_utc": "2026-07-16T17:03:19.379188+00:00"
+  },
+  {
+    "policy_version": 3,
+    "weight_hash": "linear-v3",
+    "cache_salt": "kvforge-policy-3-4e0490706ac884dc",
+    "last_sync_step": 3,
+    "updated_at_utc": "2026-07-16T17:03:19.384994+00:00"
+  },
+  {
+    "policy_version": 4,
+    "weight_hash": "linear-v4",
+    "cache_salt": "kvforge-policy-4-59307dd9224fbb09",
+    "last_sync_step": 4,
+    "updated_at_utc": "2026-07-16T17:03:19.390684+00:00"
+  },
+  {
+    "policy_version": 5,
+    "weight_hash": "linear-v5",
+    "cache_salt": "kvforge-policy-5-284a9cb03720e3dc",
+    "last_sync_step": 5,
+    "updated_at_utc": "2026-07-16T17:03:19.396359+00:00"
+  },
+  {
+    "policy_version": 6,
+    "weight_hash": "linear-v6",
+    "cache_salt": "kvforge-policy-6-19a5319d7d7dee1f",
+    "last_sync_step": 6,
+    "updated_at_utc": "2026-07-16T17:03:19.401991+00:00"
+  },
+  {
+    "policy_version": 7,
+    "weight_hash": "linear-v7",
+    "cache_salt": "kvforge-policy-7-bbc52158253cf1d3",
+    "last_sync_step": 7,
+    "updated_at_utc": "2026-07-16T17:03:19.407826+00:00"
+  },
+  {
+    "policy_version": 8,
+    "weight_hash": "linear-v8",
+    "cache_salt": "kvforge-policy-8-c586d812f9ec1444",
+    "last_sync_step": 8,
+    "updated_at_utc": "2026-07-16T17:03:19.413527+00:00"
+  },
+  {
+    "policy_version": 9,
+    "weight_hash": "linear-v9",
+    "cache_salt": "kvforge-policy-9-143648ec790f3a2f",
+    "last_sync_step": 9,
+    "updated_at_utc": "2026-07-16T17:03:19.419174+00:00"
+  },
+  {
+    "policy_version": 10,
+    "weight_hash": "linear-v10",
+    "cache_salt": "kvforge-policy-10-3cfb5091c2edc7f3",
+    "last_sync_step": 10,
+    "updated_at_utc": "2026-07-16T17:03:19.424803+00:00"
+  },
+  {
+    "policy_version": 11,
+    "weight_hash": "linear-v11",
+    "cache_salt": "kvforge-policy-11-f109030c2ddafdf3",
+    "last_sync_step": 11,
+    "updated_at_utc": "2026-07-16T17:03:19.430523+00:00"
+  },
+  {
+    "policy_version": 12,
+    "weight_hash": "linear-v12",
+    "cache_salt": "kvforge-policy-12-ab7b5cdc69476de2",
+    "last_sync_step": 12,
+    "updated_at_utc": "2026-07-16T17:03:19.436234+00:00"
+  },
+  {
+    "policy_version": 13,
+    "weight_hash": "linear-v13",
+    "cache_salt": "kvforge-policy-13-71a1b08a8e304eb1",
+    "last_sync_step": 13,
+    "updated_at_utc": "2026-07-16T17:03:19.441910+00:00"
+  },
+  {
+    "policy_version": 14,
+    "weight_hash": "linear-v14",
+    "cache_salt": "kvforge-policy-14-8398ae40c12bb2e5",
+    "last_sync_step": 14,
+    "updated_at_utc": "2026-07-16T17:03:19.447514+00:00"
+  },
+  {
+    "policy_version": 15,
+    "weight_hash": "linear-v15",
+    "cache_salt": "kvforge-policy-15-a797bcf024def779",
+    "last_sync_step": 15,
+    "updated_at_utc": "2026-07-16T17:03:19.453056+00:00"
+  },
+  {
+    "policy_version": 16,
+    "weight_hash": "linear-v16",
+    "cache_salt": "kvforge-policy-16-fec126dcbca92d45",
+    "last_sync_step": 16,
+    "updated_at_utc": "2026-07-16T17:03:19.458750+00:00"
+  },
+  {
+    "policy_version": 17,
+    "weight_hash": "linear-v17",
+    "cache_salt": "kvforge-policy-17-85e19f3e079c351a",
+    "last_sync_step": 17,
+    "updated_at_utc": "2026-07-16T17:03:19.464563+00:00"
+  },
+  {
+    "policy_version": 18,
+    "weight_hash": "linear-v18",
+    "cache_salt": "kvforge-policy-18-88e56d5d3e4c6085",
+    "last_sync_step": 18,
+    "updated_at_utc": "2026-07-16T17:03:19.470376+00:00"
+  },
+  {
+    "policy_version": 19,
+    "weight_hash": "linear-v19",
+    "cache_salt": "kvforge-policy-19-fd12aa13ed161e55",
+    "last_sync_step": 19,
+    "updated_at_utc": "2026-07-16T17:03:19.476184+00:00"
+  },
+  {
+    "policy_version": 20,
+    "weight_hash": "linear-v20",
+    "cache_salt": "kvforge-policy-20-42c5c21ca1c7b5ef",
+    "last_sync_step": 20,
+    "updated_at_utc": "2026-07-16T17:03:19.481866+00:00"
+  },
+  {
+    "policy_version": 21,
+    "weight_hash": "linear-v21",
+    "cache_salt": "kvforge-policy-21-571aa9041cd53347",
+    "last_sync_step": 21,
+    "updated_at_utc": "2026-07-16T17:03:19.487537+00:00"
+  },
+  {
+    "policy_version": 22,
+    "weight_hash": "linear-v22",
+    "cache_salt": "kvforge-policy-22-0fceca8b77ee976c",
+    "last_sync_step": 22,
+    "updated_at_utc": "2026-07-16T17:03:19.493106+00:00"
+  },
+  {
+    "policy_version": 23,
+    "weight_hash": "linear-v23",
+    "cache_salt": "kvforge-policy-23-7102b3083145e876",
+    "last_sync_step": 23,
+    "updated_at_utc": "2026-07-16T17:03:19.498807+00:00"
+  },
+  {
+    "policy_version": 24,
+    "weight_hash": "linear-v24",
+    "cache_salt": "kvforge-policy-24-12f89844468a423f",
+    "last_sync_step": 24,
+    "updated_at_utc": "2026-07-16T17:03:19.504572+00:00"
+  },
+  {
+    "policy_version": 25,
+    "weight_hash": "linear-v25",
+    "cache_salt": "kvforge-policy-25-df813f9552998c01",
+    "last_sync_step": 25,
+    "updated_at_utc": "2026-07-16T17:03:19.510114+00:00"
+  },
+  {
+    "policy_version": 26,
+    "weight_hash": "linear-v26",
+    "cache_salt": "kvforge-policy-26-c861a321814907ff",
+    "last_sync_step": 26,
+    "updated_at_utc": "2026-07-16T17:03:19.515730+00:00"
+  },
+  {
+    "policy_version": 27,
+    "weight_hash": "linear-v27",
+    "cache_salt": "kvforge-policy-27-450558636446e9a8",
+    "last_sync_step": 27,
+    "updated_at_utc": "2026-07-16T17:03:19.521442+00:00"
+  },
+  {
+    "policy_version": 28,
+    "weight_hash": "linear-v28",
+    "cache_salt": "kvforge-policy-28-213a4577024162db",
+    "last_sync_step": 28,
+    "updated_at_utc": "2026-07-16T17:03:19.527112+00:00"
+  },
+  {
+    "policy_version": 29,
+    "weight_hash": "linear-v29",
+    "cache_salt": "kvforge-policy-29-e38066235871b6a9",
+    "last_sync_step": 29,
+    "updated_at_utc": "2026-07-16T17:03:19.532673+00:00"
+  },
+  {
+    "policy_version": 30,
+    "weight_hash": "linear-v30",
+    "cache_salt": "kvforge-policy-30-b400f900b3a51cac",
+    "last_sync_step": 30,
+    "updated_at_utc": "2026-07-16T17:03:19.538338+00:00"
+  },
+  {
+    "policy_version": 31,
+    "weight_hash": "linear-v31",
+    "cache_salt": "kvforge-policy-31-d20dc3d90d4cfe67",
+    "last_sync_step": 31,
+    "updated_at_utc": "2026-07-16T17:03:19.544004+00:00"
+  },
+  {
+    "policy_version": 32,
+    "weight_hash": "linear-v32",
+    "cache_salt": "kvforge-policy-32-05c9b622aaa44002",
+    "last_sync_step": 32,
+    "updated_at_utc": "2026-07-16T17:03:19.549719+00:00"
+  },
+  {
+    "policy_version": 33,
+    "weight_hash": "linear-v33",
+    "cache_salt": "kvforge-policy-33-8ffebf7efa2c1fe7",
+    "last_sync_step": 33,
+    "updated_at_utc": "2026-07-16T17:03:19.555318+00:00"
+  },
+  {
+    "policy_version": 34,
+    "weight_hash": "linear-v34",
+    "cache_salt": "kvforge-policy-34-1b17851a4788f9dd",
+    "last_sync_step": 34,
+    "updated_at_utc": "2026-07-16T17:03:19.561115+00:00"
+  },
+  {
+    "policy_version": 35,
+    "weight_hash": "linear-v35",
+    "cache_salt": "kvforge-policy-35-603e97b65c0710d7",
+    "last_sync_step": 35,
+    "updated_at_utc": "2026-07-16T17:03:19.566978+00:00"
+  },
+  {
+    "policy_version": 36,
+    "weight_hash": "linear-v36",
+    "cache_salt": "kvforge-policy-36-e24ca42bf68f7551",
+    "last_sync_step": 36,
+    "updated_at_utc": "2026-07-16T17:03:19.572707+00:00"
+  },
+  {
+    "policy_version": 37,
+    "weight_hash": "linear-v37",
+    "cache_salt": "kvforge-policy-37-b96d4b0138507235",
+    "last_sync_step": 37,
+    "updated_at_utc": "2026-07-16T17:03:19.578348+00:00"
+  },
+  {
+    "policy_version": 38,
+    "weight_hash": "linear-v38",
+    "cache_salt": "kvforge-policy-38-252121b6ea65c1ac",
+    "last_sync_step": 38,
+    "updated_at_utc": "2026-07-16T17:03:19.584110+00:00"
+  },
+  {
+    "policy_version": 39,
+    "weight_hash": "linear-v39",
+    "cache_salt": "kvforge-policy-39-2d61bc414b8b4066",
+    "last_sync_step": 39,
+    "updated_at_utc": "2026-07-16T17:03:19.589837+00:00"
+  },
+  {
+    "policy_version": 40,
+    "weight_hash": "linear-v40",
+    "cache_salt": "kvforge-policy-40-23317dec0f19d8e0",
+    "last_sync_step": 40,
+    "updated_at_utc": "2026-07-16T17:03:19.595567+00:00"
+  },
+  {
+    "policy_version": 41,
+    "weight_hash": "linear-v41",
+    "cache_salt": "kvforge-policy-41-505b6d9e6af55028",
+    "last_sync_step": 41,
+    "updated_at_utc": "2026-07-16T17:03:19.601133+00:00"
+  },
+  {
+    "policy_version": 42,
+    "weight_hash": "linear-v42",
+    "cache_salt": "kvforge-policy-42-1333b8ff9dee8955",
+    "last_sync_step": 42,
+    "updated_at_utc": "2026-07-16T17:03:19.606904+00:00"
+  },
+  {
+    "policy_version": 43,
+    "weight_hash": "linear-v43",
+    "cache_salt": "kvforge-policy-43-6b1bf82c014ad274",
+    "last_sync_step": 43,
+    "updated_at_utc": "2026-07-16T17:03:19.612580+00:00"
+  },
+  {
+    "policy_version": 44,
+    "weight_hash": "linear-v44",
+    "cache_salt": "kvforge-policy-44-0a197d5dfcedf017",
+    "last_sync_step": 44,
+    "updated_at_utc": "2026-07-16T17:03:19.618281+00:00"
+  },
+  {
+    "policy_version": 45,
+    "weight_hash": "linear-v45",
+    "cache_salt": "kvforge-policy-45-b1c3ea82113dd61c",
+    "last_sync_step": 45,
+    "updated_at_utc": "2026-07-16T17:03:19.623979+00:00"
+  },
+  {
+    "policy_version": 46,
+    "weight_hash": "linear-v46",
+    "cache_salt": "kvforge-policy-46-739b45eded6fb6d1",
+    "last_sync_step": 46,
+    "updated_at_utc": "2026-07-16T17:03:19.629601+00:00"
+  },
+  {
+    "policy_version": 47,
+    "weight_hash": "linear-v47",
+    "cache_salt": "kvforge-policy-47-1bc418b4957c547b",
+    "last_sync_step": 47,
+    "updated_at_utc": "2026-07-16T17:03:19.635194+00:00"
+  },
+  {
+    "policy_version": 48,
+    "weight_hash": "linear-v48",
+    "cache_salt": "kvforge-policy-48-b37a8a3580de87bd",
+    "last_sync_step": 48,
+    "updated_at_utc": "2026-07-16T17:03:19.640814+00:00"
+  },
+  {
+    "policy_version": 49,
+    "weight_hash": "linear-v49",
+    "cache_salt": "kvforge-policy-49-e90f62d1f782940d",
+    "last_sync_step": 49,
+    "updated_at_utc": "2026-07-16T17:03:19.646598+00:00"
+  },
+  {
+    "policy_version": 50,
+    "weight_hash": "linear-v50",
+    "cache_salt": "kvforge-policy-50-383f6cda9ed0a85c",
+    "last_sync_step": 50,
+    "updated_at_utc": "2026-07-16T17:03:19.652263+00:00"
+  },
+  {
+    "policy_version": 51,
+    "weight_hash": "linear-v51",
+    "cache_salt": "kvforge-policy-51-9a88258005bdc930",
+    "last_sync_step": 51,
+    "updated_at_utc": "2026-07-16T17:03:19.658016+00:00"
+  },
+  {
+    "policy_version": 52,
+    "weight_hash": "linear-v52",
+    "cache_salt": "kvforge-policy-52-5f20ff42d6cb9110",
+    "last_sync_step": 52,
+    "updated_at_utc": "2026-07-16T17:03:19.663678+00:00"
+  },
+  {
+    "policy_version": 53,
+    "weight_hash": "linear-v53",
+    "cache_salt": "kvforge-policy-53-d6fc00891029f121",
+    "last_sync_step": 53,
+    "updated_at_utc": "2026-07-16T17:03:19.669356+00:00"
+  },
+  {
+    "policy_version": 54,
+    "weight_hash": "linear-v54",
+    "cache_salt": "kvforge-policy-54-f23d94a186436e0b",
+    "last_sync_step": 54,
+    "updated_at_utc": "2026-07-16T17:03:19.675086+00:00"
+  },
+  {
+    "policy_version": 55,
+    "weight_hash": "linear-v55",
+    "cache_salt": "kvforge-policy-55-6f8760a7758faea4",
+    "last_sync_step": 55,
+    "updated_at_utc": "2026-07-16T17:03:19.680764+00:00"
+  },
+  {
+    "policy_version": 56,
+    "weight_hash": "linear-v56",
+    "cache_salt": "kvforge-policy-56-1af15a48dba3f33e",
+    "last_sync_step": 56,
+    "updated_at_utc": "2026-07-16T17:03:19.686510+00:00"
+  },
+  {
+    "policy_version": 57,
+    "weight_hash": "linear-v57",
+    "cache_salt": "kvforge-policy-57-fdd846457c955757",
+    "last_sync_step": 57,
+    "updated_at_utc": "2026-07-16T17:03:19.692108+00:00"
+  },
+  {
+    "policy_version": 58,
+    "weight_hash": "linear-v58",
+    "cache_salt": "kvforge-policy-58-08772eacc6b3a95f",
+    "last_sync_step": 58,
+    "updated_at_utc": "2026-07-16T17:03:19.697729+00:00"
+  },
+  {
+    "policy_version": 59,
+    "weight_hash": "linear-v59",
+    "cache_salt": "kvforge-policy-59-46fe294952daf77c",
+    "last_sync_step": 59,
+    "updated_at_utc": "2026-07-16T17:03:19.703263+00:00"
+  },
+  {
+    "policy_version": 60,
+    "weight_hash": "linear-v60",
+    "cache_salt": "kvforge-policy-60-0c4e84d43b088122",
+    "last_sync_step": 60,
+    "updated_at_utc": "2026-07-16T17:03:19.708835+00:00"
+  },
+  {
+    "policy_version": 61,
+    "weight_hash": "linear-v61",
+    "cache_salt": "kvforge-policy-61-0d9ac12d2c87c946",
+    "last_sync_step": 61,
+    "updated_at_utc": "2026-07-16T17:03:19.714366+00:00"
+  },
+  {
+    "policy_version": 62,
+    "weight_hash": "linear-v62",
+    "cache_salt": "kvforge-policy-62-1d106fa774fc38fc",
+    "last_sync_step": 62,
+    "updated_at_utc": "2026-07-16T17:03:19.720057+00:00"
+  },
+  {
+    "policy_version": 63,
+    "weight_hash": "linear-v63",
+    "cache_salt": "kvforge-policy-63-1da46297beb5d050",
+    "last_sync_step": 63,
+    "updated_at_utc": "2026-07-16T17:03:19.725632+00:00"
+  },
+  {
+    "policy_version": 64,
+    "weight_hash": "linear-v64",
+    "cache_salt": "kvforge-policy-64-699315fb42ec29f8",
+    "last_sync_step": 64,
+    "updated_at_utc": "2026-07-16T17:03:19.731256+00:00"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "status": "conflict",
+  "error_type": "PolicyConflictError",
+  "error": "committed policy must be the direct successor of the durable state: candidate=1, durable=1",
+  "durable_state": {
+    "policy_version": 1,
+    "weight_hash": "contender-04",
+    "cache_salt": "kvforge-policy-1-726f68c1002fd2eb",
+    "last_sync_step": 1,
+    "updated_at_utc": "2026-07-16T17:03:20.137040+00:00"
+  },
+  "writer_index": 1,
+  "pid": 3245734,
+  "elapsed_s": 0.014069965109229088
+}

@@ -1,11 +1,12 @@
 # KVForge 项目状态
 
-最后更新：2026-07-16
+最后更新：2026-07-17
 
 ## 总体验收
 
-总项目状态：**继续开发中**。下表是 M0–M5 第一版主里程碑状态，不代表 `RL_VLLM.md`
-全文逐项完成；全文缺口见 [RL_VLLM_COMPLIANCE.md](RL_VLLM_COMPLIANCE.md)。
+总项目状态：**已完成**。M0–M5 主里程碑和 `RL_VLLM.md` 全文 G01–G22 均已实现、实测并
+建立报告/教程证据；逐项矩阵见 [RL_VLLM_COMPLIANCE.md](RL_VLLM_COMPLIANCE.md)，最终反向
+审计见 [reports/rl_vllm_final_compliance_audit.md](reports/rl_vllm_final_compliance_audit.md)。
 
 | 里程碑 | 状态 | 当前证据 |
 | --- | --- | --- |
@@ -108,7 +109,7 @@ M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_
 - [reports/rl_system_report.md](reports/rl_system_report.md)
 - [reports/ablation_report.md](reports/ablation_report.md)
 
-## 全文开发待办
+## 全文开发验收
 
 以下类别按独立证据逐项验收；不能从 M0–M5 第一版状态中自动推导为已实现：
 
@@ -120,7 +121,7 @@ M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_
 - [x] W1/W3/W4 全矩阵、FP8 长上下文质量 gate、全部系统指标；
 - [x] 双卡 FSDP2 + TP2 vLLM Colocate 三轮真实分阶段复用、Sleep、双卡显存、step timeline 与 shard hash；
 - [x] 多模型规模边界：0.5B/1.5B Single/TP2 共 12 次 fresh load，7B–70B 逐档记录 checkpoint 阻塞与容量下界；
-- [ ] Policy Cache fault injection。
+- [x] Policy Cache fault injection：三轮 reader 线性化、writer CAS、receiver hash mismatch、in-flight abort 与 9 次硬崩溃恢复。
 
 每一项的 ID、验收 artifact 和顺序统一维护在
 [RL_VLLM_COMPLIANCE.md](RL_VLLM_COMPLIANCE.md)。
@@ -208,6 +209,13 @@ G20 报告：[reports/g20_model_scale_strategy_report.md](reports/g20_model_scal
 Qwen2.5-0.5B/1.5B 的 Single 与 TP2 各执行三次 fresh load，12/12 单元固定 token/text 一致；
 7B、14B、20B、40B、60B、70B 六档均保存本机缺少完整 checkpoint 的明确阻塞，另以物理显存和
 纯权重下界严格证明 60B/70B BF16 单卡不可放。量化数值仅为容量下界，不冒充真实 load 结果。
+
+G22 报告：[reports/g22_policy_cache_fault_injection_report.md](reports/g22_policy_cache_fault_injection_report.md)，
+零基础复现见
+[tutorials/25_policy_cache_fault_injection_from_zero.md](tutorials/25_policy_cache_fault_injection_from_zero.md)。
+正式三轮累计 1,565 次跨进程 reader 观察、192 次正常提交、21 个 CAS conflict、9 次
+`os._exit(91)` 硬崩溃、3 次 receiver hash mismatch 和 96 个 in-flight abort，全部通过；
+结果只证明本机合作式文件锁和 process-crash 控制面，不外推为 NFS、断电或真实 vLLM abort 性能。
 
 ## 当前已知机器约束
 

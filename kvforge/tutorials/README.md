@@ -33,11 +33,12 @@ LLM Infra、分布式训练、vLLM 或强化学习经验，但需要愿意运行
 | 22 | [22_system_observability_and_methodology_from_zero.md](22_system_observability_and_methodology_from_zero.md) | 从 Prometheus/NVML 到精确抢占重算插件、KV 淘汰、NCCL 边界和 clean-commit 方法学 |
 | 23 | [23_dual_gpu_colocate_from_zero.md](23_dual_gpu_colocate_from_zero.md) | 从 TP/FSDP/Sleep 基础到双卡分阶段复用、NVML/step timeline、物理 shard hash、Level-2 失败与正式验收 |
 | 24 | [24_model_scale_strategy_from_zero.md](24_model_scale_strategy_from_zero.md) | 从参数量、权重/KV 字节下界到 0.5B/1.5B Single/TP2 fresh load，以及 7B–70B 缺失 checkpoint 的诚实容量边界 |
+| 25 | [25_policy_cache_fault_injection_from_zero.md](25_policy_cache_fault_injection_from_zero.md) | 从 KV Cache 与线性化入门，到 file lock/CAS、fsync/atomic replace、receiver hash 门禁、in-flight abort 和硬崩溃恢复 |
 | 附录 | [troubleshooting.md](troubleshooting.md) | 持续维护所有真实故障、定位过程和回退方案 |
 
-M0–M5 的前十章主线已经完成；全文扩展会随着 G01–G22 实现持续增加章节。每章命令都对应
-本仓库当前接口；正式 GPU 结果与失败边界保存在 `artifacts/` 和 `benchmarks/`，教程不会用
-示意数字替代实测证据。
+M0–M5 主线和 G01–G22 全文扩展均已完成。每章命令都对应本仓库当前接口；正式 GPU 结果、
+控制面 fault injection 与失败边界保存在 `artifacts/` 和 `benchmarks/`，教程不会用示意数字
+替代实测证据。
 
 ## 每章统一结构
 

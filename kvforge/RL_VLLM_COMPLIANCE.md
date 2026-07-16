@@ -7,8 +7,8 @@
 - **主线已完成**：M0–M5 第一版验收和 E1–E8 主消融已有真实证据；
 - **全文已完成**：设计章节、可选优化、Stretch、完整 workload 矩阵和观测要求也全部实现并实测。
 
-当前结论：**主线已完成，全文实施仍在进行中。** 只有下表所有待办都有代码、测试、原始
-artifact、报告和教程证据后，才可以把全文状态改为完成。
+当前结论：**主线与全文实施均已完成。** 下表 G01–G22 均已有代码、测试、原始 artifact、
+报告和零基础教程证据；性能、硬件和环境阻塞边界仍按各报告原样保留。
 
 ## 已完成主线
 
@@ -21,7 +21,7 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 | M4 GRPO、NCCL/IPC、Sleep、Policy Transaction | 已完成 | `reports/m4_grpo_weight_sync_report.md` |
 | M5 E1–E8 主矩阵、三份报告、Grafana | 已完成 | `reports/ablation_report.md` |
 
-## 全文剩余待办
+## 全文证据矩阵
 
 状态只允许使用 `待实现`、`代码完成待实测`、`实测完成待报告`、`已完成`。
 
@@ -48,7 +48,7 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 | G19 | 全配置实验方法学 | 已完成 | `artifacts/g19_experiment_methodology.json`、warmup/三轮/mean/std/CI95/commit/依赖/bare-metal/raw |
 | G20 | 多模型规模策略 | 已完成 | `artifacts/g20_model_scale_strategy.json`、0.5B/1.5B Single 与 TP2 共 12 次 fresh load、7B–70B 六档逐项 checkpoint 阻塞与 BF16/量化容量下界、`reports/g20_model_scale_strategy_report.md` |
 | G21 | GRPO 的 TRL 数值对照 | 已完成 | `artifacts/g21_trl_grpo_reference.json`、TRL 版本/源码 hash、三组 loss/gradient 零误差 |
-| G22 | Policy Cache 并发/崩溃压力验证 | 待实现 | in-flight abort、reader 线性化、hash mismatch、crash recovery fault injection |
+| G22 | Policy Cache 并发/崩溃压力验证 | 已完成 | `artifacts/g22_policy_cache_fault_injection.json`、三轮 1,565 次 reader 观察/192 次提交、21 个 CAS conflict、9 次硬崩溃、3 次 hash mismatch、96 个 in-flight abort、`reports/g22_policy_cache_fault_injection_report.md` |
 
 ## 实施顺序
 
@@ -57,7 +57,7 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 3. G07–G08、G10：已完成推理与第一项 RL Stretch 消融；
 4. G11–G19 已完成，包括完整 workload、quality、observability 和方法学证据面；
 5. G09 已完成双卡 Colocate，G20 已完成可获得模型实测与 7B–70B 容量/阻塞边界；
-6. G22：最后做破坏性 fault injection 与长期一致性验收。
+6. G22 已完成破坏性 fault injection、reader 线性化、hash 门禁与崩溃恢复验收。
 
 ## 完成门槛
 

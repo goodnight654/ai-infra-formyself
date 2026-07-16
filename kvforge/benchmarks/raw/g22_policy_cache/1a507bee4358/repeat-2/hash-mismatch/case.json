@@ -1,0 +1,34 @@
+{
+  "pass": true,
+  "candidate": {
+    "policy_version": 1,
+    "weight_hash": "expected-receiver-hash",
+    "cache_salt": "kvforge-policy-1-582f4104a929e22b",
+    "last_sync_step": 1,
+    "updated_at_utc": "2026-07-16T17:03:23.543913+00:00"
+  },
+  "observed_weight_hash": "corrupted-receiver-hash",
+  "error": {
+    "type": "WeightHashMismatchError",
+    "message": "receiver weight hash mismatch: expected expected-receiver-hash, got corrupted-receiver-hash"
+  },
+  "before": {
+    "policy_version": 0,
+    "weight_hash": "hash-v0",
+    "cache_salt": "kvforge-policy-0-1e496538adcaa479",
+    "last_sync_step": 0,
+    "updated_at_utc": "2026-07-16T17:03:23.539164+00:00"
+  },
+  "after": {
+    "policy_version": 0,
+    "weight_hash": "hash-v0",
+    "cache_salt": "kvforge-policy-0-1e496538adcaa479",
+    "last_sync_step": 0,
+    "updated_at_utc": "2026-07-16T17:03:23.539164+00:00"
+  },
+  "state_file_sha256_before": "2ff2fe03813b0ea5b56e755b4005b34ea1b8248826cfd2cb3bb0226ed119a9ce",
+  "state_file_sha256_after": "2ff2fe03813b0ea5b56e755b4005b34ea1b8248826cfd2cb3bb0226ed119a9ce",
+  "logical_version_unchanged": true,
+  "state_bytes_unchanged": true,
+  "validation_failures": []
+}

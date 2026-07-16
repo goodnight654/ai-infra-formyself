@@ -1,0 +1,32 @@
+{
+  "phase": "after_temp_fsync",
+  "pass": true,
+  "exit_code": 91,
+  "before": {
+    "policy_version": 0,
+    "weight_hash": "crash-v0",
+    "cache_salt": "kvforge-policy-0-45a813895b3beb0b",
+    "last_sync_step": 0,
+    "updated_at_utc": "2026-07-16T17:03:20.247843+00:00"
+  },
+  "primary_before_recovery": {
+    "policy_version": 0,
+    "weight_hash": "crash-v0",
+    "cache_salt": "kvforge-policy-0-45a813895b3beb0b",
+    "last_sync_step": 0,
+    "updated_at_utc": "2026-07-16T17:03:20.247843+00:00"
+  },
+  "expected_recovered_version": 0,
+  "recovered": {
+    "policy_version": 0,
+    "weight_hash": "crash-v0",
+    "cache_salt": "kvforge-policy-0-45a813895b3beb0b",
+    "last_sync_step": 0,
+    "updated_at_utc": "2026-07-16T17:03:20.247843+00:00"
+  },
+  "orphan_temps_before_recovery": [
+    "benchmarks/raw/g22_policy_cache/1a507bee4358/repeat-1/crash-recovery/after_temp_fsync/.policy.json.3245746.507e054b47cb4ca3aebaee722b61c263.tmp"
+  ],
+  "orphan_temps_after_recovery": [],
+  "validation_failures": []
+}
