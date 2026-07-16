@@ -28,6 +28,9 @@ LLM Infra、分布式训练、vLLM 或强化学习经验，但需要愿意运行
 | 17 | [17_lmcache_cpu_offload_from_zero.md](17_lmcache_cpu_offload_from_zero.md) | 从 KV 字节公式到 GPU 逐出、LMCache CPU 回取、带宽/RSS/延迟与失败实验审计 |
 | 18 | [18_triton_grpo_loss_from_zero.md](18_triton_grpo_loss_from_zero.md) | 从概率比、clip 和 KL 推导到 Triton forward/backward、8-shape 微基准与真实 Qwen 参数对齐 |
 | 19 | [19_lora_adapter_sync_from_zero.md](19_lora_adapter_sync_from_zero.md) | 从线性层和 PEFT A/B 到 vLLM 原生原地更新、完整 NCCL 对照、接收 hash、BF16 数值边界与失败审计 |
+| 20 | [20_formal_w1_w3_w4_workloads_from_zero.md](20_formal_w1_w3_w4_workloads_from_zero.md) | 从 TTFT/ITL 基础到 W1 并发、W3 精确共享与 Prefix-Affinity、W4 原生多生成和 raw 追溯 |
+| 21 | [21_fp8_kv_quality_gate_from_zero.md](21_fp8_kv_quality_gate_from_zero.md) | 从 BF16/FP8、scale 和 PPL 推导到固定生成、logprob、数学、16K 检索与失败候选门禁 |
+| 22 | [22_system_observability_and_methodology_from_zero.md](22_system_observability_and_methodology_from_zero.md) | 从 Prometheus/NVML 到精确抢占重算插件、KV 淘汰、NCCL 边界和 clean-commit 方法学 |
 | 附录 | [troubleshooting.md](troubleshooting.md) | 持续维护所有真实故障、定位过程和回退方案 |
 
 M0–M5 的前十章主线已经完成；全文扩展会随着 G01–G22 实现持续增加章节。每章命令都对应

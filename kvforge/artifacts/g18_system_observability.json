@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-07-16T13:05:23.819138+00:00",
-  "implementation_commit": "20b1b14860107fa64d03d2fd9e581a6ab1f22a7c",
+  "generated_at_utc": "2026-07-16T13:34:26.486298+00:00",
+  "implementation_commit": "47f83185d701cfbc4102dcfe3d6f4d37d81ed38a",
   "experiment": "G18 complete system observability",
   "provenance": {
-    "captured_at_utc": "2026-07-16T12:45:06.346141+00:00",
+    "captured_at_utc": "2026-07-16T13:13:33.498867+00:00",
     "git": {
-      "commit": "20b1b14860107fa64d03d2fd9e581a6ab1f22a7c",
+      "commit": "47f83185d701cfbc4102dcfe3d6f4d37d81ed38a",
       "branch": "codex/kvforge-rl-vllm",
       "dirty": false,
       "status_porcelain": []
@@ -140,62 +140,62 @@
   "records": [
     {
       "repetition": 1,
-      "startup_s": 14.015018709003925,
+      "startup_s": 15.518706751056015,
       "summary": {
         "request_count": 16,
         "successful_requests": 16,
         "failed_requests": 0,
-        "wall_time_s": 8.324835801962763,
-        "requests_per_s": 1.9219598296734752,
-        "input_tokens_per_s": 13776.60805909947,
-        "output_tokens_per_s": 1968.0868655856386,
-        "total_tokens_per_s": 15744.694924685109,
+        "wall_time_s": 8.223030524328351,
+        "requests_per_s": 1.9457546646170165,
+        "input_tokens_per_s": 13947.169435974774,
+        "output_tokens_per_s": 1992.452776567825,
+        "total_tokens_per_s": 15939.6222125426,
         "cached_prompt_tokens": 0,
         "prompt_cache_hit_rate": 0.0,
         "prefix_owner_hits": 0,
         "prefix_owner_hit_rate": 0.0,
         "replica_request_counts": {},
         "good_requests": 16,
-        "goodput_requests_per_s": 1.9219598296734752,
-        "mean_ttft_ms": 273.20765459444374,
-        "p50_ttft_ms": 288.63268136046827,
-        "p95_ttft_ms": 475.9657095419243,
-        "p99_ttft_ms": 481.07396906707436,
-        "mean_itl_ms": 6.8025460721593065,
-        "p50_itl_ms": 6.7533383984391815,
-        "p95_itl_ms": 7.085214499639072,
-        "p99_itl_ms": 7.505969777575831,
-        "mean_e2e_ms": 7232.2256151237525,
-        "p50_e2e_ms": 7169.479269301519,
-        "p95_e2e_ms": 7468.750151107088,
-        "p99_e2e_ms": 8108.621665881947,
+        "goodput_requests_per_s": 1.9457546646170165,
+        "mean_ttft_ms": 271.38053049566224,
+        "p50_ttft_ms": 286.62529843859375,
+        "p95_ttft_ms": 474.2526209447533,
+        "p99_ttft_ms": 479.63312272913754,
+        "mean_itl_ms": 6.7095548351603,
+        "p50_itl_ms": 6.660745730660018,
+        "p95_itl_ms": 6.992109146179451,
+        "p99_itl_ms": 7.409597474254143,
+        "mean_e2e_ms": 7135.27582451934,
+        "p50_e2e_ms": 7072.684820275754,
+        "p95_e2e_ms": 7371.155168977566,
+        "p99_e2e_ms": 8008.48141128663,
         "errors": [],
         "slo": {
           "ttft_ms": 10000,
           "itl_ms": 100,
           "e2e_ms": 120000
         },
-        "run_id": "qwen-g18-pressure-20260716T130438Z-ce064757",
+        "run_id": "qwen-g18-pressure-20260716T133340Z-8902dd20",
         "artifacts": {
-          "requests_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r1/qwen-g18-pressure-20260716T130438Z-ce064757-requests.jsonl",
-          "requests_parquet": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r1/qwen-g18-pressure-20260716T130438Z-ce064757-requests.parquet",
-          "nvml_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r1/qwen-g18-pressure-20260716T130438Z-ce064757-nvml.jsonl",
-          "prometheus_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r1/qwen-g18-pressure-20260716T130438Z-ce064757-prometheus.jsonl",
-          "summary_json": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r1/qwen-g18-pressure-20260716T130438Z-ce064757-summary.json"
+          "requests_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/47f83185d701/g18/pressure-r1/qwen-g18-pressure-20260716T133340Z-8902dd20-requests.jsonl",
+          "requests_parquet": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/47f83185d701/g18/pressure-r1/qwen-g18-pressure-20260716T133340Z-8902dd20-requests.parquet",
+          "nvml_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/47f83185d701/g18/pressure-r1/qwen-g18-pressure-20260716T133340Z-8902dd20-nvml.jsonl",
+          "prometheus_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/47f83185d701/g18/pressure-r1/qwen-g18-pressure-20260716T133340Z-8902dd20-prometheus.jsonl",
+          "summary_json": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/47f83185d701/g18/pressure-r1/qwen-g18-pressure-20260716T133340Z-8902dd20-summary.json"
         },
         "system_metrics": {
           "target_gpu_indices": [
             0
           ],
-          "nvml_sample_count": 163,
+          "nvml_sample_count": 162,
           "gpu_utilization_percent": {
-            "mean": 39.079754601226995,
-            "peak": 43.0,
+            "mean": 40.22222222222222,
+            "peak": 52.0,
             "source": "NVML nvmlDeviceGetUtilizationRates.gpu"
           },
           "sm_activity_percent": {
-            "mean": 39.079754601226995,
-            "peak": 43.0,
+            "mean": 40.22222222222222,
+            "peak": 52.0,
             "source": "NVML gpu utilization used as SM-active interval proxy; DCGM unavailable"
           },
           "hbm_gddr_usage_bytes": {
@@ -206,21 +206,21 @@
             "source": "NVML device memory info"
           },
           "memory_bandwidth": {
-            "controller_activity_percent_mean": 26.8159509202454,
+            "controller_activity_percent_mean": 27.141975308641975,
             "controller_activity_percent_peak": 30.0,
             "modeled_read_bytes": 2870664100608.0,
             "modeled_write_bytes": 119212353280.0,
-            "modeled_total_gb_per_s": 359.1514025037072,
+            "modeled_total_gb_per_s": 363.5978785488225,
             "source": "NVML memory utilization plus vLLM estimated read/write byte counters"
           },
           "power_watts": {
-            "mean": 219.5927791411043,
-            "peak": 368.936,
+            "mean": 220.98179012345682,
+            "peak": 374.551,
             "source": "NVML"
           },
           "temperature_c": {
-            "mean": 47.02453987730061,
-            "peak": 51.0,
+            "mean": 47.51851851851852,
+            "peak": 59.0,
             "source": "NVML"
           },
           "nccl_bandwidth": {
@@ -229,7 +229,7 @@
             "reason": "single-process or independent-replica serving performs no NCCL collective"
           },
           "kv_cache_usage_ratio": {
-            "peak": 1.0,
+            "peak": 0.9996255149169891,
             "source": "vllm:kv_cache_usage_perc"
           },
           "prefix_cache": {
@@ -238,13 +238,18 @@
             "hit_ratio": 0.0
           },
           "preemption_count": 1,
-          "recomputed_tokens": 0,
-          "recomputed_local_compute_tokens": 0,
-          "recomputed_token_semantics": "prompt_tokens_total delta minus one original prompt per n=1 request; authoritative only for the G18 pressure workload",
+          "preempted_requests_observed": 181,
+          "recomputed_tokens": 247185,
+          "recomputed_tokens_source": "kvforge:recomputed_tokens_total",
+          "preempted_query_tokens": 1447457,
+          "preempted_hit_tokens": 1200272,
+          "public_prompt_counter_replay_delta": 0,
+          "public_local_compute_replay_delta": 0,
+          "recomputed_token_semantics": "exact vLLM preempted_queries minus preempted_hits, exported by the KVForge vLLM stat-logger plugin",
           "kv_block_idle_before_eviction": {
             "sample_count": 1374,
-            "sum_seconds": 10857.846869610019,
-            "mean_seconds": 7.902363078318791,
+            "sum_seconds": 10871.796850965988,
+            "mean_seconds": 7.9125159031775745,
             "source": "vllm:kv_block_idle_before_evict_seconds_count"
           },
           "prometheus_counter_delta": {
@@ -254,6 +259,14 @@
             "prefix_hits_tokens_source": "vllm:prefix_cache_hits_total",
             "preemptions": 1.0,
             "preemptions_source": "vllm:num_preemptions_total",
+            "preempted_requests": 181.0,
+            "preempted_requests_source": "kvforge:preempted_requests_total",
+            "preempted_query_tokens": 1447457.0,
+            "preempted_query_tokens_source": "kvforge:preempted_query_tokens_total",
+            "preempted_hit_tokens": 1200272.0,
+            "preempted_hit_tokens_source": "kvforge:preempted_hit_tokens_total",
+            "recomputed_tokens": 247185.0,
+            "recomputed_tokens_source": "kvforge:recomputed_tokens_total",
             "prompt_tokens": 114688.0,
             "prompt_tokens_source": "vllm:prompt_tokens_total",
             "prompt_tokens_cached": 0.0,
@@ -268,75 +281,75 @@
             "estimated_write_bytes_source": "vllm:estimated_write_bytes_per_gpu_total",
             "kv_block_idle_before_evict_count": 1374.0,
             "kv_block_idle_before_evict_count_source": "vllm:kv_block_idle_before_evict_seconds_count",
-            "kv_block_idle_before_evict_sum_seconds": 10857.846869610019,
+            "kv_block_idle_before_evict_sum_seconds": 10871.796850965988,
             "kv_block_idle_before_evict_sum_seconds_source": "vllm:kv_block_idle_before_evict_seconds_sum",
             "kv_block_lifetime_count": 1374.0,
             "kv_block_lifetime_count_source": "vllm:kv_block_lifetime_seconds_count",
             "prefix_cache_hit_ratio": 0.0
           },
-          "prometheus_sample_count": 152
+          "prometheus_sample_count": 150
         },
         "prometheus_errors": []
       }
     },
     {
       "repetition": 2,
-      "startup_s": 14.015018709003925,
+      "startup_s": 15.518706751056015,
       "summary": {
         "request_count": 16,
         "successful_requests": 16,
         "failed_requests": 0,
-        "wall_time_s": 8.269186716061085,
-        "requests_per_s": 1.934894028807392,
-        "input_tokens_per_s": 13869.320398491385,
-        "output_tokens_per_s": 1981.3314854987693,
-        "total_tokens_per_s": 15850.651883990155,
+        "wall_time_s": 9.153575764037669,
+        "requests_per_s": 1.7479507913028245,
+        "input_tokens_per_s": 12529.311272058647,
+        "output_tokens_per_s": 1789.9016102940923,
+        "total_tokens_per_s": 14319.212882352738,
         "cached_prompt_tokens": 0,
         "prompt_cache_hit_rate": 0.0,
         "prefix_owner_hits": 0,
         "prefix_owner_hit_rate": 0.0,
         "replica_request_counts": {},
         "good_requests": 16,
-        "goodput_requests_per_s": 1.934894028807392,
-        "mean_ttft_ms": 274.3617647793144,
-        "p50_ttft_ms": 290.28530209325254,
-        "p95_ttft_ms": 476.6494814539328,
-        "p99_ttft_ms": 482.36315802205354,
-        "mean_itl_ms": 6.743995002632504,
-        "p50_itl_ms": 6.694668120561661,
-        "p95_itl_ms": 7.027423166886576,
-        "p99_itl_ms": 7.45016895837714,
-        "mean_e2e_ms": 7173.484016850125,
-        "p50_e2e_ms": 7110.491849016398,
-        "p95_e2e_ms": 7410.684046451934,
-        "p99_e2e_ms": 8052.902711764909,
+        "goodput_requests_per_s": 1.7479507913028245,
+        "mean_ttft_ms": 274.9304791796021,
+        "p50_ttft_ms": 290.7518425490707,
+        "p95_ttft_ms": 477.34525927808136,
+        "p99_ttft_ms": 482.64530177693814,
+        "mean_itl_ms": 7.613522696656103,
+        "p50_itl_ms": 7.565347777992734,
+        "p95_itl_ms": 7.894814970223952,
+        "p99_itl_ms": 8.31578391021935,
+        "mean_e2e_ms": 8063.580961315893,
+        "p50_e2e_ms": 8001.585373422131,
+        "p95_e2e_ms": 8300.482354708947,
+        "p99_e2e_ms": 8939.076309581287,
         "errors": [],
         "slo": {
           "ttft_ms": 10000,
           "itl_ms": 100,
           "e2e_ms": 120000
         },
-        "run_id": "qwen-g18-pressure-20260716T130453Z-a9936f90",
+        "run_id": "qwen-g18-pressure-20260716T133355Z-d0ce1106",
         "artifacts": {
-          "requests_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r2/qwen-g18-pressure-20260716T130453Z-a9936f90-requests.jsonl",
-          "requests_parquet": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r2/qwen-g18-pressure-20260716T130453Z-a9936f90-requests.parquet",
-          "nvml_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r2/qwen-g18-pressure-20260716T130453Z-a9936f90-nvml.jsonl",
-          "prometheus_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r2/qwen-g18-pressure-20260716T130453Z-a9936f90-prometheus.jsonl",
-          "summary_json": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r2/qwen-g18-pressure-20260716T130453Z-a9936f90-summary.json"
+          "requests_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/47f83185d701/g18/pressure-r2/qwen-g18-pressure-20260716T133355Z-d0ce1106-requests.jsonl",
+          "requests_parquet": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/47f83185d701/g18/pressure-r2/qwen-g18-pressure-20260716T133355Z-d0ce1106-requests.parquet",
+          "nvml_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/47f83185d701/g18/pressure-r2/qwen-g18-pressure-20260716T133355Z-d0ce1106-nvml.jsonl",
+          "prometheus_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/47f83185d701/g18/pressure-r2/qwen-g18-pressure-20260716T133355Z-d0ce1106-prometheus.jsonl",
+          "summary_json": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/47f83185d701/g18/pressure-r2/qwen-g18-pressure-20260716T133355Z-d0ce1106-summary.json"
         },
         "system_metrics": {
           "target_gpu_indices": [
             0
           ],
-          "nvml_sample_count": 162,
+          "nvml_sample_count": 180,
           "gpu_utilization_percent": {
-            "mean": 39.75925925925926,
-            "peak": 47.0,
+            "mean": 36.705555555555556,
+            "peak": 49.0,
             "source": "NVML nvmlDeviceGetUtilizationRates.gpu"
           },
           "sm_activity_percent": {
-            "mean": 39.75925925925926,
-            "peak": 47.0,
+            "mean": 36.705555555555556,
+            "peak": 49.0,
             "source": "NVML gpu utilization used as SM-active interval proxy; DCGM unavailable"
           },
           "hbm_gddr_usage_bytes": {
@@ -347,21 +360,21 @@
             "source": "NVML device memory info"
           },
           "memory_bandwidth": {
-            "controller_activity_percent_mean": 27.166666666666668,
-            "controller_activity_percent_peak": 30.0,
+            "controller_activity_percent_mean": 24.738888888888887,
+            "controller_activity_percent_peak": 28.0,
             "modeled_read_bytes": 2870664100608.0,
             "modeled_write_bytes": 119212353280.0,
-            "modeled_total_gb_per_s": 361.56838109373194,
+            "modeled_total_gb_per_s": 326.6348070919508,
             "source": "NVML memory utilization plus vLLM estimated read/write byte counters"
           },
           "power_watts": {
-            "mean": 221.28293209876543,
-            "peak": 375.243,
+            "mean": 211.22782222222224,
+            "peak": 389.391,
             "source": "NVML"
           },
           "temperature_c": {
-            "mean": 48.648148148148145,
-            "peak": 60.0,
+            "mean": 47.644444444444446,
+            "peak": 54.0,
             "source": "NVML"
           },
           "nccl_bandwidth": {
@@ -379,13 +392,18 @@
             "hit_ratio": 0.0
           },
           "preemption_count": 1,
-          "recomputed_tokens": 0,
-          "recomputed_local_compute_tokens": 0,
-          "recomputed_token_semantics": "prompt_tokens_total delta minus one original prompt per n=1 request; authoritative only for the G18 pressure workload",
+          "preempted_requests_observed": 181,
+          "recomputed_tokens": 247185,
+          "recomputed_tokens_source": "kvforge:recomputed_tokens_total",
+          "preempted_query_tokens": 1447457,
+          "preempted_hit_tokens": 1200272,
+          "public_prompt_counter_replay_delta": 0,
+          "public_local_compute_replay_delta": 0,
+          "recomputed_token_semantics": "exact vLLM preempted_queries minus preempted_hits, exported by the KVForge vLLM stat-logger plugin",
           "kv_block_idle_before_eviction": {
             "sample_count": 8361,
-            "sum_seconds": 108495.65606298987,
-            "mean_seconds": 12.976397089222566,
+            "sum_seconds": 108421.77475465879,
+            "mean_seconds": 12.96756066913752,
             "source": "vllm:kv_block_idle_before_evict_seconds_count"
           },
           "prometheus_counter_delta": {
@@ -395,6 +413,14 @@
             "prefix_hits_tokens_source": "vllm:prefix_cache_hits_total",
             "preemptions": 1.0,
             "preemptions_source": "vllm:num_preemptions_total",
+            "preempted_requests": 181.0,
+            "preempted_requests_source": "kvforge:preempted_requests_total",
+            "preempted_query_tokens": 1447457.0,
+            "preempted_query_tokens_source": "kvforge:preempted_query_tokens_total",
+            "preempted_hit_tokens": 1200272.0,
+            "preempted_hit_tokens_source": "kvforge:preempted_hit_tokens_total",
+            "recomputed_tokens": 247185.0,
+            "recomputed_tokens_source": "kvforge:recomputed_tokens_total",
             "prompt_tokens": 114688.0,
             "prompt_tokens_source": "vllm:prompt_tokens_total",
             "prompt_tokens_cached": 0.0,
@@ -409,75 +435,75 @@
             "estimated_write_bytes_source": "vllm:estimated_write_bytes_per_gpu_total",
             "kv_block_idle_before_evict_count": 8361.0,
             "kv_block_idle_before_evict_count_source": "vllm:kv_block_idle_before_evict_seconds_count",
-            "kv_block_idle_before_evict_sum_seconds": 108495.65606298987,
+            "kv_block_idle_before_evict_sum_seconds": 108421.77475465879,
             "kv_block_idle_before_evict_sum_seconds_source": "vllm:kv_block_idle_before_evict_seconds_sum",
             "kv_block_lifetime_count": 8361.0,
             "kv_block_lifetime_count_source": "vllm:kv_block_lifetime_seconds_count",
             "prefix_cache_hit_ratio": 0.0
           },
-          "prometheus_sample_count": 151
+          "prometheus_sample_count": 167
         },
         "prometheus_errors": []
       }
     },
     {
       "repetition": 3,
-      "startup_s": 14.015018709003925,
+      "startup_s": 15.518706751056015,
       "summary": {
         "request_count": 16,
         "successful_requests": 16,
         "failed_requests": 0,
-        "wall_time_s": 8.220487365033478,
-        "requests_per_s": 1.9463566196886724,
-        "input_tokens_per_s": 13951.484249928402,
-        "output_tokens_per_s": 1993.0691785612005,
-        "total_tokens_per_s": 15944.553428489604,
+        "wall_time_s": 8.153820130974054,
+        "requests_per_s": 1.9622704134986408,
+        "input_tokens_per_s": 14065.554323958258,
+        "output_tokens_per_s": 2009.3649034226082,
+        "total_tokens_per_s": 16074.919227380866,
         "cached_prompt_tokens": 0,
         "prompt_cache_hit_rate": 0.0,
         "prefix_owner_hits": 0,
         "prefix_owner_hit_rate": 0.0,
         "replica_request_counts": {},
         "good_requests": 16,
-        "goodput_requests_per_s": 1.9463566196886724,
-        "mean_ttft_ms": 274.919052812038,
-        "p50_ttft_ms": 290.62768048606813,
-        "p95_ttft_ms": 477.348460117355,
-        "p99_ttft_ms": 482.2949201334268,
-        "mean_itl_ms": 6.687271724582968,
-        "p50_itl_ms": 6.637377778244799,
-        "p95_itl_ms": 6.972844660089133,
-        "p99_itl_ms": 7.400501742940814,
-        "mean_e2e_ms": 7116.012401180342,
-        "p50_e2e_ms": 7052.55932547152,
-        "p95_e2e_ms": 7354.773260769434,
-        "p99_e2e_ms": 8001.865450688638,
+        "goodput_requests_per_s": 1.9622704134986408,
+        "mean_ttft_ms": 275.65595219493844,
+        "p50_ttft_ms": 291.4037397131324,
+        "p95_ttft_ms": 477.9823189601302,
+        "p99_ttft_ms": 483.1203630194068,
+        "mean_itl_ms": 6.630589878325417,
+        "p50_itl_ms": 6.581004655520311,
+        "p95_itl_ms": 6.915709890861279,
+        "p99_itl_ms": 7.3373081787777945,
+        "mean_e2e_ms": 7058.761639578734,
+        "p50_e2e_ms": 6995.639170752838,
+        "p95_e2e_ms": 7295.707953278907,
+        "p99_e2e_ms": 7937.793401093222,
         "errors": [],
         "slo": {
           "ttft_ms": 10000,
           "itl_ms": 100,
           "e2e_ms": 120000
         },
-        "run_id": "qwen-g18-pressure-20260716T130508Z-014487b9",
+        "run_id": "qwen-g18-pressure-20260716T133411Z-4507adbc",
         "artifacts": {
-          "requests_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r3/qwen-g18-pressure-20260716T130508Z-014487b9-requests.jsonl",
-          "requests_parquet": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r3/qwen-g18-pressure-20260716T130508Z-014487b9-requests.parquet",
-          "nvml_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r3/qwen-g18-pressure-20260716T130508Z-014487b9-nvml.jsonl",
-          "prometheus_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r3/qwen-g18-pressure-20260716T130508Z-014487b9-prometheus.jsonl",
-          "summary_json": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/20b1b1486010/g18/pressure-r3/qwen-g18-pressure-20260716T130508Z-014487b9-summary.json"
+          "requests_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/47f83185d701/g18/pressure-r3/qwen-g18-pressure-20260716T133411Z-4507adbc-requests.jsonl",
+          "requests_parquet": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/47f83185d701/g18/pressure-r3/qwen-g18-pressure-20260716T133411Z-4507adbc-requests.parquet",
+          "nvml_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/47f83185d701/g18/pressure-r3/qwen-g18-pressure-20260716T133411Z-4507adbc-nvml.jsonl",
+          "prometheus_jsonl": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/47f83185d701/g18/pressure-r3/qwen-g18-pressure-20260716T133411Z-4507adbc-prometheus.jsonl",
+          "summary_json": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g14_g19/47f83185d701/g18/pressure-r3/qwen-g18-pressure-20260716T133411Z-4507adbc-summary.json"
         },
         "system_metrics": {
           "target_gpu_indices": [
             0
           ],
-          "nvml_sample_count": 161,
+          "nvml_sample_count": 160,
           "gpu_utilization_percent": {
-            "mean": 40.577639751552795,
-            "peak": 52.0,
+            "mean": 41.9625,
+            "peak": 51.0,
             "source": "NVML nvmlDeviceGetUtilizationRates.gpu"
           },
           "sm_activity_percent": {
-            "mean": 40.577639751552795,
-            "peak": 52.0,
+            "mean": 41.9625,
+            "peak": 51.0,
             "source": "NVML gpu utilization used as SM-active interval proxy; DCGM unavailable"
           },
           "hbm_gddr_usage_bytes": {
@@ -488,21 +514,21 @@
             "source": "NVML device memory info"
           },
           "memory_bandwidth": {
-            "controller_activity_percent_mean": 27.39751552795031,
+            "controller_activity_percent_mean": 28.0875,
             "controller_activity_percent_peak": 30.0,
             "modeled_read_bytes": 2870664100608.0,
             "modeled_write_bytes": 119212353280.0,
-            "modeled_total_gb_per_s": 363.7103642547626,
+            "modeled_total_gb_per_s": 366.684131592541,
             "source": "NVML memory utilization plus vLLM estimated read/write byte counters"
           },
           "power_watts": {
-            "mean": 223.71150310559008,
-            "peak": 373.51,
+            "mean": 224.977,
+            "peak": 372.356,
             "source": "NVML"
           },
           "temperature_c": {
-            "mean": 49.09316770186335,
-            "peak": 53.0,
+            "mean": 49.1625,
+            "peak": 55.0,
             "source": "NVML"
           },
           "nccl_bandwidth": {
@@ -511,7 +537,7 @@
             "reason": "single-process or independent-replica serving performs no NCCL collective"
           },
           "kv_cache_usage_ratio": {
-            "peak": 0.9992510298339783,
+            "peak": 0.9998751716389964,
             "source": "vllm:kv_cache_usage_perc"
           },
           "prefix_cache": {
@@ -520,13 +546,18 @@
             "hit_ratio": 0.0
           },
           "preemption_count": 1,
-          "recomputed_tokens": 0,
-          "recomputed_local_compute_tokens": 0,
-          "recomputed_token_semantics": "prompt_tokens_total delta minus one original prompt per n=1 request; authoritative only for the G18 pressure workload",
+          "preempted_requests_observed": 181,
+          "recomputed_tokens": 247185,
+          "recomputed_tokens_source": "kvforge:recomputed_tokens_total",
+          "preempted_query_tokens": 1447457,
+          "preempted_hit_tokens": 1200272,
+          "public_prompt_counter_replay_delta": 0,
+          "public_local_compute_replay_delta": 0,
+          "recomputed_token_semantics": "exact vLLM preempted_queries minus preempted_hits, exported by the KVForge vLLM stat-logger plugin",
           "kv_block_idle_before_eviction": {
             "sample_count": 8361,
-            "sum_seconds": 108184.62864231225,
-            "mean_seconds": 12.939197302034716,
+            "sum_seconds": 112683.04384312223,
+            "mean_seconds": 13.477220887827082,
             "source": "vllm:kv_block_idle_before_evict_seconds_count"
           },
           "prometheus_counter_delta": {
@@ -536,6 +567,14 @@
             "prefix_hits_tokens_source": "vllm:prefix_cache_hits_total",
             "preemptions": 1.0,
             "preemptions_source": "vllm:num_preemptions_total",
+            "preempted_requests": 181.0,
+            "preempted_requests_source": "kvforge:preempted_requests_total",
+            "preempted_query_tokens": 1447457.0,
+            "preempted_query_tokens_source": "kvforge:preempted_query_tokens_total",
+            "preempted_hit_tokens": 1200272.0,
+            "preempted_hit_tokens_source": "kvforge:preempted_hit_tokens_total",
+            "recomputed_tokens": 247185.0,
+            "recomputed_tokens_source": "kvforge:recomputed_tokens_total",
             "prompt_tokens": 114688.0,
             "prompt_tokens_source": "vllm:prompt_tokens_total",
             "prompt_tokens_cached": 0.0,
@@ -550,7 +589,7 @@
             "estimated_write_bytes_source": "vllm:estimated_write_bytes_per_gpu_total",
             "kv_block_idle_before_evict_count": 8361.0,
             "kv_block_idle_before_evict_count_source": "vllm:kv_block_idle_before_evict_seconds_count",
-            "kv_block_idle_before_evict_sum_seconds": 108184.62864231225,
+            "kv_block_idle_before_evict_sum_seconds": 112683.04384312223,
             "kv_block_idle_before_evict_sum_seconds_source": "vllm:kv_block_idle_before_evict_seconds_sum",
             "kv_block_lifetime_count": 8361.0,
             "kv_block_lifetime_count_source": "vllm:kv_block_lifetime_seconds_count",
@@ -576,11 +615,9 @@
   "metric_semantics": {
     "sm_activity": "NVML kernel-active interval proxy because DCGM is not installed",
     "memory_bandwidth": "NVML controller activity plus vLLM modeled read/write bytes per second",
-    "recomputed_tokens": "vLLM prompt_tokens_total delta minus one original prompt per n=1 request",
+    "recomputed_tokens": "exact vLLM preempted_queries minus preempted_hits, exported through the official stat-logger plugin interface",
     "nccl": "independent formal M0 collective probe; single-process pressure serving has no NCCL traffic"
   },
-  "validation_failures": [
-    "pressure workload did not expose recomputed tokens"
-  ],
-  "pass": false
+  "validation_failures": [],
+  "pass": true
 }

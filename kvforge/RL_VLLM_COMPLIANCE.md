@@ -40,12 +40,12 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 | G11 | LMCache CPU Offload / E10 | 已完成 | `artifacts/g11_lmcache_cpu_offload_matrix.json`、6 次独立冷启动、GPU 逐出/CPU 回取、store/retrieve 带宽、RSS 与 `reports/g11_lmcache_cpu_offload_report.md` |
 | G12 | Triton Fused GRPO Loss / E12 | 已完成 | `artifacts/g12_triton_grpo_loss_matrix.json`、8-shape/80 条 raw timing、loss/gradient/显存/速度门、真实 Qwen 单步 96 个 LoRA tensor 对齐与 `reports/g12_triton_grpo_loss_report.md` |
 | G13 | LoRA Adapter Sync / E13 | 已完成 | `artifacts/g13_lora_sync_matrix.json`、6 次 fresh server、adapter/full payload、接收 hash、48 层 merge、同步时间与 `reports/g13_lora_adapter_sync_report.md` |
-| G14 | W1 完整矩阵 | 待实现 | input 128/512、output 128、无共享、并发扫描和多轮数据 |
-| G15 | W3 完整矩阵 | 待实现 | prefix 2K/8K/16K、suffix 128/512、sharing 25/50/75/100% |
-| G16 | W4 完整矩阵 | 待实现 | `num_generations=2/4/8/16`、Prefix Cache 与 rollout 指标 |
-| G17 | FP8 完整质量门槛 | 待实现 | Perplexity、长上下文 Needle/Retrieval、固定 seed 输出/logprob/exact |
-| G18 | 全部系统指标 | 待实现 | SM Activity、Memory Bandwidth、Preemption、Recomputed、KV idle-before-evict |
-| G19 | 全配置实验方法学 | 待实现 | 每配置 warmup+多轮、均值/方差、commit、依赖和 container/image provenance |
+| G14 | W1 完整矩阵 | 已完成 | `artifacts/g14_w1_matrix.json`、18 个单元/384 个计量请求、`reports/g14_g19_formal_workloads_quality_observability_report.md` |
+| G15 | W3 完整矩阵 | 已完成 | `artifacts/g15_w3_matrix.json`、288 个单元/2,304 个请求、两类 DP route raw |
+| G16 | W4 完整矩阵 | 已完成 | `artifacts/g16_w4_matrix.json`、原生 `n=2/4/8/16`、24 个单元/72 个请求组 |
+| G17 | FP8 完整质量门槛 | 已完成 | `artifacts/g17_fp8_quality_gate.json`、PPL/生成/logprob/数学/2K–16K retrieval；default 通过、dynamic 失败 |
+| G18 | 全部系统指标 | 已完成 | `artifacts/g18_system_observability.json`、精确 recompute plugin、三轮抢占/重算/KV 淘汰与 NVML/Prometheus |
+| G19 | 全配置实验方法学 | 已完成 | `artifacts/g19_experiment_methodology.json`、warmup/三轮/mean/std/CI95/commit/依赖/bare-metal/raw |
 | G20 | 多模型规模策略 | 待实现 | 至少覆盖单卡可放与单卡不可放边界；7B–70B 未跑项必须逐档实测或明确环境阻塞 |
 | G21 | GRPO 的 TRL 数值对照 | 已完成 | `artifacts/g21_trl_grpo_reference.json`、TRL 版本/源码 hash、三组 loss/gradient 零误差 |
 | G22 | Policy Cache 并发/崩溃压力验证 | 待实现 | in-flight abort、reader 线性化、hash mismatch、crash recovery fault injection |
@@ -55,7 +55,7 @@ artifact、报告和教程证据后，才可以把全文状态改为完成。
 1. G01–G03：先建立自动决策与搜索基础；
 2. G04–G06、G21：已补齐训练后端与数值参考；
 3. G07–G08、G10：已完成推理与第一项 RL Stretch 消融；
-4. G11–G13 已完成；继续补齐 G14–G19 的完整 benchmark/quality/observability 证据面；
+4. G11–G19 已完成，包括完整 workload、quality、observability 和方法学证据面；
 5. G09、G20：进行双卡 Colocate 与多模型容量边界实验；
 6. G22：最后做破坏性 fault injection 与长期一致性验收。
 

@@ -97,7 +97,7 @@ M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_
 - [x] E7 比较 Split、Colocate + Sleep 和 Colocate No-Sleep 的 rollout/sync/lifecycle。
 - [x] E8 比较 Restart、NCCL/IPC live sync，并验证 Policy-Versioned Cache transaction。
 - [x] W1–W5 已有短对话、长 Prefill、共享前缀、GRPO 多样本和 50/30/20 混合场景覆盖。
-- [ ] W1/W3/W4 仍需按 `RL_VLLM.md` 补齐所有长度、共享比例和 generation 数矩阵。
+- [x] W1/W3/W4 已按 `RL_VLLM.md` 补齐所有长度、共享比例和 generation 数矩阵。
 - [x] 生成 `benchmarks/results.parquet`（136×52）和 `raw_requests.jsonl`（1,424 行）。
 - [x] 完成三份最终报告、六张 M5 图、Grafana dashboard 与十章零基础教程。
 - [x] 保留 FP8 dynamic 质量失败、非单调 reward、路由热点和 Chunked Prefill 反例。
@@ -117,7 +117,7 @@ M4 报告：[reports/m4_grpo_weight_sync_report.md](reports/m4_grpo_weight_sync_
 - [x] DDP、QLoRA、`torch.compile` 与 TRL GRPO 数值对照；
 - [x] CUDA Graph/O0–O3、Speculative Decoding/E11 与异步 Rollout/E9 已完成；
 - [x] LMCache CPU Offload/E10、Triton Fused GRPO Loss/E12 与 LoRA Adapter Sync/E13 已完成；
-- [ ] W1/W3/W4 全矩阵、FP8 长上下文质量 gate、全部系统指标；
+- [x] W1/W3/W4 全矩阵、FP8 长上下文质量 gate、全部系统指标；
 - [ ] 双卡 FSDP2 Colocate、多模型规模边界与 Policy Cache fault injection。
 
 每一项的 ID、验收 artifact 和顺序统一维护在
@@ -183,6 +183,17 @@ physical tensor hash 全部匹配，48/48 LoRA module merge 精确。Adapter log
 token/text 100% 一致，BF16 selected-token logprob mean/max 差异在预声明 0.035/0.12 envelope
 内。共存服务 OOM 与原始 0.02 数值门失败均单独保留；shared-filesystem Adapter load 与 NCCL
 不是同 transport。
+
+G14–G19 报告：
+[reports/g14_g19_formal_workloads_quality_observability_report.md](reports/g14_g19_formal_workloads_quality_observability_report.md)。
+正式矩阵全部绑定 `47f83185d701cfbc4102dcfe3d6f4d37d81ed38a`：G14 18 个单元、G15
+288 个单元、G16 24 个单元、G17 9 次质量套件、G18 3 次压力，共 2,808 行 serving request
+raw，失败为 0。默认 FP8 KV 三轮通过预声明质量门；动态 scale 三轮均严重退化，作为负候选保留。
+G18 通过 vLLM 官方 stat-logger plugin 精确导出 `preempted_queries-preempted_hits`，三轮均捕获
+247,185 个重算 token；旧 prompt-counter 估算失败独立保留。零基础复现分为
+[tutorials/20_formal_w1_w3_w4_workloads_from_zero.md](tutorials/20_formal_w1_w3_w4_workloads_from_zero.md)、
+[tutorials/21_fp8_kv_quality_gate_from_zero.md](tutorials/21_fp8_kv_quality_gate_from_zero.md) 和
+[tutorials/22_system_observability_and_methodology_from_zero.md](tutorials/22_system_observability_and_methodology_from_zero.md)。
 
 ## 当前已知机器约束
 
