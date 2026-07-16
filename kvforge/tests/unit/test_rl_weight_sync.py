@@ -13,7 +13,12 @@ from kvforge.rl.lora_sync import (
     vllm_receiver_adapter_state,
 )
 from kvforge.rl.vllm_worker_extension import KVForgeWorkerExtension
-from kvforge.rl.weight_sync import merged_hf_state, parameter_hash, vllm_canonical_state
+from kvforge.rl.weight_sync import (
+    WeightSynchronizer,
+    merged_hf_state,
+    parameter_hash,
+    vllm_canonical_state,
+)
 from kvforge.train.lora import inject_lora
 
 
@@ -125,3 +130,14 @@ def test_worker_extension_hashes_packed_receiver_adapter() -> None:
     assert result["module_entries"] == 2
     with pytest.raises(KeyError, match="not registered"):
         extension.kvforge_lora_hash("2")
+
+
+def test_weight_synchronizer_close_destroys_group_once() -> None:
+    calls: list[str] = []
+    group = SimpleNamespace(destroy=lambda: calls.append("destroy"))
+    synchronizer = WeightSynchronizer(SimpleNamespace(), "nccl")  # type: ignore[arg-type]
+    synchronizer._nccl_group = group
+    synchronizer.close()
+    synchronizer.close()
+    assert calls == ["destroy"]
+    assert synchronizer._nccl_group is None

@@ -236,6 +236,15 @@ class WeightSynchronizer:
             raise RuntimeError("vLLM NCCL receiver initialization failed") from error[0]
         return time.perf_counter() - started
 
+    def close(self) -> None:
+        """Release a trainer-side NCCL communicator between fresh servers."""
+
+        if self._nccl_group is not None:
+            destroy = getattr(self._nccl_group, "destroy", None)
+            if destroy is not None:
+                destroy()
+            self._nccl_group = None
+
     def send(self, weights: OrderedDict[str, Tensor]) -> dict[str, float]:
         start_s = self.client.start_weight_update()
         started = time.perf_counter()

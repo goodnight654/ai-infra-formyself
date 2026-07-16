@@ -1,0 +1,29 @@
+name: qwen-g13-lora-adapter-sync
+
+model:
+  path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  tokenizer_path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+
+experiment:
+  seed: 20260716
+  repeats: 3
+  lora_rank: 8
+  lora_alpha: 16
+  lora_targets: [q_proj, v_proj]
+  lora_name: kvforge-g13-adapter
+  fresh_server_adapter_id: 1
+  receiver_lora_dtype: bfloat16
+  adapter_server_config: ../serve/qwen_g13_adapter_server.yaml
+  full_server_config: ../serve/qwen_g13_full_server.yaml
+  server_timeout_sec: 180
+  request_timeout_sec: 300
+  full_nccl_master_port_base: 29830
+  max_tokens: 8
+  prompts:
+    - "Solve carefully: 7 + 8 ="
+    - "Complete the sequence: 2, 4, 6,"
+    - "In one sentence, explain why the sky appears blue."
+    - "Return only the result of 12 * 9."
+  token_exact_match_required: 1.0
+  max_aligned_logprob_delta: 0.02
+  offline_merge_max_abs_error: 0.00001

@@ -1,0 +1,45 @@
+name: qwen-g13-adapter-server
+
+model:
+  path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  tokenizer_path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  served_name: kvforge-qwen-g13
+  trust_remote_code: false
+  dtype: bfloat16
+  max_model_len: 256
+
+serve:
+  parallel_mode: single
+  host: 127.0.0.1
+  port: 8353
+  tensor_parallel_size: 1
+  data_parallel_size: 1
+  cuda_devices: [1]
+  # G13 needs only short deterministic probes; keep the KV reservation small
+  # enough to coexist with unrelated long-lived services on this lab host.
+  gpu_memory_utilization: 0.03
+  enable_prefix_caching: true
+  enable_chunked_prefill: true
+  enforce_eager: true
+  max_num_seqs: 16
+  max_num_batched_tokens: 1024
+  kv_cache_dtype: auto
+  vllm_bin: ../../../.venv-vllm/bin/vllm
+  log_dir: ../../benchmarks/raw/server_logs
+  enable_dev_endpoints: true
+  enable_lora: true
+  max_lora_rank: 8
+  max_loras: 1
+  max_cpu_loras: 1
+  lora_dtype: bfloat16
+  allow_runtime_lora_updating: true
+  worker_extension_cls: kvforge.rl.vllm_worker_extension.KVForgeWorkerExtension
+
+benchmark:
+  input_len: 32
+  output_len: 8
+  concurrency: 1
+  requests: 4
+  warmup_requests: 1
+  request_timeout_sec: 300
+  monitor_interval_sec: 0.1
