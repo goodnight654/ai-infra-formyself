@@ -1,0 +1,361 @@
+qwen-g12-pytorch step=1 loss=-0.000000 reward=1.4369 lag=0 rollout_tok/s=263.35
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-16T06:44:42.635476+00:00",
+  "git_commit": "a168875d7c3b31100a5921d0c47c466375613e15",
+  "name": "qwen-g12-pytorch",
+  "config": {
+    "name": "qwen-g12-pytorch",
+    "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "dataset_path": "/home/wenlong/llmads/infra-formyself/kvforge/data/rl/math_grpo.jsonl",
+    "output_dir": "/home/wenlong/llmads/infra-formyself/kvforge/outputs/g12/pytorch",
+    "result_dir": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g12/training/pytorch",
+    "replay_path": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g12/training/pytorch-rollouts.jsonl",
+    "policy_state_path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g12/training/pytorch-policy.json",
+    "placement": "split",
+    "algorithm": "grpo",
+    "rollout_backend": "transformers",
+    "rollout_schedule": "synchronous",
+    "max_policy_lag": 0,
+    "vllm_url": "http://127.0.0.1:8051",
+    "served_model_name": "qwen2.5-0.5b-instruct",
+    "weight_transfer_backend": "none",
+    "train_device": 0,
+    "seed": 20260716,
+    "max_steps": 1,
+    "prompts_per_step": 2,
+    "num_generations": 4,
+    "max_prompt_len": 128,
+    "max_completion_len": 24,
+    "temperature": 0.9,
+    "top_p": 0.95,
+    "learning_rate": 0.002,
+    "weight_decay": 0.0,
+    "clip_epsilon": 0.2,
+    "beta": 0.01,
+    "grpo_loss_backend": "pytorch",
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "lora_targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "reward_weights": [
+      [
+        "exact_answer",
+        2.0
+      ],
+      [
+        "strict_answer_format",
+        0.5
+      ],
+      [
+        "numeric_proximity",
+        0.5
+      ],
+      [
+        "concise_answer",
+        0.1
+      ]
+    ],
+    "save_every_steps": 1,
+    "sleep_level": 0,
+    "partial_wake": true,
+    "reset_prefix_cache": true,
+    "nccl_master_port": 29571,
+    "packed_transfer": true,
+    "transfer_buffer_mib": 64,
+    "request_timeout_sec": 300,
+    "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/rl/qwen_g12_pytorch.yaml"
+  },
+  "placement": "split",
+  "rollout_backend": "transformers",
+  "rollout_schedule": "synchronous",
+  "max_policy_lag": 0,
+  "max_observed_policy_lag": 0,
+  "policy_lag_sequence": [
+    0
+  ],
+  "weight_transfer_backend": "none",
+  "start_step": 0,
+  "target_step": 1,
+  "resume_from": null,
+  "resume_audit": null,
+  "sync_init_s": 0.0,
+  "expected_initial_receiver_hash": {
+    "sha256": "c54d7fb6cb008488f0ef105a230e9fe292af03119841e82713a226be2033da58",
+    "parameter_tensors": 170,
+    "bytes": 988065536
+  },
+  "initial_receiver_hash": null,
+  "initial_hash_match": true,
+  "initial_trainable_parameter_hash": "cfdedf3522fc35a8a0969bd6f6ec81b00f5a8ad86fa8dae5541250a505e1aa5c",
+  "final_trainable_parameter_hash": "3ad81e051869227c01c7b42b441d2d494620b1de60e162bb9dd8a24666a8372c",
+  "probe_before": {
+    "prompt_index": 0,
+    "generation_index": 0,
+    "prompt": "Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 2 + 3?\nAnswer:",
+    "completion": " 5",
+    "completion_tokens": 3,
+    "latency_s": 0.35731484880670905,
+    "backend": "transformers",
+    "token_ids": [
+      220,
+      20,
+      151643
+    ],
+    "token_log_probs": []
+  },
+  "probe_after": {
+    "prompt_index": 0,
+    "generation_index": 0,
+    "prompt": "Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 2 + 3?\nAnswer:",
+    "completion": " 5",
+    "completion_tokens": 3,
+    "latency_s": 0.04481953429058194,
+    "backend": "transformers",
+    "token_ids": [
+      220,
+      20,
+      151643
+    ],
+    "token_log_probs": []
+  },
+  "probe_text_changed": false,
+  "steps": [
+    {
+      "step": 1,
+      "grpo_loss_backend": "pytorch",
+      "rollout_schedule": "synchronous",
+      "generation_policy_version": 0,
+      "trainer_policy_version": 0,
+      "policy_lag": 0,
+      "generation_cache_salt": "kvforge-policy-0-d848dcf6b4fe1484",
+      "behavior_log_probs_source": "current_transformers_policy",
+      "loss": -5.960464477539063e-08,
+      "loss_metrics": {
+        "loss": -5.960464477539063e-08,
+        "mean_ratio": 1.0,
+        "mean_kl": 0.0,
+        "clip_fraction": 0.0
+      },
+      "reward_mean": 1.4369139671325684,
+      "reward_std": 1.1702595949172974,
+      "reward_min": 0.10000000149011612,
+      "reward_max": 2.5999999046325684,
+      "exact_answer_rate": 0.5,
+      "rewards": [
+        0.24739583333333331,
+        2.6,
+        0.5776041666666667,
+        2.6,
+        0.1,
+        2.6,
+        2.6,
+        0.1703125
+      ],
+      "reward_components": [
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 0.3333333333333333,
+          "concise_answer": 0.8072916666666666
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 0.7760416666666666
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 0.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 1.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 1.0,
+          "concise_answer": 1.0
+        },
+        {
+          "exact_answer": 0.0,
+          "strict_answer_format": 0.0,
+          "numeric_proximity": 0.2,
+          "concise_answer": 0.703125
+        }
+      ],
+      "advantage_group_means": [
+        5.960464477539063e-08,
+        5.960464477539063e-08
+      ],
+      "rollout_wall_s": 0.7290759976021945,
+      "rollout_queue_wait_s": 6.007030606269836e-08,
+      "rollout_consumer_wait_s": 0.7290760576725006,
+      "rollout_tokens": 192,
+      "rollout_tokens_per_s": 263.3470319026479,
+      "update_s": 0.1265802369453013,
+      "prefetch": null,
+      "adapter_hash": "3ad81e051869227c01c7b42b441d2d494620b1de60e162bb9dd8a24666a8372c",
+      "expected_receiver_hash": {
+        "sha256": "d3d0a4029ab6444ba6465cd6e1084dcd38930b9215e7039c720412005ca7dcd1",
+        "parameter_tensors": 170,
+        "bytes": 988065536
+      },
+      "receiver_hash": null,
+      "sync": {},
+      "lifecycle": {},
+      "policy": {
+        "policy_version": 1,
+        "weight_hash": "d3d0a4029ab6444ba6465cd6e1084dcd38930b9215e7039c720412005ca7dcd1",
+        "cache_salt": "kvforge-policy-1-742e85a585c333d8",
+        "last_sync_step": 1,
+        "updated_at_utc": "2026-07-16T06:44:42.553523+00:00"
+      },
+      "probe": {
+        "prompt_index": 0,
+        "generation_index": 0,
+        "prompt": "Respond with exactly one XML tag and nothing else: <answer>NUMBER</answer>\nProblem: What is 2 + 3?\nAnswer:",
+        "completion": " 5",
+        "completion_tokens": 3,
+        "latency_s": 0.04481953429058194,
+        "backend": "transformers",
+        "token_ids": [
+          220,
+          20,
+          151643
+        ],
+        "token_log_probs": []
+      },
+      "step_wall_s": 1.7498526549898088
+    }
+  ],
+  "training_wall_s": 1.7744939858093858,
+  "optimizer_steps_per_s": 0.5635409350479584,
+  "rollout_tokens_per_training_wall_s": 108.19985952920803,
+  "exact_answer_rate": 0.5,
+  "reward_mean": 1.4369139671325684,
+  "rollout_trainer_overlap_s": 0,
+  "rollout_consumer_wait_s": 0.7290760576725006,
+  "prefetch_drain_wait_s": 0,
+  "peak_allocated_bytes": 2232755712,
+  "peak_reserved_bytes": 2556428288,
+  "lora": {
+    "replaced_modules": [
+      "model.layers.0.self_attn.q_proj",
+      "model.layers.0.self_attn.v_proj",
+      "model.layers.1.self_attn.q_proj",
+      "model.layers.1.self_attn.v_proj",
+      "model.layers.2.self_attn.q_proj",
+      "model.layers.2.self_attn.v_proj",
+      "model.layers.3.self_attn.q_proj",
+      "model.layers.3.self_attn.v_proj",
+      "model.layers.4.self_attn.q_proj",
+      "model.layers.4.self_attn.v_proj",
+      "model.layers.5.self_attn.q_proj",
+      "model.layers.5.self_attn.v_proj",
+      "model.layers.6.self_attn.q_proj",
+      "model.layers.6.self_attn.v_proj",
+      "model.layers.7.self_attn.q_proj",
+      "model.layers.7.self_attn.v_proj",
+      "model.layers.8.self_attn.q_proj",
+      "model.layers.8.self_attn.v_proj",
+      "model.layers.9.self_attn.q_proj",
+      "model.layers.9.self_attn.v_proj",
+      "model.layers.10.self_attn.q_proj",
+      "model.layers.10.self_attn.v_proj",
+      "model.layers.11.self_attn.q_proj",
+      "model.layers.11.self_attn.v_proj",
+      "model.layers.12.self_attn.q_proj",
+      "model.layers.12.self_attn.v_proj",
+      "model.layers.13.self_attn.q_proj",
+      "model.layers.13.self_attn.v_proj",
+      "model.layers.14.self_attn.q_proj",
+      "model.layers.14.self_attn.v_proj",
+      "model.layers.15.self_attn.q_proj",
+      "model.layers.15.self_attn.v_proj",
+      "model.layers.16.self_attn.q_proj",
+      "model.layers.16.self_attn.v_proj",
+      "model.layers.17.self_attn.q_proj",
+      "model.layers.17.self_attn.v_proj",
+      "model.layers.18.self_attn.q_proj",
+      "model.layers.18.self_attn.v_proj",
+      "model.layers.19.self_attn.q_proj",
+      "model.layers.19.self_attn.v_proj",
+      "model.layers.20.self_attn.q_proj",
+      "model.layers.20.self_attn.v_proj",
+      "model.layers.21.self_attn.q_proj",
+      "model.layers.21.self_attn.v_proj",
+      "model.layers.22.self_attn.q_proj",
+      "model.layers.22.self_attn.v_proj",
+      "model.layers.23.self_attn.q_proj",
+      "model.layers.23.self_attn.v_proj"
+    ],
+    "total_parameters": 494573440,
+    "trainable_parameters": 540672,
+    "trainable_fraction": 0.0010932087254827108
+  },
+  "checkpoint": {
+    "schema_version": 1,
+    "step": 1,
+    "trainable_parameter_hash": "3ad81e051869227c01c7b42b441d2d494620b1de60e162bb9dd8a24666a8372c",
+    "checkpoint_bytes": 6609583,
+    "save_time_s": 0.024256275966763496,
+    "policy_state": {
+      "policy_version": 1,
+      "weight_hash": "d3d0a4029ab6444ba6465cd6e1084dcd38930b9215e7039c720412005ca7dcd1",
+      "cache_salt": "kvforge-policy-1-742e85a585c333d8",
+      "last_sync_step": 1,
+      "updated_at_utc": "2026-07-16T06:44:42.553523+00:00"
+    },
+    "config_name": "qwen-g12-pytorch",
+    "path": "/home/wenlong/llmads/infra-formyself/kvforge/outputs/g12/pytorch/qwen-g12-pytorch/step-000001"
+  },
+  "policy": {
+    "policy_version": 1,
+    "weight_hash": "d3d0a4029ab6444ba6465cd6e1084dcd38930b9215e7039c720412005ca7dcd1",
+    "cache_salt": "kvforge-policy-1-742e85a585c333d8",
+    "last_sync_step": 1,
+    "updated_at_utc": "2026-07-16T06:44:42.553523+00:00"
+  },
+  "prefix_reset_count": 0,
+  "environment": {
+    "torch": "2.11.0+cu129",
+    "cuda": "12.9",
+    "nccl": [
+      2,
+      28,
+      9
+    ],
+    "triton": null,
+    "nccl_p2p_disable": null
+  },
+  "result_path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g12/training/pytorch/qwen-g12-pytorch-start000000-end000001.json"
+}
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 22258.69it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/torch/autograd/graph.py:869: UserWarning: Flash Attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:124.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
