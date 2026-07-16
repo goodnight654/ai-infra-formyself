@@ -29,6 +29,30 @@ def group_normalized_advantages(
     return centered / scale
 
 
+def validate_grpo_inputs(
+    current_log_probs: Tensor,
+    old_log_probs: Tensor,
+    advantages: Tensor,
+    completion_mask: Tensor,
+    *,
+    clip_epsilon: float = 0.2,
+    reference_log_probs: Tensor | None = None,
+    beta: float = 0.0,
+) -> None:
+    if current_log_probs.shape != old_log_probs.shape:
+        raise ValueError("current and old log probabilities must have equal shape")
+    if completion_mask.shape != current_log_probs.shape:
+        raise ValueError("completion_mask must match log probability shape")
+    if advantages.ndim != 1 or advantages.shape[0] != current_log_probs.shape[0]:
+        raise ValueError("advantages must contain one value per completion")
+    if not 0 <= clip_epsilon < 1:
+        raise ValueError("clip_epsilon must be in [0, 1)")
+    if beta < 0:
+        raise ValueError("beta must be non-negative")
+    if reference_log_probs is not None and reference_log_probs.shape != current_log_probs.shape:
+        raise ValueError("reference log probabilities must match policy log probabilities")
+
+
 def grpo_loss(
     current_log_probs: Tensor,
     old_log_probs: Tensor,
@@ -47,18 +71,15 @@ def grpo_loss(
     modern GRPO implementations.
     """
 
-    if current_log_probs.shape != old_log_probs.shape:
-        raise ValueError("current and old log probabilities must have equal shape")
-    if completion_mask.shape != current_log_probs.shape:
-        raise ValueError("completion_mask must match log probability shape")
-    if advantages.ndim != 1 or advantages.shape[0] != current_log_probs.shape[0]:
-        raise ValueError("advantages must contain one value per completion")
-    if not 0 <= clip_epsilon < 1:
-        raise ValueError("clip_epsilon must be in [0, 1)")
-    if beta < 0:
-        raise ValueError("beta must be non-negative")
-    if reference_log_probs is not None and reference_log_probs.shape != current_log_probs.shape:
-        raise ValueError("reference log probabilities must match policy log probabilities")
+    validate_grpo_inputs(
+        current_log_probs,
+        old_log_probs,
+        advantages,
+        completion_mask,
+        clip_epsilon=clip_epsilon,
+        reference_log_probs=reference_log_probs,
+        beta=beta,
+    )
 
     log_ratio = current_log_probs - old_log_probs
     ratio = torch.exp(log_ratio)
@@ -95,6 +116,7 @@ class GRPOAlgorithm:
     clip_epsilon: float = 0.2
     beta: float = 0.0
     advantage_epsilon: float = 1e-4
+    loss_backend: str = "pytorch"
 
     def compute_advantages(self, rewards: Tensor) -> Tensor:
         return group_normalized_advantages(rewards, epsilon=self.advantage_epsilon)
@@ -107,7 +129,15 @@ class GRPOAlgorithm:
         completion_mask: Tensor,
         reference_log_probs: Tensor | None = None,
     ) -> tuple[Tensor, dict[str, Tensor]]:
-        return grpo_loss(
+        if self.loss_backend == "pytorch":
+            loss_function = grpo_loss
+        elif self.loss_backend == "triton":
+            from kvforge.rl.triton_grpo import fused_grpo_loss
+
+            loss_function = fused_grpo_loss
+        else:
+            raise ValueError(f"unsupported GRPO loss backend: {self.loss_backend}")
+        return loss_function(
             current_log_probs,
             old_log_probs,
             advantages,

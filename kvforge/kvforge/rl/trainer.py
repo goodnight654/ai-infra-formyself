@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.metadata
 import json
 import math
 import os
@@ -269,6 +270,7 @@ def run_grpo(
     algorithm = GRPOAlgorithm(
         clip_epsilon=config.clip_epsilon,
         beta=config.beta,
+        loss_backend=config.grpo_loss_backend,
     )
     lifecycle = LifecycleController()
     probe_prompt = examples[0].prompt
@@ -517,6 +519,7 @@ def run_grpo(
         )
         record = {
             "step": step_number,
+            "grpo_loss_backend": config.grpo_loss_backend,
             "rollout_schedule": config.rollout_schedule,
             "generation_policy_version": generation_policy_version,
             "trainer_policy_version": trainer_policy_version,
@@ -633,6 +636,11 @@ def run_grpo(
             "torch": torch.__version__,
             "cuda": torch.version.cuda,
             "nccl": torch.cuda.nccl.version(),
+            "triton": (
+                importlib.metadata.version("triton")
+                if config.grpo_loss_backend == "triton"
+                else None
+            ),
             "nccl_p2p_disable": os.environ.get("NCCL_P2P_DISABLE"),
         },
     }

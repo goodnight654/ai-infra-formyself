@@ -46,6 +46,7 @@ class RLConfig:
     weight_decay: float = 0.0
     clip_epsilon: float = 0.2
     beta: float = 0.0
+    grpo_loss_backend: str = "pytorch"
     lora_rank: int = 8
     lora_alpha: float = 16.0
     lora_dropout: float = 0.0
@@ -160,6 +161,8 @@ def validate_rl_config(config: RLConfig) -> None:
         raise ValueError("invalid sampling values")
     if not 0 <= config.clip_epsilon < 1 or config.beta < 0:
         raise ValueError("invalid GRPO clipping/KL values")
+    if config.grpo_loss_backend not in {"pytorch", "triton"}:
+        raise ValueError("grpo_loss_backend must be pytorch or triton")
     if config.learning_rate <= 0 or config.lora_alpha <= 0:
         raise ValueError("learning rate and LoRA alpha must be positive")
     if config.sleep_level not in {0, 1, 2}:

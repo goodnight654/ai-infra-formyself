@@ -1,0 +1,56 @@
+device: 0
+seed: 20260716
+repeats: 5
+warmup_iterations: 10
+timing_iterations: 100
+block_size: 256
+
+tolerances:
+  float32:
+    loss_atol: 0.000005
+    metric_atol: 0.000005
+    gradient_max_atol: 0.000005
+    gradient_l2_rtol: 0.00001
+
+cases:
+  - name: edge-zero-mask-fp32
+    batch: 3
+    tokens: 7
+    dtype: float32
+    beta: 0.07
+    include_zero_mask_row: true
+  - name: g10-like-fp32
+    batch: 8
+    tokens: 31
+    dtype: float32
+    beta: 0.0
+  - name: typical-kl-fp32
+    batch: 32
+    tokens: 127
+    dtype: float32
+    beta: 0.05
+  - name: medium-kl-fp32
+    batch: 64
+    tokens: 509
+    dtype: float32
+    beta: 0.05
+  - name: long-kl-fp32
+    batch: 64
+    tokens: 2049
+    dtype: float32
+    beta: 0.05
+  - name: stress-kl-fp32
+    batch: 128
+    tokens: 4093
+    dtype: float32
+    beta: 0.05
+  - name: ragged-no-kl-fp32
+    batch: 16
+    tokens: 257
+    dtype: float32
+    beta: 0.0
+  - name: very-long-kl-fp32
+    batch: 16
+    tokens: 8191
+    dtype: float32
+    beta: 0.05
