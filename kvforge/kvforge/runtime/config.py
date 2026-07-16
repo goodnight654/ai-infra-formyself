@@ -65,6 +65,7 @@ class ServeConfig:
     enable_prompt_tokens_details: bool = True
     enable_kv_cache_metrics: bool = True
     kv_cache_metrics_sample: float = 1.0
+    enable_mfu_metrics: bool = False
     enable_dev_endpoints: bool = False
     enable_sleep_mode: bool = False
     enable_lora: bool = False
@@ -101,6 +102,9 @@ class BenchmarkConfig:
     prefix_groups: int = 1
     request_timeout_sec: float = 300.0
     monitor_interval_sec: float = 0.1
+    seed: int = 20260716
+    temperature: float = 0.0
+    top_p: float = 1.0
     slo_ttft_ms: float = 100.0
     slo_itl_ms: float = 10.0
     slo_e2e_ms: float = 5000.0
@@ -277,6 +281,10 @@ def validate_runtime_config(config: RuntimeConfig) -> None:
             raise ValueError("unsupported DP router_policy")
     if config.serve.stable_prefix_tokens <= 0:
         raise ValueError("stable_prefix_tokens must be positive")
+    if config.benchmark.temperature < 0:
+        raise ValueError("benchmark temperature must be non-negative")
+    if not 0 < config.benchmark.top_p <= 1:
+        raise ValueError("benchmark top_p must be in (0, 1]")
     if config.serve.backend_metrics_interval_sec <= 0:
         raise ValueError("backend_metrics_interval_sec must be positive")
     if not 0 < config.serve.kv_cache_metrics_sample <= 1:

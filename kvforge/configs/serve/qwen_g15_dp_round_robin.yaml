@@ -1,0 +1,44 @@
+name: qwen-g15-dp-round-robin
+model:
+  path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  tokenizer_path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  served_name: kvforge-qwen-formal
+  dtype: bfloat16
+  max_model_len: 32768
+serve:
+  parallel_mode: dp
+  host: 127.0.0.1
+  port: 8281
+  tensor_parallel_size: 1
+  data_parallel_size: 2
+  replica_ports: [8286, 8287]
+  cuda_devices: [0, 1]
+  gpu_memory_utilization: 0.06
+  enable_prefix_caching: true
+  enable_chunked_prefill: true
+  enforce_eager: true
+  max_num_seqs: 64
+  max_num_batched_tokens: 8192
+  kv_cache_dtype: auto
+  vllm_bin: ../../../.venv-vllm/bin/vllm
+  log_dir: ../../benchmarks/raw/g14_g19/server_logs
+  router_policy: round_robin
+  stable_prefix_tokens: 2048
+  policy_state_path: ../../artifacts/g15_policy_round_robin.json
+  route_log_path: ../../benchmarks/raw/g14_g19/g15_round_robin_routes.jsonl
+  backend_metrics_interval_sec: 0.05
+  enable_dev_endpoints: true
+benchmark:
+  input_len: 2176
+  output_len: 128
+  concurrency: 8
+  requests: 8
+  warmup_requests: 2
+  request_timeout_sec: 300
+  monitor_interval_sec: 0.05
+  seed: 20260716
+  temperature: 0.0
+  top_p: 1.0
+  slo_ttft_ms: 5000
+  slo_itl_ms: 30
+  slo_e2e_ms: 20000

@@ -118,3 +118,13 @@ def test_dynamic_lora_flags_and_local_update_gate_are_forwarded(tmp_path: Path) 
         index = spec.command.index(flag)
         assert spec.command[index + 1] == expected
     assert spec.environment["VLLM_ALLOW_RUNTIME_LORA_UPDATING"] == "1"
+
+
+def test_mfu_metrics_flag_is_forwarded(tmp_path: Path) -> None:
+    path = _write_config(tmp_path, "single")
+    path.write_text(
+        path.read_text(encoding="utf-8") + "  enable_mfu_metrics: true\n",
+        encoding="utf-8",
+    )
+    spec = build_engine_spec(load_runtime_config(path))
+    assert "--enable-mfu-metrics" in spec.command

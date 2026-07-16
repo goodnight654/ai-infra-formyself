@@ -1,0 +1,41 @@
+name: qwen-g18-pressure
+model:
+  path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  tokenizer_path: ../../../.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+  served_name: kvforge-qwen-formal
+  dtype: bfloat16
+  max_model_len: 8192
+serve:
+  parallel_mode: single
+  host: 127.0.0.1
+  port: 8284
+  cuda_devices: [0]
+  gpu_memory_utilization: 0.03
+  enable_prefix_caching: true
+  enable_chunked_prefill: true
+  enforce_eager: true
+  max_num_seqs: 16
+  max_num_batched_tokens: 8192
+  kv_cache_dtype: auto
+  vllm_bin: ../../../.venv-vllm/bin/vllm
+  log_dir: ../../benchmarks/raw/g14_g19/server_logs
+  enable_kv_cache_metrics: true
+  kv_cache_metrics_sample: 1.0
+  enable_mfu_metrics: true
+benchmark:
+  input_len: 7168
+  output_len: 1024
+  concurrency: 16
+  requests: 16
+  warmup_requests: 2
+  prompt_token_id: 20000
+  unique_prompts: true
+  prompt_pattern: exact
+  request_timeout_sec: 1200
+  monitor_interval_sec: 0.05
+  seed: 20260716
+  temperature: 0.0
+  top_p: 1.0
+  slo_ttft_ms: 10000
+  slo_itl_ms: 100
+  slo_e2e_ms: 120000

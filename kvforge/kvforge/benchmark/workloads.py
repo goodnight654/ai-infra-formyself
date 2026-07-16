@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -10,6 +11,7 @@ class BenchmarkRequest:
     workload: str
     prompt_tokens: tuple[int, ...]
     output_len: int
+    metadata: dict[str, Any] = field(default_factory=dict)
 
 
 def exact_token_prompt(input_len: int, token_id: int) -> list[int]:
@@ -125,4 +127,70 @@ def build_mixed_workload(
         # Interleave request classes so the scheduler sees an actual mixture.
         order = (0, 5, 1, 8, 2, 6, 3, 9, 4, 7)
         output.extend(cycle[index] for index in order)
+    return output
+
+
+def build_shared_ratio_workload(
+    *,
+    requests: int,
+    shared_prefix_len: int,
+    suffix_len: int,
+    sharing_ratio: float,
+    output_len: int = 128,
+    base_token_id: int = 1000,
+) -> list[BenchmarkRequest]:
+    """Build W3 with an exact request-level shared-prefix ratio.
+
+    ``sharing_ratio`` means exactly that fraction of requests use one common
+    prefix.  Every remaining request receives its own disjoint prefix.  This is
+    intentionally different from changing the prefix *length*: W3 controls the
+    two variables independently.
+    """
+
+    if requests <= 0:
+        raise ValueError("requests must be positive")
+    if shared_prefix_len <= 0 or suffix_len <= 0 or output_len <= 0:
+        raise ValueError("W3 token lengths must be positive")
+    if not 0 < sharing_ratio <= 1:
+        raise ValueError("sharing_ratio must be in (0, 1]")
+    shared_requests_float = requests * sharing_ratio
+    shared_requests = int(round(shared_requests_float))
+    if abs(shared_requests - shared_requests_float) > 1e-9:
+        raise ValueError("requests * sharing_ratio must be an integer")
+    if shared_requests < 2 and sharing_ratio < 1:
+        raise ValueError("a shared subset must contain at least two requests")
+
+    output: list[BenchmarkRequest] = []
+    input_len = shared_prefix_len + suffix_len
+    for index in range(requests):
+        is_shared_member = index < shared_requests
+        prefix_token_id = (
+            base_token_id
+            if is_shared_member
+            else base_token_id + 1 + index
+        )
+        suffix_token_id = base_token_id + requests + 100 + index
+        output.append(
+            BenchmarkRequest(
+                workload="w3_shared_prefix" if is_shared_member else "w3_unique_prefix",
+                prompt_tokens=tuple(
+                    shared_prefix_prompt(
+                        input_len=input_len,
+                        shared_prefix_len=shared_prefix_len,
+                        prefix_token_id=prefix_token_id,
+                        suffix_token_id=suffix_token_id,
+                    )
+                ),
+                output_len=output_len,
+                metadata={
+                    "request_index": index,
+                    "shared_member": is_shared_member,
+                    "shared_prefix_len": shared_prefix_len,
+                    "suffix_len": suffix_len,
+                    "sharing_ratio": sharing_ratio,
+                    "shared_request_count": shared_requests,
+                    "prefix_identity": "shared" if is_shared_member else f"unique-{index}",
+                },
+            )
+        )
     return output

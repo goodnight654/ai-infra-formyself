@@ -71,6 +71,8 @@ def build_engine_spec(
         command.extend(
             ["--kv-cache-metrics", "--kv-cache-metrics-sample", str(serve.kv_cache_metrics_sample)]
         )
+    if serve.enable_mfu_metrics:
+        command.append("--enable-mfu-metrics")
     command.append("--enable-prefix-caching" if serve.enable_prefix_caching else "--no-enable-prefix-caching")
     command.append("--enable-chunked-prefill" if serve.enable_chunked_prefill else "--no-enable-chunked-prefill")
     if serve.calculate_kv_scales:

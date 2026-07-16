@@ -18,6 +18,8 @@ from kvforge.benchmark.speculative_metrics import (
 )
 from kvforge.benchmark.workloads import BenchmarkRequest, build_prompt_tokens
 from kvforge.observability.nvml_monitor import NvmlMonitor
+from kvforge.observability.prometheus import PrometheusMonitor
+from kvforge.observability.system_metrics import summarize_system_metrics
 from kvforge.runtime.config import BenchmarkConfig, RuntimeConfig
 
 
@@ -31,13 +33,18 @@ async def stream_completion_request(
     output_len: int,
     request_id: str,
     suite_started: float,
+    seed: int = 20260716,
+    temperature: float = 0.0,
+    top_p: float = 1.0,
 ) -> RequestRecord:
     payload = {
         "model": model,
         "prompt": prompt_tokens_payload,
         "max_tokens": output_len,
         "min_tokens": output_len,
-        "temperature": 0.0,
+        "temperature": temperature,
+        "top_p": top_p,
+        "seed": seed,
         "ignore_eos": True,
         "stream": True,
         "stream_options": {"include_usage": True, "continuous_usage_stats": True},
@@ -169,6 +176,9 @@ async def run_benchmark(
                 output_len=benchmark.output_len,
                 request_id=f"warmup-{index}",
                 suite_started=suite_started,
+                seed=benchmark.seed + benchmark.requests + index,
+                temperature=benchmark.temperature,
+                top_p=benchmark.top_p,
             )
             for index in range(benchmark.warmup_requests)
         ]
@@ -178,10 +188,17 @@ async def run_benchmark(
             raise RuntimeError(f"warmup failed: {warmup_errors[0]}")
 
         spec_decode_before = await fetch_spec_decode_metrics(endpoint, session)
+        prometheus_monitor = PrometheusMonitor(
+            endpoint, benchmark.monitor_interval_sec
+        )
+        prometheus_before = await prometheus_monitor.snapshot(session)
 
         monitor = NvmlMonitor(benchmark.monitor_interval_sec)
         stop_monitor = asyncio.Event()
         monitor_task = asyncio.create_task(monitor.run(stop_monitor))
+        prometheus_task = asyncio.create_task(
+            prometheus_monitor.run(session, stop_monitor)
+        )
         measured_started = time.perf_counter()
         records = await asyncio.gather(
             *[
@@ -202,6 +219,9 @@ async def run_benchmark(
                     output_len=benchmark.output_len,
                     request_id=f"request-{index:05d}",
                     suite_started=measured_started,
+                    seed=benchmark.seed + index,
+                    temperature=benchmark.temperature,
+                    top_p=benchmark.top_p,
                 )
                 for index in range(benchmark.requests)
             ]
@@ -209,6 +229,8 @@ async def run_benchmark(
         wall_time_s = time.perf_counter() - measured_started
         stop_monitor.set()
         await monitor_task
+        await prometheus_task
+        prometheus_after = await prometheus_monitor.snapshot(session)
         spec_decode_after = await fetch_spec_decode_metrics(endpoint, session)
 
     summary = summarize_requests(
@@ -234,6 +256,19 @@ async def run_benchmark(
                 spec_decode_before,
                 spec_decode_after,
             ),
+            "system_metrics": summarize_system_metrics(
+                nvml_rows=monitor.as_dicts(),
+                prometheus_rows=prometheus_monitor.as_dicts(),
+                prometheus_before=prometheus_before,
+                prometheus_after=prometheus_after,
+                target_gpu_indices=config.serve.cuda_devices,
+                wall_time_s=wall_time_s,
+                original_prompt_tokens=sum(
+                    record.prompt_tokens for record in records if record.status == "ok"
+                ),
+                nccl_applicable=config.serve.parallel_mode == "tp",
+            ),
+            "prometheus_errors": sorted(set(prometheus_monitor.errors)),
         }
     )
     request_rows = [record.to_dict() for record in records]
@@ -252,10 +287,19 @@ async def run_benchmark(
         ),
         encoding="utf-8",
     )
+    prometheus_jsonl = output_dir / f"{run_id}-prometheus.jsonl"
+    prometheus_jsonl.write_text(
+        "".join(
+            json.dumps(row, ensure_ascii=False) + "\n"
+            for row in prometheus_monitor.as_dicts()
+        ),
+        encoding="utf-8",
+    )
     summary["artifacts"] = {
         "requests_jsonl": str(requests_jsonl),
         "requests_parquet": str(requests_parquet),
         "nvml_jsonl": str(nvml_jsonl),
+        "prometheus_jsonl": str(prometheus_jsonl),
     }
     summary_path = output_dir / f"{run_id}-summary.json"
     summary_path.write_text(
@@ -294,6 +338,8 @@ async def run_planned_benchmark(
     requests: list[BenchmarkRequest],
     concurrency: int,
     warmup_requests: int = 3,
+    reset_cache_after_warmup: bool = False,
+    initial_sequential_requests: int = 0,
 ) -> dict[str, object]:
     """Run a heterogeneous request plan while preserving request-level evidence."""
 
@@ -303,6 +349,8 @@ async def run_planned_benchmark(
 
     if not requests or concurrency <= 0:
         raise ValueError("planned benchmark requires requests and positive concurrency")
+    if not 0 <= initial_sequential_requests <= len(requests):
+        raise ValueError("initial_sequential_requests must fit the request plan")
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     run_id = (
@@ -327,6 +375,9 @@ async def run_planned_benchmark(
                     output_len=spec.output_len,
                     request_id=f"warmup-{spec.workload}-{index}",
                     suite_started=suite_started,
+                    seed=config.benchmark.seed + len(requests) + index,
+                    temperature=config.benchmark.temperature,
+                    top_p=config.benchmark.top_p,
                 )
                 for index, spec in enumerate(warmup_plan)
             ]
@@ -335,13 +386,37 @@ async def run_planned_benchmark(
         if errors:
             raise RuntimeError(f"planned warmup failed: {errors[0]}")
 
+        cache_reset_status: int | None = None
+        if reset_cache_after_warmup:
+            reset_path = (
+                "/kvforge/cache/reset"
+                if config.serve.parallel_mode == "dp"
+                else "/reset_prefix_cache"
+            )
+            async with session.post(f"{endpoint}{reset_path}") as response:
+                cache_reset_status = response.status
+                if response.status >= 400:
+                    raise RuntimeError(
+                        f"post-warmup cache reset failed: HTTP {response.status}: "
+                        f"{(await response.text())[:1000]}"
+                    )
+
+        prometheus_monitor = PrometheusMonitor(
+            endpoint, config.benchmark.monitor_interval_sec
+        )
+        prometheus_before = await prometheus_monitor.snapshot(session)
+
         monitor = NvmlMonitor(config.benchmark.monitor_interval_sec)
         stop_monitor = asyncio.Event()
         monitor_task = asyncio.create_task(monitor.run(stop_monitor))
+        prometheus_task = asyncio.create_task(
+            prometheus_monitor.run(session, stop_monitor)
+        )
         measured_started = time.perf_counter()
-        records = await asyncio.gather(
-            *[
-                stream_completion_request(
+        records: list[RequestRecord] = []
+        for index, spec in enumerate(requests[:initial_sequential_requests]):
+            records.append(
+                await stream_completion_request(
                     session,
                     semaphore,
                     endpoint=endpoint,
@@ -350,13 +425,39 @@ async def run_planned_benchmark(
                     output_len=spec.output_len,
                     request_id=f"{spec.workload}-{index:05d}",
                     suite_started=measured_started,
+                    seed=config.benchmark.seed + index,
+                    temperature=config.benchmark.temperature,
+                    top_p=config.benchmark.top_p,
                 )
-                for index, spec in enumerate(requests)
-            ]
+            )
+        remaining = requests[initial_sequential_requests:]
+        records.extend(
+            await asyncio.gather(
+                *[
+                    stream_completion_request(
+                        session,
+                        semaphore,
+                        endpoint=endpoint,
+                        model=config.model.served_name,
+                        prompt_tokens_payload=list(spec.prompt_tokens),
+                        output_len=spec.output_len,
+                        request_id=f"{spec.workload}-{index:05d}",
+                        suite_started=measured_started,
+                        seed=config.benchmark.seed + index,
+                        temperature=config.benchmark.temperature,
+                        top_p=config.benchmark.top_p,
+                    )
+                    for index, spec in enumerate(
+                        remaining, start=initial_sequential_requests
+                    )
+                ]
+            )
         )
         wall_time_s = time.perf_counter() - measured_started
         stop_monitor.set()
         await monitor_task
+        await prometheus_task
+        prometheus_after = await prometheus_monitor.snapshot(session)
 
     benchmark = config.benchmark
     summary = summarize_requests(
@@ -379,6 +480,23 @@ async def run_planned_benchmark(
             "concurrency": concurrency,
             "workload_counts": counts,
             "nvml_sample_count": len(monitor.samples),
+            "warmup_requests": len(warmup_plan),
+            "post_warmup_cache_reset": reset_cache_after_warmup,
+            "post_warmup_cache_reset_status": cache_reset_status,
+            "initial_sequential_requests": initial_sequential_requests,
+            "system_metrics": summarize_system_metrics(
+                nvml_rows=monitor.as_dicts(),
+                prometheus_rows=prometheus_monitor.as_dicts(),
+                prometheus_before=prometheus_before,
+                prometheus_after=prometheus_after,
+                target_gpu_indices=config.serve.cuda_devices,
+                wall_time_s=wall_time_s,
+                original_prompt_tokens=sum(
+                    record.prompt_tokens for record in records if record.status == "ok"
+                ),
+                nccl_applicable=config.serve.parallel_mode == "tp",
+            ),
+            "prometheus_errors": sorted(set(prometheus_monitor.errors)),
         }
     )
     request_rows = []
@@ -389,6 +507,7 @@ async def run_planned_benchmark(
                 "workload": spec.workload,
                 "requested_input_len": len(spec.prompt_tokens),
                 "requested_output_len": spec.output_len,
+                **spec.metadata,
             }
         )
         request_rows.append(row)
@@ -404,10 +523,19 @@ async def run_planned_benchmark(
         "".join(json.dumps(row) + "\n" for row in monitor.as_dicts()),
         encoding="utf-8",
     )
+    prometheus_jsonl = output_dir / f"{run_id}-prometheus.jsonl"
+    prometheus_jsonl.write_text(
+        "".join(
+            json.dumps(row, ensure_ascii=False) + "\n"
+            for row in prometheus_monitor.as_dicts()
+        ),
+        encoding="utf-8",
+    )
     summary["artifacts"] = {
         "requests_jsonl": str(requests_jsonl),
         "requests_parquet": str(requests_parquet),
         "nvml_jsonl": str(nvml_jsonl),
+        "prometheus_jsonl": str(prometheus_jsonl),
     }
     summary_path = output_dir / f"{run_id}-summary.json"
     summary["artifacts"]["summary_json"] = str(summary_path)

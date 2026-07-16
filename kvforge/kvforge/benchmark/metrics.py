@@ -89,6 +89,11 @@ def summarize_requests(
     total_prompt = sum(record.prompt_tokens for record in successful)
     total_completion = sum(record.completion_tokens for record in successful)
     total_cached_prompt = sum(record.cached_prompt_tokens for record in successful)
+    prefix_owner_hits = sum(bool(record.prefix_owner_hit) for record in successful)
+    replica_counts: dict[str, int] = {}
+    for record in successful:
+        if record.replica_id:
+            replica_counts[record.replica_id] = replica_counts.get(record.replica_id, 0) + 1
     good = [
         record
         for record in successful
@@ -117,6 +122,9 @@ def summarize_requests(
         "total_tokens_per_s": (total_prompt + total_completion) / wall_time_s if wall_time_s else math.nan,
         "cached_prompt_tokens": total_cached_prompt,
         "prompt_cache_hit_rate": total_cached_prompt / total_prompt if total_prompt else 0.0,
+        "prefix_owner_hits": prefix_owner_hits,
+        "prefix_owner_hit_rate": prefix_owner_hits / len(successful) if successful else 0.0,
+        "replica_request_counts": replica_counts,
         "good_requests": len(good),
         "goodput_requests_per_s": len(good) / wall_time_s if wall_time_s else math.nan,
         "slo": {
