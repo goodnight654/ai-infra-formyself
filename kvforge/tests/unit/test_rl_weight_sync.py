@@ -14,6 +14,7 @@ from kvforge.rl.lora_sync import (
 )
 from kvforge.rl.vllm_worker_extension import KVForgeWorkerExtension
 from kvforge.rl.weight_sync import (
+    VLLMControlClient,
     WeightSynchronizer,
     merged_hf_state,
     parameter_hash,
@@ -141,3 +142,35 @@ def test_weight_synchronizer_close_destroys_group_once() -> None:
     synchronizer.close()
     assert calls == ["destroy"]
     assert synchronizer._nccl_group is None
+
+
+def test_vllm_control_client_exposes_distinct_tp_worker_hashes() -> None:
+    client = VLLMControlClient("http://127.0.0.1:9999")
+    results = [
+        {
+            "sha256": "a" * 64,
+            "parameter_tensors": 10,
+            "bytes": 100,
+            "device": "0",
+        },
+        {
+            "sha256": "b" * 64,
+            "parameter_tensors": 10,
+            "bytes": 100,
+            "device": "1",
+        },
+    ]
+    client._call = lambda *_args, **_kwargs: ({"results": results}, 0.25)  # type: ignore[method-assign]
+    response = client.receiver_hashes()
+    assert response == {"results": results, "elapsed_s": 0.25, "workers": 2}
+    with pytest.raises(RuntimeError, match="do not agree"):
+        client.receiver_hash()
+
+
+def test_vllm_control_client_validates_sleep_state() -> None:
+    client = VLLMControlClient("http://127.0.0.1:9999")
+    client._call = lambda *_args, **_kwargs: ({"is_sleeping": True}, 0.5)  # type: ignore[method-assign]
+    assert client.is_sleeping() == {"is_sleeping": True, "elapsed_s": 0.5}
+    client._call = lambda *_args, **_kwargs: ({"is_sleeping": "yes"}, 0.5)  # type: ignore[method-assign]
+    with pytest.raises(RuntimeError, match="unexpected sleep-state"):
+        client.is_sleeping()

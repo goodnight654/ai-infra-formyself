@@ -146,6 +146,7 @@ def run_sft(
     resume_from: Path | None = None,
     max_steps_override: int | None = None,
 ) -> dict[str, Any]:
+    run_started_monotonic_s = time.perf_counter()
     if max_steps_override is not None:
         if max_steps_override <= 0:
             raise ValueError("max_steps_override must be positive")
@@ -357,6 +358,7 @@ def run_sft(
         total_unique_tokens = 0
         last_checkpoint: dict[str, Any] | None = None
         for step in range(start_step, config.max_steps):
+            step_started_monotonic_s = time.perf_counter()
             optimizer.zero_grad(set_to_none=True)
             loss_sum = 0.0
             local_tokens = 0
@@ -410,6 +412,9 @@ def run_sft(
             step_time_s = averaged_forward_s + averaged_backward_s + averaged_optimizer_s
             step_record = {
                 "step": step + 1,
+                "step_started_monotonic_s": step_started_monotonic_s,
+                "step_completed_monotonic_s": time.perf_counter(),
+                "training_offset_start_s": step_started_monotonic_s - training_started,
                 "loss": step_loss,
                 "forward_s": averaged_forward_s,
                 "backward_s": averaged_backward_s,
@@ -420,6 +425,9 @@ def run_sft(
                 "compute_tokens_per_s": compute_tokens / step_time_s,
                 "unique_tokens_per_s": unique_tokens / step_time_s,
             }
+            step_record["training_offset_end_s"] = (
+                step_record["step_completed_monotonic_s"] - training_started
+            )
             if context.is_primary:
                 steps.append(step_record)
                 print(
@@ -464,6 +472,9 @@ def run_sft(
         result = {
             "schema_version": 1,
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "run_started_monotonic_s": run_started_monotonic_s,
+            "training_started_monotonic_s": training_started,
+            "training_completed_monotonic_s": training_started + training_wall_s,
             "git_commit": _git_commit(Path.cwd()) if context.is_primary else "",
             "name": config.name,
             "invocation_name": invocation_name,

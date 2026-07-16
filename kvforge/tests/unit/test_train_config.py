@@ -15,6 +15,11 @@ def test_m3_configs_resolve_local_paths() -> None:
     assert single.dataset_path.is_file()
     assert fsdp.lora_targets == ("q_proj", "v_proj")
 
+    g09 = load_train_config(root / "configs/train/qwen_g09_fsdp2_colocate.yaml")
+    assert g09.mode == "fsdp2"
+    assert g09.max_steps == 2
+    assert g09.output_dir.name == "g09"
+
 
 def test_training_extension_configs() -> None:
     root = Path(__file__).resolve().parents[2]

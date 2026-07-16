@@ -121,6 +121,12 @@ class VLLMControlClient:
         suffix = "" if not tags else "?" + "&".join(f"tags={tag}" for tag in tags)
         return self._call("POST", f"/wake_up{suffix}", {})[1]
 
+    def is_sleeping(self) -> dict[str, Any]:
+        body, elapsed = self._call("GET", "/is_sleeping")
+        if not isinstance(body, dict) or not isinstance(body.get("is_sleeping"), bool):
+            raise RuntimeError(f"unexpected sleep-state response: {body!r}")
+        return {"is_sleeping": body["is_sleeping"], "elapsed_s": elapsed}
+
     def init_ipc(self) -> float:
         return self._call("POST", "/init_weight_transfer_engine", {"init_info": {}})[1]
 
@@ -130,17 +136,46 @@ class VLLMControlClient:
     def finish_weight_update(self) -> float:
         return self._call("POST", "/finish_weight_update", {})[1]
 
-    def receiver_hash(self) -> dict[str, Any]:
+    def receiver_hashes(self) -> dict[str, Any]:
+        """Return every physical worker hash without assuming replicated weights.
+
+        TP=1 workers hold identical tensors, but TP>1 workers hold different
+        parameter shards.  The raw ordered set is therefore the auditable
+        identity for tensor-parallel lifecycle checks.
+        """
+
         body, elapsed = self._call(
             "POST", "/collective_rpc", {"method": "kvforge_parameter_hash", "timeout": self.timeout}
         )
-        results = body["results"]
-        if not results or not isinstance(results[0], dict):
+        if not isinstance(body, dict):
+            raise RuntimeError(f"unexpected collective hash response: {body!r}")
+        results = body.get("results")
+        if (
+            not isinstance(results, list)
+            or not results
+            or any(not isinstance(result, dict) for result in results)
+        ):
             raise RuntimeError(f"unexpected collective hash response: {body}")
+        required = {"sha256", "parameter_tensors", "bytes", "device"}
+        for result in results:
+            missing = required - set(result)
+            if missing:
+                raise RuntimeError(
+                    f"worker hash response is missing {sorted(missing)}: {result}"
+                )
+        return {"results": results, "elapsed_s": elapsed, "workers": len(results)}
+
+    def receiver_hash(self) -> dict[str, Any]:
+        response = self.receiver_hashes()
+        results = response["results"]
         first = results[0]
         if any(result != first for result in results[1:]):
             raise RuntimeError("vLLM workers do not agree on parameter hash")
-        return {**first, "elapsed_s": elapsed, "workers": len(results)}
+        return {
+            **first,
+            "elapsed_s": response["elapsed_s"],
+            "workers": response["workers"],
+        }
 
     def load_lora_adapter(
         self,
