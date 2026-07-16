@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "failed_artifact": "artifacts/g11_process_group_rss_failure.json",
+  "raw_relocated_to": "benchmarks/raw/g11/failures/process_group_rss/formal",
+  "implementation_commit": "178dacc75c0c0f6cc7812b03bbfefd9ac9d8f8a5",
+  "failed_gate": "cpu_rss_growth_too_small_for_observed_store",
+  "observed": {
+    "matrix_functional_checks": "all passed",
+    "prefix_only_cached_tokens_per_repeat": [0, 0, 0],
+    "lmcache_cached_tokens_per_repeat": [7167, 7167, 7167],
+    "lmcache_store_size_gb_per_repeat": [1.722, 1.722, 1.722],
+    "incorrect_monitor_max_process_count": 1,
+    "incorrect_mean_lmcache_rss_increment_bytes": 19267584
+  },
+  "root_cause": "The runner monitored only the wrapper process group. The wrapper starts the actual vLLM service in a new session, and vLLM starts EngineCore below that service. Therefore the samples excluded both memory-owning descendants.",
+  "correction": "Monitor the wrapper's recursive process tree with psutil so new-session descendants remain included; retain LMCache transfer logs as the primary offload-volume evidence.",
+  "disposition": "This artifact remains a formal methodology failure and is not accepted as G11 completion evidence."
+}

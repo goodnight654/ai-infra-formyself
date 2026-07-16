@@ -1,0 +1,1122 @@
+{
+  "variant": "lmcache_cpu",
+  "repeat": 1,
+  "config_path": "configs/serve/qwen_g11_lmcache_cpu.yaml",
+  "config": {
+    "name": "qwen-g11-lmcache-cpu",
+    "model": {
+      "path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "served_name": "kvforge-qwen-g11",
+      "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "trust_remote_code": false,
+      "dtype": "bfloat16",
+      "max_model_len": 8192
+    },
+    "serve": {
+      "parallel_mode": "single",
+      "host": "127.0.0.1",
+      "port": 8274,
+      "tensor_parallel_size": 1,
+      "data_parallel_size": 1,
+      "replica_ports": [],
+      "cuda_devices": [
+        1
+      ],
+      "gpu_memory_utilization": 0.03,
+      "enable_prefix_caching": true,
+      "enable_chunked_prefill": true,
+      "enforce_eager": true,
+      "optimization_level": null,
+      "spec_method": null,
+      "spec_model": null,
+      "spec_tokens": null,
+      "use_v2_model_runner": null,
+      "disable_custom_all_reduce": true,
+      "nccl_p2p_disable": true,
+      "max_num_seqs": 16,
+      "max_num_batched_tokens": 8192,
+      "kv_cache_dtype": "auto",
+      "calculate_kv_scales": false,
+      "vllm_bin": "/home/wenlong/llmads/infra-formyself/.venv-vllm/bin/vllm",
+      "log_dir": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/g11/server_logs",
+      "router_policy": "round_robin",
+      "stable_prefix_tokens": 128,
+      "prefix_affinity_weight": 1.0,
+      "queue_weight": 0.2,
+      "kv_watermark_weight": 0.4,
+      "request_cost_weight": 0.1,
+      "policy_state_path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/policy_state.json",
+      "route_log_path": "/home/wenlong/llmads/infra-formyself/kvforge/benchmarks/raw/routing_decisions.jsonl",
+      "backend_metrics_interval_sec": 0.25,
+      "enable_prompt_tokens_details": true,
+      "enable_kv_cache_metrics": true,
+      "kv_cache_metrics_sample": 1.0,
+      "enable_dev_endpoints": false,
+      "enable_sleep_mode": false,
+      "weight_transfer_backend": null,
+      "kv_transfer_config": {
+        "kv_connector": "LMCacheConnectorV1Dynamic",
+        "kv_role": "kv_both",
+        "kv_connector_module_path": "lmcache.integration.vllm.lmcache_connector_v1"
+      },
+      "lmcache_config_file": "/home/wenlong/llmads/infra-formyself/kvforge/configs/lmcache/g11_cpu_offload.yaml",
+      "worker_extension_cls": "",
+      "allow_insecure_serialization": false,
+      "block_size": null,
+      "auto_hardware_manifest": null,
+      "auto_model_manifest": null,
+      "auto_objective": "throughput",
+      "auto_input_tokens": 128,
+      "auto_output_tokens": 128,
+      "auto_concurrency": 1
+    },
+    "benchmark": {
+      "input_len": 4096,
+      "output_len": 16,
+      "concurrency": 1,
+      "requests": 8,
+      "warmup_requests": 1,
+      "prompt_token_id": 100,
+      "unique_prompts": true,
+      "prompt_pattern": "exact",
+      "shared_prefix_len": 0,
+      "prefix_groups": 1,
+      "request_timeout_sec": 300.0,
+      "monitor_interval_sec": 0.1,
+      "slo_ttft_ms": 100.0,
+      "slo_itl_ms": 10.0,
+      "slo_e2e_ms": 5000.0
+    },
+    "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/serve/qwen_g11_lmcache_cpu.yaml"
+  },
+  "status": "ok",
+  "startup_health_s": 17.01855042669922,
+  "workload": {
+    "methodology": {
+      "prompt_len": 7168,
+      "filler_count": 20,
+      "unique_prefixes_before_revisit": 21,
+      "working_set_tokens": 150528,
+      "output_len": 8,
+      "base_token_id": 1000,
+      "request_order": [
+        "store-target",
+        "filler-01",
+        "filler-02",
+        "filler-03",
+        "filler-04",
+        "filler-05",
+        "filler-06",
+        "filler-07",
+        "filler-08",
+        "filler-09",
+        "filler-10",
+        "filler-11",
+        "filler-12",
+        "filler-13",
+        "filler-14",
+        "filler-15",
+        "filler-16",
+        "filler-17",
+        "filler-18",
+        "filler-19",
+        "filler-20",
+        "revisit-target"
+      ]
+    },
+    "wall_time_s": 1.8457010542042553,
+    "requests": [
+      {
+        "phase": "store-target",
+        "record": {
+          "request_id": "store-target",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 0.006121384911239147,
+          "e2e_s": 0.09485893230885267,
+          "ttft_s": 0.05522597022354603,
+          "token_arrival_offsets_s": [
+            0.05522597022354603,
+            0.07431542407721281,
+            0.07432451797649264,
+            0.07686593011021614,
+            0.08247887995094061,
+            0.08854508027434349,
+            0.09426346328109503,
+            0.09484141506254673
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "\nA. 1023",
+          "mean_itl_s": 0.005659349262714386,
+          "tpot_s": 0.005661851726472378
+        }
+      },
+      {
+        "phase": "filler-01",
+        "record": {
+          "request_id": "filler-01",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 0.10496952198445797,
+          "e2e_s": 0.08762225601822138,
+          "ttft_s": 0.04676958313211799,
+          "token_arrival_offsets_s": [
+            0.04676958313211799,
+            0.05168546782806516,
+            0.05759192118421197,
+            0.06362889613956213,
+            0.06958540622144938,
+            0.0755518120713532,
+            0.08760010218247771,
+            0.08760822424665093
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "/T/T/T102.3",
+          "mean_itl_s": 0.005834091587790421,
+          "tpot_s": 0.005836096126586199
+        }
+      },
+      {
+        "phase": "filler-02",
+        "record": {
+          "request_id": "filler-02",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 0.1926213139668107,
+          "e2e_s": 0.08232831815257668,
+          "ttft_s": 0.04863289697095752,
+          "token_arrival_offsets_s": [
+            0.04863289697095752,
+            0.05252963025122881,
+            0.058330100029706955,
+            0.06423526117578149,
+            0.07012093206867576,
+            0.07596473908051848,
+            0.0819838959723711,
+            0.08231411594897509
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "/API/2103\n ",
+          "mean_itl_s": 0.004811602711145367,
+          "tpot_s": 0.004813631597374167
+        }
+      },
+      {
+        "phase": "filler-03",
+        "record": {
+          "request_id": "filler-03",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 0.2749771340750158,
+          "e2e_s": 0.08124904287979007,
+          "ttft_s": 0.047388398088514805,
+          "token_arrival_offsets_s": [
+            0.047388398088514805,
+            0.05165827600285411,
+            0.057452837005257607,
+            0.06327945692464709,
+            0.06930147903040051,
+            0.07510396093130112,
+            0.08084655180573463,
+            0.08123469073325396
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "spec\n    }\n 0.5",
+          "mean_itl_s": 0.004835184663534164,
+          "tpot_s": 0.00483723497018218
+        }
+      },
+      {
+        "phase": "filler-04",
+        "record": {
+          "request_id": "filler-04",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 0.35625398019328713,
+          "e2e_s": 0.08229497587308288,
+          "ttft_s": 0.04768080869689584,
+          "token_arrival_offsets_s": [
+            0.04768080869689584,
+            0.058989597018808126,
+            0.05899716867133975,
+            0.06424023862928152,
+            0.07055427087470889,
+            0.07620666176080704,
+            0.08193415962159634,
+            0.0822822768241167
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": " test_case(int n = 1,",
+          "mean_itl_s": 0.004943066875317267,
+          "tpot_s": 0.004944881025169577
+        }
+      },
+      {
+        "phase": "filler-05",
+        "record": {
+          "request_id": "filler-05",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 0.4385756282135844,
+          "e2e_s": 0.08823265787214041,
+          "ttft_s": 0.04714490193873644,
+          "token_arrival_offsets_s": [
+            0.04714490193873644,
+            0.0518644736148417,
+            0.05774750094860792,
+            0.06343859201297164,
+            0.06946964701637626,
+            0.0752574778161943,
+            0.08821534086018801,
+            0.08821534086018801
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "[][][] = 1\n    \"",
+          "mean_itl_s": 0.005867205560207367,
+          "tpot_s": 0.00586967941905771
+        }
+      },
+      {
+        "phase": "filler-06",
+        "record": {
+          "request_id": "filler-06",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 0.526835166849196,
+          "e2e_s": 0.08099549217149615,
+          "ttft_s": 0.047020490281283855,
+          "token_arrival_offsets_s": [
+            0.047020490281283855,
+            0.051502014975994825,
+            0.05724286334589124,
+            0.06304858112707734,
+            0.06884675705805421,
+            0.07460858719423413,
+            0.08064795518293977,
+            0.08097901614382863
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "  \"10 sh\n```\n\n",
+          "mean_itl_s": 0.004851217980363539,
+          "tpot_s": 0.004853571698601756
+        }
+      },
+      {
+        "phase": "filler-07",
+        "record": {
+          "request_id": "filler-07",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 0.6078570391982794,
+          "e2e_s": 0.08169459085911512,
+          "ttft_s": 0.04761376604437828,
+          "token_arrival_offsets_s": [
+            0.04761376604437828,
+            0.0522641409188509,
+            0.058025439735502005,
+            0.06392213888466358,
+            0.06997078098356724,
+            0.07549759885296226,
+            0.08128369692713022,
+            0.08166266093030572
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "\n1023 5.",
+          "mean_itl_s": 0.004864127840846777,
+          "tpot_s": 0.00486868925924812
+        }
+      },
+      {
+        "phase": "filler-08",
+        "record": {
+          "request_id": "filler-08",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 0.6896160691976547,
+          "e2e_s": 0.08145467983558774,
+          "ttft_s": 0.04795228783041239,
+          "token_arrival_offsets_s": [
+            0.04795228783041239,
+            0.060130198020488024,
+            0.060138039756566286,
+            0.06358226388692856,
+            0.06965189892798662,
+            0.07545542297884822,
+            0.08117883373051882,
+            0.08143991697579622
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "\n\n### 1200\n",
+          "mean_itl_s": 0.004783947020769119,
+          "tpot_s": 0.004786056000739336
+        }
+      },
+      {
+        "phase": "filler-09",
+        "record": {
+          "request_id": "filler-09",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 0.7710983920842409,
+          "e2e_s": 0.09006052790209651,
+          "ttft_s": 0.047361025121062994,
+          "token_arrival_offsets_s": [
+            0.047361025121062994,
+            0.05177251202985644,
+            0.057884121779352427,
+            0.0636856728233397,
+            0.06964693078771234,
+            0.07559552881866693,
+            0.0900427307933569,
+            0.0900427307933569
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": " code == 1\n    if (",
+          "mean_itl_s": 0.006097386524613414,
+          "tpot_s": 0.006099928968719074
+        }
+      },
+      {
+        "phase": "filler-10",
+        "record": {
+          "request_id": "filler-10",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 0.8611859218217432,
+          "e2e_s": 0.08229928323999047,
+          "ttft_s": 0.047171933110803366,
+          "token_arrival_offsets_s": [
+            0.047171933110803366,
+            0.05208196910098195,
+            0.05801749834790826,
+            0.06406763335689902,
+            0.06992261717095971,
+            0.07572008203715086,
+            0.08228091523051262,
+            0.08228091523051262
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "     \n  // \n*/\n\n--",
+          "mean_itl_s": 0.005015568874244179,
+          "tpot_s": 0.0050181928755981585
+        }
+      },
+      {
+        "phase": "filler-11",
+        "record": {
+          "request_id": "filler-11",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 0.943511304911226,
+          "e2e_s": 0.0815449501387775,
+          "ttft_s": 0.04697140492498875,
+          "token_arrival_offsets_s": [
+            0.04697140492498875,
+            0.051733281929045916,
+            0.05767333693802357,
+            0.06370362127199769,
+            0.06967575615271926,
+            0.07542134122923017,
+            0.0812808321788907,
+            0.08153072791174054
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "/API/102356",
+          "mean_itl_s": 0.004937046140964542,
+          "tpot_s": 0.004939077887684107
+        }
+      },
+      {
+        "phase": "filler-12",
+        "record": {
+          "request_id": "filler-12",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 1.0250831861048937,
+          "e2e_s": 0.08106118300929666,
+          "ttft_s": 0.04673561081290245,
+          "token_arrival_offsets_s": [
+            0.04673561081290245,
+            0.06053421087563038,
+            0.06054210290312767,
+            0.06293726898729801,
+            0.06914356490597129,
+            0.07490092795342207,
+            0.08046435192227364,
+            0.081030725967139
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": " past, and I'm trying to make",
+          "mean_itl_s": 0.004899302164890936,
+          "tpot_s": 0.004903653170913458
+        }
+      },
+      {
+        "phase": "filler-13",
+        "record": {
+          "request_id": "filler-13",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 1.106203350238502,
+          "e2e_s": 0.09127163654193282,
+          "ttft_s": 0.046606771647930145,
+          "token_arrival_offsets_s": [
+            0.046606771647930145,
+            0.05133394477888942,
+            0.05737571697682142,
+            0.06312447786331177,
+            0.06905087176710367,
+            0.07499887887388468,
+            0.09125057468190789,
+            0.09125815564766526
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "/API\n 10234",
+          "mean_itl_s": 0.006378769142819303,
+          "tpot_s": 0.0063806949848575255
+        }
+      },
+      {
+        "phase": "filler-14",
+        "record": {
+          "request_id": "filler-14",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 1.1974994451738894,
+          "e2e_s": 0.0814657467417419,
+          "ttft_s": 0.04717241367325187,
+          "token_arrival_offsets_s": [
+            0.04717241367325187,
+            0.05189896700903773,
+            0.05748478602617979,
+            0.06361023662611842,
+            0.06953413691371679,
+            0.07521269889548421,
+            0.08120149886235595,
+            0.08145240601152182
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "spec 1023\n   ",
+          "mean_itl_s": 0.004897141762609992,
+          "tpot_s": 0.004899047581212861
+        }
+      },
+      {
+        "phase": "filler-15",
+        "record": {
+          "request_id": "filler-15",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 1.2789902412332594,
+          "e2e_s": 0.08059915993362665,
+          "ttft_s": 0.046789532992988825,
+          "token_arrival_offsets_s": [
+            0.046789532992988825,
+            0.050907316617667675,
+            0.05691934283822775,
+            0.06277737161144614,
+            0.06843167589977384,
+            0.0744271669536829,
+            0.08028954174369574,
+            0.08058447670191526
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "e = 1\n: ,",
+          "mean_itl_s": 0.004827849101275206,
+          "tpot_s": 0.004829946705805404
+        }
+      },
+      {
+        "phase": "filler-16",
+        "record": {
+          "request_id": "filler-16",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 1.3596152812242508,
+          "e2e_s": 0.08184593264013529,
+          "ttft_s": 0.04755732789635658,
+          "token_arrival_offsets_s": [
+            0.04755732789635658,
+            0.06041916273534298,
+            0.06042681494727731,
+            0.06419680174440145,
+            0.06973758060485125,
+            0.07555260276421905,
+            0.08159192092716694,
+            0.08183016860857606
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "/API/1\n    20",
+          "mean_itl_s": 0.004896120101745639,
+          "tpot_s": 0.004898372106254101
+        }
+      },
+      {
+        "phase": "filler-17",
+        "record": {
+          "request_id": "filler-17",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 1.4414883661083877,
+          "e2e_s": 0.09070439171046019,
+          "ttft_s": 0.047135607805103064,
+          "token_arrival_offsets_s": [
+            0.047135607805103064,
+            0.05141153512522578,
+            0.05713125970214605,
+            0.0630339877679944,
+            0.06906738691031933,
+            0.07477612467482686,
+            0.090681416913867,
+            0.09068985003978014
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "/API/API, 1023",
+          "mean_itl_s": 0.006222034604953868,
+          "tpot_s": 0.006224111986479589
+        }
+      },
+      {
+        "phase": "filler-18",
+        "record": {
+          "request_id": "filler-18",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 1.5322198602370918,
+          "e2e_s": 0.0845401706174016,
+          "ttft_s": 0.05043491767719388,
+          "token_arrival_offsets_s": [
+            0.05043491767719388,
+            0.05479233060032129,
+            0.060732205864042044,
+            0.06649603880941868,
+            0.07242201268672943,
+            0.07837736187502742,
+            0.08430168265476823,
+            0.08450742997229099
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": " 100\n    \\document",
+          "mean_itl_s": 0.004867501756442445,
+          "tpot_s": 0.004872178991458246
+        }
+      },
+      {
+        "phase": "filler-19",
+        "record": {
+          "request_id": "filler-19",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 1.6168171390891075,
+          "e2e_s": 0.0826352508738637,
+          "ttft_s": 0.048556298948824406,
+          "token_arrival_offsets_s": [
+            0.048556298948824406,
+            0.05256399279460311,
+            0.058608789928257465,
+            0.06433291174471378,
+            0.07016181480139494,
+            0.07617109687998891,
+            0.08221495291218162,
+            0.08262157998979092
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "     \n\n### 541",
+          "mean_itl_s": 0.004866468720138073,
+          "tpot_s": 0.004868421703577042
+        }
+      },
+      {
+        "phase": "filler-20",
+        "record": {
+          "request_id": "filler-20",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 1.69947772892192,
+          "e2e_s": 0.0820554168894887,
+          "ttft_s": 0.05639428412541747,
+          "token_arrival_offsets_s": [
+            0.05639428412541747,
+            0.0564018152654171,
+            0.057763976976275444,
+            0.06390629429370165,
+            0.0695553901605308,
+            0.07568594999611378,
+            0.08204176602885127,
+            0.08204176602885127
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 0,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": " rev. 2017-",
+          "mean_itl_s": 0.0036639259862048285,
+          "tpot_s": 0.0036658761091530323
+        }
+      },
+      {
+        "phase": "revisit-target",
+        "record": {
+          "request_id": "revisit-target",
+          "endpoint": "http://127.0.0.1:8274",
+          "started_offset_s": 1.784992344211787,
+          "e2e_s": 0.05697512859478593,
+          "ttft_s": 0.023997836746275425,
+          "token_arrival_offsets_s": [
+            0.023997836746275425,
+            0.027865704614669085,
+            0.033833212684839964,
+            0.03937138756737113,
+            0.04527716990560293,
+            0.05106088379397988,
+            0.056961537804454565,
+            0.056961537804454565
+          ],
+          "prompt_tokens": 7168,
+          "completion_tokens": 8,
+          "status": "ok",
+          "error": "",
+          "cached_prompt_tokens": 7167,
+          "replica_id": "",
+          "policy_version": "",
+          "route_key": "",
+          "prefix_owner_hit": false,
+          "output_text": "\nA. 1023",
+          "mean_itl_s": 0.004709100151168448,
+          "tpot_s": 0.004711041692644358
+        }
+      }
+    ],
+    "metrics": {
+      "before": {
+        "prefix_queries": 0,
+        "prefix_hits": 0,
+        "external_prefix_queries": 0,
+        "external_prefix_hits": 0
+      },
+      "after_store": {
+        "prefix_queries": 7168,
+        "prefix_hits": 0,
+        "external_prefix_queries": 7168,
+        "external_prefix_hits": 0
+      },
+      "after_fill": {
+        "prefix_queries": 150528,
+        "prefix_hits": 0,
+        "external_prefix_queries": 150528,
+        "external_prefix_hits": 0
+      },
+      "after_revisit": {
+        "prefix_queries": 157696,
+        "prefix_hits": 0,
+        "external_prefix_queries": 157696,
+        "external_prefix_hits": 7167
+      },
+      "total_delta": {
+        "prefix_queries": 157696,
+        "prefix_hits": 0,
+        "external_prefix_queries": 157696,
+        "external_prefix_hits": 7167
+      },
+      "fill_delta": {
+        "prefix_queries": 143360,
+        "prefix_hits": 0,
+        "external_prefix_queries": 143360,
+        "external_prefix_hits": 0
+      },
+      "revisit_delta": {
+        "prefix_queries": 7168,
+        "prefix_hits": 0,
+        "external_prefix_queries": 7168,
+        "external_prefix_hits": 7167
+      }
+    },
+    "revisit": {
+      "cached_prompt_tokens": 7167,
+      "prompt_tokens": 7168,
+      "ttft_ms": 23.997836746275425,
+      "e2e_ms": 56.97512859478593
+    }
+  },
+  "process_rss": {
+    "samples": 179,
+    "baseline_rss_bytes": 10616832,
+    "peak_rss_bytes": 29491200,
+    "peak_increment_bytes": 18874368,
+    "max_process_count": 1,
+    "semantics": "sum of RSS across the isolated server process group; shared pages may be double-counted, so this is lifecycle evidence rather than host physical RSS",
+    "artifact": "benchmarks/raw/g11/formal/lmcache_cpu/repeat-01/process-rss.jsonl"
+  },
+  "engine_log": "benchmarks/raw/g11/formal/lmcache_cpu/repeat-01/engine.log",
+  "engine_log_sha256": "c839ed7ba3433f7430c837cdafd5b66d921340df0624262d10975089a1cf3e95",
+  "gpu_kv_capacity_tokens": 128192,
+  "connector_active": true,
+  "cpu_backend_active": true,
+  "unstable_hash_warning": false,
+  "lmcache_transfers": [
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 5.5192,
+      "throughput_gbps": 14.863
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.8123,
+      "throughput_gbps": 17.0463
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.6376,
+      "throughput_gbps": 17.6884
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.6529,
+      "throughput_gbps": 17.6302
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.7714,
+      "throughput_gbps": 17.1922
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.6756,
+      "throughput_gbps": 17.5446
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.6082,
+      "throughput_gbps": 17.8012
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.6307,
+      "throughput_gbps": 17.7148
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.7045,
+      "throughput_gbps": 17.4368
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.7654,
+      "throughput_gbps": 17.214
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.6139,
+      "throughput_gbps": 17.779
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.6356,
+      "throughput_gbps": 17.696
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.6395,
+      "throughput_gbps": 17.681
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.6875,
+      "throughput_gbps": 17.5001
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.619,
+      "throughput_gbps": 17.7596
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.5939,
+      "throughput_gbps": 17.8565
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.6245,
+      "throughput_gbps": 17.7385
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.6281,
+      "throughput_gbps": 17.7248
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 6.44,
+      "throughput_gbps": 12.7379
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.739,
+      "throughput_gbps": 17.3097
+    },
+    {
+      "operation": "store",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 4.6436,
+      "throughput_gbps": 17.6656
+    },
+    {
+      "operation": "retrieve",
+      "transferred_tokens": 7168,
+      "requested_tokens": 7168,
+      "total_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 3.7188,
+      "throughput_gbps": 22.0583
+    }
+  ],
+  "lmcache_transfer_summary": {
+    "store": {
+      "operations": 21,
+      "transferred_tokens": 150528,
+      "size_gb": 1.722,
+      "cost_ms": 100.6424,
+      "effective_throughput_gbps": 17.110084815147495,
+      "mean_reported_throughput_gbps": 17.218104761904762
+    },
+    "retrieve": {
+      "operations": 1,
+      "transferred_tokens": 7168,
+      "size_gb": 0.082,
+      "cost_ms": 3.7188,
+      "effective_throughput_gbps": 22.050123695815856,
+      "mean_reported_throughput_gbps": 22.0583
+    }
+  },
+  "validation_failures": [
+    "cpu_rss_growth_too_small_for_observed_store"
+  ],
+  "pass": false
+}

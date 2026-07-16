@@ -201,8 +201,8 @@ def _model_provenance(path: Path) -> dict[str, Any]:
     }
 
 
-async def _monitor_process_group(
-    pgid: int,
+async def _monitor_process_tree(
+    root_pid: int,
     stop: asyncio.Event,
     *,
     interval_sec: float,
@@ -211,23 +211,13 @@ async def _monitor_process_group(
 
     samples: list[dict[str, Any]] = []
     started = time.perf_counter()
+    root = psutil.Process(root_pid)
     while not stop.is_set():
-        rss = 0
-        pids: list[int] = []
-        for process in psutil.process_iter(["pid", "memory_info"]):
-            try:
-                if os.getpgid(process.pid) != pgid:
-                    continue
-                rss += int(process.info["memory_info"].rss)
-                pids.append(int(process.pid))
-            except (OSError, psutil.Error):
-                continue
+        sample = _sample_process_tree_rss(root)
         samples.append(
             {
                 "monotonic_offset_s": time.perf_counter() - started,
-                "summed_process_rss_bytes": rss,
-                "process_count": len(pids),
-                "pids": sorted(pids),
+                **sample,
             }
         )
         try:
@@ -235,6 +225,30 @@ async def _monitor_process_group(
         except TimeoutError:
             pass
     return samples
+
+
+def _sample_process_tree_rss(root: Any) -> dict[str, Any]:
+    """Sample a process and recursive descendants even when they change sessions."""
+
+    import psutil
+
+    rss = 0
+    pids: list[int] = []
+    try:
+        processes = [root, *root.children(recursive=True)]
+    except psutil.Error:
+        processes = []
+    for process in processes:
+        try:
+            rss += int(process.memory_info().rss)
+            pids.append(int(process.pid))
+        except psutil.Error:
+            continue
+    return {
+        "summed_process_rss_bytes": rss,
+        "process_count": len(pids),
+        "pids": sorted(pids),
+    }
 
 
 def _rss_summary(samples: list[dict[str, Any]]) -> dict[str, Any]:
@@ -256,8 +270,8 @@ def _rss_summary(samples: list[dict[str, Any]]) -> dict[str, Any]:
         "peak_increment_bytes": peak - baseline,
         "max_process_count": max(int(row["process_count"]) for row in nonzero),
         "semantics": (
-            "sum of RSS across the isolated server process group; shared pages may be "
-            "double-counted, so this is lifecycle evidence rather than host physical RSS"
+            "sum of RSS across the supervisor's recursive process tree; child vLLM and "
+            "EngineCore processes start new sessions, and shared pages may be double-counted"
         ),
     }
 
@@ -377,7 +391,7 @@ async def _run_repeat(
         supervisor.start()
         assert supervisor.pid is not None
         rss_task = asyncio.create_task(
-            _monitor_process_group(
+            _monitor_process_tree(
                 supervisor.pid,
                 rss_stop,
                 interval_sec=config.benchmark.monitor_interval_sec,
@@ -432,6 +446,7 @@ async def _run_repeat(
             )
             record["lmcache_transfers"] = [item.to_dict() for item in transfers]
             record["lmcache_transfer_summary"] = summarize_lmcache_transfers(transfers)
+            engine_source.unlink(missing_ok=True)
         except Exception as exc:
             record["engine_log_error"] = f"{type(exc).__name__}: {exc}"
             record["status"] = "error"
