@@ -55,6 +55,14 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _source_record(path: Path) -> dict[str, str]:
+    resolved = path.resolve() if path.is_absolute() else (ROOT / path).resolve()
+    return {
+        "path": str(resolved.relative_to(ROOT)),
+        "sha256": _sha256(resolved),
+    }
+
+
 def _dtype(name: str) -> torch.dtype:
     values = {
         "float32": torch.float32,
@@ -335,9 +343,7 @@ def _provenance(config_path: Path, device: torch.device) -> dict[str, Any]:
             "major": properties.major,
             "minor": properties.minor,
         },
-        "sources": [
-            {"path": str(path.relative_to(ROOT)), "sha256": _sha256(path)} for path in files
-        ],
+        "sources": [_source_record(path) for path in files],
         "torch_grpo_source_sha256": hashlib.sha256(
             inspect.getsource(grpo_loss).encode()
         ).hexdigest(),

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-16T06:27:29Z",
+  "implementation_commit": "e7d12796e2b865a065e46342a20e571ded56e6f2",
+  "experiment": "G12 / E12 first formal Triton loss matrix attempt",
+  "status": "runner_error_before_artifact_write",
+  "completed_before_failure": [
+    "edge-zero-mask-fp32",
+    "g10-like-fp32",
+    "typical-kl-fp32",
+    "medium-kl-fp32",
+    "long-kl-fp32",
+    "stress-kl-fp32",
+    "ragged-no-kl-fp32",
+    "very-long-kl-fp32"
+  ],
+  "error_type": "ValueError",
+  "error": "'configs/rl/g12_triton_loss.yaml' is not in the subpath of '/home/wenlong/llmads/infra-formyself/kvforge'",
+  "failure_point": "runtime provenance source path normalization",
+  "root_cause": "The default config path remained relative while _provenance called Path.relative_to(ROOT), which requires both paths to use a compatible absolute form.",
+  "data_boundary": "All eight cases executed in process, but the runner failed before writing raw timing or aggregate files. Those in-memory values are discarded and are not accepted as evidence.",
+  "correction": "Resolve relative source paths against the repository root before hashing/relativizing and cover the behavior from an unrelated current working directory.",
+  "formal_result": false
+}
