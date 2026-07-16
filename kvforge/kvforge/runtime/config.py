@@ -68,6 +68,8 @@ class ServeConfig:
     enable_dev_endpoints: bool = False
     enable_sleep_mode: bool = False
     weight_transfer_backend: str | None = None
+    kv_transfer_config: dict[str, Any] | None = None
+    lmcache_config_file: Path | None = None
     worker_extension_cls: str = ""
     allow_insecure_serialization: bool = False
     block_size: int | None = None
@@ -157,6 +159,7 @@ def load_runtime_config(path: Path) -> RuntimeConfig:
     auto_hardware_raw = serve_data.pop("auto_hardware_manifest", None)
     auto_model_raw = serve_data.pop("auto_model_manifest", None)
     spec_model_raw = serve_data.pop("spec_model", None)
+    lmcache_config_raw = serve_data.pop("lmcache_config_file", None)
     serve = ServeConfig(
         vllm_bin=vllm_bin,
         log_dir=log_dir,
@@ -169,6 +172,9 @@ def load_runtime_config(path: Path) -> RuntimeConfig:
             _expand_path(auto_model_raw, base) if auto_model_raw else None
         ),
         spec_model=_expand_path(spec_model_raw, base) if spec_model_raw else None,
+        lmcache_config_file=(
+            _expand_path(lmcache_config_raw, base) if lmcache_config_raw else None
+        ),
         replica_ports=tuple(int(value) for value in serve_data.pop("replica_ports", ())),
         cuda_devices=tuple(int(value) for value in serve_data.pop("cuda_devices", (0,))),
         **serve_data,
@@ -271,6 +277,20 @@ def validate_runtime_config(config: RuntimeConfig) -> None:
         raise ValueError("kv_cache_metrics_sample must be in (0, 1]")
     if config.serve.weight_transfer_backend not in {None, "nccl", "ipc", "sparse_nccl"}:
         raise ValueError("unsupported weight_transfer_backend")
+    if config.serve.kv_transfer_config is not None:
+        transfer = config.serve.kv_transfer_config
+        if not isinstance(transfer, dict):
+            raise ValueError("kv_transfer_config must be a mapping")
+        if not transfer.get("kv_connector") or not transfer.get("kv_role"):
+            raise ValueError("kv_transfer_config requires kv_connector and kv_role")
+        if transfer["kv_role"] not in {"kv_both", "kv_producer", "kv_consumer"}:
+            raise ValueError("unsupported kv_transfer_config kv_role")
+    if config.serve.lmcache_config_file is not None:
+        if not config.serve.lmcache_config_file.is_file():
+            raise FileNotFoundError(config.serve.lmcache_config_file)
+        connector = (config.serve.kv_transfer_config or {}).get("kv_connector", "")
+        if "LMCache" not in connector:
+            raise ValueError("lmcache_config_file requires an LMCache KV connector")
     if config.serve.allow_insecure_serialization and config.serve.weight_transfer_backend != "ipc":
         raise ValueError("insecure serialization is only required by HTTP IPC transfer")
     for value in (

@@ -94,6 +94,8 @@ def build_engine_spec(
                 json.dumps({"backend": serve.weight_transfer_backend}),
             ]
         )
+    if serve.kv_transfer_config:
+        command.extend(["--kv-transfer-config", json.dumps(serve.kv_transfer_config)])
     if serve.worker_extension_cls:
         command.extend(["--worker-extension-cls", serve.worker_extension_cls])
     if tp_size > 1 and serve.disable_custom_all_reduce:
@@ -124,6 +126,14 @@ def build_engine_spec(
         environment["VLLM_ALLOW_INSECURE_SERIALIZATION"] = "1"
     else:
         environment.pop("VLLM_ALLOW_INSECURE_SERIALIZATION", None)
+    if serve.lmcache_config_file is not None:
+        environment["LMCACHE_CONFIG_FILE"] = str(serve.lmcache_config_file)
+        # LMCache hashes cache keys in the engine process.  A fixed hash seed is
+        # required so cache identities remain stable across engine processes and
+        # is also enforced by LMCache's own startup validation.
+        environment["PYTHONHASHSEED"] = "0"
+    else:
+        environment.pop("LMCACHE_CONFIG_FILE", None)
     if (
         serve.nccl_p2p_disable
         and (tp_size > 1 or serve.weight_transfer_backend in {"nccl", "sparse_nccl"})

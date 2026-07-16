@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from kvforge.runtime.config import load_runtime_config
@@ -70,3 +71,25 @@ def test_draft_model_and_speculative_tokens_are_forwarded(tmp_path: Path) -> Non
     tokens_index = spec.command.index("--spec-tokens")
     assert spec.command[model_index + 1] == str(draft)
     assert spec.command[tokens_index + 1] == "3"
+
+
+def test_lmcache_kv_transfer_and_config_file_are_forwarded(tmp_path: Path) -> None:
+    path = _write_config(tmp_path, "single")
+    lmcache = tmp_path / "lmcache.yaml"
+    lmcache.write_text("local_cpu: true\n", encoding="utf-8")
+    path.write_text(
+        path.read_text(encoding="utf-8")
+        + "  lmcache_config_file: lmcache.yaml\n"
+        + "  kv_transfer_config:\n"
+        + "    kv_connector: LMCacheConnectorV1Dynamic\n"
+        + "    kv_role: kv_both\n"
+        + "    kv_connector_module_path: lmcache.integration.vllm.lmcache_connector_v1\n",
+        encoding="utf-8",
+    )
+    spec = build_engine_spec(load_runtime_config(path))
+    index = spec.command.index("--kv-transfer-config")
+    transfer = json.loads(spec.command[index + 1])
+    assert transfer["kv_connector"] == "LMCacheConnectorV1Dynamic"
+    assert transfer["kv_role"] == "kv_both"
+    assert spec.environment["LMCACHE_CONFIG_FILE"] == str(lmcache)
+    assert spec.environment["PYTHONHASHSEED"] == "0"

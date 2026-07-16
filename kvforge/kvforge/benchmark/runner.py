@@ -21,7 +21,7 @@ from kvforge.observability.nvml_monitor import NvmlMonitor
 from kvforge.runtime.config import BenchmarkConfig, RuntimeConfig
 
 
-async def _one_request(
+async def stream_completion_request(
     session: Any,
     semaphore: asyncio.Semaphore,
     *,
@@ -152,7 +152,7 @@ async def run_benchmark(
     suite_started = time.perf_counter()
     async with aiohttp.ClientSession(timeout=timeout) as session:
         warmups = [
-            _one_request(
+            stream_completion_request(
                 session,
                 semaphore,
                 endpoint=endpoint,
@@ -185,7 +185,7 @@ async def run_benchmark(
         measured_started = time.perf_counter()
         records = await asyncio.gather(
             *[
-                _one_request(
+                stream_completion_request(
                     session,
                     semaphore,
                     endpoint=endpoint,
@@ -318,7 +318,7 @@ async def run_planned_benchmark(
         warmup_plan = requests[: min(warmup_requests, len(requests))]
         warmups = await asyncio.gather(
             *[
-                _one_request(
+                stream_completion_request(
                     session,
                     semaphore,
                     endpoint=endpoint,
@@ -341,7 +341,7 @@ async def run_planned_benchmark(
         measured_started = time.perf_counter()
         records = await asyncio.gather(
             *[
-                _one_request(
+                stream_completion_request(
                     session,
                     semaphore,
                     endpoint=endpoint,

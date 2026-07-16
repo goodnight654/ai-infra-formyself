@@ -92,6 +92,34 @@ def test_spec_tokens_without_draft_or_method_are_rejected(tmp_path: Path) -> Non
         load_runtime_config(path)
 
 
+def test_lmcache_config_requires_lmcache_connector(tmp_path: Path) -> None:
+    path = _write_config(tmp_path, "single")
+    lmcache = tmp_path / "lmcache.yaml"
+    lmcache.write_text("local_cpu: true\n", encoding="utf-8")
+    path.write_text(
+        path.read_text(encoding="utf-8")
+        + "  lmcache_config_file: lmcache.yaml\n"
+        + "  kv_transfer_config:\n"
+        + "    kv_connector: NixlConnector\n"
+        + "    kv_role: kv_both\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="LMCache KV connector"):
+        load_runtime_config(path)
+
+
+def test_kv_transfer_requires_connector_and_role(tmp_path: Path) -> None:
+    path = _write_config(tmp_path, "single")
+    path.write_text(
+        path.read_text(encoding="utf-8")
+        + "  kv_transfer_config:\n"
+        + "    kv_connector: LMCacheConnectorV1Dynamic\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="kv_connector and kv_role"):
+        load_runtime_config(path)
+
+
 def _auto_manifests(tmp_path: Path, *, weight_bytes: int) -> tuple[Path, Path]:
     hardware = tmp_path / "hardware.json"
     hardware.write_text(

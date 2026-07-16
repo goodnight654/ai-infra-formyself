@@ -1,0 +1,7 @@
+chunk_size: 256
+local_cpu: true
+max_local_cpu_size: 2.0
+save_unfull_chunk: false
+enable_async_loading: false
+enable_blending: false
+use_layerwise: false
