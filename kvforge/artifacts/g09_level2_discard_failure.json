@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-16T13:55:56Z",
+  "implementation_commit": "0938cdbcb8a178bb900733b61c96f6af28a32122",
+  "experiment": "G09 level-2 sleep without weight reload negative control",
+  "status": "failed_as_expected_and_preserved",
+  "raw_root": "benchmarks/raw/g09_colocate/0938cdbcb8a1/repeat-1",
+  "finding": "Level-2 sleep discarded TP2 weights. Wake-up reallocated memory but did not restore model values, so inference was invalid until an explicit reload or weight transfer.",
+  "before": {
+    "completion": " Deterministic inference is important because it allows us to make predictions about the future based",
+    "token_ids": [34907, 4532, 44378, 374, 2989, 1576, 432, 6147, 601, 311, 1281, 19898, 911, 279, 3853, 3118],
+    "combined_tp_sha256": "3823517adcb691f79736cdb48e3807676019c3e7a527d9656ead47ccf36754a5",
+    "worker_sha256": [
+      "53bf2a4bd583d95bf8c494a52c8fe9c8b1d581e6ba280b832354e0884aad2b36",
+      "a38afa2eb027773225cbf6aa9ca4fc8bc0990aae0d393a483cca8c8eac2e0b4b"
+    ]
+  },
+  "after": {
+    "completion": "!!!!!!!!!!!!!!!!",
+    "token_ids": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "combined_tp_sha256": "d2dd44dc612566ccb1eac7d6bc808c2d6b13a971f8c47f85f8881b37d03831f3",
+    "worker_sha256": [
+      "1022a8bfbe62396980126601b1c7d5e8a9e6f7be9973624df934a37479c59044",
+      "1022a8bfbe62396980126601b1c7d5e8a9e6f7be9973624df934a37479c59044"
+    ]
+  },
+  "measured": {
+    "sleep_latency_s": 0.03758232994005084,
+    "gpu_0_released_bytes": 10276044800,
+    "gpu_1_released_bytes": 10276044800,
+    "gpu_0_fsdp2_peak_bytes": 4406902784,
+    "gpu_1_fsdp2_peak_bytes": 4406902784
+  },
+  "validation_failures": [
+    "TP2 physical worker identity changed across sleep/train/wake",
+    "deterministic probe text changed across lifecycle",
+    "deterministic probe token ids changed across lifecycle"
+  ],
+  "corrective_action": "Use level-1 sleep for unchanged-policy lifecycle validation; reserve level-2 sleep for flows that explicitly reload or transfer weights before serving."
+}

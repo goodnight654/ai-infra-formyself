@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Run formal dual-GPU FSDP2 + dual-GPU TP2 vLLM phased-colocate trials."""
+"""Run formal dual-GPU FSDP2 + dual-GPU TP2 vLLM phased-colocate trials.
+
+The lifecycle probe deliberately uses sleep level 1.  Level 1 backs weights in
+CPU memory and discards GPU allocations, so an unchanged policy can be restored
+after the trainer phase.  Level 2 discards weights and is valid only when a
+reload or weight-transfer phase repopulates them before inference.
+"""
 
 from __future__ import annotations
 
@@ -276,7 +282,7 @@ def run_repeat(
         raw_hash_before = client.receiver_hashes()
         hash_before = combine_tp_worker_hashes(raw_hash_before["results"])
         pause_s = client.pause(mode="wait")
-        sleep_s = client.sleep(level=2, mode="wait")
+        sleep_s = client.sleep(level=1, mode="wait")
         sleep_state = client.is_sleeping()
         monitor.mark("vllm_sleeping")
         time.sleep(0.8)
@@ -351,7 +357,7 @@ def run_repeat(
             "tp_identity_exact": hash_before == hash_after,
             "control_latency_s": {
                 "pause": pause_s,
-                "sleep_level_2": sleep_s,
+                "sleep_level_1": sleep_s,
                 "wake": wake_s,
                 "resume": resume_s,
             },
@@ -520,7 +526,7 @@ def main() -> int:
             if record.get("trainer_subprocess")
         ),
         "sleep_latency_s": repeated_statistics(
-            record.get("control_latency_s", {}).get("sleep_level_2", 0.0)
+            record.get("control_latency_s", {}).get("sleep_level_1", 0.0)
             for record in records
             if record.get("control_latency_s")
         ),
@@ -559,12 +565,13 @@ def main() -> int:
         "scope_boundary": {
             "what_this_proves": (
                 "the same two physical GPUs can phase-share a real TP=2 vLLM and a "
-                "real two-rank composable FSDP2 trainer through level-2 sleep"
+                "real two-rank composable FSDP2 trainer through CPU-backed level-1 sleep"
             ),
             "what_this_does_not_claim": (
                 "the FSDP2 phase is the project's audited SFT trainer; GRPO loss, "
                 "policy updates, and weight-transfer correctness are independently "
-                "covered by M4/G10-G13 and are not relabeled as this lifecycle test"
+                "covered by M4/G10-G13 and are not relabeled as this lifecycle test; "
+                "level-2 sleep requires an explicit reload/transfer before inference"
             ),
         },
         "methodology": {
@@ -573,7 +580,8 @@ def main() -> int:
             "physical_gpus": [0, 1],
             "vllm_parallelism": {"tensor_parallel_size": 2, "data_parallel_size": 1},
             "trainer_parallelism": {"mode": "fsdp2", "world_size": 2},
-            "sleep_level": 2,
+            "sleep_level": 1,
+            "sleep_semantics": "weights backed in CPU memory; GPU weight/KV allocations released",
             "nvml_interval_s": 0.1,
             "minimum_memory_delta_bytes": 128 * MIB,
             "deterministic_probe_seed": 20260716,

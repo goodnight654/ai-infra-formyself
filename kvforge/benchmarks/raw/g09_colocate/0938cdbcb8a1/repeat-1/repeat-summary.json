@@ -1,0 +1,1221 @@
+{
+  "repetition": 1,
+  "implementation_commit": "0938cdbcb8a178bb900733b61c96f6af28a32122",
+  "raw_root": "benchmarks/raw/g09_colocate/0938cdbcb8a1/repeat-1",
+  "raw_artifacts": {
+    "nvml_samples": {
+      "path": "benchmarks/raw/g09_colocate/0938cdbcb8a1/repeat-1/nvml-samples.json",
+      "sha256": "38cfcba4f83ec024a75097e3cbeab77276026df25bb888b45942e505053a472f"
+    },
+    "phase_timeline": {
+      "path": "benchmarks/raw/g09_colocate/0938cdbcb8a1/repeat-1/phase-timeline.json",
+      "sha256": "705e126ddeadff2c05ae3b248d3720a7763eca0e4b85809a721d44f73b9f1316"
+    }
+  },
+  "timeline": [
+    {
+      "phase": "server_starting",
+      "monotonic_offset_s": 0.023652376141399145
+    },
+    {
+      "phase": "vllm_ready_before",
+      "monotonic_offset_s": 20.045550195965916
+    },
+    {
+      "phase": "vllm_sleeping",
+      "monotonic_offset_s": 20.72504091123119
+    },
+    {
+      "phase": "fsdp2_active",
+      "monotonic_offset_s": 21.52514057699591
+    },
+    {
+      "phase": "fsdp2_complete",
+      "monotonic_offset_s": 37.72924395091832,
+      "returncode": 0
+    },
+    {
+      "phase": "vllm_waking",
+      "monotonic_offset_s": 38.251335957087576
+    },
+    {
+      "phase": "vllm_ready_after",
+      "monotonic_offset_s": 38.80273673683405
+    },
+    {
+      "phase": "complete",
+      "monotonic_offset_s": 39.71336553199217
+    }
+  ],
+  "phase_statistics": {
+    "server_starting": {
+      "0": {
+        "sample_count": 199,
+        "memory_used_min_bytes": 670236672,
+        "memory_used_mean_bytes": 2442781289.4874372,
+        "memory_used_max_bytes": 11944787968,
+        "gpu_utilization_max_percent": 5,
+        "power_max_watts": 81.959
+      },
+      "1": {
+        "sample_count": 199,
+        "memory_used_min_bytes": 670236672,
+        "memory_used_mean_bytes": 2459048049.2060304,
+        "memory_used_max_bytes": 11944787968,
+        "gpu_utilization_max_percent": 1,
+        "power_max_watts": 82.049
+      }
+    },
+    "vllm_ready_before": {
+      "0": {
+        "sample_count": 6,
+        "memory_used_min_bytes": 11946885120,
+        "memory_used_mean_bytes": 11946885120.0,
+        "memory_used_max_bytes": 11946885120,
+        "gpu_utilization_max_percent": 0,
+        "power_max_watts": 73.701
+      },
+      "1": {
+        "sample_count": 6,
+        "memory_used_min_bytes": 11946885120,
+        "memory_used_mean_bytes": 11946885120.0,
+        "memory_used_max_bytes": 11946885120,
+        "gpu_utilization_max_percent": 0,
+        "power_max_watts": 75.391
+      }
+    },
+    "vllm_sleeping": {
+      "0": {
+        "sample_count": 8,
+        "memory_used_min_bytes": 1670840320,
+        "memory_used_mean_bytes": 1670840320.0,
+        "memory_used_max_bytes": 1670840320,
+        "gpu_utilization_max_percent": 4,
+        "power_max_watts": 85.823
+      },
+      "1": {
+        "sample_count": 8,
+        "memory_used_min_bytes": 1670840320,
+        "memory_used_mean_bytes": 1670840320.0,
+        "memory_used_max_bytes": 1670840320,
+        "gpu_utilization_max_percent": 7,
+        "power_max_watts": 96.077
+      }
+    },
+    "fsdp2_active": {
+      "0": {
+        "sample_count": 162,
+        "memory_used_min_bytes": 1670840320,
+        "memory_used_mean_bytes": 3549721435.654321,
+        "memory_used_max_bytes": 4406902784,
+        "gpu_utilization_max_percent": 63,
+        "power_max_watts": 97.431
+      },
+      "1": {
+        "sample_count": 162,
+        "memory_used_min_bytes": 1670840320,
+        "memory_used_mean_bytes": 3537693152.3950615,
+        "memory_used_max_bytes": 4406902784,
+        "gpu_utilization_max_percent": 43,
+        "power_max_watts": 96.077
+      }
+    },
+    "fsdp2_complete": {
+      "0": {
+        "sample_count": 5,
+        "memory_used_min_bytes": 1670840320,
+        "memory_used_mean_bytes": 1670840320.0,
+        "memory_used_max_bytes": 1670840320,
+        "gpu_utilization_max_percent": 0,
+        "power_max_watts": 75.295
+      },
+      "1": {
+        "sample_count": 5,
+        "memory_used_min_bytes": 1670840320,
+        "memory_used_mean_bytes": 1670840320.0,
+        "memory_used_max_bytes": 1670840320,
+        "gpu_utilization_max_percent": 0,
+        "power_max_watts": 76.616
+      }
+    },
+    "vllm_waking": {
+      "0": {
+        "sample_count": 5,
+        "memory_used_min_bytes": 11923816448,
+        "memory_used_mean_bytes": 11923816448.0,
+        "memory_used_max_bytes": 11923816448,
+        "gpu_utilization_max_percent": 0,
+        "power_max_watts": 75.393
+      },
+      "1": {
+        "sample_count": 5,
+        "memory_used_min_bytes": 11923816448,
+        "memory_used_mean_bytes": 11923816448.0,
+        "memory_used_max_bytes": 11923816448,
+        "gpu_utilization_max_percent": 0,
+        "power_max_watts": 76.866
+      }
+    },
+    "vllm_ready_after": {
+      "0": {
+        "sample_count": 9,
+        "memory_used_min_bytes": 11923816448,
+        "memory_used_mean_bytes": 11925680583.11111,
+        "memory_used_max_bytes": 11925913600,
+        "gpu_utilization_max_percent": 0,
+        "power_max_watts": 80.033
+      },
+      "1": {
+        "sample_count": 9,
+        "memory_used_min_bytes": 11923816448,
+        "memory_used_mean_bytes": 11925680583.11111,
+        "memory_used_max_bytes": 11925913600,
+        "gpu_utilization_max_percent": 0,
+        "power_max_watts": 84.873
+      }
+    },
+    "complete": {}
+  },
+  "memory_evidence": {
+    "by_gpu": {
+      "0": {
+        "vllm_ready_mean_bytes": 11946885120.0,
+        "vllm_sleeping_mean_bytes": 1670840320.0,
+        "vllm_sleep_released_bytes": 10276044800.0,
+        "fsdp2_peak_observed_bytes": 4406902784,
+        "fsdp2_increase_over_sleep_bytes": 2736062464.0,
+        "vllm_ready_after_mean_bytes": 11925680583.11111
+      },
+      "1": {
+        "vllm_ready_mean_bytes": 11946885120.0,
+        "vllm_sleeping_mean_bytes": 1670840320.0,
+        "vllm_sleep_released_bytes": 10276044800.0,
+        "fsdp2_peak_observed_bytes": 4406902784,
+        "fsdp2_increase_over_sleep_bytes": 2736062464.0,
+        "vllm_ready_after_mean_bytes": 11925680583.11111
+      }
+    },
+    "minimum_required_release_bytes": 134217728,
+    "minimum_required_training_increase_bytes": 134217728
+  },
+  "warmup": {
+    "text": " Deterministic inference is important because it allows us to make predictions about the future based",
+    "token_ids": [
+      34907,
+      4532,
+      44378,
+      374,
+      2989,
+      1576,
+      432,
+      6147,
+      601,
+      311,
+      1281,
+      19898,
+      911,
+      279,
+      3853,
+      3118
+    ],
+    "finish_reason": "length",
+    "usage": {
+      "prompt_tokens": 12,
+      "total_tokens": 28,
+      "completion_tokens": 16,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "multimodal_tokens": null
+      }
+    },
+    "elapsed_s": 0.19114011200144887
+  },
+  "probe_before": {
+    "text": " Deterministic inference is important because it allows us to make predictions about the future based",
+    "token_ids": [
+      34907,
+      4532,
+      44378,
+      374,
+      2989,
+      1576,
+      432,
+      6147,
+      601,
+      311,
+      1281,
+      19898,
+      911,
+      279,
+      3853,
+      3118
+    ],
+    "finish_reason": "length",
+    "usage": {
+      "prompt_tokens": 12,
+      "total_tokens": 28,
+      "completion_tokens": 16,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "multimodal_tokens": null
+      }
+    },
+    "elapsed_s": 0.13175151497125626
+  },
+  "probe_after": {
+    "text": "!!!!!!!!!!!!!!!!",
+    "token_ids": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "finish_reason": "length",
+    "usage": {
+      "prompt_tokens": 12,
+      "total_tokens": 28,
+      "completion_tokens": 16,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "multimodal_tokens": null
+      }
+    },
+    "elapsed_s": 0.13236416969448328
+  },
+  "probe_text_exact": false,
+  "probe_token_ids_exact": false,
+  "raw_worker_hashes_before": {
+    "results": [
+      {
+        "sha256": "53bf2a4bd583d95bf8c494a52c8fe9c8b1d581e6ba280b832354e0884aad2b36",
+        "parameter_tensors": 170,
+        "bytes": 494076672,
+        "device": "0"
+      },
+      {
+        "sha256": "a38afa2eb027773225cbf6aa9ca4fc8bc0990aae0d393a483cca8c8eac2e0b4b",
+        "parameter_tensors": 170,
+        "bytes": 494076672,
+        "device": "1"
+      }
+    ],
+    "elapsed_s": 0.2847215603105724,
+    "workers": 2
+  },
+  "raw_worker_hashes_after": {
+    "results": [
+      {
+        "sha256": "1022a8bfbe62396980126601b1c7d5e8a9e6f7be9973624df934a37479c59044",
+        "parameter_tensors": 170,
+        "bytes": 494076672,
+        "device": "0"
+      },
+      {
+        "sha256": "1022a8bfbe62396980126601b1c7d5e8a9e6f7be9973624df934a37479c59044",
+        "parameter_tensors": 170,
+        "bytes": 494076672,
+        "device": "1"
+      }
+    ],
+    "elapsed_s": 0.27795663103461266,
+    "workers": 2
+  },
+  "tp_identity_before": {
+    "combined_sha256": "3823517adcb691f79736cdb48e3807676019c3e7a527d9656ead47ccf36754a5",
+    "worker_count": 2,
+    "devices": [
+      "0",
+      "1"
+    ],
+    "parameter_tensors_total": 340,
+    "bytes_total": 988153344,
+    "workers": [
+      {
+        "device": "0",
+        "sha256": "53bf2a4bd583d95bf8c494a52c8fe9c8b1d581e6ba280b832354e0884aad2b36",
+        "parameter_tensors": 170,
+        "bytes": 494076672
+      },
+      {
+        "device": "1",
+        "sha256": "a38afa2eb027773225cbf6aa9ca4fc8bc0990aae0d393a483cca8c8eac2e0b4b",
+        "parameter_tensors": 170,
+        "bytes": 494076672
+      }
+    ]
+  },
+  "tp_identity_after": {
+    "combined_sha256": "d2dd44dc612566ccb1eac7d6bc808c2d6b13a971f8c47f85f8881b37d03831f3",
+    "worker_count": 2,
+    "devices": [
+      "0",
+      "1"
+    ],
+    "parameter_tensors_total": 340,
+    "bytes_total": 988153344,
+    "workers": [
+      {
+        "device": "0",
+        "sha256": "1022a8bfbe62396980126601b1c7d5e8a9e6f7be9973624df934a37479c59044",
+        "parameter_tensors": 170,
+        "bytes": 494076672
+      },
+      {
+        "device": "1",
+        "sha256": "1022a8bfbe62396980126601b1c7d5e8a9e6f7be9973624df934a37479c59044",
+        "parameter_tensors": 170,
+        "bytes": 494076672
+      }
+    ]
+  },
+  "tp_identity_exact": false,
+  "control_latency_s": {
+    "pause": 0.029446016065776348,
+    "sleep_level_2": 0.03758232994005084,
+    "wake": 0.03944563586264849,
+    "resume": 0.004127870313823223
+  },
+  "sleep_state_after_sleep": {
+    "is_sleeping": true,
+    "elapsed_s": 0.004391515627503395
+  },
+  "sleep_state_after_wake": {
+    "is_sleeping": false,
+    "elapsed_s": 0.003926379140466452
+  },
+  "trainer_subprocess": {
+    "returncode": 0,
+    "started_monotonic_s": 3752132.996807835,
+    "completed_monotonic_s": 3752149.200880441,
+    "wall_s": 16.20407260581851,
+    "command": [
+      "/opt/conda/bin/python",
+      "-m",
+      "torch.distributed.run",
+      "--standalone",
+      "--nproc-per-node=2",
+      "-m",
+      "kvforge.cli.main",
+      "train",
+      "--config",
+      "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_g09_fsdp2_colocate.yaml"
+    ]
+  },
+  "training": {
+    "schema_version": 1,
+    "generated_at_utc": "2026-07-16T13:55:51.899162+00:00",
+    "run_started_monotonic_s": 3752135.227170129,
+    "training_started_monotonic_s": 3752138.955893136,
+    "training_completed_monotonic_s": 3752140.187604636,
+    "git_commit": "0938cdbcb8a178bb900733b61c96f6af28a32122",
+    "name": "qwen-g09-fsdp2-colocate",
+    "invocation_name": "qwen-g09-fsdp2-colocate-start000000-end000002",
+    "config": {
+      "name": "qwen-g09-fsdp2-colocate",
+      "model_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "tokenizer_path": "/home/wenlong/llmads/infra-formyself/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+      "dataset_path": "/home/wenlong/llmads/infra-formyself/kvforge/data/sft/math_train.jsonl",
+      "output_dir": "/home/wenlong/llmads/infra-formyself/kvforge/outputs/g09",
+      "result_dir": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g09_training",
+      "mode": "fsdp2",
+      "algorithm": "sft",
+      "seed": 20260716,
+      "max_steps": 2,
+      "batch_size_per_rank": 1,
+      "gradient_accumulation_steps": 1,
+      "learning_rate": 0.0002,
+      "weight_decay": 0.0,
+      "max_seq_len": 128,
+      "bf16": true,
+      "fused_adamw": true,
+      "activation_checkpointing": true,
+      "replicate_data_for_correctness": true,
+      "lora_enabled": true,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.0,
+      "lora_targets": [
+        "q_proj",
+        "v_proj"
+      ],
+      "qlora_enabled": false,
+      "qlora_quant_type": "nf4",
+      "qlora_double_quant": true,
+      "torch_compile_enabled": false,
+      "torch_compile_backend": "inductor",
+      "torch_compile_mode": "default",
+      "torch_compile_dynamic": false,
+      "attention_implementation": "sdpa",
+      "save_every_steps": 2,
+      "profiler_enabled": true,
+      "profiler_steps": 2,
+      "nccl_p2p_disable": true,
+      "source_path": "/home/wenlong/llmads/infra-formyself/kvforge/configs/train/qwen_g09_fsdp2_colocate.yaml"
+    },
+    "mode": "fsdp2",
+    "world_size": 2,
+    "start_step": 0,
+    "target_step": 2,
+    "resume_from": null,
+    "resume_audit": null,
+    "initial_loss": 1.707087516784668,
+    "initial_trainable_parameter_hash": "7130e86a089b18caeb586b0a5fe038aaf7255064ce768c8c2c5fb224951ed24e",
+    "final_trainable_parameter_hash": "3ec048a0cd8d36292ce108df4c4bc8342f2fe7d5352dc5fc9c3d36dd94383054",
+    "steps": [
+      {
+        "step": 1,
+        "step_started_monotonic_s": 3752138.95589585,
+        "step_completed_monotonic_s": 3752139.268989649,
+        "training_offset_start_s": 2.7138739824295044e-06,
+        "loss": 1.707087516784668,
+        "forward_s": 0.0640110147651285,
+        "backward_s": 0.11918930104002357,
+        "optimizer_s": 0.12724862154573202,
+        "step_time_s": 0.3104489373508841,
+        "compute_tokens": 116,
+        "unique_tokens": 58,
+        "compute_tokens_per_s": 373.65243054090826,
+        "unique_tokens_per_s": 186.82621527045413,
+        "training_offset_end_s": 0.3130965130403638
+      },
+      {
+        "step": 2,
+        "step_started_monotonic_s": 3752139.269086098,
+        "step_completed_monotonic_s": 3752139.457766354,
+        "training_offset_start_s": 0.31319296173751354,
+        "loss": 1.3342583179473877,
+        "forward_s": 0.06403509271331131,
+        "backward_s": 0.11777276499196887,
+        "optimizer_s": 0.003945532953366637,
+        "step_time_s": 0.18575339065864682,
+        "compute_tokens": 128,
+        "unique_tokens": 64,
+        "compute_tokens_per_s": 689.0856718476896,
+        "unique_tokens_per_s": 344.5428359238448,
+        "training_offset_end_s": 0.5018732179887593
+      }
+    ],
+    "training_wall_s": 1.2317114998586476,
+    "total_compute_tokens": 244,
+    "total_unique_tokens": 122,
+    "compute_tokens_per_s": 198.09833717392561,
+    "unique_tokens_per_s": 99.04916858696281,
+    "peak_allocated_bytes": 1122375680,
+    "peak_reserved_bytes": 1778384896,
+    "rank_runtimes": [
+      {
+        "rank": 0,
+        "device": "cuda:0",
+        "peak_allocated_bytes": 1122375680,
+        "peak_reserved_bytes": 1778384896,
+        "profiler": {
+          "enabled": true,
+          "trace_path": "/home/wenlong/llmads/infra-formyself/kvforge/outputs/g09/qwen-g09-fsdp2-colocate/qwen-g09-fsdp2-colocate-start000000-end000002/profiler/rank-0.json.gz",
+          "event_count": 594,
+          "communication_self_device_time_us": 215230.06399999995,
+          "communication_definition": "sum of low-level ncclDevKernel_* self device time; parent c10d/FSDP events are excluded to avoid double counting",
+          "top_operators": [
+            {
+              "key": "ProfilerStep*",
+              "count": 2,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 499962.0069999999,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "record_param_comms",
+              "count": 164,
+              "self_cpu_time_us": 7011.615999999092,
+              "self_device_time_us": 215230.06399999995,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)",
+              "count": 100,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 168763.9079999999,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "nccl:_all_gather_base",
+              "count": 100,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 168763.9079999999,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "Optimizer.step#AdamW.step",
+              "count": 2,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 51535.46899999998,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "ncclDevKernel_ReduceScatter_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>)",
+              "count": 48,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 42788.949000000066,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "nccl:_reduce_scatter_base",
+              "count": 48,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 42788.949000000066,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "aten::mm",
+              "count": 1492,
+              "self_cpu_time_us": 33040.22299999844,
+              "self_device_time_us": 6378.643000000071,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 260396032
+            },
+            {
+              "key": "nccl:all_reduce",
+              "count": 14,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 3677.206999999966,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "aten::fill_",
+              "count": 3409,
+              "self_cpu_time_us": 7331.131000000206,
+              "self_device_time_us": 3515.168999998974,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "aten::mul",
+              "count": 2141,
+              "self_cpu_time_us": 15705.039000000266,
+              "self_device_time_us": 2777.2080000007936,
+              "cpu_memory_bytes": -16,
+              "device_memory_bytes": 328100864
+            },
+            {
+              "key": "aten::_foreach_copy_",
+              "count": 196,
+              "self_cpu_time_us": 1064.3619999997964,
+              "self_device_time_us": 2628.6330000000153,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(anonymous namespace)::TensorListMetadata<2>, at::native::(anonymous namespace)::UnaryOpFunctor<c10::BFloat16, 2, 1, 1>, at::native::Copy<c10::BFloat16, c10::BFloat16> >(at::native::(anonymous namespace)::TensorListMetadata<2>, at::native::(anonymous namespace)::UnaryOpFunctor<c10::BFloat16, 2, 1, 1>, at::native::Copy<c10::BFloat16, c10::BFloat16>)",
+              "count": 112,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 2453.9819999999463,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "aten::split_with_sizes_copy",
+              "count": 100,
+              "self_cpu_time_us": 2478.2600000000275,
+              "self_device_time_us": 2316.6140000001305,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "at::native::detail::split_with_sizes_copy_out_contiguous_no_cast_kernel(char**, char**, long*, long*, long*, long, long)",
+              "count": 100,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 2316.6140000001305,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul> >(int, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>)",
+              "count": 1314,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 2178.34699999954,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "cudaStreamIsCapturing",
+              "count": 1937,
+              "self_cpu_time_us": 525.3019999985074,
+              "self_device_time_us": 2001.6400000000558,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8::Params)",
+              "count": 480,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 1988.679999999551,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "aten::copy_",
+              "count": 1153,
+              "self_cpu_time_us": 3981.1890000011717,
+              "self_device_time_us": 1765.2890000001264,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>)",
+              "count": 2,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 1762.3149999999732,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "ncclDevKernel_AllReduce_Sum_f64_RING_LL(ncclDevKernelArgsStorage<4096ul>)",
+              "count": 8,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 1737.1330000000307,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "FSDP::all_gather_copy_out",
+              "count": 4,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 1495.82100000002,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "aten::addmm",
+              "count": 288,
+              "self_cpu_time_us": 6155.021000000344,
+              "self_device_time_us": 1484.104999999483,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 14540800
+            },
+            {
+              "key": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+              "count": 868,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 1467.0180000007367,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "FSDP::all_gather",
+              "count": 4,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 1404.4640000000431,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_tn_align8::Params)",
+              "count": 192,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 1199.0600000000013,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_tn_align8::Params)",
+              "count": 288,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 1184.507000000398,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+              "count": 1364,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 1052.0489999997862,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "aten::add",
+              "count": 826,
+              "self_cpu_time_us": 5242.892000000829,
+              "self_device_time_us": 920.3129999998109,
+              "cpu_memory_bytes": -16,
+              "device_memory_bytes": 50323456
+            },
+            {
+              "key": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_nn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_nn_align8::Params)",
+              "count": 192,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 721.1819999997679,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            }
+          ]
+        }
+      },
+      {
+        "rank": 1,
+        "device": "cuda:1",
+        "peak_allocated_bytes": 1122375680,
+        "peak_reserved_bytes": 1778384896,
+        "profiler": {
+          "enabled": true,
+          "trace_path": "/home/wenlong/llmads/infra-formyself/kvforge/outputs/g09/qwen-g09-fsdp2-colocate/qwen-g09-fsdp2-colocate-start000000-end000002/profiler/rank-1.json.gz",
+          "event_count": 594,
+          "communication_self_device_time_us": 167618.603,
+          "communication_definition": "sum of low-level ncclDevKernel_* self device time; parent c10d/FSDP events are excluded to avoid double counting",
+          "top_operators": [
+            {
+              "key": "ProfilerStep*",
+              "count": 2,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 499991.37500000006,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "record_param_comms",
+              "count": 164,
+              "self_cpu_time_us": 6047.133999999656,
+              "self_device_time_us": 167618.603,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)",
+              "count": 100,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 166819.6989999998,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "nccl:_all_gather_base",
+              "count": 100,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 166819.6989999998,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "Optimizer.step#AdamW.step",
+              "count": 2,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 52226.76699999999,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "aten::mm",
+              "count": 1492,
+              "self_cpu_time_us": 32354.888000000064,
+              "self_device_time_us": 6780.003000000761,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 260396032
+            },
+            {
+              "key": "aten::fill_",
+              "count": 3409,
+              "self_cpu_time_us": 7352.210000000106,
+              "self_device_time_us": 3649.7069999996183,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "aten::mul",
+              "count": 2141,
+              "self_cpu_time_us": 15785.791999999354,
+              "self_device_time_us": 3091.598999999327,
+              "cpu_memory_bytes": -16,
+              "device_memory_bytes": 328100864
+            },
+            {
+              "key": "aten::_foreach_copy_",
+              "count": 196,
+              "self_cpu_time_us": 1073.1810000000778,
+              "self_device_time_us": 2697.886999999758,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8::Params)",
+              "count": 480,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 2552.219000000103,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(anonymous namespace)::TensorListMetadata<2>, at::native::(anonymous namespace)::UnaryOpFunctor<c10::BFloat16, 2, 1, 1>, at::native::Copy<c10::BFloat16, c10::BFloat16> >(at::native::(anonymous namespace)::TensorListMetadata<2>, at::native::(anonymous namespace)::UnaryOpFunctor<c10::BFloat16, 2, 1, 1>, at::native::Copy<c10::BFloat16, c10::BFloat16>)",
+              "count": 112,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 2510.689999999794,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "cudaThreadExchangeStreamCaptureMode",
+              "count": 568,
+              "self_cpu_time_us": 109.52899999987403,
+              "self_device_time_us": 2444.190000000006,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": -8844288
+            },
+            {
+              "key": "cudaStreamIsCapturing",
+              "count": 1937,
+              "self_cpu_time_us": 530.4370000004567,
+              "self_device_time_us": 2385.439999999964,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "aten::split_with_sizes_copy",
+              "count": 100,
+              "self_cpu_time_us": 2559.284000000453,
+              "self_device_time_us": 2329.1240000003963,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "at::native::detail::split_with_sizes_copy_out_contiguous_no_cast_kernel(char**, char**, long*, long*, long*, long, long)",
+              "count": 100,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 2329.1240000003963,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul> >(int, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>)",
+              "count": 1314,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 2255.9060000004006,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "aten::addmm",
+              "count": 288,
+              "self_cpu_time_us": 6185.982000000853,
+              "self_device_time_us": 1953.789000000048,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 14540800
+            },
+            {
+              "key": "aten::copy_",
+              "count": 1153,
+              "self_cpu_time_us": 3953.437999998747,
+              "self_device_time_us": 1843.7150000000825,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+              "count": 868,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 1682.416999999774,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_tn_align8::Params)",
+              "count": 288,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 1570.3419999998987,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "FSDP::all_gather_copy_out",
+              "count": 4,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 1476.2999999999938,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "FSDP::all_gather",
+              "count": 4,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 1410.7660000000333,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_tn_align8::Params)",
+              "count": 192,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 1131.3450000000685,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "aten::add",
+              "count": 826,
+              "self_cpu_time_us": 5181.063000000635,
+              "self_device_time_us": 1110.566000000119,
+              "cpu_memory_bytes": -16,
+              "device_memory_bytes": 50323456
+            },
+            {
+              "key": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+              "count": 1364,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 1074.100999999826,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul>)",
+              "count": 768,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 838.8930000000619,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_nn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_nn_align8::Params)",
+              "count": 192,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 739.6040000002831,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "ncclDevKernel_ReduceScatter_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>)",
+              "count": 48,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 727.7680000001565,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "nccl:_reduce_scatter_base",
+              "count": 48,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 727.7680000001565,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            },
+            {
+              "key": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+              "count": 296,
+              "self_cpu_time_us": 0.0,
+              "self_device_time_us": 724.3080000002028,
+              "cpu_memory_bytes": 0,
+              "device_memory_bytes": 0
+            }
+          ]
+        }
+      }
+    ],
+    "lora": {
+      "replaced_modules": [
+        "model.layers.0.self_attn.q_proj",
+        "model.layers.0.self_attn.v_proj",
+        "model.layers.1.self_attn.q_proj",
+        "model.layers.1.self_attn.v_proj",
+        "model.layers.2.self_attn.q_proj",
+        "model.layers.2.self_attn.v_proj",
+        "model.layers.3.self_attn.q_proj",
+        "model.layers.3.self_attn.v_proj",
+        "model.layers.4.self_attn.q_proj",
+        "model.layers.4.self_attn.v_proj",
+        "model.layers.5.self_attn.q_proj",
+        "model.layers.5.self_attn.v_proj",
+        "model.layers.6.self_attn.q_proj",
+        "model.layers.6.self_attn.v_proj",
+        "model.layers.7.self_attn.q_proj",
+        "model.layers.7.self_attn.v_proj",
+        "model.layers.8.self_attn.q_proj",
+        "model.layers.8.self_attn.v_proj",
+        "model.layers.9.self_attn.q_proj",
+        "model.layers.9.self_attn.v_proj",
+        "model.layers.10.self_attn.q_proj",
+        "model.layers.10.self_attn.v_proj",
+        "model.layers.11.self_attn.q_proj",
+        "model.layers.11.self_attn.v_proj",
+        "model.layers.12.self_attn.q_proj",
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.13.self_attn.q_proj",
+        "model.layers.13.self_attn.v_proj",
+        "model.layers.14.self_attn.q_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.15.self_attn.q_proj",
+        "model.layers.15.self_attn.v_proj",
+        "model.layers.16.self_attn.q_proj",
+        "model.layers.16.self_attn.v_proj",
+        "model.layers.17.self_attn.q_proj",
+        "model.layers.17.self_attn.v_proj",
+        "model.layers.18.self_attn.q_proj",
+        "model.layers.18.self_attn.v_proj",
+        "model.layers.19.self_attn.q_proj",
+        "model.layers.19.self_attn.v_proj",
+        "model.layers.20.self_attn.q_proj",
+        "model.layers.20.self_attn.v_proj",
+        "model.layers.21.self_attn.q_proj",
+        "model.layers.21.self_attn.v_proj",
+        "model.layers.22.self_attn.q_proj",
+        "model.layers.22.self_attn.v_proj",
+        "model.layers.23.self_attn.q_proj",
+        "model.layers.23.self_attn.v_proj"
+      ],
+      "total_parameters": 494573440,
+      "trainable_parameters": 540672,
+      "trainable_fraction": 0.0010932087254827108
+    },
+    "qlora": {
+      "enabled": false,
+      "weight_bits": null,
+      "quant_type": null,
+      "double_quant": null,
+      "compute_dtype": null,
+      "linear4bit_module_count": 0,
+      "bitsandbytes_version": null,
+      "frozen_parameter_storage_bytes": null
+    },
+    "fsdp2": {
+      "enabled": true,
+      "api": "torch.distributed.fsdp.fully_shard (FSDP2)",
+      "world_size": 2,
+      "sharded_layers": 24,
+      "param_dtype": "bfloat16",
+      "reduce_dtype": "float32"
+    },
+    "ddp": {
+      "enabled": false
+    },
+    "torch_compile": {
+      "enabled": false,
+      "backend": null,
+      "mode": null,
+      "dynamic": null,
+      "wrap_time_s": 0.0
+    },
+    "model_load_s": 1.1258670310489833,
+    "rank_trainable_parameter_hashes": [
+      {
+        "rank": 0,
+        "trainable_parameter_hash": "3ec048a0cd8d36292ce108df4c4bc8342f2fe7d5352dc5fc9c3d36dd94383054"
+      },
+      {
+        "rank": 1,
+        "trainable_parameter_hash": "3ec048a0cd8d36292ce108df4c4bc8342f2fe7d5352dc5fc9c3d36dd94383054"
+      }
+    ],
+    "rank_trainable_parameter_hash_match": true,
+    "activation_checkpointing": true,
+    "checkpoint": {
+      "schema_version": 1,
+      "step": 2,
+      "world_size": 2,
+      "mode": "fsdp2",
+      "trainable_parameter_hash": "3ec048a0cd8d36292ce108df4c4bc8342f2fe7d5352dc5fc9c3d36dd94383054",
+      "save_time_s": 0.15287662111222744,
+      "checkpoint_bytes": 7766141,
+      "state_scope": "trainable parameters plus optimizer; frozen base weights come from model_path",
+      "storage_backend": "torch.distributed.checkpoint",
+      "config_name": "qwen-g09-fsdp2-colocate",
+      "path": "/home/wenlong/llmads/infra-formyself/kvforge/outputs/g09/qwen-g09-fsdp2-colocate/step-000002"
+    },
+    "environment": {
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "nccl": [
+        2,
+        28,
+        9
+      ],
+      "nccl_p2p_disable": "1"
+    },
+    "result_path": "/home/wenlong/llmads/infra-formyself/kvforge/artifacts/g09_training/qwen-g09-fsdp2-colocate-start000000-end000002.json"
+  },
+  "training_output_files": [
+    {
+      "path": "benchmarks/raw/g09_colocate/0938cdbcb8a1/repeat-1/training-output/qwen-g09-fsdp2-colocate-start000000-end000002/profiler/rank-0-summary.json",
+      "bytes": 9145,
+      "sha256": "4106cddc7f079dc887feff77d1798f182cf9538d5a5e3f087aeac75343440bd1"
+    },
+    {
+      "path": "benchmarks/raw/g09_colocate/0938cdbcb8a1/repeat-1/training-output/qwen-g09-fsdp2-colocate-start000000-end000002/profiler/rank-0.json.gz",
+      "bytes": 3300451,
+      "sha256": "a3160762694e4afe425f3f237867be918f8bb398f96ffb173384c713f6f25ea1"
+    },
+    {
+      "path": "benchmarks/raw/g09_colocate/0938cdbcb8a1/repeat-1/training-output/qwen-g09-fsdp2-colocate-start000000-end000002/profiler/rank-1-summary.json",
+      "bytes": 9934,
+      "sha256": "315f7a907f0ee9bf757ea6fa63bfc12829e26bb1139537d070a6ffc7b43f43ad"
+    },
+    {
+      "path": "benchmarks/raw/g09_colocate/0938cdbcb8a1/repeat-1/training-output/qwen-g09-fsdp2-colocate-start000000-end000002/profiler/rank-1.json.gz",
+      "bytes": 3303175,
+      "sha256": "a32eb4f135c43de839228ae2a07dcc7189498b137b5cdc861c9fcf8b8c997cee"
+    },
+    {
+      "path": "benchmarks/raw/g09_colocate/0938cdbcb8a1/repeat-1/training-output/step-000002/distributed/.metadata",
+      "bytes": 198849,
+      "sha256": "f2b453d128dd39a4206b733f5cb9ca5c44b5148bd2327fb9ab8390a419123bb0"
+    },
+    {
+      "path": "benchmarks/raw/g09_colocate/0938cdbcb8a1/repeat-1/training-output/step-000002/distributed/__0_0.distcp",
+      "bytes": 3698208,
+      "sha256": "37d272ba7aeee4f2ab6fbc6e99ecc0da814dd57a6b9c111241af81db0ef6028d"
+    },
+    {
+      "path": "benchmarks/raw/g09_colocate/0938cdbcb8a1/repeat-1/training-output/step-000002/distributed/__1_0.distcp",
+      "bytes": 3869084,
+      "sha256": "d8cac7800469e4f50700a5da624936f1767d00f92a4b2f3273da14c456874fcb"
+    },
+    {
+      "path": "benchmarks/raw/g09_colocate/0938cdbcb8a1/repeat-1/training-output/step-000002/trainer_state.json",
+      "bytes": 439,
+      "sha256": "3cfa3962d5ff699a5d253d5bb49584aa348a61eb4baf161c26655e8942d3058d"
+    }
+  ],
+  "step_timeline": [
+    {
+      "step": 1,
+      "start_offset_s": 27.48425085702911,
+      "end_offset_s": 27.79734465619549,
+      "step_time_s": 0.3104489373508841,
+      "loss": 1.707087516784668,
+      "forward_s": 0.0640110147651285,
+      "backward_s": 0.11918930104002357,
+      "optimizer_s": 0.12724862154573202
+    },
+    {
+      "step": 2,
+      "start_offset_s": 27.79744110489264,
+      "end_offset_s": 27.986121361143887,
+      "step_time_s": 0.18575339065864682,
+      "loss": 1.3342583179473877,
+      "forward_s": 0.06403509271331131,
+      "backward_s": 0.11777276499196887,
+      "optimizer_s": 0.003945532953366637
+    }
+  ],
+  "runtime_failure": null,
+  "validation_failures": [
+    "TP2 physical worker identity changed across sleep/train/wake",
+    "deterministic probe text changed across lifecycle",
+    "deterministic probe token ids changed across lifecycle"
+  ],
+  "pass": false
+}
