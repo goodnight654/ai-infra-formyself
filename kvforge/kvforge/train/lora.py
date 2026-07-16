@@ -54,8 +54,13 @@ class LoRALinear(nn.Module):
         base_output = self.base(inputs)
         if not self.adapters_enabled:
             return base_output
-        update = F.linear(F.linear(self.dropout(inputs), self.lora_A), self.lora_B)
-        return base_output + update * self.scaling
+        # Keep the optimizer-facing adapter parameters in FP32, but make the
+        # wrapper safe when the frozen base and its activations are BF16.  The
+        # explicit casts are also required by inference paths such as
+        # ``model.generate()``, which do not necessarily run under autocast.
+        adapter_inputs = self.dropout(inputs).to(self.lora_A.dtype)
+        update = F.linear(F.linear(adapter_inputs, self.lora_A), self.lora_B)
+        return base_output + update.to(base_output.dtype) * self.scaling
 
     @torch.no_grad()
     def merged_weight(self) -> torch.Tensor:

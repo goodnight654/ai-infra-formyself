@@ -1,0 +1,117 @@
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 15949.39it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/wenlong/llmads/infra-formyself/kvforge/kvforge/cli/main.py", line 274, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/wenlong/llmads/infra-formyself/kvforge/kvforge/cli/main.py", line 262, in main
+    result = run_grpo(
+        config,
+        resume_from=args.resume_from,
+        max_steps_override=args.max_steps,
+    )
+  File "/home/wenlong/llmads/infra-formyself/kvforge/kvforge/rl/trainer.py", line 277, in run_grpo
+    probe_before = _probe(
+        backend,
+    ...<3 lines>...
+        max_tokens=config.max_completion_len,
+    )
+  File "/home/wenlong/llmads/infra-formyself/kvforge/kvforge/rl/trainer.py", line 163, in _probe
+    rollouts = backend.generate(
+        [prompt],
+    ...<5 lines>...
+        cache_salt=cache_salt,
+    )
+  File "/home/wenlong/llmads/infra-formyself/kvforge/kvforge/rl/rollout_manager.py", line 182, in generate
+    sequences = self.model.generate(
+        **inputs,
+    ...<5 lines>...
+        pad_token_id=self.tokenizer.pad_token_id,
+    )
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/transformers/generation/utils.py", line 2645, in generate
+    result = decoding_method(
+        self,
+    ...<5 lines>...
+        **model_kwargs,
+    )
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/transformers/generation/utils.py", line 2845, in _sample
+    outputs = self._prefill(
+        input_ids,
+    ...<2 lines>...
+        is_first_iteration=not generation_config.is_assistant,
+    )
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/transformers/generation/utils.py", line 3896, in _prefill
+    return self(**model_inputs, return_dict=True)
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/transformers/utils/generic.py", line 911, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 462, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ~~~~~~~~~~^
+        input_ids=input_ids,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/transformers/utils/generic.py", line 1040, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/transformers/utils/output_capturing.py", line 252, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 399, in forward
+    hidden_states = decoder_layer(
+        hidden_states,
+    ...<5 lines>...
+        **kwargs,
+    )
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/transformers/modeling_layers.py", line 93, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 293, in forward
+    hidden_states, _ = self.self_attn(
+                       ~~~~~~~~~~~~~~^
+        hidden_states=hidden_states,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 217, in forward
+    query_states = self.q_proj(hidden_states).view(hidden_shape).transpose(1, 2)
+                   ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/wenlong/llmads/infra-formyself/.venv-vllm/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/wenlong/llmads/infra-formyself/kvforge/kvforge/train/lora.py", line 57, in forward
+    update = F.linear(F.linear(self.dropout(inputs), self.lora_A), self.lora_B)
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: expected mat1 and mat2 to have the same dtype, but got: c10::BFloat16 != float

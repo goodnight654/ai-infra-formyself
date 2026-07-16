@@ -53,6 +53,29 @@ def test_trainable_hash_changes_after_adapter_update() -> None:
     assert trainable_parameter_hash(model) != first
 
 
+def test_fp32_lora_adapters_accept_bfloat16_base_activations_without_autocast() -> None:
+    torch.manual_seed(11)
+    base = nn.Linear(4, 4).to(dtype=torch.bfloat16)
+    inputs = torch.randn(3, 4, dtype=torch.bfloat16)
+    expected = base(inputs).detach()
+    wrapped = LoRALinear(base, rank=2, alpha=4, dropout=0)
+
+    initial = wrapped(inputs)
+    assert torch.equal(initial, expected)
+    assert initial.dtype == torch.bfloat16
+    assert wrapped.lora_A.dtype == torch.float32
+    assert wrapped.lora_B.dtype == torch.float32
+
+    with torch.no_grad():
+        wrapped.lora_B.fill_(0.125)
+    loss = wrapped(inputs).float().square().mean()
+    loss.backward()
+    assert wrapped.lora_A.grad is not None
+    assert wrapped.lora_A.grad.dtype == torch.float32
+    assert wrapped.lora_B.grad is not None
+    assert wrapped.lora_B.grad.dtype == torch.float32
+
+
 def test_trainable_hash_ignores_transparent_wrapper_prefixes() -> None:
     base = nn.Linear(4, 3, bias=False)
     base.weight.requires_grad = True

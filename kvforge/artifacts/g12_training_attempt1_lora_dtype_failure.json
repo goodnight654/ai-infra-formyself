@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-16T06:42:31Z",
+  "implementation_commit": "58ffecaf1889e047f94b35b2cbff4f0652e45376",
+  "experiment": "G12 real one-step GRPO PyTorch/Triton integration parity, attempt 1",
+  "status": "pytorch_baseline_failed_before_training_step",
+  "completed_before_failure": [
+    "loaded Qwen2.5-0.5B-Instruct weights",
+    "injected FP32 LoRA adapters into the BF16 model",
+    "started the pre-training Transformers generation probe"
+  ],
+  "error_type": "RuntimeError",
+  "error": "expected mat1 and mat2 to have the same dtype, but got: c10::BFloat16 != float",
+  "failure_point": "LoRALinear.forward during the pre-training Transformers generation probe",
+  "root_cause": "LoRA parameters intentionally use FP32 for optimizer stability, while the frozen Qwen base and probe activations use BF16. The generation path runs outside trainer autocast, and LoRALinear passed BF16 activations directly to an FP32 linear operation.",
+  "correction": "Cast adapter inputs to the FP32 adapter dtype, compute the low-rank update, then cast the update to the frozen base output dtype before addition. Cover inference without autocast and FP32 gradient preservation in a regression test.",
+  "preserved_log": "benchmarks/raw/g12/training_attempt1_lora_dtype_failure/logs/pytorch.log",
+  "preserved_log_sha256": "08b9cfb0942347d6c72e26a0c2df223546cdae05ad2429739766f30f3fefaf88",
+  "preserved_partial_policy_state": "artifacts/g12/training_attempt1_lora_dtype_failure/pytorch-policy.json",
+  "preserved_partial_policy_state_sha256": "e41627ea78a9d2ed1292a7aa31e2442720a72be1484a9b78851a9f5c916dcf88",
+  "data_boundary": "No optimizer step completed, the Triton variant was not launched, and no aggregate parity artifact was written. This attempt is not accepted as G12 training-parity evidence.",
+  "formal_result": false
+}
