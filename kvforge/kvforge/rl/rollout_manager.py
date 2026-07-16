@@ -65,7 +65,17 @@ def _json_request(
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"{method} {url} failed with HTTP {exc.code}: {body}") from exc
-    return (json.loads(body) if body else None), time.perf_counter() - started
+    if not body:
+        parsed: Any = None
+    else:
+        text = body.decode("utf-8")
+        try:
+            parsed = json.loads(text)
+        except json.JSONDecodeError:
+            # vLLM's dynamic LoRA endpoints intentionally return plain-text
+            # success messages, while its data and control APIs return JSON.
+            parsed = text
+    return parsed, time.perf_counter() - started
 
 
 class VLLMRolloutBackend:

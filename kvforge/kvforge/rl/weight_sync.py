@@ -142,6 +142,44 @@ class VLLMControlClient:
             raise RuntimeError("vLLM workers do not agree on parameter hash")
         return {**first, "elapsed_s": elapsed, "workers": len(results)}
 
+    def load_lora_adapter(
+        self,
+        *,
+        name: str,
+        path: str,
+        load_inplace: bool,
+    ) -> dict[str, Any]:
+        body, elapsed = self._call(
+            "POST",
+            "/v1/load_lora_adapter",
+            {
+                "lora_name": name,
+                "lora_path": path,
+                "load_inplace": load_inplace,
+            },
+        )
+        if not isinstance(body, str) or not body.startswith("Success:"):
+            raise RuntimeError(f"unexpected dynamic LoRA response: {body!r}")
+        return {"response": body, "elapsed_s": elapsed}
+
+    def lora_hash(self, adapter_id: int) -> dict[str, Any]:
+        body, elapsed = self._call(
+            "POST",
+            "/collective_rpc",
+            {
+                "method": "kvforge_lora_hash",
+                "args": [str(adapter_id)],
+                "timeout": self.timeout,
+            },
+        )
+        results = body["results"]
+        if not results or not isinstance(results[0], dict):
+            raise RuntimeError(f"unexpected collective LoRA hash response: {body}")
+        first = results[0]
+        if any(result != first for result in results[1:]):
+            raise RuntimeError("vLLM workers do not agree on LoRA adapter hash")
+        return {**first, "elapsed_s": elapsed, "workers": len(results)}
+
 
 @dataclass
 class WeightSynchronizer:

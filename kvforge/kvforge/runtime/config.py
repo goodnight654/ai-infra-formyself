@@ -67,6 +67,12 @@ class ServeConfig:
     kv_cache_metrics_sample: float = 1.0
     enable_dev_endpoints: bool = False
     enable_sleep_mode: bool = False
+    enable_lora: bool = False
+    max_lora_rank: int = 16
+    max_loras: int = 1
+    max_cpu_loras: int = 1
+    lora_dtype: str = "auto"
+    allow_runtime_lora_updating: bool = False
     weight_transfer_backend: str | None = None
     kv_transfer_config: dict[str, Any] | None = None
     lmcache_config_file: Path | None = None
@@ -277,6 +283,16 @@ def validate_runtime_config(config: RuntimeConfig) -> None:
         raise ValueError("kv_cache_metrics_sample must be in (0, 1]")
     if config.serve.weight_transfer_backend not in {None, "nccl", "ipc", "sparse_nccl"}:
         raise ValueError("unsupported weight_transfer_backend")
+    if config.serve.max_lora_rank <= 0:
+        raise ValueError("max_lora_rank must be positive")
+    if config.serve.max_loras <= 0 or config.serve.max_cpu_loras <= 0:
+        raise ValueError("max_loras and max_cpu_loras must be positive")
+    if config.serve.max_cpu_loras < config.serve.max_loras:
+        raise ValueError("max_cpu_loras must be greater than or equal to max_loras")
+    if config.serve.lora_dtype not in {"auto", "float16", "bfloat16", "float32"}:
+        raise ValueError("unsupported lora_dtype")
+    if config.serve.allow_runtime_lora_updating and not config.serve.enable_lora:
+        raise ValueError("runtime LoRA updating requires enable_lora")
     if config.serve.kv_transfer_config is not None:
         transfer = config.serve.kv_transfer_config
         if not isinstance(transfer, dict):

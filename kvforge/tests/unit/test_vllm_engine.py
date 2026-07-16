@@ -93,3 +93,28 @@ def test_lmcache_kv_transfer_and_config_file_are_forwarded(tmp_path: Path) -> No
     assert transfer["kv_role"] == "kv_both"
     assert spec.environment["LMCACHE_CONFIG_FILE"] == str(lmcache)
     assert spec.environment["PYTHONHASHSEED"] == "0"
+
+
+def test_dynamic_lora_flags_and_local_update_gate_are_forwarded(tmp_path: Path) -> None:
+    path = _write_config(tmp_path, "single")
+    path.write_text(
+        path.read_text(encoding="utf-8")
+        + "  enable_lora: true\n"
+        + "  max_lora_rank: 8\n"
+        + "  max_loras: 1\n"
+        + "  max_cpu_loras: 2\n"
+        + "  lora_dtype: bfloat16\n"
+        + "  allow_runtime_lora_updating: true\n",
+        encoding="utf-8",
+    )
+    spec = build_engine_spec(load_runtime_config(path))
+    assert "--enable-lora" in spec.command
+    for flag, expected in (
+        ("--max-lora-rank", "8"),
+        ("--max-loras", "1"),
+        ("--max-cpu-loras", "2"),
+        ("--lora-dtype", "bfloat16"),
+    ):
+        index = spec.command.index(flag)
+        assert spec.command[index + 1] == expected
+    assert spec.environment["VLLM_ALLOW_RUNTIME_LORA_UPDATING"] == "1"

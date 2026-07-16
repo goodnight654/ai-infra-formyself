@@ -87,6 +87,20 @@ def build_engine_spec(
         command.append("--enforce-eager")
     if serve.enable_sleep_mode:
         command.append("--enable-sleep-mode")
+    if serve.enable_lora:
+        command.extend(
+            [
+                "--enable-lora",
+                "--max-lora-rank",
+                str(serve.max_lora_rank),
+                "--max-loras",
+                str(serve.max_loras),
+                "--max-cpu-loras",
+                str(serve.max_cpu_loras),
+                "--lora-dtype",
+                serve.lora_dtype,
+            ]
+        )
     if serve.weight_transfer_backend:
         command.extend(
             [
@@ -126,6 +140,12 @@ def build_engine_spec(
         environment["VLLM_ALLOW_INSECURE_SERIALIZATION"] = "1"
     else:
         environment.pop("VLLM_ALLOW_INSECURE_SERIALIZATION", None)
+    if serve.allow_runtime_lora_updating:
+        # vLLM deliberately restricts this endpoint to trusted local
+        # development. KVForge keeps it opt-in and validates enable_lora.
+        environment["VLLM_ALLOW_RUNTIME_LORA_UPDATING"] = "1"
+    else:
+        environment.pop("VLLM_ALLOW_RUNTIME_LORA_UPDATING", None)
     if serve.lmcache_config_file is not None:
         environment["LMCACHE_CONFIG_FILE"] = str(serve.lmcache_config_file)
         # LMCache hashes cache keys in the engine process.  A fixed hash seed is

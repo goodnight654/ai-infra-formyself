@@ -1,5 +1,18 @@
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+import torch
+from safetensors import safe_open
 from torch import nn
 
+from kvforge.rl.lora_sync import (
+    export_peft_adapter,
+    hash_named_tensors,
+    vllm_receiver_adapter_hash,
+    vllm_receiver_adapter_state,
+)
+from kvforge.rl.vllm_worker_extension import KVForgeWorkerExtension
 from kvforge.rl.weight_sync import merged_hf_state, parameter_hash, vllm_canonical_state
 from kvforge.train.lora import inject_lora
 
@@ -38,3 +51,77 @@ def test_merged_and_vllm_canonical_state_pack_projections() -> None:
     first = parameter_hash(canonical.items())
     second = parameter_hash(reversed(list(canonical.items())))
     assert first == second
+
+
+def test_peft_export_and_vllm_receiver_hash_are_canonical(tmp_path: Path) -> None:
+    model = TinyModel()
+    inject_lora(model, targets=("q_proj", "v_proj"), rank=2, alpha=4, dropout=0)
+    with torch.no_grad():
+        model.attn.q_proj.lora_A.fill_(0.25)
+        model.attn.q_proj.lora_B.fill_(0.5)
+        model.attn.v_proj.lora_A.fill_(-0.125)
+        model.attn.v_proj.lora_B.fill_(0.75)
+
+    exported = export_peft_adapter(
+        model,
+        tmp_path / "adapter",
+        base_model_name_or_path="test/base",
+    )
+    config = __import__("json").loads(exported.config_path.read_text(encoding="utf-8"))
+    assert config["r"] == 2
+    assert config["lora_alpha"] == 4
+    assert config["target_modules"] == ["q_proj", "v_proj"]
+    with safe_open(exported.tensor_path, framework="pt") as handle:
+        assert sorted(handle.keys()) == [
+            "base_model.model.attn.q_proj.lora_A.weight",
+            "base_model.model.attn.q_proj.lora_B.weight",
+            "base_model.model.attn.v_proj.lora_A.weight",
+            "base_model.model.attn.v_proj.lora_B.weight",
+        ]
+    assert exported.tensor_payload_bytes == sum(
+        parameter.numel() * parameter.element_size()
+        for name, parameter in model.named_parameters()
+        if name.endswith(("lora_A", "lora_B"))
+    )
+
+    state = vllm_receiver_adapter_state(model, dtype="bfloat16")
+    assert list(state) == [
+        "attn.qkv_proj.slice_0.lora_A",
+        "attn.qkv_proj.slice_0.lora_B",
+        "attn.qkv_proj.slice_2.lora_A",
+        "attn.qkv_proj.slice_2.lora_B",
+    ]
+    assert state["attn.qkv_proj.slice_0.lora_B"].dtype == torch.bfloat16
+    assert torch.equal(
+        state["attn.qkv_proj.slice_0.lora_B"],
+        model.attn.q_proj.lora_B.to(torch.bfloat16).mul(2),
+    )
+    assert vllm_receiver_adapter_hash(model, dtype="bfloat16") == hash_named_tensors(
+        state.items()
+    )
+
+
+def test_worker_extension_hashes_packed_receiver_adapter() -> None:
+    a0 = torch.tensor([[1.0, 2.0]], dtype=torch.bfloat16)
+    b0 = torch.tensor([[3.0], [4.0]], dtype=torch.bfloat16)
+    a2 = torch.tensor([[5.0, 6.0]], dtype=torch.bfloat16)
+    b2 = torch.tensor([[7.0], [8.0]], dtype=torch.bfloat16)
+    layer = SimpleNamespace(lora_a=[a0, None, a2], lora_b=[b0, None, b2])
+    adapter = SimpleNamespace(loras={"attn.qkv_proj": layer})
+    manager = SimpleNamespace(get_adapter=lambda adapter_id: adapter if adapter_id == 1 else None)
+    model = SimpleNamespace(lora_manager=manager)
+    extension = KVForgeWorkerExtension()
+    extension.get_model = lambda: model  # type: ignore[attr-defined,method-assign]
+    result = extension.kvforge_lora_hash("1")
+    expected = hash_named_tensors(
+        [
+            ("attn.qkv_proj.slice_0.lora_A", a0),
+            ("attn.qkv_proj.slice_0.lora_B", b0),
+            ("attn.qkv_proj.slice_2.lora_A", a2),
+            ("attn.qkv_proj.slice_2.lora_B", b2),
+        ]
+    )
+    assert result["sha256"] == expected["sha256"]
+    assert result["module_entries"] == 2
+    with pytest.raises(KeyError, match="not registered"):
+        extension.kvforge_lora_hash("2")

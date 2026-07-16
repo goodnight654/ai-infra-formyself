@@ -120,6 +120,30 @@ def test_kv_transfer_requires_connector_and_role(tmp_path: Path) -> None:
         load_runtime_config(path)
 
 
+def test_runtime_lora_update_requires_lora_engine(tmp_path: Path) -> None:
+    path = _write_config(tmp_path, "single")
+    path.write_text(
+        path.read_text(encoding="utf-8")
+        + "  allow_runtime_lora_updating: true\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="requires enable_lora"):
+        load_runtime_config(path)
+
+
+def test_lora_cpu_capacity_must_cover_active_slots(tmp_path: Path) -> None:
+    path = _write_config(tmp_path, "single")
+    path.write_text(
+        path.read_text(encoding="utf-8")
+        + "  enable_lora: true\n"
+        + "  max_loras: 2\n"
+        + "  max_cpu_loras: 1\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="greater than or equal"):
+        load_runtime_config(path)
+
+
 def _auto_manifests(tmp_path: Path, *, weight_bytes: int) -> tuple[Path, Path]:
     hardware = tmp_path / "hardware.json"
     hardware.write_text(
