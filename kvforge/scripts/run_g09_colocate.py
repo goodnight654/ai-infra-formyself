@@ -13,6 +13,7 @@ import argparse
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -83,6 +84,30 @@ def _clean_environment() -> dict[str, str]:
                 hosts.append(host)
         environment[key] = ",".join(hosts)
     return environment
+
+
+def _assert_port_free(host: str, port: int) -> None:
+    """Reject stale services before a health check can attach to the wrong PID."""
+
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try:
+            probe.bind((host, port))
+        except OSError as exc:
+            raise RuntimeError(
+                f"G09 refuses to start because {host}:{port} is already in use"
+            ) from exc
+
+
+def _wait_for_port_release(host: str, port: int, timeout_s: float = 30.0) -> None:
+    deadline = time.monotonic() + timeout_s
+    while time.monotonic() < deadline:
+        try:
+            _assert_port_free(host, port)
+            return
+        except RuntimeError:
+            time.sleep(0.1)
+    raise TimeoutError(f"G09 service port did not release within {timeout_s}s: {host}:{port}")
 
 
 def _probe(base_url: str, model: str, seed: int) -> dict[str, Any]:
@@ -252,6 +277,7 @@ def run_repeat(
     shutil.rmtree(train_config.result_dir, ignore_errors=True)
 
     base_url = f"http://{serve_config.serve.host}:{serve_config.serve.port}"
+    _assert_port_free(serve_config.serve.host, serve_config.serve.port)
     supervisor = ManagedProcess(
         name=f"g09-repeat-{repetition}",
         command=[
@@ -274,6 +300,10 @@ def run_repeat(
         supervisor.start()
         wait_for_http(f"{base_url}/health", [supervisor], timeout_sec=300)
         time.sleep(0.5)
+        if supervisor.poll() is not None:
+            raise RuntimeError(
+                "G09 supervisor exited during readiness stabilization; refusing a stale health response"
+            )
         monitor.mark("vllm_ready_before")
 
         client = VLLMControlClient(base_url, timeout=300)
@@ -385,7 +415,7 @@ def run_repeat(
             "training_output_files": output_files,
             "step_timeline": _step_timeline(training, monitor.started_monotonic_s),
         }
-    except BaseException as exc:
+    except Exception as exc:
         failure = {
             "type": type(exc).__name__,
             "message": str(exc),
@@ -403,6 +433,7 @@ def run_repeat(
                     "traceback": traceback.format_exc(),
                 }
         supervisor.terminate(grace_sec=30)
+        _wait_for_port_release(serve_config.serve.host, serve_config.serve.port)
         for engine_log in serve_config.serve.log_dir.glob(f"{serve_config.name}-*.log"):
             shutil.copy2(engine_log, repeat_root / engine_log.name)
 
