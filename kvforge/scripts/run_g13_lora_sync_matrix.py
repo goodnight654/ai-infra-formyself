@@ -602,6 +602,11 @@ def _aggregate(
         delta = comparison["max_absolute_logprob_delta"]
         if delta is None or delta > float(experiment["max_aligned_logprob_delta"]):
             failures.append(f"repeat_{repeat}_logprob_delta_above_tolerance")
+        mean_delta = comparison["mean_absolute_logprob_delta"]
+        if mean_delta is None or mean_delta > float(
+            experiment["max_mean_aligned_logprob_delta"]
+        ):
+            failures.append(f"repeat_{repeat}_mean_logprob_delta_above_tolerance")
 
     variants: dict[str, Any] = {}
     for variant in ("adapter", "full"):
@@ -663,6 +668,9 @@ def _aggregate(
                 pair["quality"]["max_absolute_logprob_delta"] is not None
                 and pair["quality"]["max_absolute_logprob_delta"]
                 <= float(experiment["max_aligned_logprob_delta"])
+                and pair["quality"]["mean_absolute_logprob_delta"] is not None
+                and pair["quality"]["mean_absolute_logprob_delta"]
+                <= float(experiment["max_mean_aligned_logprob_delta"])
                 for pair in pairs
             ),
             "adapter_payload_smaller": payload_benefit,
