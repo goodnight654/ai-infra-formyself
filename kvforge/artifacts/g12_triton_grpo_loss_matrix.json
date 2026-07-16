@@ -1,0 +1,837 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-16T06:39:20.699309+00:00",
+  "implementation_commit": "ea2b4885db2605ec26cdbab4c3cf5eab5db4b5e9",
+  "experiment": "G12 / E12 PyTorch GRPO loss versus Triton fused loss",
+  "config_path": "configs/rl/g12_triton_loss.yaml",
+  "config": {
+    "device": 0,
+    "seed": 20260716,
+    "repeats": 5,
+    "warmup_iterations": 10,
+    "timing_iterations": 100,
+    "block_size": 256,
+    "tolerances": {
+      "float32": {
+        "loss_atol": 5e-06,
+        "metric_atol": 5e-06,
+        "gradient_max_atol": 5e-06,
+        "gradient_l2_rtol": 1e-05
+      }
+    },
+    "cases": [
+      {
+        "name": "edge-zero-mask-fp32",
+        "batch": 3,
+        "tokens": 7,
+        "dtype": "float32",
+        "beta": 0.07,
+        "include_zero_mask_row": true
+      },
+      {
+        "name": "g10-like-fp32",
+        "batch": 8,
+        "tokens": 31,
+        "dtype": "float32",
+        "beta": 0.0
+      },
+      {
+        "name": "typical-kl-fp32",
+        "batch": 32,
+        "tokens": 127,
+        "dtype": "float32",
+        "beta": 0.05
+      },
+      {
+        "name": "medium-kl-fp32",
+        "batch": 64,
+        "tokens": 509,
+        "dtype": "float32",
+        "beta": 0.05
+      },
+      {
+        "name": "long-kl-fp32",
+        "batch": 64,
+        "tokens": 2049,
+        "dtype": "float32",
+        "beta": 0.05
+      },
+      {
+        "name": "stress-kl-fp32",
+        "batch": 128,
+        "tokens": 4093,
+        "dtype": "float32",
+        "beta": 0.05
+      },
+      {
+        "name": "ragged-no-kl-fp32",
+        "batch": 16,
+        "tokens": 257,
+        "dtype": "float32",
+        "beta": 0.0
+      },
+      {
+        "name": "very-long-kl-fp32",
+        "batch": 16,
+        "tokens": 8191,
+        "dtype": "float32",
+        "beta": 0.05
+      }
+    ]
+  },
+  "runtime_provenance": {
+    "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]",
+    "torch": "2.11.0+cu129",
+    "triton": "3.6.0",
+    "cuda": "12.9",
+    "gpu": {
+      "index": 0,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "total_memory_bytes": 101971722240,
+      "major": 12,
+      "minor": 0
+    },
+    "sources": [
+      {
+        "path": "kvforge/rl/grpo.py",
+        "sha256": "1aeb9a992cb553bb879d2a46f5109d70ee913155ada78b96f8c3960326abb243"
+      },
+      {
+        "path": "kvforge/rl/triton_grpo.py",
+        "sha256": "d83ea05701752b2b0f24f133cfe0b23446c4e488bbddf06c6a3d188f0d19792b"
+      },
+      {
+        "path": "kvforge/rl/trainer.py",
+        "sha256": "2e0da4737d8d54f50d3dd674225a8c2e186ab0c0a6b156936b5076f0587560b8"
+      },
+      {
+        "path": "configs/rl/g12_triton_loss.yaml",
+        "sha256": "7fd5a516e7c45ee3d658b0e61d55e5c932377a58e3ef6b90bbb344fe263bedc9"
+      }
+    ],
+    "torch_grpo_source_sha256": "a4fc0e26244382dc26e202f38e17a51d1f183cff6f2e1ca557d6e00995d521f2",
+    "triton_grpo_source_sha256": "e6b134f8bfd5c0d04410343b46cd2270844173fde739526d3ffed9811796a210"
+  },
+  "semantic_boundaries": {
+    "timing": "CUDA-event forward+analytical-backward latency after explicit warmup; first-call wall time is reported separately",
+    "memory": "incremental torch CUDA peak allocated bytes above live input tensors; compiler cache and non-Torch allocations are outside this counter",
+    "gradient": "only current-policy log-probs are differentiable; old/reference policy log-probs and advantages are fixed trainer inputs",
+    "scope": "loss-kernel microbenchmark; it does not claim end-to-end GRPO speedup because model forward/backward, rollout and weight sync are excluded"
+  },
+  "records": [
+    {
+      "case": {
+        "name": "edge-zero-mask-fp32",
+        "batch": 3,
+        "tokens": 7,
+        "dtype": "float32",
+        "beta": 0.07,
+        "include_zero_mask_row": true
+      },
+      "seed": 20260716,
+      "mask_tokens": 7,
+      "mask_zero_rows": 1,
+      "first_call_wall_s": {
+        "pytorch": 0.10983954695984721,
+        "triton": 0.2738798507489264
+      },
+      "numeric": {
+        "pytorch_loss": -0.8569492697715759,
+        "triton_loss": -0.8569492697715759,
+        "loss_abs_error": 0.0,
+        "metric_abs_errors": {
+          "loss": 0.0,
+          "mean_ratio": 5.960464477539063e-08,
+          "mean_kl": 0.0,
+          "clip_fraction": 0.0
+        },
+        "gradient_max_abs_error": 1.4901161193847656e-08,
+        "gradient_l2_relative_error": 8.252548781025042e-08,
+        "gradient_cosine_similarity": 1.0000001192092896,
+        "tolerance": {
+          "loss_atol": 5e-06,
+          "metric_atol": 5e-06,
+          "gradient_max_atol": 5e-06,
+          "gradient_l2_rtol": 1e-05
+        },
+        "failures": [],
+        "pass": true
+      },
+      "benchmarks": {
+        "pytorch": {
+          "backend": "pytorch",
+          "timing_iterations_per_repeat": 100,
+          "warmup_iterations": 10,
+          "repeat_ms": [
+            0.4286812973022461,
+            0.41828319549560544,
+            0.4366652679443359,
+            0.4256719970703125,
+            0.8034947204589844
+          ],
+          "mean_forward_backward_ms": 0.5025592956542969,
+          "stdev_forward_backward_ms": 0.1683569341995044,
+          "tokens_per_s": 41786.11396026309,
+          "baseline_allocated_bytes": 8523776,
+          "peak_allocated_bytes": 8532480,
+          "peak_allocated_increment_bytes": 8704,
+          "baseline_reserved_bytes": 23068672,
+          "peak_reserved_bytes": 23068672,
+          "peak_reserved_increment_bytes": 0
+        },
+        "triton": {
+          "backend": "triton",
+          "timing_iterations_per_repeat": 100,
+          "warmup_iterations": 10,
+          "repeat_ms": [
+            0.23312383651733398,
+            0.2304025650024414,
+            0.23632160186767578,
+            0.22982143402099608,
+            0.2362291145324707
+          ],
+          "mean_forward_backward_ms": 0.23317971038818358,
+          "stdev_forward_backward_ms": 0.0030888519811373256,
+          "tokens_per_s": 90059.29360251996,
+          "baseline_allocated_bytes": 8523776,
+          "peak_allocated_bytes": 8530432,
+          "peak_allocated_increment_bytes": 6656,
+          "baseline_reserved_bytes": 23068672,
+          "peak_reserved_bytes": 23068672,
+          "peak_reserved_increment_bytes": 0
+        }
+      },
+      "comparison": {
+        "forward_backward_speedup": 2.1552445314288553,
+        "latency_change_percent": -53.601552611896274,
+        "peak_allocated_savings_bytes": 2048,
+        "peak_allocated_savings_percent": 23.529411764705888
+      }
+    },
+    {
+      "case": {
+        "name": "g10-like-fp32",
+        "batch": 8,
+        "tokens": 31,
+        "dtype": "float32",
+        "beta": 0.0
+      },
+      "seed": 20260817,
+      "mask_tokens": 113,
+      "mask_zero_rows": 0,
+      "first_call_wall_s": {
+        "pytorch": 0.0006272080354392529,
+        "triton": 0.0028991340659558773
+      },
+      "numeric": {
+        "pytorch_loss": -0.2706335783004761,
+        "triton_loss": -0.2706335783004761,
+        "loss_abs_error": 0.0,
+        "metric_abs_errors": {
+          "loss": 0.0,
+          "mean_ratio": 0.0,
+          "mean_kl": 0.0,
+          "clip_fraction": 0.0
+        },
+        "gradient_max_abs_error": 1.862645149230957e-09,
+        "gradient_l2_relative_error": 2.823666380141055e-08,
+        "gradient_cosine_similarity": 1.0,
+        "tolerance": {
+          "loss_atol": 5e-06,
+          "metric_atol": 5e-06,
+          "gradient_max_atol": 5e-06,
+          "gradient_l2_rtol": 1e-05
+        },
+        "failures": [],
+        "pass": true
+      },
+      "benchmarks": {
+        "pytorch": {
+          "backend": "pytorch",
+          "timing_iterations_per_repeat": 100,
+          "warmup_iterations": 10,
+          "repeat_ms": [
+            0.3812556838989258,
+            0.37052318572998044,
+            0.3754512023925781,
+            0.3771593475341797,
+            0.3588492965698242
+          ],
+          "mean_forward_backward_ms": 0.37264774322509764,
+          "stdev_forward_backward_ms": 0.008620056177863452,
+          "tokens_per_s": 665507.8542906826,
+          "baseline_allocated_bytes": 8526336,
+          "peak_allocated_bytes": 8538624,
+          "peak_allocated_increment_bytes": 12288,
+          "baseline_reserved_bytes": 23068672,
+          "peak_reserved_bytes": 23068672,
+          "peak_reserved_increment_bytes": 0
+        },
+        "triton": {
+          "backend": "triton",
+          "timing_iterations_per_repeat": 100,
+          "warmup_iterations": 10,
+          "repeat_ms": [
+            0.23723583221435546,
+            0.2295248031616211,
+            0.23019359588623048,
+            0.2309609603881836,
+            0.22950719833374023
+          ],
+          "mean_forward_backward_ms": 0.2314844779968262,
+          "stdev_forward_backward_ms": 0.0032698808453556845,
+          "tokens_per_s": 1071346.1314818708,
+          "baseline_allocated_bytes": 8526336,
+          "peak_allocated_bytes": 8532992,
+          "peak_allocated_increment_bytes": 6656,
+          "baseline_reserved_bytes": 23068672,
+          "peak_reserved_bytes": 23068672,
+          "peak_reserved_increment_bytes": 0
+        }
+      },
+      "comparison": {
+        "forward_backward_speedup": 1.6098174117324915,
+        "latency_change_percent": -37.88115393013446,
+        "peak_allocated_savings_bytes": 5632,
+        "peak_allocated_savings_percent": 45.833333333333336
+      }
+    },
+    {
+      "case": {
+        "name": "typical-kl-fp32",
+        "batch": 32,
+        "tokens": 127,
+        "dtype": "float32",
+        "beta": 0.05
+      },
+      "seed": 20260918,
+      "mask_tokens": 1849,
+      "mask_zero_rows": 0,
+      "first_call_wall_s": {
+        "pytorch": 0.0006023300811648369,
+        "triton": 0.0012658140622079372
+      },
+      "numeric": {
+        "pytorch_loss": -0.23662281036376953,
+        "triton_loss": -0.23662278056144714,
+        "loss_abs_error": 2.9802322387695312e-08,
+        "metric_abs_errors": {
+          "loss": 2.9802322387695312e-08,
+          "mean_ratio": 0.0,
+          "mean_kl": 1.0244548320770264e-08,
+          "clip_fraction": 0.0
+        },
+        "gradient_max_abs_error": 9.313225746154785e-10,
+        "gradient_l2_relative_error": 5.662518048744582e-08,
+        "gradient_cosine_similarity": 1.0,
+        "tolerance": {
+          "loss_atol": 5e-06,
+          "metric_atol": 5e-06,
+          "gradient_max_atol": 5e-06,
+          "gradient_l2_rtol": 1e-05
+        },
+        "failures": [],
+        "pass": true
+      },
+      "benchmarks": {
+        "pytorch": {
+          "backend": "pytorch",
+          "timing_iterations_per_repeat": 100,
+          "warmup_iterations": 10,
+          "repeat_ms": [
+            0.4237347030639648,
+            0.43742080688476564,
+            0.4330873489379883,
+            0.4238307189941406,
+            0.4226367950439453
+          ],
+          "mean_forward_backward_ms": 0.42814207458496095,
+          "stdev_forward_backward_ms": 0.006687141113687147,
+          "tokens_per_s": 9492176.175255898,
+          "baseline_allocated_bytes": 8634880,
+          "peak_allocated_bytes": 8821760,
+          "peak_allocated_increment_bytes": 186880,
+          "baseline_reserved_bytes": 23068672,
+          "peak_reserved_bytes": 23068672,
+          "peak_reserved_increment_bytes": 0
+        },
+        "triton": {
+          "backend": "triton",
+          "timing_iterations_per_repeat": 100,
+          "warmup_iterations": 10,
+          "repeat_ms": [
+            0.23313312530517577,
+            0.22959808349609376,
+            0.21402271270751952,
+            0.20774560928344726,
+            0.18603328704833985
+          ],
+          "mean_forward_backward_ms": 0.21410656356811525,
+          "stdev_forward_backward_ms": 0.01891147050170453,
+          "tokens_per_s": 18981202.314739365,
+          "baseline_allocated_bytes": 8634880,
+          "peak_allocated_bytes": 8655872,
+          "peak_allocated_increment_bytes": 20992,
+          "baseline_reserved_bytes": 23068672,
+          "peak_reserved_bytes": 23068672,
+          "peak_reserved_increment_bytes": 0
+        }
+      },
+      "comparison": {
+        "forward_backward_speedup": 1.999668143983606,
+        "latency_change_percent": -49.991702222756494,
+        "peak_allocated_savings_bytes": 165888,
+        "peak_allocated_savings_percent": 88.76712328767124
+      }
+    },
+    {
+      "case": {
+        "name": "medium-kl-fp32",
+        "batch": 64,
+        "tokens": 509,
+        "dtype": "float32",
+        "beta": 0.05
+      },
+      "seed": 20261019,
+      "mask_tokens": 14615,
+      "mask_zero_rows": 0,
+      "first_call_wall_s": {
+        "pytorch": 0.0008453549817204475,
+        "triton": 0.001447123009711504
+      },
+      "numeric": {
+        "pytorch_loss": 0.095465749502182,
+        "triton_loss": 0.09546574205160141,
+        "loss_abs_error": 7.450580596923828e-09,
+        "metric_abs_errors": {
+          "loss": 7.450580596923828e-09,
+          "mean_ratio": 0.0,
+          "mean_kl": 1.1641532182693481e-08,
+          "clip_fraction": 0.0
+        },
+        "gradient_max_abs_error": 1.1641532182693481e-10,
+        "gradient_l2_relative_error": 7.325707625849144e-08,
+        "gradient_cosine_similarity": 1.0000001192092896,
+        "tolerance": {
+          "loss_atol": 5e-06,
+          "metric_atol": 5e-06,
+          "gradient_max_atol": 5e-06,
+          "gradient_l2_rtol": 1e-05
+        },
+        "failures": [],
+        "pass": true
+      },
+      "benchmarks": {
+        "pytorch": {
+          "backend": "pytorch",
+          "timing_iterations_per_repeat": 100,
+          "warmup_iterations": 10,
+          "repeat_ms": [
+            0.40768096923828123,
+            0.40101726531982423,
+            0.3935843276977539,
+            0.38192161560058596,
+            0.40858463287353514
+          ],
+          "mean_forward_backward_ms": 0.3985577621459961,
+          "stdev_forward_backward_ms": 0.01108283156721349,
+          "tokens_per_s": 81734702.20376,
+          "baseline_allocated_bytes": 9434112,
+          "peak_allocated_bytes": 10905600,
+          "peak_allocated_increment_bytes": 1471488,
+          "baseline_reserved_bytes": 23068672,
+          "peak_reserved_bytes": 25165824,
+          "peak_reserved_increment_bytes": 2097152
+        },
+        "triton": {
+          "backend": "triton",
+          "timing_iterations_per_repeat": 100,
+          "warmup_iterations": 10,
+          "repeat_ms": [
+            0.1896112060546875,
+            0.1876710319519043,
+            0.18109664916992188,
+            0.18398880004882812,
+            0.18875520706176757
+          ],
+          "mean_forward_backward_ms": 0.18622457885742189,
+          "stdev_forward_backward_ms": 0.0035798016424561743,
+          "tokens_per_s": 174928573.8749931,
+          "baseline_allocated_bytes": 9434112,
+          "peak_allocated_bytes": 9569280,
+          "peak_allocated_increment_bytes": 135168,
+          "baseline_reserved_bytes": 23068672,
+          "peak_reserved_bytes": 23068672,
+          "peak_reserved_increment_bytes": 0
+        }
+      },
+      "comparison": {
+        "forward_backward_speedup": 2.1401995622239625,
+        "latency_change_percent": -53.275385265434686,
+        "peak_allocated_savings_bytes": 1336320,
+        "peak_allocated_savings_percent": 90.81419624217119
+      }
+    },
+    {
+      "case": {
+        "name": "long-kl-fp32",
+        "batch": 64,
+        "tokens": 2049,
+        "dtype": "float32",
+        "beta": 0.05
+      },
+      "seed": 20261120,
+      "mask_tokens": 53757,
+      "mask_zero_rows": 0,
+      "first_call_wall_s": {
+        "pytorch": 0.0009638769552111626,
+        "triton": 0.00040548620745539665
+      },
+      "numeric": {
+        "pytorch_loss": 0.007540296763181686,
+        "triton_loss": 0.0075402893126010895,
+        "loss_abs_error": 7.450580596923828e-09,
+        "metric_abs_errors": {
+          "loss": 7.450580596923828e-09,
+          "mean_ratio": 0.0,
+          "mean_kl": 1.210719347000122e-08,
+          "clip_fraction": 0.0
+        },
+        "gradient_max_abs_error": 5.820766091346741e-11,
+        "gradient_l2_relative_error": 7.498918418250123e-08,
+        "gradient_cosine_similarity": 0.9999998807907104,
+        "tolerance": {
+          "loss_atol": 5e-06,
+          "metric_atol": 5e-06,
+          "gradient_max_atol": 5e-06,
+          "gradient_l2_rtol": 1e-05
+        },
+        "failures": [],
+        "pass": true
+      },
+      "benchmarks": {
+        "pytorch": {
+          "backend": "pytorch",
+          "timing_iterations_per_repeat": 100,
+          "warmup_iterations": 10,
+          "repeat_ms": [
+            0.42158782958984375,
+            0.4081951904296875,
+            0.40701889038085937,
+            0.409054069519043,
+            0.4049740982055664
+          ],
+          "mean_forward_backward_ms": 0.41016601562500005,
+          "stdev_forward_backward_ms": 0.006565798011914785,
+          "tokens_per_s": 319714444.89416915,
+          "baseline_allocated_bytes": 12193792,
+          "peak_allocated_bytes": 18100736,
+          "peak_allocated_increment_bytes": 5906944,
+          "baseline_reserved_bytes": 27262976,
+          "peak_reserved_bytes": 35651584,
+          "peak_reserved_increment_bytes": 8388608
+        },
+        "triton": {
+          "backend": "triton",
+          "timing_iterations_per_repeat": 100,
+          "warmup_iterations": 10,
+          "repeat_ms": [
+            0.18649568557739257,
+            0.18463104248046874,
+            0.19107616424560547,
+            0.18737855911254883,
+            0.19443391799926757
+          ],
+          "mean_forward_backward_ms": 0.18880307388305664,
+          "stdev_forward_backward_ms": 0.003925317643391085,
+          "tokens_per_s": 694564962.862971,
+          "baseline_allocated_bytes": 12193792,
+          "peak_allocated_bytes": 12723200,
+          "peak_allocated_increment_bytes": 529408,
+          "baseline_reserved_bytes": 27262976,
+          "peak_reserved_bytes": 27262976,
+          "peak_reserved_increment_bytes": 0
+        }
+      },
+      "comparison": {
+        "forward_backward_speedup": 2.172454119465524,
+        "latency_change_percent": -53.96910843640627,
+        "peak_allocated_savings_bytes": 5377536,
+        "peak_allocated_savings_percent": 91.03753142064662
+      }
+    },
+    {
+      "case": {
+        "name": "stress-kl-fp32",
+        "batch": 128,
+        "tokens": 4093,
+        "dtype": "float32",
+        "beta": 0.05
+      },
+      "seed": 20261221,
+      "mask_tokens": 215496,
+      "mask_zero_rows": 0,
+      "first_call_wall_s": {
+        "pytorch": 0.0011880230158567429,
+        "triton": 0.0013203779235482216
+      },
+      "numeric": {
+        "pytorch_loss": -0.044582389295101166,
+        "triton_loss": -0.04458240047097206,
+        "loss_abs_error": 1.1175870895385742e-08,
+        "metric_abs_errors": {
+          "loss": 1.1175870895385742e-08,
+          "mean_ratio": 0.0,
+          "mean_kl": 1.0710209608078003e-08,
+          "clip_fraction": 0.0
+        },
+        "gradient_max_abs_error": 1.4551915228366852e-11,
+        "gradient_l2_relative_error": 7.700632419413184e-08,
+        "gradient_cosine_similarity": 0.9999998211860657,
+        "tolerance": {
+          "loss_atol": 5e-06,
+          "metric_atol": 5e-06,
+          "gradient_max_atol": 5e-06,
+          "gradient_l2_rtol": 1e-05
+        },
+        "failures": [],
+        "pass": true
+      },
+      "benchmarks": {
+        "pytorch": {
+          "backend": "pytorch",
+          "timing_iterations_per_repeat": 100,
+          "warmup_iterations": 10,
+          "repeat_ms": [
+            0.39321216583251956,
+            0.410079345703125,
+            0.4053936004638672,
+            0.41377887725830076,
+            0.39360862731933594
+          ],
+          "mean_forward_backward_ms": 0.4032145233154297,
+          "stdev_forward_backward_ms": 0.009431332500863795,
+          "tokens_per_s": 1299318277.7549818,
+          "baseline_allocated_bytes": 23189504,
+          "peak_allocated_bytes": 46783488,
+          "peak_allocated_increment_bytes": 23593984,
+          "baseline_reserved_bytes": 44040192,
+          "peak_reserved_bytes": 65011712,
+          "peak_reserved_increment_bytes": 20971520
+        },
+        "triton": {
+          "backend": "triton",
+          "timing_iterations_per_repeat": 100,
+          "warmup_iterations": 10,
+          "repeat_ms": [
+            0.19669696807861328,
+            0.18531135559082032,
+            0.1862803268432617,
+            0.19477535247802735,
+            0.18393856048583984
+          ],
+          "mean_forward_backward_ms": 0.1894005126953125,
+          "stdev_forward_backward_ms": 0.005882534559300805,
+          "tokens_per_s": 2766117116.2868037,
+          "baseline_allocated_bytes": 23189504,
+          "peak_allocated_bytes": 25289728,
+          "peak_allocated_increment_bytes": 2100224,
+          "baseline_reserved_bytes": 44040192,
+          "peak_reserved_bytes": 44040192,
+          "peak_reserved_increment_bytes": 0
+        }
+      },
+      "comparison": {
+        "forward_backward_speedup": 2.1288987953484506,
+        "latency_change_percent": -53.02735845475812,
+        "peak_allocated_savings_bytes": 21493760,
+        "peak_allocated_savings_percent": 91.09847662861856
+      }
+    },
+    {
+      "case": {
+        "name": "ragged-no-kl-fp32",
+        "batch": 16,
+        "tokens": 257,
+        "dtype": "float32",
+        "beta": 0.0
+      },
+      "seed": 20261322,
+      "mask_tokens": 1652,
+      "mask_zero_rows": 0,
+      "first_call_wall_s": {
+        "pytorch": 0.0006295116618275642,
+        "triton": 0.002506539225578308
+      },
+      "numeric": {
+        "pytorch_loss": -0.2670319676399231,
+        "triton_loss": -0.2670319676399231,
+        "loss_abs_error": 0.0,
+        "metric_abs_errors": {
+          "loss": 0.0,
+          "mean_ratio": 1.1920928955078125e-07,
+          "mean_kl": 0.0,
+          "clip_fraction": 0.0
+        },
+        "gradient_max_abs_error": 9.313225746154785e-10,
+        "gradient_l2_relative_error": 7.720893744928812e-08,
+        "gradient_cosine_similarity": 1.0,
+        "tolerance": {
+          "loss_atol": 5e-06,
+          "metric_atol": 5e-06,
+          "gradient_max_atol": 5e-06,
+          "gradient_l2_rtol": 1e-05
+        },
+        "failures": [],
+        "pass": true
+      },
+      "benchmarks": {
+        "pytorch": {
+          "backend": "pytorch",
+          "timing_iterations_per_repeat": 100,
+          "warmup_iterations": 10,
+          "repeat_ms": [
+            0.3352531051635742,
+            0.33880287170410156,
+            0.34852607727050783,
+            0.3378156661987305,
+            0.3197148895263672
+          ],
+          "mean_forward_backward_ms": 0.33602252197265625,
+          "stdev_forward_backward_ms": 0.010414118831668403,
+          "tokens_per_s": 12237274.977463009,
+          "baseline_allocated_bytes": 8621568,
+          "peak_allocated_bytes": 8780800,
+          "peak_allocated_increment_bytes": 159232,
+          "baseline_reserved_bytes": 23068672,
+          "peak_reserved_bytes": 23068672,
+          "peak_reserved_increment_bytes": 0
+        },
+        "triton": {
+          "backend": "triton",
+          "timing_iterations_per_repeat": 100,
+          "warmup_iterations": 10,
+          "repeat_ms": [
+            0.1838912010192871,
+            0.19099456787109376,
+            0.18759359359741212,
+            0.1871014404296875,
+            0.1873731231689453
+          ],
+          "mean_forward_backward_ms": 0.18739078521728517,
+          "stdev_forward_backward_ms": 0.002517910967840238,
+          "tokens_per_s": 21943448.260980465,
+          "baseline_allocated_bytes": 8621568,
+          "peak_allocated_bytes": 8643072,
+          "peak_allocated_increment_bytes": 21504,
+          "baseline_reserved_bytes": 23068672,
+          "peak_reserved_bytes": 23068672,
+          "peak_reserved_increment_bytes": 0
+        }
+      },
+      "comparison": {
+        "forward_backward_speedup": 1.7931645976243078,
+        "latency_change_percent": -44.23267103729016,
+        "peak_allocated_savings_bytes": 137728,
+        "peak_allocated_savings_percent": 86.49517684887459
+      }
+    },
+    {
+      "case": {
+        "name": "very-long-kl-fp32",
+        "batch": 16,
+        "tokens": 8191,
+        "dtype": "float32",
+        "beta": 0.05
+      },
+      "seed": 20261423,
+      "mask_tokens": 69016,
+      "mask_zero_rows": 0,
+      "first_call_wall_s": {
+        "pytorch": 0.0010050111450254917,
+        "triton": 0.0003245910629630089
+      },
+      "numeric": {
+        "pytorch_loss": -0.1513638198375702,
+        "triton_loss": -0.151363804936409,
+        "loss_abs_error": 1.4901161193847656e-08,
+        "metric_abs_errors": {
+          "loss": 1.4901161193847656e-08,
+          "mean_ratio": 0.0,
+          "mean_kl": 1.1175870895385742e-08,
+          "clip_fraction": 0.0
+        },
+        "gradient_max_abs_error": 1.0913936421275139e-11,
+        "gradient_l2_relative_error": 7.17422688314594e-08,
+        "gradient_cosine_similarity": 1.0000001192092896,
+        "tolerance": {
+          "loss_atol": 5e-06,
+          "metric_atol": 5e-06,
+          "gradient_max_atol": 5e-06,
+          "gradient_l2_rtol": 1e-05
+        },
+        "failures": [],
+        "pass": true
+      },
+      "benchmarks": {
+        "pytorch": {
+          "backend": "pytorch",
+          "timing_iterations_per_repeat": 100,
+          "warmup_iterations": 10,
+          "repeat_ms": [
+            0.3919343948364258,
+            0.3881916809082031,
+            0.3843824005126953,
+            0.39709182739257814,
+            0.393482551574707
+          ],
+          "mean_forward_backward_ms": 0.3910165710449219,
+          "stdev_forward_backward_ms": 0.004894497500011171,
+          "tokens_per_s": 335167380.8856138,
+          "baseline_allocated_bytes": 12190208,
+          "peak_allocated_bytes": 18091008,
+          "peak_allocated_increment_bytes": 5900800,
+          "baseline_reserved_bytes": 27262976,
+          "peak_reserved_bytes": 31457280,
+          "peak_reserved_increment_bytes": 4194304
+        },
+        "triton": {
+          "backend": "triton",
+          "timing_iterations_per_repeat": 100,
+          "warmup_iterations": 10,
+          "repeat_ms": [
+            0.2038617515563965,
+            0.21417919158935547,
+            0.18686527252197266,
+            0.17770784378051757,
+            0.1775766372680664
+          ],
+          "mean_forward_backward_ms": 0.19203813934326172,
+          "stdev_forward_backward_ms": 0.01636516853463568,
+          "tokens_per_s": 682447770.261624,
+          "baseline_allocated_bytes": 12190208,
+          "peak_allocated_bytes": 12719104,
+          "peak_allocated_increment_bytes": 528896,
+          "baseline_reserved_bytes": 27262976,
+          "peak_reserved_bytes": 27262976,
+          "peak_reserved_increment_bytes": 0
+        }
+      },
+      "comparison": {
+        "forward_backward_speedup": 2.036140177061354,
+        "latency_change_percent": -50.88746780473418,
+        "peak_allocated_savings_bytes": 5371904,
+        "peak_allocated_savings_percent": 91.03687635574838
+      }
+    }
+  ],
+  "expected_cases": 8,
+  "actual_cases": 8,
+  "matrix_complete": true,
+  "validation_failures": [],
+  "experiment_complete": true,
+  "deployment_gate_failures": [],
+  "deployment_gate_pass": true,
+  "pass": true,
+  "raw_timing_artifact": "benchmarks/raw/g12/triton_loss_timings.jsonl"
+}
