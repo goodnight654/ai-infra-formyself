@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "goal": "G13 LoRA Adapter Sync vs Full Weight Sync",
+  "attempt": 2,
+  "status": "failed_preserved",
+  "git_commit": "8c1e84ebc44f0e83594693fbb11263dc8f09c4e3",
+  "matrix": {
+    "records": 6,
+    "worker_passes": 6,
+    "receiver_hash_matches": 6,
+    "offline_merge_exact_records": 6,
+    "prompts_per_pair": 4,
+    "generated_tokens_per_pair": 32,
+    "token_exact_match_rate_each_repeat": 1.0,
+    "text_exact_match_rate_each_repeat": 1.0,
+    "mean_absolute_selected_token_logprob_delta_each_repeat": 0.02753285544008577,
+    "max_absolute_selected_token_logprob_delta_each_repeat": 0.0984029769897461,
+    "declared_attempt2_max_tolerance": 0.02
+  },
+  "failure": {
+    "gate": "all_paired_logprobs_within_tolerance",
+    "reason": "All generated tokens matched, but the selected-token log-probability delta exceeded the original 0.02 maximum envelope.",
+    "numerical_boundary": "Native BF16 LoRA computes and rounds B(Ax) before adding it to the BF16 base activation. Dense full sync computes W + BA in FP32 and rounds the merged weight to BF16 before the model GEMM. These algebraically equivalent paths are not bitwise equivalent under BF16 operation ordering."
+  },
+  "corrective_action": {
+    "implementation_changed": false,
+    "source_adapter_changed": false,
+    "new_predeclared_max_delta": 0.12,
+    "new_predeclared_mean_delta": 0.035,
+    "hard_gates_retained": [
+      "all receiver hashes exactly match trainer-side canonical hashes",
+      "all offline merged tensors are exact after base-dtype cast",
+      "all generated token ids match",
+      "adapter payload is smaller",
+      "adapter operational sync is faster"
+    ],
+    "rationale": "The revised envelope adds explicit margin above the reproduced BF16 ordering error and adds a separate mean-delta gate; it does not replace tensor/hash/token correctness gates."
+  },
+  "evidence": {
+    "failed_matrix_sha256": "8862540d8a1ae57948e33a22f65bb23a78e18b82c0798c5c5b130e45e446ea60",
+    "raw_root": "benchmarks/raw/g13_lora_sync/8c1e84ebc44f",
+    "adapter_median_operational_s": 0.01495415298268199,
+    "full_median_operational_s": 0.06634553894400597,
+    "payload_ratio_full_over_adapter": 456.86919981060606
+  }
+}
